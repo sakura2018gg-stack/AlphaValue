@@ -1,0 +1,140 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102e31"><title>AlphaValue · 今日</title>
+<style>*{box-sizing:border-box}body{margin:auto;background:#e6ede9;color:#102e31;font:16px/1.5 system-ui,"Microsoft YaHei";font-variant-numeric:tabular-nums}main,nav{max-width:490px;margin:auto;background:#f4f6f5}main{min-height:100vh;padding:24px 18px 110px}header,.line,.row,nav{display:flex;align-items:center;justify-content:space-between}header{font-size:21px;font-weight:750;letter-spacing:-.7px}small{font-size:13px;color:#566d68;letter-spacing:0;font-weight:450}header b{display:flex;align-items:center;gap:8px}svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}header svg{color:#126951;width:31px;height:31px}h2{font-size:19px;margin:22px 0 12px}button,input{font:inherit;color:inherit;border:0;background:none;min-height:44px;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #579578}section,dialog{background:white;padding:18px;border-radius:21px;border:0;color:inherit}section{margin-top:12px}.hero{background:radial-gradient(ellipse at top right,#246b57,transparent 65%),#103f39;color:white;margin-top:22px;padding:21px}.hero small{color:#c8e3d6}.tag,.status{font-size:13px;padding:4px 9px;border-radius:9px;background:#dcf5e7;color:#126951}.hero .tag{background:#ffffff19;color:#d7ffcd}.big{font-size:38px;font-weight:650;letter-spacing:-1px;margin:8px 0}em{font-size:14px;font-style:normal;color:#c4f4c7}.bar{margin:22px 0 9px;height:7px;position:relative;border-radius:6px;background:linear-gradient(90deg,#82ab94 0 40%,#c4f4c7 40% 60%,#9aaba2 60%)}.bar i{position:absolute;top:-5px;border:3px solid white;background:#103f39;border-radius:50%;height:17px;width:17px;transform:translateX(-50%)}.cta{background:#c4f4c7;border-radius:13px;width:100%;font-weight:650;color:#103f39;margin-top:16px}.row{width:100%;text-align:left;padding:15px 0;gap:8px;border-bottom:1px solid #edf1ef}.row:last-child{border:0}.row div{flex:1}.row small{display:block}.row b{font-size:15px}.status{min-width:48px;text-align:center}.接近{background:#fff2db;color:#8b530a}.等待{background:#eff3f3;color:#566d68}nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #dde6e2;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}nav button{width:25%;font-size:12px;color:#566d68}nav svg{display:block;margin:0 auto 3px}nav .sel{color:#126951;font-weight:bold;background:#e6f4ed;border-radius:14px}dialog{width:min(94%,455px);padding:22px;max-height:89dvh}dialog::backdrop{background:#071f25a6}input{background:#edf4ef;width:100%;padding:12px;border-radius:12px;font-size:18px}p{font-size:15px}.lite{color:#126951;font-size:14px}.num{font-size:30px;color:#126951}.line button{min-width:44px}.list{padding:0 15px}a{color:#126951}.line .hint{min-width:18px;height:18px}.hint{font:bold 12px Arial;border-radius:50%;background:#476b61;color:white;min-height:18px;width:18px;padding:0;margin-left:6px;position:relative}.hint:after{content:'';position:absolute;inset:-7px}.hero .hint{background:#ffffff29;border:1px solid #ffffff99}.metric{padding:7px 0}.sel{background:#d8eee2;font-weight:bold;border-radius:12px}.风险,.过期{color:#932d39;background:#ffe3dd}dialog section{background:#f4f6f5}hr{border:0;border-top:1px solid #edf1ee}#tip{max-width:330px}.row button{padding:0}.row b{white-space:nowrap}section{overflow-wrap:anywhere}.large small,.large .row b,.large p{font-size:16px}.large .row{flex-wrap:wrap}.large .row button{min-width:86px}.large .row .hint{min-width:18px}.line .hint{min-width:18px!important}</style><main><header><b><svg viewBox="0 0 32 32"><path d="M2 27L15 4l14 23M9 27l7-12 7 12M4 21h22" stroke-width="3"/></svg>AlphaValue</b><button onclick="menu()" aria-label="设置与菜单">☰</button></header><div id="view"></div></main><nav></nav><dialog id="sheet"></dialog><dialog id="tip"></dialog><script>/*MODEL*/const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10)
+const weights=[20,15,20,15,10,10,5,5],keys=['质量','成长','价格','财务','行业','宏观','政策','预期']
+const L=(x,a,b)=>Math.max(0,Math.min(100,100*(x-a)/(b-a)))
+const finite=Number.isFinite
+const fields=[['moat','spread','increment'],['growth','revenue'],[],['cash','debt'],['orders','inventory'],['macro'],['policy'],['revision']]
+const validDate=s=>typeof s=='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&finite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)==s&&s<=today()
+const url=s=>typeof s=='string'&&/^https:\/\/[^\s"'<>]+$/.test(s)
+function validate(x){
+function check(ok){if(!ok)throw Error('格式、日期、来源或数值无效')}
+check(x.schema===2&&validDate(x.day)&&Object.keys(x.quotes).length===48)
+for(let [t,q] of Object.entries(x.quotes))check(/^[A-Z0-9]{1,8}$/.test(t)&&/^[ABCＰP]$/.test(q.tier)&&typeof q.name=='string'&&typeof q.date==='string'&&validDate(q.date)&&q.date<=x.day&&finite(q.p)&&q.p>0&&[q.change,q.pb,q.pe].every(z=>z===null||finite(z))&&url(q.url))
+for(let e of x.events)check(validDate(e.date)&&e.date<=x.day&&url(e.url)&&typeof e.title=='string'&&typeof e.summary=='string'&&Array.isArray(e.tickers)&&e.tickers.every(t=>Object.hasOwn(x.quotes,t)))
+for(let [t,f] of Object.entries(x.factors)){check(Object.hasOwn(x.quotes,t)&&url(f.source)&&validDate(f.date)&&f.date<=x.day);for(let k of fields.flat())if(k in f)check(finite(f[k]))}
+for(let [t,m] of Object.entries(x.models))check(Object.hasOwn(x.quotes,t)&&url(m.source)&&validDate(m.date)&&m.date<=x.day&&m.v>0&&m.b>0&&m.b<=m.v&&finite(m.v)&&finite(m.b)&&typeof m.note=='string')
+return x}
+function impact(events,t){
+let hits=new Map()
+for(let e of events)if(e.tickers.includes(t)&&e.policyId&&finite(e.exposure)&&Math.abs(e.exposure)<=1&&[.25,.5,1].includes(e.intensity)&&[0,.6,1].includes(e.evidence)&&['提案','公告','生效','撤销'].includes(e.stage)){
+if(!hits.has(e.policyId)||hits.get(e.policyId).date<=e.date)hits.set(e.policyId,e)}
+let sum=0,w=0
+for(let e of hits.values())if(!e.absorbed&&e.evidence){sum+=e.exposure*e.intensity*e.evidence*({'提案':.25,'公告':.6,'生效':1,'撤销':0}[e.stage]);w+=Math.abs(e.exposure)}
+return w?sum/w:null}
+function evaluate(x,t,p=x.quotes[t].p){
+let q=x.quotes[t],m=x.models[t],f={...x.factors[t]},bank=t==='600036',margin=m?100*(1-p/m.v):null
+let metrics=[()=>f.moat*.5+.25*(L(f.spread,0,12)+L(f.increment,0,12)),()=>.6*L(f.growth,0,25)+.4*L(f.revenue,0,20),()=>L(margin,-15,35),()=>bank?(100-L(f.debt,.5,3)+L(f.cash,100,350))/2:(L(f.cash,.5,1.2)+100-L(f.debt,0,4))/2,()=>.5*(L(f.orders,bank?-30:-15,bank?20:25)+100-f.inventory),()=>50+50*f.macro,()=>50+50*f.policy,()=>L(f.revision,-15,15)]
+let y=impact(x.events,t);if(y!==null)f.policy=y
+if(Array.isArray(f.shocks)){let sum=0,w=0;for(let a of f.shocks)if(finite(a.z)&&finite(a.beta)&&Math.abs(a.beta)<=1&&!a.absorbed){sum+=Math.min(2,Math.max(-2,a.z))*a.beta/2;w+=Math.abs(a.beta)}if(w)f.macro=sum/w}
+let age=s=>(Date.parse(today())-Date.parse(s))/86400000
+let parts=metrics.map((fn,i)=>i===2&&!m||!fields[i].every(k=>finite(f[k]))?null:L(fn(),0,100))
+let coverage=parts.reduce((a,z,i)=>a+(z===null?0:weights[i]),0)
+let risk=f.risk===true||x.events.some(e=>e.risk===true&&e.tickers.includes(t)&&!e.resolved)
+let stale=age(q.date)>4||m&&age(m.date)>90||f.date&&age(f.date)>90
+let score=coverage===100&&!risk&&!stale&&q.tier!=='P'?parts.reduce((a,z,i)=>a+z*weights[i]/100,0):null
+let grade=score===null?'待核验':score<40?'E':score<60?'D':score<70?'C':score<80||margin<20?'B':score<85?'A':score<90||margin<(f.cycle?35:30)?'A+':score<95?'S':'S+'
+let label=risk?'风险':stale?'过期':q.tier==='P'?'跟踪':!m?'待估值':margin>=30?'复核':margin>=20?'区间':margin>=12?'接近':'等待'
+return {grade,parts,coverage,margin,score,label}}
+/*MODEL*/
+const $=s=>document.querySelector(s),view=$('#view'),sheet=$('#sheet'),fmt=n=>finite(n)?n.toFixed(2):'—',esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const read=k=>{try{return JSON.parse(localStorage.getItem('av:'+k))}catch{return null}},save=(k,o)=>localStorage.setItem('av:'+k,JSON.stringify(o))
+let pack=/*PACK*/null,book=read('book'),j=0,filter='全部',privacy=true,prev=read('pack')
+if(prev&&(!pack||prev.day>=pack.day))pack=validate(prev)
+const help={现价:'最近交易日收盘价。高低要和每股价值比较，单价低不一定便宜。',日期:'行情所属交易日或资料发布日期。越近越新，跨市场休市日可能不同。',基准:'按五年利润情景折现，银行使用合理市净率。价值越高，同价下余量越大。见模型文档。',压力:'增长和估值同时下降时的折现价值。现价超过它越多，下行情景风险越大。不是底价。',边际:'1 − 价格 ÷ 基准价值。越高折让越大，负数表示高于基准。假设失效时先复核。',PE:'市盈率 = 股价 ÷ 过去一年每股利润。越高越依赖增长，低值也可能是周期顶部。',PB:'市净率 = 股价 ÷ 每股净资产。越低折价越大，需核实资产质量。',涨跌:'相比前一交易日收盘的百分比。正涨负跌，不代表基本面变化。',评分:'满分100。越高代表已核验条件下研究优先级越高。覆盖不足或数据过期不评级。',覆盖:'已填指标的权重总和。越高资料越全，不能代替投资吸引力。',价格:'只改变这次试算，输入越低安全边际越大。七折和八折分别对应30%和20%边际。',数量:'股数越多，价格波动对账户影响越大。空白表示未知。',成本:'每股成本，越高回本所需价格越高，不决定企业价值。',盈亏:'数量 ×（现价 − 成本）。负数为浮亏，未计税费、分红和汇兑。',事件:'时间为来源发布日。事件中的数值需按原文口径判断，新闻热度不直接加分。',版本:'版本号用于识别功能，数据日期与软件版本分开。'}
+const h=k=>'<button type="button" class="hint" aria-label="'+k+'说明" onclick="event.stopPropagation();explain(\''+k+'\')">!</button>'
+function explain(k){$('#tip').innerHTML='<b>'+esc(k)+'</b><p>'+help[k]+'</p><button class="cta" onclick="this.closest(\'dialog\').close()">知道了</button>';$('#tip').showModal()}
+const money=(t,n)=>(isNaN(t)?'$':'¥')+fmt(n),line=(n,v,k)=>'<div class="line metric"><small>'+n+'</small><b>'+v+h(k)+'</b></div>'
+function pop(title,body){sheet.innerHTML='<div class="line"><b>'+esc(title)+'</b><button aria-label="关闭" onclick="sheet.close()">✕</button></div>'+body;if(!sheet.open)sheet.showModal()}
+function news(t){return pack.events.filter(e=>!t||e.tickers.includes(t)).sort((a,b)=>b.date.localeCompare(a.date)).map(e=>'<section><small>'+esc(e.category)+' · '+e.date+'</small>'+h('日期')+'<h3>'+esc(e.title)+'</h3><p>'+esc(e.summary)+h('事件')+'</p><small>'+e.tickers.map(esc).join(' · ')+'</small> <a href="'+esc(e.url)+'" target="_blank" rel="noopener">原文 ↗</a></section>').join('')||'<p>暂无已核实资讯</p>'}
+Object.assign(help,{质量:'竞争壁垒和增量资本回报越高越好，缺少验证不能当作零分。',成长:'未来每股收益及过去收入增长越高越好，负基数不外推。',价格分:'安全边际越高分数越高，估值变化会改变结果。',财务:'现金转化越强、债务越低越好。银行看拨备和不良率。',行业:'订单增长与库存共同判断，越高表示相对景气。',宏观:'50为中性。高于50代表该公司对利率等冲击的净暴露偏有利。',政策:'50为中性。低分表示已核实政策偏不利，提案权重低于生效法规。',预期:'同一财年盈利预测在90日内上调越多越好。'})
+function row(t){let q=pack.quotes[t],a=evaluate(pack,t);return '<div class="row"><button style="text-align:left;flex:1" onclick="detail(\''+t+'\')"><b>'+esc(q.name)+'</b><small>'+q.tier+' · '+t+'</small></button><b>'+money(t,q.p)+h('现价')+'</b><span class="status '+a.label+'">'+(a.score===null?a.label:a.grade)+'</span></div>'}
+function rank(){return Object.keys(pack.quotes).sort((a,b)=>{let x=evaluate(pack,a),y=evaluate(pack,b);return (y.score??-1)-(x.score??-1)||(y.margin??-999)-(x.margin??-999)})}
+function draw(){let q=$('#query').value.toUpperCase();$('#list').innerHTML=rank().filter(t=>(filter==='全部'||filter===pack.quotes[t].tier)&&(t+pack.quotes[t].name).includes(q)).map(row).join('')||'无匹配'}
+function detail(t){let q=pack.quotes[t],m=pack.models[t],f=pack.factors[t]
+pop(q.name+' · '+t,line('收盘 '+esc(q.date)+h('日期'),money(t,q.p),'现价')+line('日涨跌',fmt(q.change)+'%','涨跌')+line('滚动 PE',q.pe<0?'亏损':fmt(q.pe),'PE')+line('PB',fmt(q.pb),'PB')+(m?line('基准价值',money(t,m.v),'基准')+line('压力价值',money(t,m.b),'压力')+'<p>'+esc(m.note)+' <a href="'+esc(m.source)+'">财报</a></p><label>模拟价格'+h('价格')+'<input id="price" type="number" step="any" value="'+q.p+'"></label><div class="line">'+[q.p,m.v*.7,m.v*.8].map((z,i)=>'<button onclick="setPrice('+z+')">'+['重置','七折','八折'][i]+'</button>').join('')+'</div>':'<p>缺少可核验估值，暂不提供模拟价。</p>')+'<div id="calc"></div><a href="'+esc(q.url)+'">行情来源</a> '+(f?'<a href="'+esc(f.source)+'">指标来源</a>':'')+news(t))
+function refresh(p){let a=evaluate(pack,t,p);$('#calc').innerHTML=p>0&&finite(p)?(m?line('安全边际 · '+a.label,fmt(a.margin)+'%','边际')+line('模拟 PE',q.pe>0?fmt(q.pe*p/q.p):'—','PE'):'')+line('综合评级',a.grade+(a.score===null?'':' '+fmt(a.score)),'评分')+line('证据覆盖',a.coverage+'%','覆盖')+'<details><summary>查看八项评分</summary>'+keys.map((k,i)=>line(k,fmt(a.parts[i]),i===2?'价格分':k)).join('')+'</details>':'请输入正数'}
+refresh(q.p);if(m){window.setPrice=p=>{$('#price').value=fmt(p);refresh(+fmt(p))};$('#price').oninput=e=>refresh(e.target.valueAsNumber)}}
+Object.assign(help,{集中度:'按证券市值计算，不含现金。同一证券先跨账户合并。占比越高，单项波动影响越大。行业为手动分类。',回本:'成本除以价格减一，最低显示零。越高表示恢复到平均成本所需涨幅越大，不含税费和历史已实现损益。',情景:'所有证券同步下跌，汇率保持不变。显示估计损失，不代表概率或最大亏损。',汇率:'每单位外币折合人民币。初始值仅供演示，按需要修改，汇率越高折算金额越大。',现金:'只列券商明确显示的可用金额，缺失不视为零，不计入证券市值。'})
+function riskView(data){
+const rates=read('fx')||[7,0.9],fx={USD:rates[0],HKD:rates[1],CNY:1}
+let groups=new Map(),sectors=new Map(),total=0,missing=0
+const industries={'300124':'工业自动化','300207':'电池','002594':'汽车',TSLA:'汽车','300395':'材料','300476':'电子元件','01810':'消费电子',META:'互联网',ONDS:'通信与无人系统',IBIT:'数字资产'}
+for(const [account,ts] of Object.entries(data.positions)){
+for(const t of ts.split(' ').filter(Boolean)){
+const a=data.known[account+':'+t]||data.known[t],q=pack.quotes[t],p=q?.p??a?.price
+if(!a||!(+a.qty>0&&+a.cost>0&&p>0&&finite(fx[a.currency]))){missing++;continue}
+const g=groups.get(t)||{t,name:a.name||t,qty:0,cost:0,value:0,p,date:q?q.date:'券商截图 · 日期未知',cur:a.currency,est:false}
+g.qty+=+a.qty;g.cost+=a.qty*a.cost;g.est||=a.estimated
+const v=a.qty*p*fx[a.currency],industry=industries[t]||'其他'
+g.value+=v;total+=v;groups.set(t,g);sectors.set(industry,(sectors.get(industry)||0)+v)
+}}
+const yuan=v=>'¥'+Math.round(v).toLocaleString('zh-CN'),pct=v=>fmt(v/total*100)+'%'
+let s='<section class="hero">证券估值 · 人民币 '+h('集中度')+'<div class="big">'+yuan(total)+'</div><small>行情包优先，缺价沿用截图 · 不含现金<br>示例汇率或手动输入，非实时汇率</small></section>'
+s+='<section>折算汇率 '+h('汇率')+'<form onsubmit="event.preventDefault();save(\'fx\',[+this.usd.value,+this.hkd.value]);page(3)">'+['USD','HKD'].map(c=>'<label>'+c+' <input style="width:24%;padding:9px;border:1px solid #abc;border-radius:9px" required type="number" min="0.0001" max="1000" step="any" name="'+c.toLowerCase()+'" value="'+Number(fx[c])+'"></label> ').join('')+'<button class="lite">更新</button></form></section>'
+if(missing)s+='<p>缺少数据，未计入 '+missing+' 笔。请导入新版配置。</p>'
+if(!total)return s
+const bar=(name,v)=>line(esc(name),pct(v),'集中度')+'<div style="background:#edf1ef;height:6px;border-radius:8px"><div style="background:#138879;height:100%;border-radius:8px;width:'+pct(v)+'"></div></div>'
+s+='<h2>持仓集中度</h2><section>'
+for(const g of [...groups.values()].sort((a,b)=>b.value-a.value)){
+const a=pack.models[g.t]&&pack.quotes[g.t]?evaluate(pack,g.t):null
+s+=bar(g.name,g.value)+'<details><summary style="padding:10px 0">'+yuan(g.value)+' · '+g.qty+' 股 · '+esc(g.cur)+'</summary>'+line('价格',fmt(g.p),'现价')+esc(g.date)+line('平均成本',(g.est?'约 ':'')+(g.cost/g.qty).toFixed(3),'成本')+line('回本所需涨幅',fmt(Math.max(0,g.cost/g.qty/g.p-1)*100)+'%','回本')+(a?line('估值复核',esc(a.label),'边际')+line('安全边际',fmt(a.margin)+'%','边际'):'仅统计仓位')+'</details>'
+}
+s+='</section><h2>行业与资产类别</h2><section>'+[...sectors].sort((a,b)=>b[1]-a[1]).map(([n,v])=>bar(n,v)).join('')+'</section><h2>压力测试</h2><section>'+[10,20,30].map(n=>line('同步下跌 '+n+'%','−'+yuan(total*n/100),'情景')).join('')+'</section>'
+if(!data.accounts)return s;const ac=data.accounts
+return s+'<h2>现金 · 券商截图</h2><section>'+line('华泰可用 CNY',fmt(ac['A股']?.available),'现金')+line('富途现金 USD',fmt(ac['富途']?.cashUSD),'现金')+line('富途现金购买力 USD',fmt(ac['富途']?.cashBuyingPowerUSD),'现金')+'盈立未提供</section><h2>分账户明细</h2>'
+}
+function demoRisk(){
+const known={}
+for(const [t,qty,cost] of [['DE',5,400],['V',8,300],['000333',300,70]])known['示例:'+t]={name:pack.quotes[t]?.name||t,qty,cost,currency:t==='000333'?'CNY':'USD',price:cost}
+return '<h2>虚拟组合演示</h2>'+riskView({known,positions:{示例:'DE V 000333'}})
+}
+
+function holdings(){if(!book)return '<section>本机还未导入账户<button class="cta" onclick="choose(true)">导入私人配置</button></section>'+demoRisk()
+let s='<button class="lite" onclick="privacy=!privacy;page(3)">'+(privacy?'显示持仓明细':'隐藏明细')+'</button>'
+if(!privacy)s+=riskView(book);for(let [account,tickers] of Object.entries(book.positions)){s+='<h2>'+esc(account==='A股'?'华泰证券':account)+'</h2><section>';for(let t of tickers.split(' ')){let q=pack.quotes[t],a=book.known[account+':'+t]||book.known[t]||{};s+='<div class="line"><b>'+esc(q?.name||a.name||t)+'</b>'+(privacy?'••••':q?money(t,q.p)+h('现价'):'仅记账')+'</div>';if(!privacy)s+=line('数量',esc(a.qty||'—'),'数量')+line('每股成本',(a.estimated?'约 ':'')+esc(a.cost||'—'),'成本')+(q&&a.qty&&a.cost?line('浮动盈亏',money(t,a.qty*(q.p-a.cost)),'盈亏'):'');s+='<hr>'}s+='</section>'}return s}
+function page(i){j=i;document.querySelectorAll('nav button').forEach((b,k)=>b.classList.toggle('sel',k===j))
+if(!pack){view.innerHTML='<section>首次使用请导入每日 JSON 数据包<button class="cta" onclick="choose(false)">选择数据包</button></section>';return}
+let r=rank(),t=r.find(t=>pack.models[t]&&evaluate(pack,t).label==='风险')||r.find(t=>pack.models[t]),a=t&&evaluate(pack,t),q=pack.quotes[t]
+view.innerHTML='<small>快照 '+pack.day+'</small>'+h('日期')
+if(!i){view.innerHTML+=(t?'<section class="hero"><div class="line">估值复核 · '+t+'<span class="tag">'+a.label+'</span></div><h2>'+esc(q.name)+'</h2><div class="big">'+money(t,q.p)+h('现价')+'</div>'+line('安全边际',fmt(a.margin)+'%','边际')+line('压力情景',money(t,pack.models[t].b),'压力')+'<button class="cta" onclick="detail(\''+t+'\')">模拟不同价格　↗</button></section>':'')+'<h2>风险与价格提醒</h2><section class="list">'+(r.filter(z=>['风险','区间','接近','过期'].includes(evaluate(pack,z).label)).map(row).join('')||'无新增触发')+'</section><p><small>价格信号独立于投资评级。缺数不评级。</small></p>'}
+if(i===1){view.innerHTML+='<input id="query" placeholder="搜索股票或代码" oninput="draw()"><div class="line">'+['全部','A','B','C','P'].map(k=>'<button onclick="filter=this.innerText;page(1)" class="'+(k===filter?'sel':'')+'">'+k+'</button>').join('')+'</div><small>A 核心 · B 重点 · C 隐藏观察 · P 独立跟踪</small><section class="list" id="list"></section>';draw()}
+if(i===2)view.innerHTML+='<h2>政策与公司动态</h2><small>按发布日期排序 · 无更新不代表无风险</small>'+news()
+if(i===3)view.innerHTML+=holdings()
+window.scrollTo(0,0)}
+function choose(personal){let f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.onchange=async()=>{try{let file=f.files[0];if(!file||file.size>5242880)throw Error('请选择5MB以内的文件')
+let x=JSON.parse((await file.text()).replace(/^\uFEFF/,''))
+if(personal){if(!x.positions||!Object.values(x.positions).every(z=>typeof z==='string'&&/^[A-Z0-9 ]+$/.test(z))||!x.known)throw Error('请选择个人持仓配置');save('book',x);book=x;privacy=true;j=3}
+else{validate(x);if(Object.keys(x.quotes).sort().join(',')!=='000333,002281,002384,002594,300124,300207,300274,300308,300395,300408,300442,300476,300502,300604,300866,600036,600183,600900,601899,688825,688981,AAPL,ABBV,ALAB,AMD,AMZN,ASML,AVGO,COST,CRDO,DE,DELL,FTNT,GLW,GOOG,IBIT,LITE,MDT,MSFT,MU,MXL,NVDA,ONDS,PENG,SKHY,STX,V,WM')throw Error('不匹配的股票池');if(pack&&(x.day<pack.day||Object.keys(pack.quotes).some(t=>!Object.hasOwn(x.quotes,t)||pack.quotes[t].date>x.quotes[t].date)))throw Error('过旧或股票不匹配')
+if(pack&&JSON.stringify(pack)!==JSON.stringify(x))save('old',pack);save('pack',x);pack=x}sheet.close();page(j);alert('导入成功')}catch(e){alert('导入失败，原数据保留。'+e.message)}};f.click()}
+function resize(on){document.body.classList.toggle('large',on);try{save('large',on)}catch{}}
+if(read('large'))resize(true)
+function menu(){pop('设置与版本','<button class="cta" onclick="installAV()">安装到手机桌面</button><button onclick="syncAV(true)">检查行情更新</button><p>'+syncState+'</p><p>'+(navigator.serviceWorker?.controller?'离线服务已接管，可断网复测。':isSecureContext?'首次访问请联网刷新后检查离线状态。':'局域网预览。安装离线版需要 HTTPS。')+'</p><button onclick="resize(!document.body.classList.contains(\'large\'))">切换大字显示</button><button class="cta" onclick="choose(false)">导入每日数据包</button><button class="cta" onclick="choose(true)">导入本机持仓</button><p><button onclick="rollback()">撤销上次行情更新</button></p><button onclick="clearBook()">清除本机持仓</button><p><button onclick="page(2);sheet.close()">资讯与数据来源 ›</button></p><hr>'+line('软件版本','0.8.0','版本')+line('数据日期',pack?.day||'未导入','日期')+'<p>每天北京时间 16:37 计划采集。打开应用或回到前台时检查更新。行情日期按市场分别显示，研究假设需另行复核。持仓仅存于当前浏览器。清除站点数据前请保留原文件。</p><p>评分由八项证据组成。数据不足只显示价格试算，非交易建议。</p>')}
+function rollback(){let x=read('old');if(x&&confirm('恢复上一份行情？')){pack=validate(x);save('pack',x);localStorage.removeItem('av:old');sheet.close();page(j)}else if(!x)alert('暂无可还原记录')}
+function clearBook(){if(confirm('只清除此浏览器中的持仓？')){localStorage.removeItem('av:book');book=null;sheet.close();page(j)}}
+$('nav').innerHTML=['今日','股票池','环境','持仓'].map((n,i)=>'<button onclick="page('+i+')"><svg viewBox="0 0 24 24"><path d="'+['M3 10L12 3L21 10V21H15V14H9V21H3Z','M4 19V12M12 19V5M20 19V9','M2 12H7L10 4L14 20L17 12H22','M3 6H21V20H3ZM8 6V3H16V6M3 12H21M11 12V14H13V12'][i]+'"/></svg>'+n+'</button>').join('')
+let installer,syncState='等待检查'
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installer=e})
+async function installAV(){
+ if(installer){await installer.prompt();installer=null;return}
+ alert(matchMedia('(display-mode: standalone)').matches?'已在独立窗口运行':'请用 Chrome 打开 HTTPS 正式网址，在浏览器菜单中选择“添加到主屏幕”或“安装应用”。')
+}
+async function syncAV(manual=false){
+ try{
+ const r=await fetch('./latest.json',{cache:'no-store',signal:AbortSignal.timeout(12000)})
+ if(!r.ok)throw Error()
+ const x=validate(await r.json())
+ if(pack&&Object.keys(x.quotes).sort().join()!==Object.keys(pack.quotes).sort().join())throw Error()
+ if(!pack||x.day>pack.day||(x.day===pack.day&&(x.generated||'')>(pack.generated||''))){
+ if(pack&&Object.keys(x.quotes).some(t=>x.quotes[t].date<pack.quotes[t].date))throw Error()
+ if(pack)save('old',pack)
+ save('pack',x);pack=x;page(j)
+ }
+ syncState='已检查 · 数据包 '+pack.day
+ }catch{syncState='更新未成功，继续使用本机快照'}
+ if(manual)alert(syncState)
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncAV()})
+window.addEventListener('online',()=>syncAV())
+setInterval(()=>{if(!document.hidden)syncAV()},3600000)
+if(location.protocol==='https:')syncAV()
+if(isSecureContext&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);page(3)</script></html>

@@ -1,0 +1,42 @@
+name: AlphaValue daily
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '37 8 * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node refresh.cjs
+        id: refresh
+        continue-on-error: true
+      - run: |
+          if [ "${{ steps.refresh.outcome }}" != success ]; then
+            if [ "${{ github.event_name }}" = schedule ]; then exit 1; fi
+            curl -fsSL --max-time 12 https://sakura2018gg-stack.github.io/AlphaValue/latest.json -o prior.json || true
+            node fallback.cjs
+          fi
+          node test.cjs
+          mkdir public
+          cp index.html manifest.webmanifest sw.js 192.png 512.png public/
+          cp "$(ls imports/AlphaValue-*.json | tail -1)" public/latest.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: publish

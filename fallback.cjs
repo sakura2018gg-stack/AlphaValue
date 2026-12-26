@@ -1,0 +1,8 @@
+const fs=require('fs')
+const p=fs.existsSync('prior.json')&&fs.statSync('prior.json').size?require('./prior.json'):require('./seed.json')
+const html=fs.readFileSync('app.html','utf8')
+new Function(html.split('/*MODEL*/')[1]+';validate(arguments[0])')(p)
+const json=JSON.stringify(p)
+fs.mkdirSync('imports',{recursive:true})
+fs.writeFileSync('imports/AlphaValue-'+p.day+'.json',json)
+fs.writeFileSync('index.html',html.replace('/*PACK*/null',()=>json.replaceAll('<','\\u003c')))
