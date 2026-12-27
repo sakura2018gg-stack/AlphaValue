@@ -6,6 +6,7 @@ const {evaluate,validate,today}=new Function(html.split('/*MODEL*/')[1]+';return
 const file=fs.readdirSync('imports').filter(f=>/^AlphaValue-.*json$/.test(f)).sort().at(-1)
 let x=validate(JSON.parse(fs.readFileSync('imports/'+file)))
 assert.deepEqual(Object.keys(x.quotes).sort(),Object.keys(require('./seed.json').quotes).sort())
+delete x.research
 x.day=today();x.quotes.NVDA.date=x.day;x.models.NVDA={date:x.day,v:200,b:100}
 x.factors.NVDA={}
 assert.equal(evaluate(x,'NVDA').score,null)
@@ -97,3 +98,19 @@ console.log('Article ingestion checks passed')
 const pos=new Function('const finite=Number.isFinite;'+html.slice(html.indexOf('function positionScore'),html.indexOf('function decisionBar'))+';return positionScore')()
 for(const [p,val] of [[10,100],[15,50],[20,0],[21,null]])assert.equal(pos({low:10,high:20,p}),val)
 assert.equal(pos({low:10,high:10,p:10}),null)
+const live=validate(JSON.parse(fs.readFileSync('imports/'+file)))
+const hist=new Function('const finite=Number.isFinite;'+html.slice(html.indexOf('function historyRank'),html.indexOf('function studyPanel'))+';return historyRank')()
+assert.equal(hist([1,2,3,4],2,4),50)
+assert.equal(hist([1,2,3],2,4),null)
+assert.equal(hist([1,null,null,3],2,4),null)
+assert.equal(Object.keys(live.research).length,50)
+for(const t of Object.keys(live.research)){
+ const r=live.research[t],a=evaluate(live,t)
+ assert.ok(live.models[t].v>0&&live.models[t].b<=live.models[t].v)
+ assert.ok(r.months.every(n=>n>0)&&r.months.length<=60)
+ assert.ok(a.parts.every(p=>p===null||(Number.isFinite(p)&&p>=0&&p<=100)))
+ if(t==='IBIT'){assert.equal(a.margin,null);assert.equal(a.score,null);continue}
+ assert.ok([r.fcf,r.debt,r.sales,r.series[0]].every(Number.isFinite),t)
+ if(a.analysis.conflict||a.coverage!==100)assert.equal(a.score,null)
+}
+console.log('Research panels, evidence and model safeguards passed')

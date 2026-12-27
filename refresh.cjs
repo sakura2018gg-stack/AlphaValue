@@ -24,6 +24,7 @@ try{
  available=catalog(new TextDecoder('gb18030').decode(raw),today)
 }catch{console.warn('备选报价未更新')}
 let pack={generated:new Date().toISOString(),schema:2,day:today,quotes,catalog:available,events,newsStatus:status,factors:research.factors,models:research.models||{}}
+require("./research.cjs").enrich(pack)
 let html=require('./quotes.cjs').embed(fs.readFileSync('app.html','utf8'))
 let logic=html.split('/*MODEL*/')[1]
 new Function(logic+'\nvalidate(arguments[0])')(pack)
