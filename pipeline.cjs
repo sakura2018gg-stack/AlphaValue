@@ -1,9 +1,20 @@
 const {groups,scope}=require('./pool.cjs'),{filings,get}=require('./filings.cjs')
+function published(){
+ let error
+ for(let i=0;i<3;i++){
+  try{
+   const data=get('https://sakura2018gg-stack.github.io/AlphaValue/latest.json?v='+Date.now())
+   if(!Object.keys(groups).every(t=>data.quotes?.[t]))throw Error('上次快照不完整')
+   return data
+  }catch(e){error=e}
+ }
+ throw error
+}
 function finish(x){
  scope(x)
  const day=new Date(Date.now()+28800000).toISOString().slice(0,10)
  const online=['schedule','workflow_dispatch'].includes(process.env.GITHUB_EVENT_NAME)
- const prior=process.env.GITHUB_ACTIONS==='true'?get('https://sakura2018gg-stack.github.io/AlphaValue/latest.json?v='+Date.now()):x
+ const prior=process.env.GITHUB_ACTIONS==='true'?published():x
  const base=require('./bootstrap.json')
  if(prior.version==='1.2.0'&&!Object.keys(groups).every(t=>prior.history?.[t]?.length))throw Error('历史记录不完整')
  const {scan,archive}=require('./archive.cjs')
