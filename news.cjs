@@ -1,4 +1,4 @@
-// Only headline metadata is stored. Headlines never feed directly into scores.
+const {federal,bulletins,excerpt,digest}=require('./reader.cjs')
 const field=(item,key)=>(item.match(new RegExp('<'+key+'(?: [^>]*)?>([\\s\\S]*?)</'+key+'>'))?.[1]||'')
  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").trim()
 const topics=[
@@ -26,7 +26,10 @@ function headlines(xml,names,day,fed=false){
    const tickers=Object.keys(names).filter(t=>title.toLowerCase().includes(names[t].toLowerCase()))
    const topic=topics.find(([,rule])=>rule.test(title))
    if(!topic||!tickers.length)continue
-   reports.push({title:title.split(' - ')[0],category:topic[0],summary:'来源：'+source+'。请以公司公告或监管原文为准。',url,date,tickers})
+   const description=field(item,'description').replace(/&lt;/g,'<').replace(/&gt;/g,'>')
+   const short=title.split(' - ')[0]
+   const summary=/<(?:a|ol|li)\b/i.test(description)?'':excerpt(description,short)
+   reports.push({title:short,category:topic[0],source,summary,headlineOnly:!summary,url,date,tickers})
   }
  }
  return reports
@@ -47,10 +50,25 @@ function daily(quotes,day,seed,fetchText){
   const xml=fetchText('https://www.federalreserve.gov/feeds/press_monetary.xml')
   const rows=headlines(xml,{},day,true)
   if(!rows.length)throw Error()
-  reports.push(...rows);status.fed=true
+  for(const e of select(rows)){
+   try{federal(e,fetchText)}catch{console.warn('未获取公告正文',e.date)}
+   reports.push(e)
+  }
+  status.fed=true
  }catch{status.fed=false;console.warn('议息来源未更新')}
  const names=Object.fromEntries(Object.entries(quotes).map(([t,q])=>[t,q.name]))
  Object.assign(names,{META:'Meta',V:'Visa',DE:'迪尔公司',WM:'美国废物管理',PENG:'Penguin Solutions',AMD:'AMD',IBIT:'IBIT'})
+ try{
+  const raw=fetchText('https://zhibo.sina.com.cn/api/zhibo/feed?page=1&page_size=100&zhibo_id=152&tag_id=0&dire=f')
+  reports.push(...bulletins(raw,names,topics,day))
+  status.bulletins=true
+ }catch{status.bulletins=false}
+ for(const lid of [2516,2518]){
+  try{
+   const raw=fetchText('https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid='+lid+'&num=100&page=1')
+   reports.push(...digest(raw,names,topics,day))
+  }catch{break}
+ }
  const symbols=Object.keys(names)
  status.company=0
  status.total=Math.ceil(symbols.length/10)
@@ -64,7 +82,9 @@ function daily(quotes,day,seed,fetchText){
  }
  if(status.company<status.total)console.warn('公司要闻覆盖不完整',status.company,status.total)
  const retained=seed.filter(e=>e.risk||e.policyId||e.category.includes('贸易政策')||(!status.fed&&e.category==='货币政策'))
- const events=select(reports)
+ const events=select(reports.filter(e=>!e.headlineOnly))
+ const headlinesOnly=select(reports.filter(e=>e.headlineOnly))
+ events.push(...headlinesOnly.filter(e=>!events.some(x=>x.title===e.title)).slice(0,Math.max(0,12-events.length)))
  for(const e of retained)if(!events.some(r=>r.url===e.url))events.push(e)
  return {events,status}
 }

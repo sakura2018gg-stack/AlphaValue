@@ -102,6 +102,12 @@ summary:active{opacity:.7}
 #lookup button{margin:6px 0}
 #lookup{max-height:180px;overflow:auto}
 @media(max-width:365px){.quote .decision{display:block}.quote b{font-size:13px}}
+.reading{overflow-wrap:anywhere;padding:4px 0 12px}
+.reading h3{font-size:21px;line-height:1.45;margin:10px 0 18px}
+.reading p,#tip .reading p{font-size:16px;line-height:1.85;margin:0 0 18px}
+.reading .lead{padding:14px;background:#eff6f3;border-radius:14px}
+.reading a{display:inline-block;padding:10px 0;font-size:14px}
+.headlines{margin-top:18px;border-top:1px solid var(--edge)}
 </style><main><header><b><svg viewBox="0 0 32 32"><path d="M2 27L15 4l14 23M9 27l7-12 7 12M4 21h22" stroke-width="3"/></svg><span id="title">AlphaValue</span></b><button onclick="menu()" aria-label="设置与菜单"><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></button></header><div id="view"></div></main><nav aria-label="主导航"></nav><dialog id="sheet"></dialog><dialog id="relatedStock"></dialog><dialog id="tip"></dialog><script>/*MODEL*/const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10)
 const weights=[20,15,20,15,10,10,5,5],keys=['质量','成长','价格','财务','行业','宏观','政策','预期']
 const L=(x,a,b)=>Math.max(0,Math.min(100,100*(x-a)/(b-a)))
@@ -113,7 +119,7 @@ function validate(x){
 function check(ok){if(!ok)throw Error('格式、日期、来源或数值无效')}
 check(x.schema===2&&validDate(x.day)&&Object.keys(x.quotes).length>0)
 for(let [t,q] of Object.entries({...x.catalog,...x.quotes}))check(/^[A-Z0-9]{1,8}$/.test(t)&&/^[ABCＰP]$/.test(q.tier)&&typeof q.name=='string'&&typeof q.date==='string'&&validDate(q.date)&&q.date<=x.day&&finite(q.p)&&q.p>0&&[q.change,q.pb,q.pe].every(z=>z===null||finite(z))&&url(q.url)&&[q.previous,q.open,q.high,q.low,q.shares,q.turnover].every(v=>v==null||finite(v)&&v>=0))
-for(let e of x.events)check(validDate(e.date)&&e.date<=x.day&&url(e.url)&&typeof e.title=='string'&&typeof e.summary=='string'&&Array.isArray(e.tickers)&&e.tickers.every(t=>Object.hasOwn(x.quotes,t)))
+for(let e of x.events)check(validDate(e.date)&&e.date<=x.day&&url(e.url)&&typeof e.title=='string'&&typeof e.summary=='string'&&(e.body==null||typeof e.body==='string')&&Array.isArray(e.tickers)&&e.tickers.every(t=>Object.hasOwn(x.quotes,t)))
 for(let [t,f] of Object.entries(x.factors)){check(Object.hasOwn(x.quotes,t)&&url(f.source)&&validDate(f.date)&&f.date<=x.day);for(let k of fields.flat())if(k in f)check(finite(f[k]))}
 for(let [t,m] of Object.entries(x.models))check(Object.hasOwn(x.quotes,t)&&url(m.source)&&validDate(m.date)&&m.date<=x.day&&m.v>0&&m.b>0&&m.b<=m.v&&finite(m.v)&&finite(m.b)&&typeof m.note=='string')
 return x}
@@ -342,17 +348,35 @@ function pop(title,body,id){
  panel.innerHTML=toolbar(title,sheet.open)+body
  present(panel,id,title)
 }
-function stories(){
- return pack.events.map((e,i)=>({e,i})).sort((a,b)=>b.e.date.localeCompare(a.e.date))
- .map(({e,i})=>`<button class="story" onclick="article(${i})"><small>${esc(e.category)} · ${e.date}<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></small><strong>${esc(e.title)}</strong></button>`).join('')||'<p>暂无已核实资讯</p>'
+function isHeadline(e){
+ return e.headlineOnly||!e.body&&(!e.summary||e.summary.startsWith('来源：')&&e.summary.includes('请以公司公告'))
+}
+function storySource(e){
+ return e.source||e.summary.match(/^来源：(.+?)。/)?.[1]||new URL(e.url).hostname
+}
+function stories(t){
+ const rows=pack.events.map((e,i)=>({e,i})).filter(({e})=>!t||e.tickers.includes(t)).sort((a,b)=>b.e.date.localeCompare(a.e.date))
+ const list=items=>items.map(({e,i})=>`<button class="story" onclick="article(${i})"><small>${esc(e.category)} · ${e.date} · ${e.body?'公告正文':isHeadline(e)?'标题':'摘要'}<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></small><strong>${esc(e.title)}</strong></button>`).join('')
+ const more=rows.filter(({e})=>isHeadline(e))
+ return list(rows.filter(({e})=>!isHeadline(e)))+(more.length?`<details class="headlines" ${more.length===rows.length?'open':''}><summary>仅有标题的报道 · ${more.length}</summary>${list(more)}</details>`:'')||'<p>暂无已核实资讯</p>'
 }
 function article(i){
  const e=pack.events[i]
  if(!e)return
- const links=e.tickers.map(t=>`<button onclick="detail('${t}')">${esc(pack.quotes[t].name)} ›</button>`).join('')
- pop('资讯详情',`<small>${esc(e.category)} · ${e.date}</small><h3>${esc(e.title)}</h3><p>${esc(e.summary)}</p><a href="${esc(e.url)}" target="_blank" rel="noopener">查看原文 ↗</a>${links?'<h2>相关股票</h2><div class="related">'+links+'</div>':''}`,'news:'+i)
+ const related=sheet.open?'':e.tickers.map(t=>`<button onclick="detail('${t}')">${esc(pack.quotes[t].name)} ›</button>`).join('')
+ const more=pack.events.filter(other=>other!==e&&e.category===other.category&&e.tickers.some(t=>other.tickers.includes(t))).slice(0,3)
+ const timeline=more.length?'<h2>同类报道</h2>'+more.map(item=>`<p><small>${item.date} · ${esc(storySource(item))}</small><br>${esc(item.title)}</p>`).join(''):''
+ const content=`<article class="reading"><small>${esc(storySource(e))} · ${e.date}</small><h3>${esc(e.title)}</h3>
+ ${isHeadline(e)?'<small>来源仅提供标题，未取得正文。</small>':e.summary?'<p class="lead">'+esc(e.summary)+'</p>':''}
+ ${e.body?'<h2>公告正文</h2>'+e.body.split(/\n+/).map(p=>'<p>'+esc(p)+'</p>').join(''):''}
+ <a href="${esc(e.url)}" target="_blank" rel="noopener">查看来源 ↗</a>
+ ${related?'<h2>相关股票</h2><div class="related">'+related+'</div>':''}${timeline}</article>`
+ if(sheet.open){
+  tip.innerHTML=toolbar('资讯详情',true)+content
+  present(tip,'news:'+i,'资讯详情')
+ }else pop('资讯详情',content,'news:'+i)
 }
-function news(t){return pack.events.filter(e=>!t||e.tickers.includes(t)).sort((a,b)=>b.date.localeCompare(a.date)).map(e=>'<section><small>'+esc(e.category)+' · '+e.date+'</small>'+h('日期')+'<h3>'+esc(e.title)+'</h3><p>'+esc(e.summary)+h('事件')+'</p><small>'+e.tickers.map(esc).join(' · ')+'</small> <a href="'+esc(e.url)+'" target="_blank" rel="noopener">原文 ↗</a></section>').join('')||'<p>暂无已核实资讯</p>'}
+function news(t){return '<h2>相关资讯</h2>'+stories(t)}
 Object.assign(help,{质量:'竞争壁垒和增量资本回报越高越好，缺少验证不能当作零分。',成长:'未来每股收益及过去收入增长越高越好，负基数不外推。',价格分:'安全边际越高分数越高，估值变化会改变结果。',财务:'现金转化越强、债务越低越好。银行看拨备和不良率。',行业:'订单增长与库存共同判断，越高表示相对景气。',宏观:'50为中性。高于50代表该公司对利率等冲击的净暴露偏有利。',政策:'50为中性。低分表示已核实政策偏不利，提案权重低于生效法规。',预期:'同一财年盈利预测在90日内上调越多越好。'})
 const move=n=>'<span class="move '+(n>0?'up':n<0?'down':'')+'">'+(finite(n)?(n>0?'+':'')+fmt(n)+'%':'—')+'</span>'
 function row(t){
@@ -668,7 +692,7 @@ async function installAV(){
  alert(matchMedia('(display-mode: standalone)').matches?'已在独立窗口运行':'请用 Chrome 打开 HTTPS 正式网址，在浏览器菜单中选择“添加到主屏幕”或“安装应用”。')
 }
 // A small manifest check also covers installed apps resumed from the background.
-const release='0.12.1'
+const release='0.12.2'
 let pendingVersion='',checkingVersion=false,reloading=false
 function applyRelease(){
  if(!pendingVersion||reloading||document.hidden||layers.length||loading.size||

@@ -79,3 +79,18 @@ assert.equal(reports.length,2)
 assert.equal(select(reports).length,1)
 assert.equal(headlines(feed,{'01810':'小米集团'},'2027-01-06').length,0)
 console.log('Markets, action thresholds and news filters passed')
+
+const {bulletins,digest,federal,excerpt}=require('./reader.cjs')
+const newsTitle='小米集团发布年度财报'
+const newsBody='测试快讯：年度报告已公布，内容包括全年收入、经营利润、各业务分部的销售情况以及季度研发支出。'
+const companies={'01810':'小米集团'},rules=[['财务披露',/财报/]]
+const testBulletins={result:{data:{feed:{list:[{id:123,rich_text:'【'+newsTitle+'】'+newsBody,create_time:'2026-12-24 13:00'}]}}}}
+assert.equal(bulletins(JSON.stringify(testBulletins),companies,rules,'2026-12-24')[0].summary,newsBody)
+assert.equal(excerpt(newsTitle,newsTitle),'')
+const sampleDigest={result:{data:[{title:newsTitle,ctime:Date.parse('2026-12-24')/1000,url:'https://finance.sina.com.cn/test',intro:newsBody}]}}
+assert.equal(digest(JSON.stringify(sampleDigest),companies,rules,'2026-12-24')[0].summary,newsBody)
+const notice={url:'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm'}
+federal(notice,()=>'<p>The Committee decided to raise the target range for the federal funds rate to 4 to 4-1/4 percent.</p><p>For media inquiries, contact the press office.</p>')
+assert.match(notice.summary,/4.25%/)
+assert.doesNotMatch(notice.body,/inquiries/)
+console.log('Article ingestion checks passed')
