@@ -5,7 +5,7 @@ new Function(html.split('<script>')[1].split('</script>')[0])
 const {evaluate,validate,today}=new Function(html.split('/*MODEL*/')[1]+';return {evaluate,validate,today}')()
 const file=fs.readdirSync('imports').filter(f=>/^AlphaValue-.*json$/.test(f)).sort().at(-1)
 let x=validate(JSON.parse(fs.readFileSync('imports/'+file)))
-assert.deepEqual(Object.keys(x.quotes).sort(),Object.keys(require('./seed.json').quotes).sort())
+assert.deepEqual(Object.keys(x.quotes).sort(),Object.keys(require('./pool.cjs').groups).sort())
 delete x.research
 x.day=today();x.quotes.NVDA.date=x.day;x.models.NVDA={date:x.day,v:200,b:100}
 x.factors.NVDA={}
@@ -13,8 +13,8 @@ x.leadership.NVDA={...x.leadership.NVDA,checked:today()}
 assert.equal(evaluate(x,'NVDA').score,null)
 x.events=[]
 x.factors.NVDA={moat:100,spread:15,increment:15,growth:30,revenue:20,cash:1.2,debt:0,orders:30,inventory:0,revision:15,date:x.day,shocks:[{beta:1,z:2}],policy:1}
-assert.equal(evaluate(x,'NVDA',120).grade,'S+')
-assert.equal(evaluate(x,'NVDA',165).grade,'B')
+assert.ok(evaluate(x,'NVDA',120).score>=95)
+assert.ok(!('grade' in evaluate(x,'NVDA',165)))
 x.events.push({tickers:['NVDA'],policyId:'export',date:x.day,stage:'生效',intensity:1,evidence:1,exposure:-1})
 assert.equal(evaluate(x,'NVDA').parts[6],0)
 x.events[0].risk=true
@@ -104,7 +104,7 @@ const hist=new Function('const finite=Number.isFinite;'+html.slice(html.indexOf(
 assert.equal(hist([1,2,3,4],2,4),50)
 assert.equal(hist([1,2,3],2,4),null)
 assert.equal(hist([1,null,null,3],2,4),null)
-assert.equal(Object.keys(live.research).length,50)
+assert.equal(Object.keys(live.research).length,29)
 for(const t of Object.keys(live.research)){
  const r=live.research[t],a=evaluate(live,t)
  assert.ok(live.models[t].v>0&&live.models[t].b<=live.models[t].v)
@@ -138,8 +138,23 @@ assert.ok(live.models['600036'].note.includes('银行'))
 
 const governing=new Function(html.split('/*MODEL*/')[1]+';return {leadershipScore,weights}')()
 assert.equal(governing.weights.reduce((a,b)=>a+b),100)
-assert.equal(Object.keys(live.leadership).length,49)
+assert.equal(Object.keys(live.leadership).length,29)
 assert.equal(governing.leadershipScore({checked:today(),role:'C'},today()).total,40)
 assert.equal(governing.leadershipScore({checked:today(),role:'S'},today()).total,60)
 assert.equal(governing.leadershipScore({checked:'2000-01-01'},today()),null)
 for(const g of Object.values(live.leadership))assert.ok(g.manager&&g.founder&&g.src.startsWith('https://')&&g.url.startsWith('https://'))
+const daily=JSON.parse(fs.readFileSync('imports/'+file))
+assert.deepEqual(['A','B'].map(g=>Object.values(daily.quotes).filter(q=>q.tier===g).length),[10,19])
+for(const t of Object.keys(daily.quotes)){
+ assert.ok(daily.reports[t].revenue>0&&daily.reports[t].end<=today())
+ assert.ok(daily.notices[t].checked<=today())
+ const records=daily.history[t]
+ assert.ok(records.length&&records.at(-1).day===today())
+ assert.equal(new Set(records.map(a=>a.day)).size,records.length)
+}
+const original=JSON.stringify(daily.history)
+daily.quotes.NVDA.p=1
+require('./archive.cjs').archive(daily,daily,today())
+assert.equal(JSON.stringify(daily.history),original)
+assert.throws(()=>require('./filings.cjs').filings('NVDA',today(),()=>({result:{data:[{SECURITY_CODE:'V'}]}})))
+console.log('Reports, A/B groups and daily archive passed')

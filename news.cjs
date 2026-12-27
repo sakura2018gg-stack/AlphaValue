@@ -59,7 +59,7 @@ function daily(quotes,day,seed,fetchText){
   status.fed=true
  }catch{status.fed=false;console.warn('议息来源未更新')}
  const names=Object.fromEntries(Object.entries(quotes).map(([t,q])=>[t,q.name]))
- Object.assign(names,{META:'Meta',V:'Visa',DE:'迪尔公司',WM:'美国废物管理',PENG:'Penguin Solutions',AMD:'AMD',IBIT:'IBIT'})
+ if(names.META)names.META='Meta'
  status.bulletins=false
  for(let page=1;page<=6;page++){
   try{

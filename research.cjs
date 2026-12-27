@@ -28,6 +28,6 @@ function enrich(x){
   x.models[t]=estimate(t,r)
  }
  x.researchDate='2026-12-27'
- return x
+ return require('./pipeline.cjs').finish(x)
 }
 module.exports={enrich,estimate}
