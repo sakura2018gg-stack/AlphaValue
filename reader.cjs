@@ -34,11 +34,11 @@ function bulletins(raw,names,topics,day){
  const result=[]
  for(const row of list){
   const date=String(row.create_time||'').slice(0,10)
-  if(!/^\d{4}-\d\d-\d\d$/.test(date)||date>day||!(Date.parse(day)-Date.parse(date)<=86400000))continue
+  if(!/^\d{4}-\d\d-\d\d$/.test(date)||date>day||!(Date.parse(day)-Date.parse(date)<=259200000))continue
   const full=text(row.rich_text||row.text||'')
   const tickers=Object.keys(names).filter(t=>full.toLowerCase().includes(names[t].toLowerCase()))
   const topic=topics.find(([,rule])=>rule.test(full))
-  if(!topic||!tickers.length||/传闻|据传|目标价|研报/.test(full))continue
+  if(!topic||(!tickers.length&&topic[0]!=='重大政策')||/传闻|据传|目标价|研报/.test(full))continue
   const title=full.match(/^【(.{4,90}?)】/)?.[1]||full.split(/[。！？]/)[0].slice(0,45)
   const summary=excerpt(full.replace(/^【.*?】/,''),title)
   if(!summary)continue
@@ -62,7 +62,7 @@ function digest(raw,names,topics,day){
   const topic=topics.find(([,rule])=>rule.test(title+summary))
   if(!summary||!topic||/传闻|目标价|研报/.test(title))continue
   const tickers=Object.keys(names).filter(t=>(title+summary).toLowerCase().includes(names[t].toLowerCase()))
-  if(!tickers.length)continue
+  if(!tickers.length&&topic[0]!=='重大政策')continue
   out.push({title,date,summary,tickers,category:topic[0],source:text(row.media_name||'新浪财经'),url:row.url.replace(/^(http:)?\/\//,'https://')})
  }
  return out
