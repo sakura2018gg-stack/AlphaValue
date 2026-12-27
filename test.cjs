@@ -9,6 +9,7 @@ assert.deepEqual(Object.keys(x.quotes).sort(),Object.keys(require('./seed.json')
 delete x.research
 x.day=today();x.quotes.NVDA.date=x.day;x.models.NVDA={date:x.day,v:200,b:100}
 x.factors.NVDA={}
+x.leadership.NVDA={...x.leadership.NVDA,checked:today()}
 assert.equal(evaluate(x,'NVDA').score,null)
 x.events=[]
 x.factors.NVDA={moat:100,spread:15,increment:15,growth:30,revenue:20,cash:1.2,debt:0,orders:30,inventory:0,revision:15,date:x.day,shocks:[{beta:1,z:2}],policy:1}
@@ -43,7 +44,7 @@ assert.throws(()=>parseQuotes(sample('usNVDA'),codes,'2026-12-24'))
 console.log('Quote checks passed')
 
 // The offline and daily packs must both have research coverage for every symbol.
-const study=html.slice(html.indexOf('const profiles='),html.indexOf('let cards='))
+const study=html.slice(html.indexOf('const profiles='),html.indexOf('function dashboard(r)'))
 const inspect=new Function('pack','evaluate','fmt','money','finite','esc','fields','keys','weights',study+';return {profiles,review}')
 const model=new Function(html.split('/*MODEL*/')[1]+';return {fields,keys,weights}')()
 const snapshot=validate(JSON.parse(fs.readFileSync('imports/'+file)))
@@ -53,7 +54,7 @@ snapshot.quotes={...snapshot.quotes,...snapshot.catalog}
 for(const [t,q] of Object.entries(snapshot.quotes)){
  assert.equal(profiles[t].length,6)
  const report=review(t,evaluate(snapshot,t),q.p)
- assert.equal(report.split('<summary>').length-1,8)
+ assert.equal(report.split('<summary>').length-1,9)
  assert.doesNotMatch(report,/undefined|NaN|Infinity/)
 }
 console.log(Object.keys(snapshot.quotes).length,'reports checked')
@@ -114,3 +115,31 @@ for(const t of Object.keys(live.research)){
  if(a.analysis.conflict||a.coverage!==100)assert.equal(a.score,null)
 }
 console.log('Research panels, evidence and model safeguards passed')
+const fixture=structuredClone(live)
+const nv=fixture.quotes.NVDA
+const ref=fixture.research.NVDA
+fixture.day=nv.date=ref.rd=fixture.researchDate=today()
+fixture.models.NVDA.date=today()
+nv.pe=ref.series[0]*4
+delete nv.peTTM
+assert.equal(evaluate(fixture,'NVDA').analysis.conflict,false)
+nv.peTTM=ref.series[0]*nv.p/ref.anchor*1.25
+assert.equal(evaluate(fixture,'NVDA').analysis.conflict,true)
+assert.equal(evaluate(fixture,'NVDA').score,null)
+delete nv.peTTM
+fixture.events=[]
+assert.equal(evaluate(fixture,'NVDA').parts[5],50)
+fixture.events=[{title:'美联储议息声明',date:today(),summary:'上调',url:'https://www.federalreserve.gov/newsevents/pressreleases/monetary-test.htm',tickers:[]}]
+assert.equal(evaluate(fixture,'NVDA').parts[5],25)
+assert.equal(evaluate(fixture,'300308').parts[5],50)
+fixture.events[0].summary='下调'
+assert.equal(evaluate(fixture,'NVDA').parts[5],75)
+assert.ok(live.models['600036'].note.includes('银行'))
+
+const governing=new Function(html.split('/*MODEL*/')[1]+';return {leadershipScore,weights}')()
+assert.equal(governing.weights.reduce((a,b)=>a+b),100)
+assert.equal(Object.keys(live.leadership).length,49)
+assert.equal(governing.leadershipScore({checked:today(),role:'C'},today()).total,40)
+assert.equal(governing.leadershipScore({checked:today(),role:'S'},today()).total,60)
+assert.equal(governing.leadershipScore({checked:'2000-01-01'},today()),null)
+for(const g of Object.values(live.leadership))assert.ok(g.manager&&g.founder&&g.src.startsWith('https://')&&g.url.startsWith('https://'))

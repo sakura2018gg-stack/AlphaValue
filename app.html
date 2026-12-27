@@ -129,11 +129,12 @@ summary:active{opacity:.7}
 .rpg{position:relative;padding:4px 0;background:#edf3f1;border-radius:5px;overflow:hidden}
 .rpg i{position:absolute;height:3px;background:#11846e;bottom:0;left:0}
 .rpempty{font-size:11px;color:#677783}
+.env{padding:12px 14px;margin:8px 0 14px}.envgrid{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px}.envgrid small{display:block;font-size:12px;margin:0 0 7px}.envgrid strong{display:inline-block;padding:4px 14px}.env .line{margin:12px 0 6px;padding-top:8px;border-top:1px solid #e1e9e6}.env details summary{font-size:12px;color:#506860;padding:5px 0}.env p{font-size:13px;line-height:1.65}.fold{border-top:1px solid #dae5e1;margin:0}.fold>summary{cursor:pointer;font-weight:600;padding:16px 0;color:#175446;font-size:15px}
 </style><main><header><b><svg viewBox="0 0 32 32"><path d="M2 27L15 4l14 23M9 27l7-12 7 12M4 21h22" stroke-width="3"/></svg><span id="title">AlphaValue</span></b><button onclick="menu()" aria-label="设置与菜单"><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></button></header><div id="view"></div></main><nav aria-label="主导航"></nav><dialog id="sheet"></dialog><dialog id="relatedStock"></dialog><dialog id="tip"></dialog><script>/*MODEL*/const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10)
-const weights=[20,15,20,15,10,10,5,5],keys=['质量','成长','价格','财务','行业','宏观','政策','预期']
+const weights=[15,15,20,12,8,10,5,5,10],keys=['质量','成长','价格','财务','行业','宏观','政策','预期','管理与创始人']
 const L=(x,a,b)=>Math.max(0,Math.min(100,100*(x-a)/(b-a)))
 const finite=Number.isFinite
-const fields=[['moat','spread','increment'],['growth','revenue'],[],['cash','debt'],['orders','inventory'],['macro'],['policy'],['revision']]
+const fields=[['moat','spread','increment'],['growth','revenue'],[],['cash','debt'],['orders','inventory'],['macro'],['policy'],['revision'],[]]
 const validDate=s=>typeof s=='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&finite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)==s&&s<=today()
 const url=s=>typeof s=='string'&&/^https:\/\/[^\s"'<>]+$/.test(s)
 function validate(x){
@@ -151,6 +152,24 @@ if(!hits.has(e.policyId)||hits.get(e.policyId).date<=e.date)hits.set(e.policyId,
 let sum=0,w=0
 for(let e of hits.values())if(!e.absorbed&&e.evidence){sum+=e.exposure*e.intensity*e.evidence*({'提案':.25,'公告':.6,'生效':1,'撤销':0}[e.stage]);w+=Math.abs(e.exposure)}
 return w?sum/w:null}
+function climate(x){
+ const age=d=>(Date.parse(today())-Date.parse(d))/86400000
+ const fed=x.events.filter(e=>e.url.startsWith('https://www.federalreserve.gov/newsevents/pressreleases/monetary')&&e.title.includes('议息声明')&&age(e.date)>=0&&age(e.date)<=45).sort((a,b)=>b.date.localeCompare(a.date))[0]
+ const us=/上调|加息/.test(fed?.summary)?25:/下调|降息/.test(fed?.summary)?75:50
+ const control=x.research?.NVDA?.control
+ return {us,fed,chip:control&&age(control[0])>=0&&age(control[0])<=90?25:50}
+}
+function environmentWord(n){return n>50?'好':n<50?'坏':'中性'}
+function leadershipScore(g,day){
+ if(!g||!validDate(g.checked)||day<g.checked||Date.parse(day)-Date.parse(g.checked)>180*86400000)return null
+ const m=g.margin,d=g.dil
+ const trend=m?.length===3?m[0][1]-m[2][1]:null
+ const dilution=d?.length===3?d.filter(pair=>pair[1]<-2).length:null
+ const execution=trend===null?50:trend>=2?75:trend<=-2?25:50
+ const capital=dilution===null?50:dilution>=2?25:dilution===0?75:50
+ const founder=g.role==='C'?25:g.role==='S'?75:50
+ return {execution,capital,founder,trend,dilution,total:(4*execution+2*capital+4*founder)/10}
+}
 function evaluate(x,t,p=x.quotes[t].p){
 let q=x.quotes[t],m=t==='IBIT'?null:x.models[t],f={...x.factors[t]},bank=t==='600036',margin=m?100*(1-p/m.v):null
 let metrics=[()=>f.moat*.5+.25*(L(f.spread,0,12)+L(f.increment,0,12)),()=>.6*L(f.growth,0,25)+.4*L(f.revenue,0,20),()=>L(margin,-15,35),()=>bank?(100-L(f.debt,.5,3)+L(f.cash,100,350))/2:(L(f.cash,.5,1.2)+100-L(f.debt,0,4))/2,()=>.5*(L(f.orders,bank?-30:-15,bank?20:25)+100-f.inventory),()=>50+50*f.macro,()=>50+50*f.policy,()=>L(f.revision,-15,15)]
@@ -158,7 +177,8 @@ let y=impact(x.events,t);if(y!==null)f.policy=y
 if(Array.isArray(f.shocks)){let sum=0,w=0;for(let a of f.shocks)if(finite(a.z)&&finite(a.beta)&&Math.abs(a.beta)<=1&&!a.absorbed){sum+=Math.min(2,Math.max(-2,a.z))*a.beta/2;w+=Math.abs(a.beta)}if(w)f.macro=sum/w}
 let age=s=>(Date.parse(today())-Date.parse(s))/86400000
 let parts=metrics.map((fn,i)=>i===2&&!m||!fields[i].every(k=>finite(f[k]))?null:L(fn(),0,100))
-const r=x.research?.[t],analysis={peerCount:0}
+const r=x.research?.[t],analysis={peerCount:0,lead:t==='IBIT'?null:leadershipScore(x.leadership?.[t],today())}
+parts.push(analysis.lead?.total??null)
 if(r&&t!=='IBIT'&&x.researchDate&&age(x.researchDate)<=90){
  const recent=age(r.end)<=200
  const strength=bank?r.roe:r.roic
@@ -179,15 +199,21 @@ if(r&&t!=='IBIT'&&x.researchDate&&age(x.researchDate)<=90){
   parts[4]??=L(analysis.median,-10,30)
  }
  if(t==='MSFT'&&r.order&&age(r.order[0])<=90&&!finite(f.orders))parts[4]=parts[4]===null?100:(parts[4]+100)/2
- if(t==='NVDA'&&r.control&&age(r.control[0])<=90)parts[6]??=25
+
  if(finite(r.rev)&&age(x.researchDate)<=30)parts[7]??=L(r.rev,-15,15)
- const multiple=q[r.metric.toLowerCase()]
- analysis.conflict=finite(multiple)&&Math.abs(multiple/(r.series[0]*q.p/r.anchor)-1)>.2
+ const env=climate(x)
+ parts[5]??=/^[A-Z]+$/.test(t)?env.us:50
+ parts[6]??=t==='NVDA'?env.chip:50
+ analysis.primary=r.series[0]*p/r.anchor
+ // Only a labelled rolling PE from the same session is a comparable external check.
+ analysis.conflict=r.metric==='PE'&&q.date===r.rd&&finite(q.peTTM)&&Math.abs(q.peTTM/(r.series[0]*q.p/r.anchor)-1)>.2
+ analysis.invalid=!(r.anchor>0&&r.series[0]>0&&m?.v>0)||!finite(analysis.primary)
+
 }
 analysis.earned=parts.reduce((s,v,i)=>s+(v??0)*weights[i]/100,0)
 if(t==='IBIT')parts.fill(null)
 let coverage=parts.reduce((a,z,i)=>a+(z===null?0:weights[i]),0)
-let risk=!!analysis.conflict||f.risk===true||x.events.some(e=>e.risk===true&&e.tickers.includes(t)&&!e.resolved)
+let risk=!!analysis.invalid||!!analysis.conflict||f.risk===true||x.events.some(e=>e.risk===true&&e.tickers.includes(t)&&!e.resolved)
 let stale=age(q.date)>4||m&&age(m.date)>90||f.date&&age(f.date)>90
 let score=coverage===100&&!risk&&!stale&&q.tier!=='P'&&t!=='IBIT'?parts.reduce((a,z,i)=>a+z*weights[i]/100,0):null
 let grade=score===null?'待核验':score<40?'E':score<60?'D':score<70?'C':score<80||margin<20?'B':score<85?'A':score<90||margin<(f.cycle?35:30)?'A+':score<95?'S':'S+'
@@ -198,6 +224,7 @@ const $=s=>document.querySelector(s),view=$('#view'),sheet=$('#sheet'),fmt=n=>fi
 const read=k=>{try{return JSON.parse(localStorage.getItem('av:'+k))}catch{return null}},save=(k,o)=>localStorage.setItem('av:'+k,JSON.stringify(o))
 let pack=/*PACK*/null,book=read('book'),j=0,filter='全部',privacy=true,prev=read('pack')
 function newer(x,current){
+ if(current&&x.day===current.day&&x.valuationVersion!==current.valuationVersion)return (x.valuationVersion||0)>(current.valuationVersion||0)
  if(current&&x.day===current.day&&x.researchDate!==current.researchDate)return (x.researchDate||'')>(current.researchDate||'')
  if(!current||x.day!==current.day)return !current||x.day>current.day
  if(x.generated!==current.generated)return (x.generated||'')>(current.generated||'')
@@ -224,7 +251,7 @@ function cachedQuote(t){
 let localAV=null,localHandle=null,localState="未连接"
 function rebuild(){
  if(!base)return
- pack={...base,quotes:{...base.quotes},research:shipped.research,researchDate:shipped.researchDate,models:{...shipped.models,...base.models}}
+ pack={...base,quotes:{...base.quotes},leadership:shipped.leadership,priorEstimates:shipped.priorEstimates,research:shipped.research,researchDate:shipped.researchDate,models:{...base.models,...shipped.models}}
  if(localAV){
   for(const t of core){
    const q=localAV.quotes[t]
@@ -311,7 +338,7 @@ function draw(){
  const pool=rank().filter(t=>(filter==='全部'||filter===pack.quotes[t].tier||filter==='新增'&&watch.added.includes(t))&&match(t)&&(!decisionFilter||actionFor(evaluate(pack,t))===decisionFilter))
  $('#list').innerHTML=pool.map(row).join('')||'<p>当前筛选下没有匹配项</p><button class="guide" onclick="decisionFilter=&quot;&quot;;query=&quot;&quot;;filter=&quot;全部&quot;;page(1)">重置筛选</button>'
  const choices=[...new Set([...watch.hidden.filter(()=>raw||filter==='新增'),...holdingCodes().filter(t=>!watch.hidden.includes(t)||raw),...Object.keys(base.catalog||{}).filter(t=>raw&&base.catalog[t].name.toUpperCase().includes(raw)),q])].filter(t=>codeFor(t)&&(!pack.quotes[t]||watch.hidden.includes(t))&&(t===q||!raw||t.includes(raw)||(base.quotes[t]||cachedQuote(t)?.quote)?.name.toUpperCase().includes(raw)))
- if(choices.length&&!pool.length)$('#list').innerHTML='<p><small>添加后自动查看行情与八维研究。仅保存到此浏览器。</small></p>'
+ if(choices.length&&!pool.length)$('#list').innerHTML='<p><small>添加后自动查看行情与九维研究。仅保存到此浏览器。</small></p>'
  $('#lookup').innerHTML=choices.map(t=>`<button class="cta" onclick="addSymbol('${t}')">＋ 添加 ${esc((base.quotes[t]||cachedQuote(t)?.quote)?.name||'')} ${t}</button>`).join('')||(!pool.length&&raw?'<small>可用美股字母、港股五位或沪深六位代码添加。</small>':'')
 }
 
@@ -322,7 +349,7 @@ Object.assign(help,{
 成交量:'交易日内累计成交的股数。列表中的万股为一万股，亿股为一亿股。',
 换手率:'成交股数占可交易股数的比例，按行情源口径展示。',
 ETF:'交易所交易基金。IBIT 跟踪比特币价格，不适用企业市盈率和市净率。',
-操作标签:'仅在八维完整且未过期时评估。85 分且边际达 30% 为可买入，75 分且边际达 20% 为可建仓，低于 40 分且高于基准为建议卖出。完整评级的其他情况观察。资料不全、风险、过期或独立跟踪项显示数据不足并暂停评级。阈值为研究规则。',股票池:'A 核心、B 重点、C 观察、P 独立跟踪。分组与综合评级相互独立。',
+操作标签:'需九维均可赋分且未过期。管理与创始人 10%、宏观 10%、政策 5%，缺乏方向时按中性假设。85 分且边际达 30% 为可买入，75 分且边际达 20% 为可建仓，低于 40 分且高于基准为建议卖出。完整评级的其他情况观察。资料不全、风险、过期或独立跟踪项显示数据不足并暂停评级。阈值为研究规则。',股票池:'A 核心、B 重点、C 观察、P 独立跟踪。分组与综合评级相互独立。',
 过期:'行情超过 4 天，或模型、研究指标超过 90 天，暂停评级。',
 风险:'存在风险标记或尚未解除的风险事件，暂停评级。',
 折现:'按要求的回报率，把未来的现金或价值换算成今天的价值。',
@@ -446,7 +473,7 @@ function positionScore(q){
 }
 function decisionBar(){
  const all=rank().map(t=>actionFor(evaluate(pack,t)))
- return '<div class="avnote" id="avStatus">'+(localHandle?esc(localState):'网站快照 · '+base.day+' · 本机未连接')+'</div><div class="avbar">'+decisions.map((k,i)=>`<button class="av${i} ${j===1&&decisionFilter===k?'chosen':''}" onclick="selectDecision(${i})">${k}<b>${all.filter(v=>v===k).length}</b></button>`).join('')+'</div><div class="avnote">全池 '+all.length+' 只 · 八维已评级 '+all.filter(v=>v!=='数据不足').length+' 只。1 年分位越低越接近历史低价。历史基期至 2026-11，财务研究截至 2026-12-27。'+(j===1&&decisionFilter?' <button onclick="selectDecision(-1)">清除操作筛选 ×</button>':'')+'</div>'
+ return '<div class="avnote" id="avStatus">'+(localHandle?esc(localState):'网站快照 · '+base.day+' · 本机未连接')+'</div><div class="avbar">'+decisions.map((k,i)=>`<button class="av${i} ${j===1&&decisionFilter===k?'chosen':''}" onclick="selectDecision(${i})">${k}<b>${all.filter(v=>v===k).length}</b></button>`).join('')+'</div><div class="avnote">全池 '+all.length+' 只 · 模型已评级 '+all.filter(v=>v!=='数据不足').length+' 只。情景评分 · 财务快照 2026-12-27'+(j===1&&decisionFilter?' <button onclick="selectDecision(-1)">清除操作筛选 ×</button>':'')+'</div>'
 }
 function selectDecision(i){
  decisionFilter=j===1&&decisionFilter===decisions[i]?'':decisions[i]||''
@@ -473,7 +500,7 @@ function studyPanel(t){
  const valuationRank=yr.map(n=>historyRank(r.series.slice(1),ratio,n*4))
  const symbol=t==='01810'?'1810.HK':/^\d/.test(t)?t+(t[0]==='6'?'.SS':'.SZ'):t
  const stale=Date.parse(q.date)-Date.parse(r.asof)>31*86400000
- const mismatch=finite(q[r.metric.toLowerCase()])&&Math.abs(q[r.metric.toLowerCase()]/ratio-1)>.2
+ const mismatch=ar.conflict
  const evidence=ar?.strength
  const quality=etf?'基金跟踪比特币，关注净值与费率':bank?'不良率 0.94% · 拨备覆盖 389.39%':!finite(evidence)?'回报证据不足':evidence>=70?'资本回报较强':evidence>=40?'资本回报居中':'资本回报偏弱'
  const reason=bank?'核对净息差与信用成本':etf?'年费 0.25%，不适用公司盈利模型':(r.fcf<0?'自由现金流为负，需核对资本开支与回款。':r.fcf>0?'自由现金流为正。':'现金流待核实。')+(r.eps<0?'每股盈利收缩。':'')
@@ -481,13 +508,25 @@ function studyPanel(t){
  const decision=etf?'独立跟踪，不设企业建仓线':a.label==='风险'?(ar.conflict?'暂停评级，先核对估值口径':'存在风险，暂停评级'):a.label==='过期'?'数据已过期，暂停评级':a.label==='跟踪'?'独立跟踪，暂不评级':a.score===null?(a.margin>=20?'已达折让线，证据仍不足':'暂不评级，未满足建仓条件'):actionFor(a)
  const range=a.score===null&&!etf?`已覆盖 ${a.coverage}% 权重，模型贡献 ${fmt(ar.earned)} 分。缺项按 0 至满分计，总分可能为 ${fmt(ar.earned)}–${fmt(ar.earned+100-a.coverage)}。这不是综合评级。`:''
  const proof=(title,answer,sub)=>`<div class="rpanswer"><small>${title}</small><b>${answer}</b><p>${sub}</p></div>`
+ const old=pack.priorEstimates?.[t]
  const rankBlock=`<section class="rph"><strong>历史位置</strong>
+ ${old?line('原估值 · 仅对照',money(t,old.v))+'<p>'+old.date+' · 原估值不计入评分。'+link(old.source,'原始依据')+'</p>':''}
  <div class="rpgrid"><small>分位</small>${yr.map(n=>'<small>'+n+' 年</small>').join('')}<b>价格</b>${history.map(gauge).join('')}${etf?'':'<b>'+esc(r.metric)+'</b>'+valuationRank.map(gauge).join('')}</div>
  <p>越低越接近历史低位。对比截至 2026-11 的 ${years.length} 个月末收盘价，按不高于现价的占比计算，未计分红。${stale?'历史基期较旧，请勿当作实时滚动窗口。':''}</p>
  ${etf?'':`<p>当前 ${esc(r.metric)} ${fmt(ratio)} 倍 · 最多 ${r.series.length-1} 季。每年用 4 个季末倍数，非正值剔除，历史跨度不满或有效样本不足 75% 留空。以 ${r.rd} 的每股基础数据按现价折算。${r.dual?'用 A 股季末收盘和同一公司港股财报页的合并滚动人民币 EPS 回算，含事后披露。':''}</p>
- ${mismatch?'<p class="rpwarn">与行情页倍数相差超过 20%，盈利或复权口径需复核，暂停操作评级。</p>':''}`}
+ ${mismatch?'<p class="rpwarn">同日滚动 PE 相差超过 20%，暂停评级，需核实盈利和复权口径。</p>':''}`}
  ${link('https://finance.yahoo.com/quote/'+symbol+'/history/','月价')}　${link(r.dual?r.src:r.ratioUrl||r.src,etf?'基金净值':'财务比率')}</section>`
- const top=`<section class="rph"><div class="line"><strong>现价 ${money(t,q.p)}</strong><small>${esc(r.group)} · ${q.date}</small></div>${proof(etf?'跟踪什么':'公司质量',quality,reason)}${proof('现在贵吗',valuationText,etf?'净值日期 '+r.rd:(m.scenario?'历史倍数情景测算，不能视作公允价值。':'沿用原有估值模型。')+(mismatch?'不同来源倍数存在明显差异。':''))}${proof('是否建仓',decision,(!etf&&m&&a.label!=='过期'?'建仓参考 '+money(t,Math.floor(m.v*80+1e-8)/100)+' · 买入参考 '+money(t,Math.floor(m.v*70+1e-8)/100)+'。仅为价格条件。':'')+range)}</section>`
+ const changed=old&&['可建仓','可买入'].includes(actionFor(a))&&q.p>old.v*(actionFor(a)==='可买入'?.7:.8)
+ const g=pack.leadership?.[t],lead=ar.lead
+ const leaders=g?`<details class="fold"><summary>管理与创始人 · ${lead?fmt(lead.total/10)+' / 10':'待复核'}</summary>
+ <section class="rph"><strong>管理代表 · ${esc(g.manager)}</strong><p>核心创始人或发起方 · ${esc(g.founder)}</p>
+ <p>${link(g.src,'管理层')}　${link(g.url,'创始背景')}　${g.checked} 核对</p>
+ ${lead?`<div class="rpanswer">${line('经营执行 · 4%',fmt(lead.execution*.04)+' / 4')}<p>${lead.trend===null?'缺少可比年度营业利润率，取中性。':g.margin[2][0]+' 至 '+g.margin[0][0]+' 财年营业利润率从 '+pct(g.margin[2][1])+' 到 '+pct(g.margin[0][1])+'，变动 '+fmt(lead.trend)+' 个百分点。'+link(g.financial,'财务表')}</p>
+ ${line('股本纪律 · 2%',fmt(lead.capital*.02)+' / 2')}<p>${lead.dilution===null?'缺少三年稀释数据，取中性。':g.dil[2][0]+'–'+g.dil[0][0]+' 财年中有 '+lead.dilution+' 年净稀释超过 2%。'+link(g.financial+'ratios/','比率表')}</p>
+ ${line('创始人职责 · 4%',fmt(lead.founder*.04)+' / 4')}<p>${g.role==='C'?'核心创始人同时担任董事长与经营负责人，关注关键人依赖。':g.role==='S'?'创始团队参与领导，董事长与经营负责人分设。分工不代表董事会独立。':'机构发起、创始人已交接或当前分工未核实，取中性。'}</p></div>`:'资料超过 180 天，暂停计分。'}
+ <details><summary>治理标准 v1 · 2026-12-27</summary><p>三项分别按 25、50、75 分折算，50 为中性。经营执行比较最近三个完整财年的首尾营业利润率，上升至少 2 个百分点取 75，下降至少 2 个百分点取 25。三年中净稀释超过 2% 的年份为 0、1、2 年以上，依次取 75、50、25。创始人参与且董事长和经营负责人分设取 75，创始人兼任两职取 25，其余取 50。缺失分项不奖惩。经营结果受行业周期影响，分工只衡量职责集中度，均不等同个人能力或诚信判断。</p></details></section></details>`:''
+ const why=entryReason(t,a)+(changed?'按原估值未达该价格线，先核对模型。':'')
+ const top=`<section class="rph"><div class="line"><strong>现价 ${money(t,q.p)}</strong><small>${esc(r.group)} · ${q.date}</small></div>${proof(etf?'跟踪什么':'公司质量',quality,reason)}${proof('现在贵吗',valuationText,etf?'净值日期 '+r.rd:(m.scenario?'历史倍数情景测算，不能视作公允价值。':'沿用原有估值模型。')+(mismatch?'同日滚动 PE 存在明显差异。':''))}${proof('是否建仓',a.score===null?decision:decision+' · '+fmt(a.score)+' 分',why+(!etf&&m&&a.label!=='过期'?'建仓参考 '+money(t,Math.floor(m.v*80+1e-8)/100)+' · 买入参考 '+money(t,Math.floor(m.v*70+1e-8)/100)+'。仅为价格条件。':'')+range)}</section>`
  if(etf)return top+rankBlock
  const edge=profiles[t]?.[1]||'行业地位'
  const order=r.order||r.control
@@ -497,37 +536,42 @@ function studyPanel(t){
  return `<div class="rpanswer"><div class="line"><b>${name}</b><b>${pts===null?'暂缺':(pts>0?'+':'')+fmt(pts)+' 分'}</b></div><p>${desc}</p></div>`
  }
  const orderText=order?`<p>${order[0]} · ${esc(order[1])} ${link(order[2],'原文')}</p>`:''
- return top+rankBlock+`<section class="rph"><div class="line"><strong>财务与竞争力</strong><small>${esc(r.period)} · ${r.end}</small></div>
+ return top+leaders+`<details class="fold"><summary>历史分位与财务证据</summary>`+rankBlock+`<section class="rph"><div class="line"><strong>财务与竞争力</strong><small>${esc(r.period)} · ${r.end}</small></div>
  ${line('净资产收益率 ROE',pct(r.roe))}${line('每股盈利同比',pct(r.eps))}${line('营收同比',pct(r.sales))}
  ${bank?line('不良贷款率','0.94%')+line('拨备覆盖率','389.39%'):line('投入资本回报率',pct(r.roic))+line('经营现金流',amt(r.ocf))+line('自由现金流',amt(r.fcf))}
  ${line('总债务',amt(r.debt))}${bank?'':line('债务 / 权益',r.de>=0&&finite(r.de)?fmt(r.de)+' 倍':'不适用')}
  <p>金额单位为百万 ${esc(r.unit)}。回报率截至 ${r.rd}。— 表示无有效可比值。${bank?'银行以拨备与不良衡量资产质量，企业自由现金流不适用。':''}</p>
  <p><b>竞争优势待验证 · </b>${esc(edge)}。跟踪${esc(profiles[t]?.[2]||'经营指标')}，用持续回报及现金转化复核。</p>
- ${link(r.src,'财报数据')}　${bank?link(r.credit,'资产质量'):''}</section>
- <section class="rph"><strong>哪些因素影响评级</strong><p>与各维度中性 50 分相比的加权影响，不是股价预测或前后两次评级之差。未核实的新闻不计分。季度财务数据和盈利预期随研究快照更新，不会随本机报价重抓。</p>
+ ${link(r.src,'财报数据')}　${bank?link(r.credit,'资产质量'):''}</section></details>
+ <details class="fold"><summary>评分依据与权重</summary><section class="rph"><p>与各维度中性 50 分相比的加权影响，不是股价预测或前后两次评级之差。未核实的新闻不计分。季度财务数据和盈利预期随研究快照更新，不会随本机报价重抓。</p>
  ${impactLine(1,'财报增长','EPS 同比 '+pct(r.eps)+' · 收入同比 '+pct(r.sales))}
  ${impactLine(4,'行业与订单',ar.peerCount?'同类样本 '+ar.peerCount+' 家，收入增速中位 '+pct(ar.median)+'。'+(t==='MSFT'?'履约义务增速作为订单代理，占本维度一半。':'收入增速只反映景气，未把合同额当作收入。'):'同类可比样本不足。'+(t==='MSFT'?'单独采用履约义务增速。':'需核对订单及库存。'))}
  ${r.order?orderText:''}
- ${impactLine(6,'政策变化',r.control?'已生效限制按 25/100 分的负向情景假设计入 90 天，非实际损失。':esc(profiles[t]?.[5]||'行业政策')+'。无量化证据时不改变分数。')}
+ <div class="line"><b>宏观 10% · ${environmentWord(a.parts[5])}</b><b>政策 5% · ${environmentWord(a.parts[6])}</b></div>
+ ${impactLine(6,'政策变化',r.control?'已生效限制按 25/100 分的负向情景假设计入 90 天，非实际损失。':esc(profiles[t]?.[5]||'行业政策')+'。无明确方向时按中性情景处理。')}
  ${r.control?orderText:''}
  ${impactLine(7,'盈利预期',finite(r.rev)?esc(r.fy)+' 财年 EPS 共识，90 天前 '+r.est[0]+' → '+r.est[1]+'，修订 '+pct(r.rev)+'。'+link(r.forecast,'预期来源'):'未取得可比的 90 天修订幅度。')}
- <details><summary>评分口径与时效</summary><p>研究快照 2026-12-27。优先使用已核实的八维输入。缺项时以 ROIC（银行用 ROE）5%–25% 作为回报代理。成长为 EPS 增速 0–25% 和收入增速 0–20%，权重六四。财务看经营现金与净利润之比、债务权益比。行业按同组营收增速中位 −10% 至 30% 映射；订单代理按 −15% 至 25% 映射。修订幅度 ±15% 映射为 0–100 分。所有分项截断在 0–100。预测 30 天、研究 90 天后失效，宏观缺失不补中性值。模型价格、行业分组和压力幅度均为研究假设。</p></details></section>`
+ <details><summary>评分口径与时效</summary><p>研究快照 2026-12-27。优先使用已核实的九维输入。缺项时以 ROIC（银行用 ROE）5%–25% 作为回报代理。成长为 EPS 增速 0–25% 和收入增速 0–20%，权重六四。财务看经营现金与净利润之比、债务权益比。行业按同组营收增速中位 −10% 至 30% 映射；订单代理按 −15% 至 25% 映射。修订幅度 ±15% 映射为 0–100 分。所有分项截断在 0–100。预测 30 天、研究 90 天后失效，宏观与政策按首页的好、中性、坏分别取 75、50、25 分，无方向证据时采用中性假设。现价来自行情源，估值与历史分位统一采用 Stock Analysis 研究快照，双重上市的比亚迪与中芯国际按 A 股价格和合并 EPS 回算。模型价格、行业分组和压力幅度均为研究假设。</p></details></section></details>`
 }
 
-function placement(t){
- const q=pack.quotes[t],m=pack.models[t],a=evaluate(pack,t),pos=positionScore(q)
- const missing=keys.filter((k,i)=>a.parts[i]===null)
- const priceLine=(ratio,name)=>line(name,money(t,Math.floor(m.v*ratio*100+1e-8)/100)+' · '+(q.p<=m.v*ratio?'已达价格线':'还需跌 '+fmt(100*(1-m.v*ratio/q.p))+'%'))
- return '<section><strong>'+money(t,q.p)+' · '+(esc(q.updated||q.date))+'</strong><p class="avnote">'+(q.source==='Futu OpenD'?'富途 OpenD · ':'')+'交易所当地时间 · 综合分 '+(a.score===null?'未评级':fmt(a.score))+' · 覆盖 '+a.coverage+'%</p>'+
- (pos===null?'日内区间不足':`<div class="avscale"><i style="left:${100-pos}%"></i></div><div class="line"><small>低 ${money(t,q.low)}</small><b>日内位置 ${pos}/100</b><small>高 ${money(t,q.high)}</small></div>`)+
- '<p class="avnote">位置分 = 100 ×（最高价 − 现价）÷ 当日振幅价差。靠近日低也可能仍在下跌。</p>'+
- (m?line('安全边际',fmt(a.margin)+'%')+line('估值维度 · 权重 20%',fmt(a.parts[2])+'/100')+priceLine(.8,'建仓线 · 需 ≥75 分')+priceLine(.7,'买入线 · 需 ≥85 分')+'<p class="avnote">达到价格线只满足价格条件。综合分不足或未评级时，不能据此判断可买入。</p>':'暂无基准估值，无法计算建仓价和买入价。')+
- '<p class="avnote">'+(['过期','风险','跟踪'].includes(a.label)?a.label+' · 暂停评级。':'')+(missing.length?'缺少 '+missing.join('、'):'八维已覆盖')+'</p></section>'
+function entryReason(t,a){
+ if(t==='IBIT')return '对照同日净值与跟踪误差。'
+ if(a.label==='风险')return '先核实风险或同口径数据，暂不按价格线操作。'
+ if(a.label==='过期')return '先更新行情或财报。'
+ if(a.label==='跟踪')return '独立跟踪，不套用普通股票门槛。'
+ if(a.score===null)return '先补齐'+keys.filter((_,i)=>a.parts[i]===null).join('、')+'。'
+ const signal=actionFor(a)
+ if(signal==='建议卖出')return '评分低于 40 且高于基准。持有者复核减仓，未持有者回避。'
+ if(signal==='可买入'||signal==='可建仓')return '评分和折让同时达标。'+(pack.research[t]?.fcf<0?'现金流为负，先核对回款与资本开支。':'先复核最近财报与假设。')
+ let gaps=[]
+ if(a.score<75)gaps.push('评分距 75 分还差 '+fmt(75-a.score)+' 分')
+ if(a.margin<20)gaps.push('现价还需下跌 '+fmt(100*(1-.8*pack.models[t].v/pack.quotes[t].p))+'% 才到建仓线')
+ return gaps.join('，')+'。'
 }
 function row(t){
  const q=pack.quotes[t],a=evaluate(pack,t)
  const flag=actionFor(a)
- return `<button class="row quote" onclick="detail('${t}')"><span><strong>${esc(q.name)}</strong><small>${t} · ${q.date.slice(5)}</small></span><b>${money(t,q.p)}</b>${move(q.change)}<span class="avline"><span class="avtag av${decisions.indexOf(flag)}">${flag}</span><span>1 年分位 ${pack.research?.[t]&&pack.research[t].months.length>=12?historyRank(pack.research[t].months.slice().reverse(),q.p,12)+'%':'—'}</span><span>${a.score===null?(t==='IBIT'?'净值法':'覆盖 '+a.coverage+'%'):'综合 '+fmt(a.score)}</span><span>边际 ${a.margin===null?'—':fmt(a.margin)+'%'}</span></span></button>`
+ return `<button class="row quote" onclick="detail('${t}')"><span><strong>${esc(q.name)}</strong><small>${t} · ${q.date.slice(5)}</small></span><b>${money(t,q.p)}</b>${move(q.change)}<span class="avline"><span class="avtag av${decisions.indexOf(flag)}">${flag}</span><span>${a.score===null?(t==='IBIT'?'净值法':'覆盖 '+a.coverage+'%'):fmt(a.score)+' 分'}</span><span>边际 ${a.margin===null?'—':fmt(a.margin)+'%'}</span></span></button>`
 }
 function marketDates(){
  return ['A 股','美股','港股'].map((label,i)=>{
@@ -541,7 +585,7 @@ function facts(t,q){
  const amplitude=q.previous&&q.high&&q.low?fmt((q.high-q.low)/q.previous*100)+'%':'—'
  const fields=[['今开',price(q.open)],['昨收',price(q.previous)],['最高',price(q.high)],['最低',price(q.low)],['成交量',volume(q.shares)],['换手率',finite(q.turnover)?fmt(q.turnover)+'%':'—'],['振幅',amplitude],['涨跌额',q.previous?price(q.p-q.previous):'—']]
  const market=marketOf(t)===2?'港股 · HKD':isNaN(t)?'美股 · USD':t.startsWith('6')?'沪市 · CNY':'深市 · CNY'
- const valuation=t==='IBIT'?'<p>比特币 ETF · 不适用企业估值倍数</p>':line('滚动 PE',q.pe<0?'亏损':fmt(q.pe),'PE')+(finite(q.pb)?line('PB',fmt(q.pb),'PB'):'')
+ const r=pack.research?.[t],valuation=r&&t!=='IBIT'?line(esc(r.metric)+' · 统一口径',fmt(r.series[0]*q.p/r.anchor)+' 倍'):''
  return `<div class="headprice"><b>${price(q.p)}</b>${move(q.change)}</div><small>${market} · ${q.date}</small><div class="facts">${fields.filter(([,v])=>v!=="—").map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')}</div><div class="subhead">估值与研究</div>${valuation}`
 }
 function rank(){return Object.keys(pack.quotes).filter(t=>!watch.hidden.includes(t)).sort((a,b)=>{let x=evaluate(pack,a),y=evaluate(pack,b);return (y.score??-1)-(x.score??-1)||(y.margin??-999)-(x.margin??-999)})}
@@ -642,8 +686,7 @@ function review(t,a,p){
  const [sector,quality,growth,finance,macro,policy]=profiles[t]||['其他','客户留存','主营收入','经营现金流','融资成本','行业监管']
  const etf=t==='IBIT',events=pack.events.filter(e=>e.tickers.includes(t))
  const price=valuation(t,a,p)
- const peers=peerCodes(t)
- const context=peers.length>=2?' 同主题正盈利样本：'+peers.map(z=>z+' '+fmt(pack.quotes[z].pe)+' 倍').join('、')+'。':''
+ const context=''
  const prompts=[
  '核实'+quality+'能否持续形成优势。',
  '跟踪'+growth+'，比较同比与上季变化。',
@@ -652,7 +695,8 @@ function review(t,a,p){
  sector+' · 对照同行的'+(etf?'规模和流动性。':'订单、库存与需求周期。')+context,
  '观察'+macro+'变化对'+(etf?'资金流向':'需求和成本')+'的影响。',
  '关注'+policy+'。'+(events.find(e=>e.policyId)?.title||''),
- etf?'比较近期资金流向与比特币波动。':'对照近 90 天盈利预测修订与'+growth+'。'
+ etf?'比较近期资金流向与比特币波动。':'对照近 90 天盈利预测修订与'+growth+'。',
+ '经营执行、股本稀释和创始人职责分工，详见管理与创始人。'
  ]
  const status=a.analysis.conflict?'估值来源差异较大，暂停评级。':a.label==='风险'?'有未解除的风险标记，先核实风险事件。':a.label==='过期'?'数据过期，暂停评级。':q.tier==='P'?'独立跟踪，不参与评级。':a.score===null?'证据未齐，暂不评级。':'综合评级 '+a.grade+' · '+fmt(a.score)+' 分。'
  const scenario=m&&!etf?`<div class="scenario"><div><small>20% 边际对应价格</small><b>${money(t,m.v*.8)}</b></div><div><small>至压力值的变动</small><b>${m.b>p?'+':''}${fmt(100*(m.b/p-1))}%</b></div></div>`:''
@@ -662,84 +706,34 @@ function review(t,a,p){
  const names=Object.fromEntries(fields.flat().map((k,i)=>[k,labels[i]]))
  if(t==='600036')Object.assign(names,{cash:'拨备覆盖',debt:'不良率'})
  return `<div class="verdict"><b>${actionFor(a)} · ${sector} · ${p===q.p?'综合评价':'模拟情景'}</b><p>${price}${profiles[t]?reason:movement+reason}</p>${scenario}<small>${status}</small></div>
- <div class="line"><b>八维研究</b><small>评分覆盖 ${a.coverage}%</small></div>
+ <div class="line"><b>九维研究</b><small>评分覆盖 ${a.coverage}%</small></div>
  <div class="dimensions">${keys.map((k,i)=>{
  const value=a.parts[i]
  const inputs=fields[i].filter(key=>finite(f?.[key])).map(key=>names[key]+' '+fmt(f[key])).join(' · ')
- return `<details><summary><span>${k}</span><small>${weights[i]}%</small><strong>${finite(value)?fmt(value)+' 分':etf?'独立跟踪':'待核实'}</strong></summary><p>${esc(prompts[i])}</p><small>${inputs?esc(inputs)+' · '+f.date:i===2?(m?'模型日期 '+m.date:'报价日期 '+q.date):finite(value)?'依据上方研究数据与评分口径':'研究要点，尚无完整量化依据'}</small></details>`
+ return `<details><summary><span>${k}</span><small>${weights[i]}%</small><strong>${finite(value)?fmt(value)+' 分':etf?'独立跟踪':'待核实'}</strong></summary><p>${esc(prompts[i])}</p><small>${inputs?esc(inputs)+' · '+f.date:i===2?(m?'模型日期 '+m.date:'报价日期 '+q.date):i===8?'见管理与创始人评分明细':finite(value)?'依据上方研究数据与评分口径':'研究要点，尚无完整量化依据'}</small></details>`
  }).join('')}</div>`
 }
-let cards=[],slide=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,rotation
-function rotate(step){
- if(!cards.length)return
- slide=(slide+step+cards.length)%cards.length
- const {t,a,label}=cards[slide],q=pack.quotes[t],m=pack.models[t]
- const gap=label==='估值折让'
- const reason=a.analysis.conflict?'估值来源差异超过 20%，先复核口径。':gap?'基准 '+money(t,m.v)+' · 压力 '+money(t,m.b):label==='风险复核'?'风险标记未解除，暂停评级。':q.date+' · '+(profiles[t]?.[0]||'行情')
- $('#focus').innerHTML=`<div class="line"><span class="tag">${label}</span><small>${slide+1} / ${cards.length}</small></div>
- <div class="focusname">${esc(q.name)} <small>${t} · ${money(t,q.p)}</small></div>
- <div class="signal">${gap?fmt(a.margin)+'%':finite(q.change)?(q.change>0?'+':'')+fmt(q.change)+'%':'—'} <small>${gap?'安全边际':'日涨跌'}</small></div>
- <small>${reason}</small><p>关注${profiles[t]?.[2]||'最新披露'}与${profiles[t]?.[3]||'现金流'}。</p>`
- $('#openFocus').setAttribute('aria-label','查看'+q.name+'八维研究')
-}
-function pauseRotation(on){
- paused=on
- $('#pause').textContent=on?'播放':'暂停'
- $('#pause').setAttribute('aria-label',on?'播放轮播':'暂停轮播')
-}
 function dashboard(r){
- const data=r.map(t=>({t,a:evaluate(pack,t),q:pack.quotes[t]}))
- const risks=data.filter(x=>x.a.label==='风险')
- const fresh=data.filter(x=>!['过期','风险'].includes(x.a.label))
- const gaps=fresh.filter(x=>x.q.tier!=='P'&&x.t!=='IBIT'&&x.a.margin>=12).sort((x,y)=>y.a.margin-x.a.margin)
- const moves=fresh.filter(x=>finite(x.q.change)).sort((x,y)=>Math.abs(y.q.change)-Math.abs(x.q.change))
- const stale=data.filter(x=>x.a.label==='过期')
- cards=[]
- function add(x,label){if(x&&!cards.some(c=>c.t===x.t))cards.push({...x,label})}
- add(risks[0],'风险复核');add(gaps[0],'估值折让')
- add(moves.find(x=>x.q.change<0),'跌幅观察');add(gaps[1],'估值折让')
- add(moves.find(x=>x.q.change>0),'涨幅观察');add(gaps[2],'估值折让')
- if(!cards.length)add(fresh[0],'行情观察')
- const group=(title,list,format)=>list.length?`<h2 class="line">${title}<small>${list.length} 只</small></h2><section class="list">${list.map(x=>`<button class="watch" onclick="detail('${x.t}')"><span>${esc(x.q.name)}<small>${x.t}</small></span><b>${format(x)}</b><span aria-hidden="true">›</span></button>`).join('')}</section>`:''
- view.innerHTML=`<div class="line"><strong>今日观察</strong><small>${pack.day}</small></div>
+ const data=r.map(t=>({t,a:evaluate(pack,t)})),env=climate(pack)
+ const badge=(name,v)=>`<div><small>${name}</small><strong class="avtag av${v===50?4:v>50?0:3}">${environmentWord(v)}</strong></div>`
+ const buys=data.filter(o=>['可买入','可建仓'].includes(actionFor(o.a)))
+ const sells=data.filter(o=>actionFor(o.a)==='建议卖出')
+ const watchlist=data.filter(o=>actionFor(o.a)==='观察').slice(0,3)
+ const section=(name,arr)=>arr.length?`<h2>${name}</h2><section class="list">${arr.map(o=>row(o.t)).join('')}</section>`:''
+ view.innerHTML=`<div class="line"><strong>市场环境</strong><small>${pack.day}</small></div>
+ <section class="env"><div class="envgrid">${badge('美股宏观',env.us)}${badge('沪深港宏观',50)}${badge('一般政策',50)}</div>
+ ${env.chip!==50?'<div class="line"><small>英伟达 · 出口许可</small><b class="avtag av3">坏</b></div>':''}
+ <details><summary>环境如何影响评分</summary><p>宏观占 10%，政策占 5%。好、中性、坏取 75、50、25 分。缺乏方向时按中性假设，不能解读为风险消失。</p>
+ <p>${env.fed?`美股按最近 45 天的<a href="${esc(env.fed.url)}" target="_blank" rel="noopener">美联储决议</a>判断利率影响。加息偏坏，降息偏好。`:'暂无近期利率信号。'}沪深港暂无统一方向，维持中性。${env.chip!==50?'英伟达出口许可限制在 90 天内计为政策负面。':''}</p></details></section>
  ${decisionBar()}
- ${cards.length?`<section class="hero spotlight"><div id="focus"></div><div class="line">
- <button id="openFocus" onclick="openStudy()">八维研究　↗</button>
- <button aria-label="上一只" onclick="pauseRotation(true);rotate(-1)">‹</button>
- <button id="pause" onclick="pauseRotation(!paused)"></button>
- <button aria-label="下一只" onclick="pauseRotation(true);rotate(1)">›</button></div></section>`:''}
- <section class="breadth"><div class="line"><b>股票池涨跌</b><small>${r.length} 只</small></div>
- ${[0,1,2].map(i=>{
- const part=data.filter(x=>marketOf(x.t)===i),n=part.length
- if(!n)return ''
- const up=part.filter(x=>x.q.change>0).length,down=part.filter(x=>x.q.change<0).length
- const dates=new Set(part.map(x=>x.q.date))
- return `<div class="line"><small>${['A 股','美股','港股'][i]} · ${dates.size===1?part[0].q.date.slice(5):'多交易日'}</small><span><b class="up">${up} 涨</b>　<b class="down">${down} 跌</b></span></div><div class="split"><i style="width:${100*up/n}%"></i><i style="width:${100*down/n}%"></i></div>`
- }).join('')}</section>
- ${group('需优先复核',risks,x=>x.a.analysis.conflict?'倍数差异':'风险事件')}
- ${group('估值折让',gaps,x=>fmt(x.a.margin)+'%')}
- <p><small>${data.filter(x=>pack.models[x.t]).length} 只有估值模型 · ${data.filter(x=>x.a.score!==null).length} 只已评级。按安全边际展示折让至少 12% 的标的，未计入风险、过期与独立跟踪项。折让不代表买入信号。</small></p>
- ${group('单日波动 ≥ 5%',moves.filter(x=>Math.abs(x.q.change)>=5),x=>move(x.q.change))}
- ${group('数据待更新',stale,x=>x.q.date)}
- <button class="cta" onclick="navigate(1)">查看全部股票　›</button>`
- if(!cards.length)return
- slide=slide%cards.length
- rotate(0);pauseRotation(paused)
- if(cards.length===1)$('#pause').parentElement.querySelectorAll('button:not(#openFocus)').forEach(b=>b.hidden=true)
- rotation=setInterval(()=>{
- const box=$('.spotlight')
- if(!paused&&!layers.length&&!document.hidden&&box&&!box.matches(':has(#openFocus:focus-visible)')&&!(matchMedia('(hover:hover)').matches&&box.matches(':hover'))&&scrollY<100)rotate(1)
- },9000)
-}
-
-function openStudy(){
- detail(cards[slide].t)
- const panel=sheet.querySelector('.verdict')
- if(panel)sheet.scrollTop+=panel.getBoundingClientRect().top-sheet.querySelector('.toolbar').getBoundingClientRect().bottom-10
+ ${section('达到买入或建仓条件',buys)}
+ ${section('卖出信号 · 未持有则回避',sells)}
+ ${section('观察 · 评分靠前',watchlist)}
+ <button class="cta" onclick="selectDecision(-1)">查看全部股票　›</button>`
 }
 function detail(t){let q=pack.quotes[t],m=pack.models[t],f=pack.factors[t]
-pop(q.name+' · '+t,`<div class="line"><b class="avtag av${decisions.indexOf(actionFor(evaluate(pack,t)))}">${actionFor(evaluate(pack,t))}</b>${watch.hidden.includes(t)?'':`<button class="guide" onclick="removeSymbol('${t}')">移出股票池</button>`}</div>`+studyPanel(t)+(t==='IBIT'?'':placement(t))+facts(t,q)+(m&&t!=='IBIT'?line('基准价值',money(t,m.v),'基准')+line('压力价值',money(t,m.b),'压力')+'<p>'+m.date+" · "+esc(m.note)+' <a href="'+esc(m.source)+'">资料来源</a></p><label>模拟价格'+h('价格')+'<input id="price" type="number" step="any" value="'+q.p+'"></label><div class="line">'+[q.p,m.v*.7,m.v*.8].map((z,i)=>'<button onclick="setPrice('+z+')">'+['重置','七折','八折'][i]+'</button>').join('')+'</div>':'')+'<div id="calc"></div><div class="line subhead"><button class="guide" onclick="manual()">说明手册</button><a target="_blank" rel="noopener" href="'+esc(q.url)+'">行情来源 ↗</a></div> '+(f?'<a href="'+esc(f.source)+'">指标来源</a>':'')+news(t),t)
-function refresh(p){let a=evaluate(pack,t,p);$('#calc').innerHTML=p>0&&finite(p)?(m&&t!=='IBIT'?line('安全边际 · '+a.label,fmt(a.margin)+'%','边际')+line('模拟 PE',q.pe>0?fmt(q.pe*p/q.p):'—','PE'):'')+review(t,a,p):'请输入正数'}
+pop(q.name+' · '+t,`<div class="line"><b class="avtag av${decisions.indexOf(actionFor(evaluate(pack,t)))}">${actionFor(evaluate(pack,t))}</b>${watch.hidden.includes(t)?'':`<button class="guide" onclick="removeSymbol('${t}')">移出股票池</button>`}</div>`+studyPanel(t)+'<details class="fold"><summary>行情明细与估值试算</summary>'+facts(t,q)+(m&&t!=='IBIT'?line('基准价值',money(t,m.v),'基准')+line('压力价值',money(t,m.b),'压力')+'<p>'+m.date+" · "+esc(m.note)+' <a href="'+esc(m.source)+'">资料来源</a></p><label>模拟价格'+h('价格')+'<input id="price" type="number" step="any" value="'+q.p+'"></label><div class="line">'+[q.p,m.v*.7,m.v*.8].map((z,i)=>'<button onclick="setPrice('+z+')">'+['重置','七折','八折'][i]+'</button>').join('')+'</div>':'')+'<div id="calc"></div><div class="line subhead"><button class="guide" onclick="manual()">说明手册</button><a target="_blank" rel="noopener" href="'+esc(q.url)+'">行情来源 ↗</a></div> '+(f?'<a href="'+esc(f.source)+'">指标来源</a>':'')+'</details>'+news(t),t)
+function refresh(p){let a=evaluate(pack,t,p);$('#calc').innerHTML=p>0&&finite(p)?(m&&t!=='IBIT'?line('安全边际 · '+a.label,fmt(a.margin)+'%','边际')+line('模拟 '+esc(pack.research?.[t]?.metric||'倍数'),fmt(a.analysis.primary)):'')+review(t,a,p):'请输入正数'}
 refresh(q.p);if(m&&t!=='IBIT'){window.setPrice=p=>{$('#price').value=fmt(p);refresh(+fmt(p))};$('#price').oninput=e=>refresh(e.target.valueAsNumber)}}
 Object.assign(help,{集中度:'按证券市值计算，不含现金。同一证券先跨账户合并。占比越高，单项波动影响越大。行业为手动分类。',回本:'成本除以价格减一，最低显示零。越高表示恢复到平均成本所需涨幅越大，不含税费和历史已实现损益。',情景:'所有证券同步下跌，汇率保持不变。显示估计损失，不代表概率或最大亏损。',汇率:'每单位外币折合人民币。初始值仅供演示，按需要修改，汇率越高折算金额越大。',现金:'只列券商明确显示的可用金额，缺失不视为零，不计入证券市值。'})
 function riskView(data){
@@ -790,7 +784,7 @@ function page(i){
   if(k===j)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')
  })
 if(!pack){view.innerHTML='<section>首次使用请导入每日 JSON 数据包<button class="cta" onclick="choose(false)">选择数据包</button></section>';return}
-clearInterval(rotation)
+
 view.innerHTML='<small>快照 '+pack.day+'</small>'
 if(!i){if(rank().length)dashboard(rank());else view.innerHTML='<button class="cta" onclick="navigate(1)">添加股票</button>'}
 if(i===1){view.innerHTML='<div class="line"><small>'+marketDates()+'</small><button class="guide" onclick="manual()">手册</button></div>'+decisionBar()+'<input id="query"  type="search" aria-label="搜索股票或代码" placeholder="搜索名称 / 输入代码添加" oninput="query=this.value;draw()"><div id="lookup" aria-live="polite"></div><div class="filters">'+['全部','A','B','C','P','新增'].map(k=>'<button onclick="filter=this.innerText;page(1)" aria-pressed="'+(k===filter)+'" class="'+(k===filter?'sel':'')+'">'+k+'</button>').join('')+'</div><div class="row quote" style="padding:12px 15px 0"><small>名称 / 代码</small><small>现价</small><small style="text-align:right">日涨跌</small></div><section class="list" id="list"></section>';$('#query').value=query;draw()}
