@@ -1,0 +1,69 @@
+// Only headline metadata is stored. Headlines never feed directly into scores.
+const field=(item,key)=>(item.match(new RegExp('<'+key+'(?: [^>]*)?>([\\s\\S]*?)</'+key+'>'))?.[1]||'')
+ .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").trim()
+const topics=[
+ ['财务披露',/发布.{0,8}(财报|年报|季报)|业绩预告|发布.{0,8}业绩|上调.{0,6}指引|下调.{0,6}指引|净利润同比|业绩快报/],
+ ['重大交易',/重大资产重组|要约收购|宣布收购|完成收购|破产重整|终止上市/],
+ ['监管风险',/立案调查|出口禁令|出口管制|反垄断处罚|重大诉讼|暂停交易|债务违约/]
+]
+function headlines(xml,names,day,fed=false){
+ const reports=[]
+ for(const [item] of xml.matchAll(/<item>[\s\S]*?<\/item>/g)){
+  const time=Date.parse(field(item,'pubDate'))
+  if(!Number.isFinite(time))continue
+  const date=new Date(time+28800000).toISOString().slice(0,10)
+  const age=(Date.parse(day)-Date.parse(date))/86400000
+  if(age<0||age>(fed?60:7))continue
+  const title=field(item,'title'),url=field(item,'link')
+  if(fed){
+   if(!/^https:\/\/www\.federalreserve\.gov\/newsevents\/pressreleases\/monetary\d+[a-z]\.htm$/.test(url))continue
+   const statement=/issues FOMC statement/i.test(title)
+   if(!statement&&!/release economic projections/i.test(title))continue
+   reports.push({title:statement?'美联储议息声明':'美联储经济预测',summary:statement?'核对政策利率和声明措辞。':'对照利率、增长和通胀预测的变化。',category:'货币政策',url,date,tickers:[]})
+  }else{
+   const source=field(item,'source')
+   if(!/^https:\/\/news\.google\.com\/(rss\/)?articles\//.test(url)||!source||/传闻|据传|或将|预计将|盘前|股价|值得买|目标价|交易提示|研报/.test(title))continue
+   const tickers=Object.keys(names).filter(t=>title.toLowerCase().includes(names[t].toLowerCase()))
+   const topic=topics.find(([,rule])=>rule.test(title))
+   if(!topic||!tickers.length)continue
+   reports.push({title:title.split(' - ')[0],category:topic[0],summary:'来源：'+source+'。请以公司公告或监管原文为准。',url,date,tickers})
+  }
+ }
+ return reports
+}
+function select(items){
+ const seen=new Set()
+ return items.sort((a,b)=>b.date.localeCompare(a.date)).filter(e=>{
+  const key=e.tickers.length?e.tickers.join(',')+e.category+e.date:e.title
+  if(seen.has(key)||seen.has(e.url))return false
+  seen.add(key);seen.add(e.url);return true
+ }).slice(0,12)
+}
+function daily(quotes,day,seed,fetchText){
+ const reports=[],status={}
+ try{
+  const xml=fetchText('https://www.federalreserve.gov/feeds/press_monetary.xml')
+  const rows=headlines(xml,{},day,true)
+  if(!rows.length)throw Error()
+  reports.push(...rows);status.fed=true
+ }catch{status.fed=false;console.warn('议息来源未更新')}
+ const names=Object.fromEntries(Object.entries(quotes).map(([t,q])=>[t,q.name]))
+ Object.assign(names,{META:'Meta',V:'Visa',DE:'迪尔公司',WM:'美国废物管理',PENG:'Penguin Solutions',AMD:'AMD',IBIT:'IBIT'})
+ const symbols=Object.keys(names)
+ status.company=0
+ status.total=Math.ceil(symbols.length/10)
+ for(let i=0;i<symbols.length;i+=10){
+  const query='('+symbols.slice(i,i+10).map(t=>'"'+names[t]+'"').join(' OR ')+') (财报 OR 业绩 OR 收购 OR 立案调查 OR 出口管制 OR 重组 OR 违约) when:7d'
+  try{
+   const xml=fetchText('https://news.google.com/rss/search?hl=zh-CN&gl=CN&ceid=CN:zh-Hans&q='+encodeURIComponent(query))
+   if(!xml.includes('<channel>'))throw Error()
+   reports.push(...headlines(xml,names,day));status.company++
+  }catch{if(i===0)break}
+ }
+ if(status.company<status.total)console.warn('公司要闻覆盖不完整',status.company,status.total)
+ const retained=seed.filter(e=>e.risk||e.policyId||e.category.includes('贸易政策')||(!status.fed&&e.category==='货币政策'))
+ const events=select(reports)
+ for(const e of retained)if(!events.some(r=>r.url===e.url))events.push(e)
+ return {events,status}
+}
+module.exports={daily,headlines,select}
