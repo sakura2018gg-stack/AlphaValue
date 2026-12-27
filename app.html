@@ -212,7 +212,7 @@ async function addSymbol(t){
    query=t;filter='全部';page(1);detail(t)
   }
  }catch(e){if(hint&&query===startQuery)hint.textContent=e.name==='Error'?e.message:'无法保存，请检查本机存储。'}
- finally{loading.delete(t)}
+ finally{loading.delete(t);setTimeout(applyRelease,350)}
 }
 function removeSymbol(t){
  if(!confirm('从股票池移除 '+pack.quotes[t].name+'？持仓记录不受影响，可搜索加回。'))return
@@ -655,7 +655,7 @@ function menu(){
  <h2>本机持仓</h2><section><button onclick="choose(true)">导入持仓 <span>›</span></button>
  <button class="danger" onclick="clearBook()">清除本机持仓</button></section>
  <p>持仓仅存于当前浏览器，清除站点数据前请备份。</p>
- <details><summary>关于 AlphaValue · 0.12.0</summary>
+ <details><summary>关于 AlphaValue · ${release}</summary>
  <p>${navigator.serviceWorker?.controller?'离线服务已启用':'离线服务尚未启用'}。每天北京时间 16:37 计划采集。打开应用或回到前台时检查更新。市场交易日可能不同。评分仅供研究参考。</p></details></div>`,'settings')
 }
 function rollback(){let x=read('old');if(x&&confirm('恢复上一份行情？')){if(!core.every(t=>x.quotes[t]))return alert('旧版本股票池不兼容');base=validate(x);rebuild();save('pack',x);localStorage.removeItem('av:old');finishAction()}else if(!x)alert('暂无可还原记录')}
@@ -667,6 +667,53 @@ async function installAV(){
  if(installer){await installer.prompt();installer=null;return}
  alert(matchMedia('(display-mode: standalone)').matches?'已在独立窗口运行':'请用 Chrome 打开 HTTPS 正式网址，在浏览器菜单中选择“添加到主屏幕”或“安装应用”。')
 }
+// A small manifest check also covers installed apps resumed from the background.
+const release='0.12.1'
+let pendingVersion='',checkingVersion=false,reloading=false
+function applyRelease(){
+ if(!pendingVersion||reloading||document.hidden||layers.length||loading.size||
+    document.querySelector('dialog[open],input:focus,textarea:focus')||!navigator.onLine)return
+ try{
+  const key='av:resume'
+  const prior=JSON.parse(sessionStorage.getItem(key)||'null')
+  if(prior?.version===pendingVersion&&Date.now()-prior.at<300000)return
+  sessionStorage.setItem(key,JSON.stringify({version:pendingVersion,at:Date.now(),tab:j,query,filter,y:scrollY}))
+  reloading=true
+  location.replace('./index.html?version='+pendingVersion)
+ }catch{ /* Storage unavailable: keep the current page usable. */ }
+}
+async function checkVersion(){
+ if(checkingVersion||document.hidden||location.protocol!=='https:'||!navigator.onLine)return
+ checkingVersion=true
+ try{
+  const res=await fetch('./manifest.webmanifest',{cache:'no-cache',signal:AbortSignal.timeout(8000)})
+  if(!res.ok)return
+  const {version}=await res.json()
+  if(!/^\d+\.\d+\.\d+$/.test(version))return
+  const current=release.split('.').map(Number),next=version.split('.').map(Number)
+  const i=next.findIndex((n,k)=>n!==current[k])
+  if(i<0||next[i]<current[i])return
+  pendingVersion=version
+  applyRelease()
+ }catch{}finally{checkingVersion=false}
+}
+function startPage(){
+ try{
+  const saved=JSON.parse(sessionStorage.getItem('av:resume')||'null')
+  if(saved?.version===release&&Date.now()-saved.at<600000){
+   sessionStorage.removeItem('av:resume')
+   query=saved.query;filter=saved.filter
+   page(saved.tab);window.scrollTo(0,saved.y)
+   return
+  }
+ }catch{}
+ page(0)
+}
+for(const event of ['close','focusout'])document.addEventListener(event,()=>setTimeout(applyRelease,350),true)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersion()})
+window.addEventListener('pageshow',checkVersion)
+window.addEventListener('online',checkVersion)
+
 async function syncAV(manual=false){
  refreshAdded(manual)
  if(location.protocol==='file:'){if(manual)alert('单文件版只更新新增代码，固定池和资讯请使用最新数据包。');return}
@@ -678,7 +725,7 @@ async function syncAV(manual=false){
  if(!core.every(t=>x.quotes[t]))throw Error()
  if(newer(x,base)){
  if(layers.length&&!manual)return
- if(pack&&Object.keys(x.quotes).some(t=>x.quotes[t].date<pack.quotes[t].date))throw Error()
+ if(base&&core.some(t=>x.quotes[t].date<base.quotes[t].date))throw Error()
  if(base)save('old',base)
  save('pack',x);base=x;rebuild();page(j)
  }
@@ -690,4 +737,4 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncAV()})
 window.addEventListener('online',()=>syncAV())
 setInterval(()=>{if(!document.hidden)syncAV()},3600000)
 if(location.protocol==='https:')syncAV()
-if(location.protocol!=='file:'&&isSecureContext&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);page(0);remember(true);refreshAdded()</script></html>
+if(location.protocol!=='file:'&&isSecureContext&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);startPage();remember(true);refreshAdded()</script></html>

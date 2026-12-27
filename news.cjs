@@ -35,7 +35,9 @@ function select(items){
  const seen=new Set()
  return items.sort((a,b)=>b.date.localeCompare(a.date)).filter(e=>{
   const key=e.tickers.length?e.tickers.join(',')+e.category+e.date:e.title
-  if(seen.has(key)||seen.has(e.url))return false
+  const title=e.title.replace(/\s/g,'')
+  if(seen.has(key)||seen.has(e.url)||seen.has(title))return false
+  seen.add(title)
   seen.add(key);seen.add(e.url);return true
  }).slice(0,12)
 }

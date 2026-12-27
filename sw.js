@@ -4,7 +4,9 @@ self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll
 self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.delete('av-08-'+self.registration.scope)])))
 self.addEventListener('fetch',e=>{
  const url=e.request.url
- const path=url===new URL('index.html',self.location).href?paths[0]:url
+ const target=new URL(url)
+ const entry=new URL('index.html',self.location)
+ const path=target.origin===entry.origin&&target.pathname===entry.pathname?paths[0]:url
  if(!paths.includes(path)||e.request.method!=='GET')return
  e.respondWith((async()=>{
  const c=await caches.open(key)
