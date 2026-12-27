@@ -158,3 +158,20 @@ require('./archive.cjs').archive(daily,daily,today())
 assert.equal(JSON.stringify(daily.history),original)
 assert.throws(()=>require('./filings.cjs').filings('NVDA',today(),()=>({result:{data:[{SECURITY_CODE:'V'}]}})))
 console.log('Reports, A/B groups and daily archive passed')
+const cnSeed=require('./cn.json'),{matches}=require('./cn.cjs')
+for(const [t,z] of Object.entries(cnSeed)){
+ const q={p:z.CLOSE_PRICE,date:z.TRADE_DATE.slice(0,10)}
+ assert.ok(matches(t,q,z))
+ assert.ok(!matches(t,{...q,p:q.p+1},z))
+ assert.ok(!matches(t,{...q,date:'2020-01-01'},z))
+ assert.ok(!matches(t,q,{...z,SECURITY_CODE:'999999'}))
+ const r=daily.research[t]
+ if(r.cn){
+  assert.equal(r.anchor,daily.quotes[t].p)
+  assert.equal(r.cn.date,daily.quotes[t].date)
+  assert.equal(r.series[0],r.metric==='PB'?r.cn.pb:r.cn.pe)
+ }else assert.ok(r.unverified&&evaluate(daily,t).score===null)
+}
+assert.equal(cnSeed['600036'].PB_MRQ.toFixed(2),'0.94')
+assert.equal(cnSeed['000333'].PE_TTM.toFixed(2),'15.09')
+console.log('A-share price, date and multiple checks passed')

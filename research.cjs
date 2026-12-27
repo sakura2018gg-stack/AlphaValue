@@ -18,7 +18,7 @@ function estimate(t,r){
  return {v:+v.toFixed(4),b:+(v*stress).toFixed(4),source:r.ratioUrl,date:r.rd,note:method+' 情景。基准按 '+r.anchor+' ÷ '+multiple+' × '+target.toFixed(2)+'。'+(history.length>=4?'历史正倍数中位 '+mid.toFixed(2)+'，取与假设上限 '+cap.toFixed(2)+' 的较低者。':'历史样本不足，使用假设倍数 '+cap+'。')+'压力下调 '+Math.round(100*(1-stress))+'%。模型假设仅供敏感性分析。',scenario:true}
 }
 function enrich(x){
- x.valuationVersion=3
+ x.valuationVersion=4
  x.leadership=require("./leadership.json")
  x.priorEstimates=require("./seed.json").models
  x.research=data

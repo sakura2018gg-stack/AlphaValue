@@ -16,8 +16,9 @@ function finish(x){
  const online=['schedule','workflow_dispatch'].includes(process.env.GITHUB_EVENT_NAME)
  const prior=process.env.GITHUB_ACTIONS==='true'?published():x
  const base=require('./bootstrap.json')
- if(prior.version==='1.2.0'&&!Object.keys(groups).every(t=>prior.history?.[t]?.length))throw Error('历史记录不完整')
+ if(prior.version?.startsWith('1.2.')&&!Object.keys(groups).every(t=>prior.history?.[t]?.length))throw Error('历史记录不完整')
  const {scan,archive}=require('./archive.cjs')
+ require('./cn.cjs').align(x,prior,online,get)
  const until=Date.now()+260000
  for(const t of Object.keys(groups)){
   let last=prior.reports?.[t]||base.reports[t]

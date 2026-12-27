@@ -14,7 +14,7 @@ function archive(x,prior,day){
  const html=require('fs').readFileSync('app.html','utf8')
  const model=new Function(html.split('/*MODEL*/')[1]+html.slice(html.indexOf('function actionFor'),html.indexOf('function peerCodes'))+';return {evaluate,actionFor}')()
  const previous=prior.history; x.history={}
- x.version='1.2.0'
+ x.version='1.2.1'
  const stamp=new Date().toISOString()
  const round=n=>Number.isFinite(n)?+n.toFixed(4):null
  for(const [t,q] of Object.entries(x.quotes)){
