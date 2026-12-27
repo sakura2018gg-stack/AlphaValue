@@ -68,7 +68,7 @@ assert.equal(snapshot.quotes.META.name,'Meta')
 const hk=sample('hk01810').replace('20261224150000','2026/12/24 16:00:00')
 assert.equal(parseQuotes(hk,['hk01810'],'2026-12-24')['01810'].shares,123)
 const decide=new Function(study+';return actionFor')()
-for(const [score,margin,label,action] of [[null,40,'复核','观察'],[85,30,'复核','可买入'],[75,20,'区间','可建仓'],[39,-5,'等待','建议卖出'],[95,40,'过期','观察'],[95,40,'风险','观察']]){
+for(const [score,margin,label,action] of [[60,10,'等待','观察'],[null,40,'复核','数据不足'],[85,30,'复核','可买入'],[75,20,'区间','可建仓'],[39,-5,'等待','建议卖出'],[95,40,'过期','数据不足'],[95,40,'风险','数据不足']]){
  assert.equal(decide({score,margin,label}),action)
 }
 const {headlines,select}=require('./news.cjs')
@@ -94,3 +94,6 @@ federal(notice,()=>'<p>The Committee decided to raise the target range for the f
 assert.match(notice.summary,/4.25%/)
 assert.doesNotMatch(notice.body,/inquiries/)
 console.log('Article ingestion checks passed')
+const pos=new Function('const finite=Number.isFinite;'+html.slice(html.indexOf('function positionScore'),html.indexOf('function decisionBar'))+';return positionScore')()
+for(const [p,val] of [[10,100],[15,50],[20,0],[21,null]])assert.equal(pos({low:10,high:20,p}),val)
+assert.equal(pos({low:10,high:10,p:10}),null)

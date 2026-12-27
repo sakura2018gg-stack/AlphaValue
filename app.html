@@ -108,6 +108,16 @@ summary:active{opacity:.7}
 .reading .lead{padding:14px;background:#eff6f3;border-radius:14px}
 .reading a{display:inline-block;padding:10px 0;font-size:14px}
 .headlines{margin-top:18px;border-top:1px solid var(--edge)}
+.avbar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:12px 0}
+.avbar button,.avtag{color:var(--ink,#485565);background:#edf1f5;border-radius:9px;font-weight:600;padding:5px;font-size:12px}
+.avbar button{padding:9px 0;letter-spacing:0}
+.avbar b{display:block;font-size:19px;line-height:1.4}
+.avbar .chosen{box-shadow:inset 0 0 0 2px currentColor}
+.av0{background:#d8f6e8!important;color:#006044!important}.av1{background:#dfedff!important;color:#164e99!important}.av2{background:#fff0d1!important;color:#815009!important}.av3{background:#ffe4e2!important;color:#9e2524!important}.av4{background:#edf1f5!important;color:#485565!important}
+.avnote{font-size:12px;line-height:1.65;color:#526573;margin:6px 0}
+.quote .avline{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:12px;color:#465970;gap:4px}
+.avscale{height:7px;border-radius:5px;background:#dde6ec;margin:11px 6px;position:relative}
+.avscale i{position:absolute;top:-3px;width:13px;height:13px;border-radius:50%;background:#096a60;transform:translateX(-50%)}
 </style><main><header><b><svg viewBox="0 0 32 32"><path d="M2 27L15 4l14 23M9 27l7-12 7 12M4 21h22" stroke-width="3"/></svg><span id="title">AlphaValue</span></b><button onclick="menu()" aria-label="设置与菜单"><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></button></header><div id="view"></div></main><nav aria-label="主导航"></nav><dialog id="sheet"></dialog><dialog id="relatedStock"></dialog><dialog id="tip"></dialog><script>/*MODEL*/const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10)
 const weights=[20,15,20,15,10,10,5,5],keys=['质量','成长','价格','财务','行业','宏观','政策','预期']
 const L=(x,a,b)=>Math.max(0,Math.min(100,100*(x-a)/(b-a)))
@@ -171,9 +181,19 @@ function cachedQuote(t){
  if(!q||stored&&(stored.quote.date>q.date||stored.quote.date===q.date&&stored.day>=base.day))return stored
  return {quote:q,day:base.day}
 }
+let localAV=null,localHandle=null,localState="未连接"
 function rebuild(){
  if(!base)return
  pack={...base,quotes:{...base.quotes}}
+ if(localAV){
+  for(const t of core){
+   const q=localAV.quotes[t]
+   if(q&&q.date>=base.quotes[t].date&&(q.date>base.quotes[t].date||localAV.generated>=(base.generated||'')))pack.quotes[t]=q
+  }
+  const urls=new Set(base.events.map(e=>e.url))
+  pack.events=[...localAV.events.filter(e=>!urls.has(e.url)),...base.events]
+  pack.day=localAV.day>base.day?localAV.day:base.day
+ }
  for(const t of new Set([...watch.added,...holdingCodes().filter(t=>!watch.hidden.includes(t))])){
   const row=cachedQuote(t)
   if(codeFor(t)&&row&&!pack.quotes[t])pack.quotes[t]=row.quote
@@ -248,8 +268,8 @@ async function refreshAdded(force=false){
 function draw(){
  const raw=$('#query').value.trim().toUpperCase(),q=symbolFor(raw)
  const match=t=>!raw||t===q||(t+pack.quotes[t].name).toUpperCase().includes(raw)
- const pool=rank().filter(t=>(filter==='全部'||filter===pack.quotes[t].tier||filter==='新增'&&watch.added.includes(t))&&match(t))
- $('#list').innerHTML=pool.map(row).join('')||'<p>当前筛选下没有匹配项</p><button class="guide" onclick="query=&quot;&quot;;filter=&quot;全部&quot;;page(1)">重置筛选</button>'
+ const pool=rank().filter(t=>(filter==='全部'||filter===pack.quotes[t].tier||filter==='新增'&&watch.added.includes(t))&&match(t)&&(!decisionFilter||actionFor(evaluate(pack,t))===decisionFilter))
+ $('#list').innerHTML=pool.map(row).join('')||'<p>当前筛选下没有匹配项</p><button class="guide" onclick="decisionFilter=&quot;&quot;;query=&quot;&quot;;filter=&quot;全部&quot;;page(1)">重置筛选</button>'
  const choices=[...new Set([...watch.hidden.filter(()=>raw||filter==='新增'),...holdingCodes().filter(t=>!watch.hidden.includes(t)||raw),...Object.keys(base.catalog||{}).filter(t=>raw&&base.catalog[t].name.toUpperCase().includes(raw)),q])].filter(t=>codeFor(t)&&(!pack.quotes[t]||watch.hidden.includes(t))&&(t===q||!raw||t.includes(raw)||(base.quotes[t]||cachedQuote(t)?.quote)?.name.toUpperCase().includes(raw)))
  if(choices.length&&!pool.length)$('#list').innerHTML='<p><small>添加后自动查看行情与八维研究。仅保存到此浏览器。</small></p>'
  $('#lookup').innerHTML=choices.map(t=>`<button class="cta" onclick="addSymbol('${t}')">＋ 添加 ${esc((base.quotes[t]||cachedQuote(t)?.quote)?.name||'')} ${t}</button>`).join('')||(!pool.length&&raw?'<small>可用美股字母、港股五位或沪深六位代码添加。</small>':'')
@@ -262,7 +282,7 @@ Object.assign(help,{
 成交量:'交易日内累计成交的股数。列表中的万股为一万股，亿股为一亿股。',
 换手率:'成交股数占可交易股数的比例，按行情源口径展示。',
 ETF:'交易所交易基金。IBIT 跟踪比特币价格，不适用企业市盈率和市净率。',
-操作标签:'仅在八维完整且未过期时评估。85 分且边际达 30% 为可买入，75 分且边际达 20% 为可建仓，低于 40 分且高于基准为建议卖出。其他情况观察。风险标记暂停评级。阈值为研究规则。',股票池:'A 核心、B 重点、C 观察、P 独立跟踪。分组与综合评级相互独立。',
+操作标签:'仅在八维完整且未过期时评估。85 分且边际达 30% 为可买入，75 分且边际达 20% 为可建仓，低于 40 分且高于基准为建议卖出。完整评级的其他情况观察。资料不全、风险、过期或独立跟踪项显示数据不足并暂停评级。阈值为研究规则。',股票池:'A 核心、B 重点、C 观察、P 独立跟踪。分组与综合评级相互独立。',
 过期:'行情超过 4 天，或模型、研究指标超过 90 天，暂停评级。',
 风险:'存在风险标记或尚未解除的风险事件，暂停评级。',
 折现:'按要求的回报率，把未来的现金或价值换算成今天的价值。',
@@ -379,10 +399,34 @@ function article(i){
 function news(t){return '<h2>相关资讯</h2>'+stories(t)}
 Object.assign(help,{质量:'竞争壁垒和增量资本回报越高越好，缺少验证不能当作零分。',成长:'未来每股收益及过去收入增长越高越好，负基数不外推。',价格分:'安全边际越高分数越高，估值变化会改变结果。',财务:'现金转化越强、债务越低越好。银行看拨备和不良率。',行业:'订单增长与库存共同判断，越高表示相对景气。',宏观:'50为中性。高于50代表该公司对利率等冲击的净暴露偏有利。',政策:'50为中性。低分表示已核实政策偏不利，提案权重低于生效法规。',预期:'同一财年盈利预测在90日内上调越多越好。'})
 const move=n=>'<span class="move '+(n>0?'up':n<0?'down':'')+'">'+(finite(n)?(n>0?'+':'')+fmt(n)+'%':'—')+'</span>'
+let decisionFilter=''
+const decisions=['可买入','可建仓','观察','建议卖出','数据不足']
+function positionScore(q){
+ return finite(q.low)&&q.low>0&&finite(q.high)&&q.high>q.low&&q.p>=q.low&&q.p<=q.high?Math.round(100*(q.high-q.p)/(q.high-q.low)):null
+}
+function decisionBar(){
+ const all=rank().map(t=>actionFor(evaluate(pack,t)))
+ return '<div class="avnote" id="avStatus">'+(localHandle?esc(localState):'网站快照 · '+base.day+' · 本机未连接')+'</div><div class="avbar">'+decisions.map((k,i)=>`<button class="av${i} ${j===1&&decisionFilter===k?'chosen':''}" onclick="selectDecision(${i})">${k}<b>${all.filter(v=>v===k).length}</b></button>`).join('')+'</div><div class="avnote">全池 '+all.length+' 只 · 八维已评级 '+all.filter(v=>v!=='数据不足').length+' 只。日内位置分越高越靠近日低，不代表低估。'+(j===1&&decisionFilter?' <button onclick="selectDecision(-1)">清除操作筛选 ×</button>':'')+'</div>'
+}
+function selectDecision(i){
+ decisionFilter=j===1&&decisionFilter===decisions[i]?'':decisions[i]||''
+ filter='全部';query='';if(j===1)page(1);else navigate(1)
+ window.scrollTo(0,0)
+}
+function placement(t){
+ const q=pack.quotes[t],m=pack.models[t],a=evaluate(pack,t),pos=positionScore(q)
+ const missing=keys.filter((k,i)=>a.parts[i]===null)
+ const priceLine=(ratio,name)=>line(name,money(t,Math.floor(m.v*ratio*100+1e-8)/100)+' · '+(q.p<=m.v*ratio?'已达价格线':'还需跌 '+fmt(100*(1-m.v*ratio/q.p))+'%'))
+ return '<section><strong>'+money(t,q.p)+' · '+(esc(q.updated||q.date))+'</strong><p class="avnote">'+(q.source==='Futu OpenD'?'富途 OpenD · ':'')+'交易所当地时间 · 综合分 '+(a.score===null?'缺数据':fmt(a.score))+' · 覆盖 '+a.coverage+'%</p>'+
+ (pos===null?'日内区间不足':`<div class="avscale"><i style="left:${100-pos}%"></i></div><div class="line"><small>低 ${money(t,q.low)}</small><b>日内位置 ${pos}/100</b><small>高 ${money(t,q.high)}</small></div>`)+
+ '<p class="avnote">位置分 = 100 ×（最高价 − 现价）÷ 当日振幅价差。靠近日低也可能仍在下跌。</p>'+
+ (m?line('安全边际',fmt(a.margin)+'%')+line('估值维度 · 权重 20%',fmt(a.parts[2])+'/100')+priceLine(.8,'建仓线 · 需 ≥75 分')+priceLine(.7,'买入线 · 需 ≥85 分')+'<p class="avnote">达到价格线只满足价格条件。综合分不足或未评级时，不能据此判断可买入。</p>':'暂无基准估值，无法计算建仓价和买入价。')+
+ '<p class="avnote">'+(['过期','风险','跟踪'].includes(a.label)?a.label+' · 暂停评级。':'')+(missing.length?'缺少 '+missing.join('、'):'八维已覆盖')+'</p></section>'
+}
 function row(t){
  const q=pack.quotes[t],a=evaluate(pack,t)
- const flag=['风险','过期'].includes(a.label)?a.label+' · 观察':actionFor(a)
- return `<button class="row quote" onclick="detail('${t}')"><span><strong>${esc(q.name)}</strong><small>${t} ${flag?'<span class="decision">'+flag+'</span>':''}</small></span><b>${money(t,q.p)}</b>${move(q.change)}</button>`
+ const flag=actionFor(a)
+ return `<button class="row quote" onclick="detail('${t}')"><span><strong>${esc(q.name)}</strong><small>${t} · ${q.date.slice(5)}</small></span><b>${money(t,q.p)}</b>${move(q.change)}<span class="avline"><span class="avtag av${decisions.indexOf(flag)}">${flag}</span><span>日内位置 ${positionScore(q)??'—'}</span><span>综合 ${a.score===null?'—':fmt(a.score)}</span><span>边际 ${a.margin===null?'—':fmt(a.margin)+'%'}</span></span></button>`
 }
 function marketDates(){
  return ['A 股','美股','港股'].map((label,i)=>{
@@ -472,7 +516,7 @@ IBIT|比特币 ETF|托管与跟踪误差|基金份额净申赎|管理费和买�
  return [code,items]
 }))
 function actionFor(a){
- if(a.score===null||['风险','过期','跟踪'].includes(a.label))return '观察'
+ if(a.score===null||['风险','过期','跟踪'].includes(a.label))return '数据不足'
  if(a.score<40&&a.margin<0)return '建议卖出'
  if(a.score>=85&&a.margin>=30)return '可买入'
  if(a.score>=75&&a.margin>=20)return '可建仓'
@@ -511,7 +555,7 @@ function review(t,a,p){
  ]
  const status=a.label==='风险'?'有未解除的风险标记，先核实风险事件。':a.label==='过期'?'数据过期，暂停评级。':q.tier==='P'?'独立跟踪，不参与评级。':a.score===null?'证据未齐，暂不评级。':'综合评级 '+a.grade+' · '+fmt(a.score)+' 分。'
  const scenario=m&&!etf?`<div class="scenario"><div><small>20% 边际对应价格</small><b>${money(t,m.v*.8)}</b></div><div><small>至压力值的变动</small><b>${m.b>p?'+':''}${fmt(100*(m.b/p-1))}%</b></div></div>`:''
- const movement=(finite(q.change)?'当日'+(q.change===0?'持平':(q.change>0?'上涨':'下跌')+fmt(Math.abs(q.change))+'%')+'。':'')+(q.high>q.low&&q.previous?'日内振幅 '+fmt(100*(q.high-q.low)/q.previous)+'%，报价位于当日区间的'+(q.p>=(q.high+q.low)/2?'上半部':'下半部')+'。':'')
+ const movement=(finite(q.change)?'当日'+(q.change===0?'持平':(q.change>0?'上涨':'下跌')+fmt(Math.abs(q.change))+'%')+'。':'')+(finite(q.high)&&q.high>q.low&&q.previous?'日内振幅 '+fmt(100*(q.high-q.low)/q.previous)+'%，报价位于当日区间的'+(q.p>=(q.high+q.low)/2?'上半部':'下半部')+'。':'')
  const reason=etf?'对照基金净值、申赎和持有成本。':'重点看'+growth+'能否支撑盈利，同时核对'+finance+'。'
  const labels=['竞争壁垒','资本回报差','增量回报','盈利增长','营收增长','现金转化','债务负担','订单','库存','宏观影响','政策影响','盈利修订']
  const names=Object.fromEntries(fields.flat().map((k,i)=>[k,labels[i]]))
@@ -557,6 +601,7 @@ function dashboard(r){
  if(!cards.length)add(fresh[0],'行情观察')
  const group=(title,list,format)=>list.length?`<h2 class="line">${title}<small>${list.length} 只</small></h2><section class="list">${list.map(x=>`<button class="watch" onclick="detail('${x.t}')"><span>${esc(x.q.name)}<small>${x.t}</small></span><b>${format(x)}</b><span aria-hidden="true">›</span></button>`).join('')}</section>`:''
  view.innerHTML=`<div class="line"><strong>今日观察</strong><small>${pack.day}</small></div>
+ ${decisionBar()}
  ${cards.length?`<section class="hero spotlight"><div id="focus"></div><div class="line">
  <button id="openFocus" onclick="openStudy()">八维研究　↗</button>
  <button aria-label="上一只" onclick="pauseRotation(true);rotate(-1)">‹</button>
@@ -592,7 +637,7 @@ function openStudy(){
  if(panel)sheet.scrollTop+=panel.getBoundingClientRect().top-sheet.querySelector('.toolbar').getBoundingClientRect().bottom-10
 }
 function detail(t){let q=pack.quotes[t],m=pack.models[t],f=pack.factors[t]
-pop(q.name+' · '+t,`<div class="line"><b class="decision">${actionFor(evaluate(pack,t))}</b>${watch.hidden.includes(t)?'':`<button class="guide" onclick="removeSymbol('${t}')">移出股票池</button>`}</div>`+facts(t,q)+(m?line('基准价值',money(t,m.v),'基准')+line('压力价值',money(t,m.b),'压力')+'<p>'+m.date+" · "+esc(m.note)+' <a href="'+esc(m.source)+'">资料来源</a></p><label>模拟价格'+h('价格')+'<input id="price" type="number" step="any" value="'+q.p+'"></label><div class="line">'+[q.p,m.v*.7,m.v*.8].map((z,i)=>'<button onclick="setPrice('+z+')">'+['重置','七折','八折'][i]+'</button>').join('')+'</div>':'')+'<div id="calc"></div><div class="line subhead"><button class="guide" onclick="manual()">说明手册</button><a target="_blank" rel="noopener" href="'+esc(q.url)+'">行情来源 ↗</a></div> '+(f?'<a href="'+esc(f.source)+'">指标来源</a>':'')+news(t),t)
+pop(q.name+' · '+t,`<div class="line"><b class="avtag av${decisions.indexOf(actionFor(evaluate(pack,t)))}">${actionFor(evaluate(pack,t))}</b>${watch.hidden.includes(t)?'':`<button class="guide" onclick="removeSymbol('${t}')">移出股票池</button>`}</div>`+placement(t)+facts(t,q)+(m?line('基准价值',money(t,m.v),'基准')+line('压力价值',money(t,m.b),'压力')+'<p>'+m.date+" · "+esc(m.note)+' <a href="'+esc(m.source)+'">资料来源</a></p><label>模拟价格'+h('价格')+'<input id="price" type="number" step="any" value="'+q.p+'"></label><div class="line">'+[q.p,m.v*.7,m.v*.8].map((z,i)=>'<button onclick="setPrice('+z+')">'+['重置','七折','八折'][i]+'</button>').join('')+'</div>':'')+'<div id="calc"></div><div class="line subhead"><button class="guide" onclick="manual()">说明手册</button><a target="_blank" rel="noopener" href="'+esc(q.url)+'">行情来源 ↗</a></div> '+(f?'<a href="'+esc(f.source)+'">指标来源</a>':'')+news(t),t)
 function refresh(p){let a=evaluate(pack,t,p);$('#calc').innerHTML=p>0&&finite(p)?(m?line('安全边际 · '+a.label,fmt(a.margin)+'%','边际')+line('模拟 PE',q.pe>0?fmt(q.pe*p/q.p):'—','PE'):'')+review(t,a,p):'请输入正数'}
 refresh(q.p);if(m){window.setPrice=p=>{$('#price').value=fmt(p);refresh(+fmt(p))};$('#price').oninput=e=>refresh(e.target.valueAsNumber)}}
 Object.assign(help,{集中度:'按证券市值计算，不含现金。同一证券先跨账户合并。占比越高，单项波动影响越大。行业为手动分类。',回本:'成本除以价格减一，最低显示零。越高表示恢复到平均成本所需涨幅越大，不含税费和历史已实现损益。',情景:'所有证券同步下跌，汇率保持不变。显示估计损失，不代表概率或最大亏损。',汇率:'每单位外币折合人民币。初始值仅供演示，按需要修改，汇率越高折算金额越大。',现金:'只列券商明确显示的可用金额，缺失不视为零，不计入证券市值。'})
@@ -647,7 +692,7 @@ if(!pack){view.innerHTML='<section>首次使用请导入每日 JSON 数据包<bu
 clearInterval(rotation)
 view.innerHTML='<small>快照 '+pack.day+'</small>'
 if(!i){if(rank().length)dashboard(rank());else view.innerHTML='<button class="cta" onclick="navigate(1)">添加股票</button>'}
-if(i===1){view.innerHTML='<div class="line"><small>'+marketDates()+'</small><button class="guide" onclick="manual()">手册</button></div><input id="query" type="search" aria-label="搜索股票或代码" placeholder="搜索名称 / 输入代码添加" oninput="query=this.value;draw()"><div id="lookup" aria-live="polite"></div><div class="filters">'+['全部','A','B','C','P','新增'].map(k=>'<button onclick="filter=this.innerText;page(1)" aria-pressed="'+(k===filter)+'" class="'+(k===filter?'sel':'')+'">'+k+'</button>').join('')+'</div><div class="row quote" style="padding:12px 15px 0"><small>名称 / 代码</small><small>现价</small><small style="text-align:right">日涨跌</small></div><section class="list" id="list"></section>';$('#query').value=query;draw()}
+if(i===1){view.innerHTML='<div class="line"><small>'+marketDates()+'</small><button class="guide" onclick="manual()">手册</button></div>'+decisionBar()+'<input id="query"  type="search" aria-label="搜索股票或代码" placeholder="搜索名称 / 输入代码添加" oninput="query=this.value;draw()"><div id="lookup" aria-live="polite"></div><div class="filters">'+['全部','A','B','C','P','新增'].map(k=>'<button onclick="filter=this.innerText;page(1)" aria-pressed="'+(k===filter)+'" class="'+(k===filter?'sel':'')+'">'+k+'</button>').join('')+'</div><div class="row quote" style="padding:12px 15px 0"><small>名称 / 代码</small><small>现价</small><small style="text-align:right">日涨跌</small></div><section class="list" id="list"></section>';$('#query').value=query;draw()}
 if(i===2){
  const state=pack.newsStatus
  view.innerHTML+='<h2>重要资讯</h2><small>固定池每日筛选 · '+(!state?'离线快照':(state.fed?'议息已检查':'议息未更新')+' · 公司来源 '+Number(state.company)+'/'+Number(state.total)+' 组')+'</small>'+stories()
@@ -672,6 +717,9 @@ function menu(){
  <button onclick="resize(!document.body.classList.contains('large'));this.setAttribute('aria-pressed',document.body.classList.contains('large'));this.lastElementChild.textContent=document.body.classList.contains('large')?'已开启':'已关闭'" aria-pressed="${document.body.classList.contains('large')}">大字显示 <small>${document.body.classList.contains('large')?'已开启':'已关闭'}</small></button>
  <button onclick="installAV()">安装到手机桌面 <span>↗</span></button></section>
  <h2>行情数据</h2><section>
+ <button onclick="connectLocal()">连接富途缓存 <small id="localStatus">${esc(localState)}</small></button>
+ <p>Windows Chrome / Edge 选择 OUTPUT 中的 live.json。本页打开期间每 30 秒读取缓存。授权有效时自动恢复，否则请重新连接。</p>
+ <button onclick="disconnectLocal()">断开本机缓存</button>
  <button onclick="syncAV(true)">检查更新 <small>${pack?.day||'未导入'}</small></button>
  <button onclick="choose(false)">导入行情数据包 <span>›</span></button>
  <button onclick="rollback()">撤销上次更新</button></section>
@@ -738,6 +786,52 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersi
 window.addEventListener('pageshow',checkVersion)
 window.addEventListener('online',checkVersion)
 
+async function avHandle(value){
+ const db=await new Promise((resolve,reject)=>{
+ const req=indexedDB.open('av-quote-cache',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('handles')
+ req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)
+ })
+ try{return await new Promise((resolve,reject)=>{
+ const tx=db.transaction('handles','readwrite'),store=tx.objectStore('handles')
+ const r=value===undefined?store.get('live'):value===null?store.delete('live'):store.put(value,'live')
+ tx.oncomplete=()=>resolve(r.result);tx.onabort=()=>reject(tx.error)
+ })}finally{db.close()}
+}
+function disconnectLocal(){
+ avHandle(null).catch(()=>{})
+ localHandle=null;localAV=null;localState='未连接';rebuild();page(j)
+ if($('#localStatus'))$('#localStatus').textContent=localState
+}
+async function connectLocal(){
+ if(!window.showOpenFilePicker)return alert('请在电脑 Chrome 或 Edge 中打开网站。')
+ try{
+ const [h]=await showOpenFilePicker({types:[{description:'富途缓存',accept:{'application/json':['.json']}}]})
+ if(h.name!=='live.json')return alert('请选择 OUTPUT 中的 live.json')
+ localHandle=h;await pollLocal();if(localAV)avHandle(h).catch(()=>{})
+ }catch(e){if(e.name!=='AbortError')alert('文件读取失败，请重新选择')}
+}
+async function pollLocal(){
+ const h=localHandle
+ if(!h||document.hidden)return
+ try{
+ const x=validate(JSON.parse(await (await h.getFile()).text()))
+ if(h!==localHandle)return
+ if(!core.every(t=>x.quotes[t])||!Array.isArray(x.futuSync?.updated)||!Number.isFinite(Date.parse(x.generated))||!x.futuSync)throw Error()
+ localState=(Date.now()-Date.parse(x.generated)>1200000?'上次缓存 ':'缓存 ')+new Date(x.generated).toLocaleString()+' · '+x.futuSync.updated.length+' 只'
+ if(localAV?.generated!==x.generated){
+ localAV=x;rebuild()
+ if(j<3&&document.activeElement!==$('#query'))page(j)
+ }
+ }catch{localState='读取失败，请重新连接'}
+ if($('#localStatus'))$('#localStatus').textContent=localState
+ if($('#avStatus'))$('#avStatus').textContent=localState
+}
+avHandle().then(async h=>{
+ if(h&&!localHandle&&await h.queryPermission({mode:'read'})==='granted'){localHandle=h;await pollLocal()}
+}).catch(()=>{})
+setInterval(pollLocal,30000)
+document.addEventListener('visibilitychange',pollLocal)
 async function syncAV(manual=false){
  refreshAdded(manual)
  if(location.protocol==='file:'){if(manual)alert('单文件版只更新新增代码，固定池和资讯请使用最新数据包。');return}
