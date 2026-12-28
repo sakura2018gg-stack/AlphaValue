@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '37 8 * * *'
+    - cron: '0 1,4,7,10,13,16,19,22 * * *'
+    - cron: '30 23 * * *'
+    - cron: '0 9 * * *'
 permissions:
   contents: read
   pages: write
@@ -13,7 +16,7 @@ concurrency: pages
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     environment:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
@@ -22,19 +25,50 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            data
+            .cache
+          key: av2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: av2-
+      - name: Refresh independent research feeds
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          AV_SEC_CONTACT: ${{ secrets.AV_SEC_CONTACT }}
+          AV_RATINGS_URL: ${{ vars.AV_RATINGS_URL }}
+        run: |
+          case "$SCHEDULE" in
+            '37 8 * * *') mode=skip ;;
+            '30 23 * * *') mode=us ;;
+            '0 9 * * *') mode=asia ;;
+            '') mode=all ;;
+            *) mode=news ;;
+          esac
+          if [ ! -s data/market.json ]; then mode=all; fi
+          if [ "$mode" != skip ]; then node market.cjs "$mode"; fi
+      - uses: actions/cache/save@v4
+        with:
+          path: |
+            data
+            .cache
+          key: av2-${{ github.run_id }}-${{ github.run_attempt }}
       - run: node refresh.cjs
+        if: github.event_name != 'schedule' || github.event.schedule == '37 8 * * *'
         id: refresh
         continue-on-error: true
       - run: |
-          if [ "${{ steps.refresh.outcome }}" != success ]; then
+          if [ "${{ steps.refresh.outcome }}" = skipped ]; then
+            curl -fsSL --max-time 15 --retry 2 https://sakura2018gg-stack.github.io/AlphaValue/latest.json -o prior.json
+            node build.cjs prior.json
+          elif [ "${{ steps.refresh.outcome }}" != success ]; then
             if [ "${{ github.event_name }}" = schedule ]; then exit 1; fi
             curl -fsSL --max-time 12 https://sakura2018gg-stack.github.io/AlphaValue/latest.json -o prior.json || true
             node fallback.cjs
           fi
           node test.cjs
-          mkdir public
-          cp index.html manifest.webmanifest sw.js 192.png 512.png public/
-          cp "$(ls imports/AlphaValue-*.json | tail -1)" public/latest.json
+          node qa/test.cjs
+          node publish.cjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

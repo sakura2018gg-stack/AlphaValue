@@ -1,0 +1,539 @@
+:root {
+  --ink: #122338;
+  --muted: #52657b;
+  --edge: #dde5ef;
+  --brand: #255be3;
+  --panel: #fff;
+  --surface: #f2f5fa;
+  --rise: #bd353f;
+  --fall: #00785f;
+  --good: #008268;
+  --bad: #b73242;
+  --radius: 14px;
+}
+:root[data-dark] {
+  color-scheme: dark;
+  --ink: #eef4ff;
+  --muted: #a7b8cf;
+  --edge: #2b3b50;
+  --brand: #85afff;
+  --panel: #141e2d;
+  --surface: #0b111b;
+  --rise: #ff858a;
+  --fall: #42d9ae;
+  --good: #42d9ae;
+  --bad: #ff858a;
+}
+:root[data-intl] {
+  --rise: var(--good);
+  --fall: var(--bad);
+}
+body,
+main,
+header {
+  background: var(--surface);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+body {
+  font:
+    15px/1.55 Inter,
+    system-ui,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+main,
+nav {
+  max-width: 1060px;
+}
+main {
+  padding-inline: 24px;
+}
+header {
+  margin-bottom: 16px;
+  font-size: 24px;
+}
+header svg,
+.guide,
+a,
+.lite,
+.num,
+.decision,
+.rph a,
+.rph summary,
+.dimensions strong {
+  color: var(--brand);
+}
+section,
+.story,
+.rph,
+nav,
+dialog,
+dialog .toolbar,
+header button,
+#query,
+#tip,
+#tip .toolbar,
+.settings section {
+  background: var(--panel);
+  color: var(--ink);
+  border-color: var(--edge);
+  border-radius: var(--radius);
+}
+nav {
+  border: 1px solid var(--edge);
+  border-radius: 18px 18px 0 0;
+}
+nav .sel,
+.filters .sel,
+.cta,
+.tools button.active,
+.settings button.cta {
+  background: #2357d5;
+  color: white;
+}
+small,
+.avnote,
+.rph p,
+.rph small,
+.quote .avline,
+nav button,
+.tools button {
+  color: var(--muted);
+}
+dialog:not(#tip) {
+  width: min(96%, 900px);
+  max-width: 900px;
+  padding-inline: 20px;
+}
+dialog section,
+dialog .toolbar button,
+.rpg,
+.filters,
+.verdict,
+input,
+.sel,
+.related button,
+.story:hover,
+.quote:hover,
+.tools button,
+.settings button:hover,
+.quote:active {
+  background: var(--surface);
+  color: var(--ink);
+}
+dialog .toolbar {
+  border-radius: 0;
+  z-index: 8;
+  min-height: 58px;
+}
+.up,
+.quote .up {
+  color: var(--rise);
+}
+.down,
+.quote .down {
+  color: var(--fall);
+}
+h2,
+.sectiontitle {
+  font-size: 18px;
+  font-weight: 650;
+  margin: 18px 0 10px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+h2 svg,
+.sectiontitle svg,
+.ic {
+  color: var(--brand);
+  width: 19px;
+  height: 19px;
+  vertical-align: middle;
+  flex: none;
+}
+.line,
+.row,
+.watch + .watch,
+.dimensions details,
+.rpanswer,
+.subhead,
+.scenario,
+.settings button,
+.fold {
+  border-color: var(--edge);
+}
+.row b,
+.row small,
+.row strong {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.row.quote {
+  grid-template-columns: minmax(0, 1fr) auto minmax(66px, 15%);
+  padding-block: 12px;
+}
+.row.quote > b,
+.metric > b {
+  text-align: right;
+}
+.pulsegrid,
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.pulsegrid section {
+  margin: 0;
+  padding: 16px;
+}
+.dial {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.dial svg,
+.plot {
+  width: 100%;
+  height: auto;
+  stroke: none;
+  overflow: visible;
+}
+.dial text,
+.plot text {
+  fill: var(--ink);
+  font: 12px system-ui;
+}
+.dial text.bigval {
+  font-size: 27px;
+  font-weight: 700;
+}
+.dial .line,
+.smallrow {
+  font-size: 13px;
+}
+.pulsegrid h2,
+.marketbox h2,
+.tech h2 {
+  margin: 0;
+}
+.marketbox {
+  padding: 12px 16px;
+}
+.headline {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  text-align: left;
+  align-items: center;
+  width: 100%;
+  border-top: 1px solid var(--edge);
+  padding: 9px 0;
+}
+.tools,
+.jump {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.tools button,
+.jump button,
+.tools select {
+  font-size: 13px;
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-height: 36px;
+}
+.tools input {
+  width: auto;
+  font-size: 13px;
+  min-width: 0;
+  max-width: 100%;
+}
+.jump {
+  position: sticky;
+  top: 57px;
+  z-index: 7;
+  flex-wrap: nowrap;
+  overflow: auto;
+  background: var(--panel);
+  border-bottom: 1px solid var(--edge);
+  margin: 0;
+  padding: 4px 0;
+}
+.jump button {
+  flex: none;
+  color: var(--brand);
+  font-weight: 600;
+}
+[data-block] {
+  scroll-margin-top: 118px;
+}
+.pricehero {
+  font-weight: 650;
+  font-size: 32px;
+  letter-spacing: -0.6px;
+}
+.overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.overview small,
+.overview b {
+  display: block;
+}
+.tech {
+  padding: 14px;
+  overflow: hidden;
+}
+.tech:fullscreen {
+  overflow: auto;
+  background: var(--panel);
+}
+.chart {
+  height: 394px;
+  position: relative;
+}
+:fullscreen .chart {
+  height: 62vh;
+}
+.fin {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+}
+.fin section {
+  margin: 0;
+  padding: 12px;
+}
+.fin svg {
+  max-height: 156px;
+}
+[role='status'] {
+  color: var(--muted);
+  font-size: 13px;
+}
+[data-dark]
+  :is(
+    .fold,
+    .settings,
+    .settings button,
+    summary,
+    .quote strong,
+    .quote b,
+    .line b,
+    .envgrid small,
+    .toolbar b,
+    .headprice,
+    .reading,
+    .reading .lead,
+    .avbar button:not([class*='av']),
+    .rph strong
+  ) {
+  color: var(--ink);
+}
+[data-dark]
+  :is(
+    .fold,
+    .reading .lead,
+    .settings button,
+    .env,
+    .facts,
+    .avbar button:not([class*='av']),
+    .settings section,
+    .story,
+    .dimensions,
+    .settings details
+  ) {
+  background: var(--panel);
+}
+@media (min-width: 800px) {
+  .facts {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .env {
+    padding: 16px;
+  }
+  .envgrid > div + div {
+    border-left: 1px solid var(--edge);
+  }
+  .quote strong {
+    font-size: 16px;
+  }
+  .quote .avline {
+    grid-column: auto;
+  }
+  .row.quote:has(.avline) {
+    grid-template-columns: minmax(0, 1fr) 24% 14%;
+  }
+  .row.quote .avline {
+    grid-column: 1/-1;
+  }
+  .rpanswer {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 6px;
+  }
+  .rpanswer p {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 799px) {
+  .pulsegrid,
+  .pair {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  main {
+    padding-inline: 14px;
+  }
+  dialog:not(#tip) {
+    padding-inline: 13px;
+  }
+  .tech {
+    padding: 10px;
+  }
+  .pricehero {
+    font-size: 26px;
+  }
+  .tools button,
+  .jump button {
+    min-height: 44px;
+  }
+  .jump {
+    gap: 0;
+  }
+  .jump button {
+    padding-inline: 8px;
+  }
+  .dial {
+    grid-template-columns: 43% 1fr;
+  }
+  .dial .line {
+    font-size: 12px;
+  }
+  .pulsegrid section {
+    padding: 12px;
+  }
+  .chart {
+    height: 320px;
+  }
+  .headline {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .headline small {
+    font-size: 11px;
+  }
+  header {
+    font-size: 21px;
+  }
+}
+nav .sel .ic {
+  color: inherit;
+}
+.tech > small {
+  display: block;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+[data-block='brief'] {
+  margin: 10px 0;
+  line-height: 1.8;
+}
+.overview {
+  margin-top: 10px;
+}
+[data-dark] .avbar button.av4 {
+  color: #334455 !important;
+}
+[data-dark] .rph .rpwarn {
+  color: #7f3709;
+}
+[data-dark] .fold summary,
+[data-dark] .settings button,
+[data-dark] .rph b {
+  color: var(--ink);
+}
+[data-dark] .jump button {
+  color: var(--brand);
+}
+[data-dark] #tip details p,
+[data-dark] .rph p,
+[data-dark] .rph small,
+[data-dark] .dimensions strong,
+[data-dark] .avnote {
+  color: var(--muted);
+}
+[data-dark] .settings .danger {
+  color: var(--bad);
+}
+[data-dark] .facts {
+  background: var(--surface);
+}
+[data-dark] .guide,
+[data-dark] a {
+  color: var(--brand);
+}
+.monthly .plot {
+  display: block;
+  max-height: 225px;
+  touch-action: pan-y;
+  margin: 8px 0;
+}
+.monthly .tools button {
+  padding-inline: 8px;
+}
+.chart:focus-within {
+  outline: 2px solid var(--brand);
+}
+[data-block='price'] > summary {
+  font-weight: 650;
+}
+[data-block='price'] .headprice {
+  flex-wrap: wrap;
+}
+dialog:has(.jump) .toolbar {
+  top: 0;
+}
+dialog:has(.jump) .jump {
+  top: 60px;
+}
+.chart + .change {
+  display: block;
+  margin-top: 6px;
+}
+@media (max-width: 420px) {
+  .headline {
+    grid-template-columns: 1fr auto;
+  }
+  .headline b {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .headline small:last-child {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .headprice b {
+    font-size: 26px;
+  }
+  .overview b {
+    font-size: 14px;
+  }
+  .quote > b {
+    font-size: 13px;
+  }
+  .envgrid strong {
+    padding-inline: 8px;
+  }
+}

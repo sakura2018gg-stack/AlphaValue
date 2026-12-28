@@ -113,4 +113,4 @@ function daily(quotes,day,seed,fetchText){
  for(const e of retained)if(!events.some(r=>r.url===e.url))events.push(e)
  return {events,status}
 }
-module.exports={daily,headlines,select}
+module.exports={daily,headlines,select,field}

@@ -3,7 +3,7 @@ const prior=fs.existsSync('prior.json')&&fs.statSync('prior.json').size?require(
 const seed=require('./seed.json')
 const p=Object.keys(require("./pool.cjs").groups).every(t=>prior.quotes?.[t])&&prior.day>=seed.day?prior:seed
 require("./research.cjs").enrich(p)
-const html=require('./quotes.cjs').embed(fs.readFileSync('app.html','utf8'))
+const html=require('./build.cjs')()
 new Function(html.split('/*MODEL*/')[1]+';validate(arguments[0])')(p)
 const json=JSON.stringify(p)
 fs.mkdirSync('imports',{recursive:true})

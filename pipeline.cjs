@@ -1,3 +1,4 @@
+const fs=require('node:fs')
 const {groups,scope}=require('./pool.cjs'),{filings,get}=require('./filings.cjs')
 function published(){
  let error
@@ -10,11 +11,27 @@ function published(){
  }
  throw error
 }
+function localJournal(x,day){
+ const folder=__dirname+'/imports'
+ if(!fs.existsSync(folder))return x
+ const files=fs.readdirSync(folder).filter(f=>/^AlphaValue-\d{4}-\d{2}-\d{2}\.json$/.test(f)&&f.slice(11,21)<=day).sort().reverse()
+ for(const f of files){
+ const last=JSON.parse(fs.readFileSync(folder+'/'+f,'utf8'))
+ if(!Object.keys(groups).every(t=>Array.isArray(last.history?.[t])))continue
+ const history={}
+ for(const t of Object.keys(groups)){
+ const byDay=new Map([...last.history[t],...x.history?.[t]||[]].map(row=>[row.day,row]))
+ history[t]=[...byDay.values()].sort((a,b)=>a.day.localeCompare(b.day))
+ }
+ return {...x,history}
+ }
+ return x
+}
 function finish(x){
  scope(x)
  const day=new Date(Date.now()+28800000).toISOString().slice(0,10)
  const online=['schedule','workflow_dispatch'].includes(process.env.GITHUB_EVENT_NAME)
- const prior=process.env.GITHUB_ACTIONS==='true'?published():x
+ const prior=process.env.GITHUB_ACTIONS==='true'?published():localJournal(x,day)
  const base=require('./bootstrap.json')
  if(prior.version?.startsWith('1.2.')&&!Object.keys(groups).every(t=>prior.history?.[t]?.length))throw Error('历史记录不完整')
  const {scan,archive}=require('./archive.cjs')
@@ -41,4 +58,4 @@ function finish(x){
  archive(x,prior,day)
  return x
 }
-module.exports={finish}
+module.exports={finish,localJournal}

@@ -18,7 +18,7 @@ const {events,status}=require('./news.cjs').daily(quotes,today,research.events,u
  execFileSync('curl',['-fsSL','--max-time','14',url],{encoding:'utf8',maxBuffer:3000000}))
 let pack={generated:new Date().toISOString(),schema:2,day:today,quotes,catalog:{},events,newsStatus:status,factors:research.factors,models:research.models||{}}
 require("./research.cjs").enrich(pack)
-let html=require('./quotes.cjs').embed(fs.readFileSync('app.html','utf8'))
+let html=require('./build.cjs')()
 let logic=html.split('/*MODEL*/')[1]
 new Function(logic+'\nvalidate(arguments[0])')(pack)
 let json=JSON.stringify(pack),file='imports/AlphaValue-'+today+'.json'

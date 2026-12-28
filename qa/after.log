@@ -1,0 +1,14 @@
+load 932.8000000000466 2 292304
+page 1 32.200000000186265
+page 2 8.699999999953434
+page 3 10.100000000093132
+page 0 49.60000000009313
+stock [111.7, 1, 238] [81.2, 0, 0]
+viewport 1440 900 OK
+viewport 393 852 OK
+viewport 375 812 OK
+viewport 430 932 OK
+viewport 1024 768 OK
+viewport 1366 768 OK
+viewport 1920 1080 OK
+errors []

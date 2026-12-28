@@ -1,0 +1,25 @@
+const fs = require('node:fs')
+module.exports = () => {
+  const read = (f) => fs.readFileSync(__dirname + '/' + f, 'utf8')
+  return require('./quotes.cjs')
+    .embed(read('app.html'))
+    .replace('/*DESIGN*/', () => read('design.css'))
+    .replace('/*V2*/', () =>
+      ['const icons=' + read('icons.json'), read('analytics.js'), read('terminal.js')].join(';\n'),
+    )
+}
+// A news-only publication must preserve quotes, model inputs and the journal exactly.
+if (require.main === module) {
+  const raw = fs.readFileSync(process.argv[2], 'utf8'),
+    p = JSON.parse(raw)
+  const html = module.exports()
+  new Function(html.split('/*MODEL*/')[1] + ';validate(arguments[0])')(p)
+  if (!Object.keys(require('./pool.cjs').groups).every((t) => p.history?.[t]?.length))
+    throw Error('历史记录缺失')
+  fs.mkdirSync('imports', { recursive: true })
+  fs.writeFileSync('imports/AlphaValue-' + p.day + '.json', raw)
+  fs.writeFileSync(
+    'index.html',
+    html.replace('/*PACK*/null', () => raw.replaceAll('<', '\\u003c')),
+  )
+}
