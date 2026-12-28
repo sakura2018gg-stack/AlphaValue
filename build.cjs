@@ -3,9 +3,9 @@ module.exports = () => {
   const read = (f) => fs.readFileSync(__dirname + '/' + f, 'utf8')
   return require('./quotes.cjs')
     .embed(read('app.html'))
-    .replace('/*DESIGN*/', () => read('design.css'))
+    .replace('/*DESIGN*/', () => read('design.css')+read('components.css')+read('motion.css'))
     .replace('/*V2*/', () =>
-      ['const icons=' + read('icons.json'), read('analytics.js'), read('terminal.js')].join(';\n'),
+      ['const icons=' + read('icons.json'), read('analytics.js'), read('terminal.js'),read('ui.js')].join(';\n'),
     )
 }
 // A news-only publication must preserve quotes, model inputs and the journal exactly.

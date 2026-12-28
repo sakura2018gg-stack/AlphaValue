@@ -1,7 +1,7 @@
-const key='av-200-'+self.registration.scope
+const key='av-210-'+self.registration.scope
 const paths=['./','./manifest.webmanifest','./192.png','./512.png'].map(p=>new URL(p,self.location).href)
 self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(paths)).then(()=>self.skipWaiting())))
-self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.delete('av-012-'+self.registration.scope)])))
+self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.delete('av-200-'+self.registration.scope)])))
 self.addEventListener('fetch',e=>{
  const url=e.request.url
  const target=new URL(url)

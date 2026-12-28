@@ -71,7 +71,7 @@ const sourceLink = (u, label) =>
 function spark(values, color = 'var(--brand)') {
   const min = Math.min(...values),
     span = Math.max(...values) - min || 1
-  return `<svg class="plot" viewBox="0 0 160 30"><polyline fill="none" stroke="${color}" stroke-width="2" points="${values.map((v, i) => [(i * 158) / (values.length - 1 || 1) + 1, 27 - (24 * (v - min)) / span].join(',')).join(' ')}"/></svg>`
+  return `<svg class="plot" viewBox="0 0 160 30"><polyline pathLength="1" fill="none" stroke="${color}" stroke-width="2" points="${values.map((v, i) => [(i * 158) / (values.length - 1 || 1) + 1, 27 - (24 * (v - min)) / span].join(',')).join(' ')}"/></svg>`
 }
 function sentiment(rows) {
   return rows
@@ -96,7 +96,7 @@ function dial(rows, own) {
   if (!own) colors.reverse()
   return `<section><div class="line"><b>${own ? 'AV 情绪 · 自建' : 'VIX · 美股'}</b><small>${date}</small></div><div class="dial"><div>
  <svg viewBox="0 0 200 141">${colors.map((c, i) => `<path d="M${point(cuts[i], 82)} A82 82 0 0 1 ${point(cuts[i + 1] - 0.5, 82)}" fill="none" stroke="${c}" stroke-width="13"/>`).join('')}
- <path d="M${point(value, 64)} L${point(value, 95)}" stroke="var(--ink)" stroke-width="4"/>
+ <path class="needle" style="--turn:${Math.max(-50,Math.min(50,-180*delta/cuts.at(-1)))}deg" d="M${point(value, 64)} L${point(value, 95)}" stroke="var(--ink)" stroke-width="4"/>
  <text x="100" y="91" text-anchor="middle" class="bigval">${fmt(value)}</text><text x="100" y="114" text-anchor="middle">${level}</text><text x="14" y="119">0</text><text x="190" y="119" text-anchor="end">${cuts.at(-1)}</text></svg></div>
  <div>${[
    ['日变化', (delta > 0 ? '+' : '') + fmt(delta)],
@@ -146,7 +146,10 @@ function macro(i) {
 async function marketPanel(force = false) {
   const el = $('#pulse')
   if (!el) return
+  const button=el.querySelector('.marketbox button')
+  if(force&&button)iconFeedback(button)
   const d = await snapshot('market', force)
+  if(force&&el.isConnected)UI.notice(d.offline?'连接异常 · 保留缓存':'已读取快照 · '+clockCN(d.newsAt),d.offline)
   if (!el.isConnected) return
   pulse = d
   const rows = d.vix || [],
@@ -157,11 +160,11 @@ async function marketPanel(force = false) {
       ? `<div class="pulsegrid">${dial(rows, false)}${dial(sentiment(rows), true)}</div>
  <details><summary>${d.vixFailed || d.offline ? '更新失败 · ' : ''}历史收盘 · 指标口径与来源</summary>
  <p>VIX 衡量标普 500 未来约 30 天预期波动，不表示跌幅。产品分界为 12、20、30、40。AV 情绪是近 252 个交易日 VIX 高于当日的占比 × 100，每 20 分一档，与 VIX 同源，非 CNN 指数。曲线为最近 30 个交易日。</p>${sourceLink(d.vixSource, 'Cboe 数据镜像')} · 北京 ${clockCN(d.vixAt)}</details>`
-      : '<small>暂无可验证的波动率快照</small>'
+      : UI.status('暂无波动率快照',true,'marketPanel(true)')
   }
  <section class="marketbox"><div class="line"><h2>${icon('newspaper')}全球财经</h2><button title="重新读取已发布快照" aria-label="刷新市场快照" onclick="marketPanel(true)">${icon('refresh-cw')}</button></div>
  <small>北京 ${clockCN(d.newsAt)} · ${d.offline || !d.sources ? '更新失败' : d.sources + ' / 2 来源可用'}</small>
- ${recent.map(newsLine).join('') || '<p role="status">近 24 小时暂无已收录的重要事件</p>'}
+ ${recent.map(newsLine).join('') || UI.status(d.offline?'连接异常 · 保留缓存':'24 小时内暂无重要事件',d.offline,d.offline?'marketPanel(true)':'')}
  ${
    items.length > recent.length
      ? `<details><summary>更多事件 · ${items.length - recent.length}</summary>${items
@@ -205,7 +208,7 @@ function monthlyView(el, months, t) {
     const x = (i) => 5 + (i * 490) / (subset.length - 1 || 1),
       y = (v) => 125 - (114 * (v - lo)) / (hi - lo || 1)
     const line = (k, c) =>
-      '<polyline fill="none" stroke="' +
+      '<polyline pathLength="1" fill="none" stroke="' +
       c +
       '" stroke-width="' +
       (k === 'close' ? 2.8 : 1.8) +
@@ -373,8 +376,8 @@ async function technical(el, d, t) {
     el.querySelector('.full')?.remove()
     el.insertAdjacentHTML(
       'beforeend',
-      '<p role="status">日线不足，暂停日线信号。' +
-        (months.length ? '下图为历史月末收盘。' : '') +
+      '<p role="status">日线不足' +
+        (months.length ? ' · 仅展示月收盘' : '') +
         '</p><div class="monthly"></div>',
     )
     if (months.length) monthlyView(el.querySelector('.monthly'), months, t)
@@ -452,7 +455,8 @@ async function technical(el, d, t) {
       ' · 收盘变化 ' +
       pct2(selected.at(-1).close / selected[0].close - 1)
   }
-  function drawChart() {
+  function drawChart(keep=false) {
+    const current=keep?graph?.timeScale().getVisibleLogicalRange():null
     graph?.remove()
     rows = AVMath.indicators(AVMath.aggregate(bars, period))
     const zones = AVMath.levels(rows)
@@ -597,6 +601,7 @@ async function technical(el, d, t) {
     graph.subscribeCrosshairMove((e) => show(rows.find((x) => x.time === e.time) || rows.at(-1)))
     el.querySelector('.signals').innerHTML = technicalText(rows, zones)
     zoom()
+    if(current)graph.timeScale().setVisibleLogicalRange(current)
   }
   box.ondblclick = () => {
     range = '6M'
@@ -615,7 +620,7 @@ async function technical(el, d, t) {
     if (k) {
       if (enabled.has(k)) enabled.delete(k)
       else enabled.add(k)
-      drawChart()
+      drawChart(true)
     }
     if (b.dataset.period) {
       period = b.dataset.period
@@ -675,7 +680,7 @@ function institution(el, d, t) {
  <small>目标区间 ${cash(min)} – ${cash(max)} · 圆点为现价</small>
  <p>均值 ${cash(mean)}（${pct2(mean / q.p - 1)}） · 中位 ${cash(median)}</p>
  <small>买入 ${count('买入')} · 持有 ${count('持有')} · 卖出 ${count('卖出')} · ${trend(30)} / ${trend(90)}</small>`
-     : '<p role="status">暂无窗口内可核验的同币种、同证券目标价。</p>'
+     : UI.status('暂无同期同币种目标价')
  }
  ${clean
    .map(
@@ -799,7 +804,7 @@ function opening(t) {
     m = pack.models[t],
     a = evaluate(pack, t)
   return `<div class="overview"><div><span class="pricehero">${money(t, q.p)}</span> ${move(q.change)}<small>${esc(q.updated || q.date)} · 行情快照</small></div>
- ${t === 'IBIT' ? '<b>ETF · 净值跟踪</b>' : `<div><small>${m?.scenario ? '情景基准' : '自主估值'}</small><b>${m ? money(t, m.v) : '—'}</b></div><div><small>评分 · ${a.label}</small><b>${fmt(a.score)} / 100</b></div>`}</div>
+ ${t === 'IBIT' ? '<b>ETF · 净值跟踪</b>' : `<div><small>${m?.scenario ? '情景基准' : '自主估值'}</small><b>${m ? money(t, m.v) : '—'}</b></div><div class="scorelabel">${UI.ring(a.score)}<small>${a.label}</small></div>`}</div>
  <div data-block="brief" role="status"></div>
  <div class="jump">${Object.entries({
    price: t === 'IBIT' ? '行情' : '估值',
@@ -814,7 +819,7 @@ function opening(t) {
 function jumpTo(btn, k) {
   const el = btn.closest('dialog').querySelector('[data-block="' + k + '"]')
   if (el?.tagName === 'DETAILS') el.open = true
-  el?.scrollIntoView({ block: 'start' })
+  selectJump(btn,el)
 }
 function arrange(panel, t) {
   const take = (k) => panel.querySelector('[data-block="' + k + '"]')
@@ -823,7 +828,6 @@ function arrange(panel, t) {
     x.querySelector('summary').textContent.includes('评分依据'),
   )
   if (scoring) basis.append(scoring)
-  const price = take('price')
   const study = take('study')
   if (study.firstElementChild?.classList.contains('rph')) study.after(...[...study.children].slice(1))
   const disclosures = [...panel.querySelectorAll('details.fold')].find((x) =>
@@ -832,9 +836,18 @@ function arrange(panel, t) {
   if (disclosures) take('stories').append(disclosures)
   if (t !== 'IBIT') study.after(take('stories'), take('fin'))
   else study.after(take('stories'))
-  const brief = take('brief')
 
-  snapshot(t).then((d) => {
+  readPanels(panel,t)
+}
+function retryDetail(button,t){
+ const panel=button.closest('dialog')
+ iconFeedback(button)
+ readPanels(panel,t,true)
+}
+function readPanels(panel,t,force=false){
+ const take=k=>panel.querySelector('[data-block="'+k+'"]')
+ const price=take('price'),brief=take('brief')
+ snapshot(t,force).then((d) => {
     if (!price.isConnected) return
     if (d.imported?.length && (!d.bars?.length || d.imported.at(-1).time >= d.bars.at(-1).time))
       d = { ...d, bars: d.imported, sourceName: '授权导入', source: d.importSource, failed: false }
@@ -847,28 +860,9 @@ function arrange(panel, t) {
     const inst = AVMath.ratings(d.ratings || [], t, ['CNY', 'USD', 'HKD'][marketOf(t)], today(), 180)
     const conflict =
       finite(a.margin) && last?.MA20 && last.time === q.date && a.margin * (last.close - last.MA20) < 0
-    brief.textContent =
-      (t === 'IBIT'
-        ? '基金独立跟踪'
-        : '质量 ' +
-          fmt(a.parts[0]) +
-          ' · 安全边际 ' +
-          pct2(finite(a.margin) ? a.margin / 100 : null) +
-          ' · 机构空间 ' +
-          (inst.mean ? pct2(inst.mean / q.p - 1) : '—')) +
-      ' · 短期 ' +
-      trend(last, 20) +
-      (last?.MA20 ? '（' + last.time + '）' : '') +
-      ' ' +
-      zones
-        .filter((x) => x.id.endsWith('1'))
-        .map((x) => x.id + ' ' + pct2(x.diff))
-        .join(' ') +
-      ' · VIX ' +
-      (v ? fmt(v[1]) + '（' + v[0] + '）' : '—') +
-      ' · 相关风险标记 ' +
-      pack.events.filter((e) => e.risk && e.tickers.includes(t)).length +
-      (conflict ? ' · 估值与短期趋势分歧' : '')
+    brief.innerHTML=reviewBrief(t,a,inst,last,zones,v,conflict)
+    if(d.offline)brief.insertAdjacentHTML('beforeend',UI.status('研究数据未更新 · 保留可用快照',true,'retryDetail(this,"'+t+'")'))
+    if(force&&d.offline&&take('tech').querySelector('h2'))return
     const fallback = (key) => {
       take(key).textContent = '数据格式异常，未展示该模块'
     }

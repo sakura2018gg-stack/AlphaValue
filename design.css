@@ -44,142 +44,6 @@ body {
     sans-serif;
   font-variant-numeric: tabular-nums lining-nums;
 }
-main,
-nav {
-  max-width: 1060px;
-}
-main {
-  padding-inline: 24px;
-}
-header {
-  margin-bottom: 16px;
-  font-size: 24px;
-}
-header svg,
-.guide,
-a,
-.lite,
-.num,
-.decision,
-.rph a,
-.rph summary,
-.dimensions strong {
-  color: var(--brand);
-}
-section,
-.story,
-.rph,
-nav,
-dialog,
-dialog .toolbar,
-header button,
-#query,
-#tip,
-#tip .toolbar,
-.settings section {
-  background: var(--panel);
-  color: var(--ink);
-  border-color: var(--edge);
-  border-radius: var(--radius);
-}
-nav {
-  border: 1px solid var(--edge);
-  border-radius: 18px 18px 0 0;
-}
-nav .sel,
-.filters .sel,
-.cta,
-.tools button.active,
-.settings button.cta {
-  background: #2357d5;
-  color: white;
-}
-small,
-.avnote,
-.rph p,
-.rph small,
-.quote .avline,
-nav button,
-.tools button {
-  color: var(--muted);
-}
-dialog:not(#tip) {
-  width: min(96%, 900px);
-  max-width: 900px;
-  padding-inline: 20px;
-}
-dialog section,
-dialog .toolbar button,
-.rpg,
-.filters,
-.verdict,
-input,
-.sel,
-.related button,
-.story:hover,
-.quote:hover,
-.tools button,
-.settings button:hover,
-.quote:active {
-  background: var(--surface);
-  color: var(--ink);
-}
-dialog .toolbar {
-  border-radius: 0;
-  z-index: 8;
-  min-height: 58px;
-}
-.up,
-.quote .up {
-  color: var(--rise);
-}
-.down,
-.quote .down {
-  color: var(--fall);
-}
-h2,
-.sectiontitle {
-  font-size: 18px;
-  font-weight: 650;
-  margin: 18px 0 10px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-h2 svg,
-.sectiontitle svg,
-.ic {
-  color: var(--brand);
-  width: 19px;
-  height: 19px;
-  vertical-align: middle;
-  flex: none;
-}
-.line,
-.row,
-.watch + .watch,
-.dimensions details,
-.rpanswer,
-.subhead,
-.scenario,
-.settings button,
-.fold {
-  border-color: var(--edge);
-}
-.row b,
-.row small,
-.row strong {
-  overflow-wrap: anywhere;
-  white-space: normal;
-}
-.row.quote {
-  grid-template-columns: minmax(0, 1fr) auto minmax(66px, 15%);
-  padding-block: 12px;
-}
-.row.quote > b,
-.metric > b {
-  text-align: right;
-}
 .pulsegrid,
 .pair {
   display: grid;
@@ -322,40 +186,6 @@ h2 svg,
   color: var(--muted);
   font-size: 13px;
 }
-[data-dark]
-  :is(
-    .fold,
-    .settings,
-    .settings button,
-    summary,
-    .quote strong,
-    .quote b,
-    .line b,
-    .envgrid small,
-    .toolbar b,
-    .headprice,
-    .reading,
-    .reading .lead,
-    .avbar button:not([class*='av']),
-    .rph strong
-  ) {
-  color: var(--ink);
-}
-[data-dark]
-  :is(
-    .fold,
-    .reading .lead,
-    .settings button,
-    .env,
-    .facts,
-    .avbar button:not([class*='av']),
-    .settings section,
-    .story,
-    .dimensions,
-    .settings details
-  ) {
-  background: var(--panel);
-}
 @media (min-width: 800px) {
   .facts {
     grid-template-columns: repeat(4, 1fr);
@@ -365,26 +195,6 @@ h2 svg,
   }
   .envgrid > div + div {
     border-left: 1px solid var(--edge);
-  }
-  .quote strong {
-    font-size: 16px;
-  }
-  .quote .avline {
-    grid-column: auto;
-  }
-  .row.quote:has(.avline) {
-    grid-template-columns: minmax(0, 1fr) 24% 14%;
-  }
-  .row.quote .avline {
-    grid-column: 1/-1;
-  }
-  .rpanswer {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 6px;
-  }
-  .rpanswer p {
-    grid-column: 1/-1;
   }
 }
 @media (max-width: 799px) {
@@ -437,52 +247,6 @@ h2 svg,
   header {
     font-size: 21px;
   }
-}
-nav .sel .ic {
-  color: inherit;
-}
-.tech > small {
-  display: block;
-  overflow-wrap: normal;
-  word-break: normal;
-}
-[data-block='brief'] {
-  margin: 10px 0;
-  line-height: 1.8;
-}
-.overview {
-  margin-top: 10px;
-}
-[data-dark] .avbar button.av4 {
-  color: #334455 !important;
-}
-[data-dark] .rph .rpwarn {
-  color: #7f3709;
-}
-[data-dark] .fold summary,
-[data-dark] .settings button,
-[data-dark] .rph b {
-  color: var(--ink);
-}
-[data-dark] .jump button {
-  color: var(--brand);
-}
-[data-dark] #tip details p,
-[data-dark] .rph p,
-[data-dark] .rph small,
-[data-dark] .dimensions strong,
-[data-dark] .avnote {
-  color: var(--muted);
-}
-[data-dark] .settings .danger {
-  color: var(--bad);
-}
-[data-dark] .facts {
-  background: var(--surface);
-}
-[data-dark] .guide,
-[data-dark] a {
-  color: var(--brand);
 }
 .monthly .plot {
   display: block;

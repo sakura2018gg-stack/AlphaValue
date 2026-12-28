@@ -1,0 +1,48 @@
+.skeleton{border:var(--stroke);border-radius:var(--radius);padding:var(--pad);margin-block:var(--gap);background:var(--panel);display:grid;gap:var(--gap)}
+.skeleton i{display:block;border-radius:var(--chip);background:var(--edge);height:14px;width:50%}
+.skeleton i:first-child{width:30%;height:22px}
+.skeleton i:last-child{height:144px;width:100%}
+.skeleton.short i:last-child{height:40px}
+#pulse>.skeleton{min-height:310px}
+@keyframes inView{from{opacity:.3;transform:translateY(5px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes paint{from{transform:scaleX(0)}}
+@keyframes column{from{transform:scaleY(.02)}}
+@keyframes stroke{from{stroke-dasharray:0 100}}
+@keyframes needle{from{transform:rotate(var(--turn))}}
+@keyframes flash{from{background:color-mix(in srgb,var(--flash) 20%,transparent)}}
+@keyframes dim{50%{opacity:.54}}
+@keyframes lineDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(hover:hover){
+ button:not(:disabled):not(.sel,.active,.cta,[aria-pressed=true],.avbar button):hover,.stock:has(.stockMain:hover),summary:hover{background-color:var(--hover)}
+ .stock:has(.stockMain:hover),.story:hover{box-shadow:inset 3px 0 var(--brand)}
+ .cta:hover{filter:brightness(1.08)}
+}
+button:active{opacity:.78}
+button[aria-busy=true] .ic{animation:spin 900ms linear infinite}
+.toast,[data-motion=full] .jump button[data-active]:after{animation:inView var(--time-normal) var(--ease-enter)}
+[data-motion=full] .skeleton i{animation:dim 1.1s ease 3}
+[data-motion=full] .tick:is(.gain,.loss){border-radius:var(--chip);animation:flash var(--time-data) var(--ease-standard)}
+.gain{--flash:var(--rise)}.loss{--flash:var(--fall)}
+[data-motion=full] .needle{transform-origin:100px 100px;animation:needle var(--time-data) var(--ease-smooth)}
+[data-motion=full] .ring circle+circle{animation:stroke var(--time-data) var(--ease-smooth)}
+[data-motion=full] :is(.track i,.rpg i){transform-origin:left;animation:paint var(--time-slow) var(--ease-smooth)}
+[data-motion=full] .fin rect{transform-origin:center bottom;transform-box:fill-box;animation:column var(--time-slow) var(--ease-smooth)}
+[data-motion=full] :is(.dial,.monthly,.hist) polyline{stroke-dasharray:1;animation:lineDraw var(--time-slow) var(--ease-enter)}
+[data-motion=full] :is(.position b,.avscale i){transition:left var(--time-normal) var(--ease-standard)}
+[data-motion=full] :is(.ib svg,.seg button,.filters button){transition:transform var(--time-fast) var(--ease-standard),background var(--time-fast),color var(--time-fast)}
+[data-motion=full] .donut{animation:inView var(--time-slow) var(--ease-enter)}
+dialog{opacity:0;transform:scale(.985);transition:opacity var(--time-normal),transform var(--time-medium) var(--ease-smooth),display var(--time-medium) allow-discrete,overlay var(--time-medium) allow-discrete}
+dialog[open]{opacity:1;transform:none}
+dialog::backdrop{opacity:0;transition:opacity var(--time-normal),display var(--time-medium) allow-discrete,overlay var(--time-medium) allow-discrete}
+dialog[open]::backdrop{opacity:1}
+dialog:not([open]),dialog:not([open])::backdrop{pointer-events:none}
+@starting-style{dialog[open]{opacity:0;transform:scale(.985)}dialog[open]::backdrop{opacity:0}}
+@media(max-width:799px){dialog:not([open]){transform:translateY(28px)}@starting-style{dialog[open]{transform:translateY(28px)}}}
+@supports (interpolate-size:allow-keywords){
+ [data-motion=full] details::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;opacity:0;transition:block-size var(--time-medium) var(--ease-standard),opacity var(--time-normal),content-visibility var(--time-medium) allow-discrete}
+ [data-motion=full] details[open]::details-content{block-size:auto;opacity:1}
+}
+[data-motion=limited] *{animation:none!important;transition-property:color,background-color,opacity!important;transition-duration:var(--time-instant)!important}
+[data-motion=off] *,[data-motion=off] *::before,[data-motion=off] *::after,[data-motion=off] dialog::backdrop,[data-motion=limited] *::before,[data-motion=limited] *::after,[data-motion=limited] dialog::backdrop{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,3192 @@
+{
+ "errors": [],
+ "widths": {
+  "393": 852,
+  "1440": 900,
+  "375": 812,
+  "430": 932,
+  "1024": 768,
+  "1366": 768,
+  "1920": 1080
+ },
+ "text": {
+  "home": 94,
+  "pool": 69,
+  "news": 55,
+  "story": 337,
+  "book": 4,
+  "allocation": 51,
+  "detail": 206,
+  "price": 361,
+  "finance": 361,
+  "basis": 365,
+  "settings": 68,
+  "manual": 0,
+  "journal": 53,
+  "chart": 290,
+  "dark": 69
+ },
+ "timing": [
+  [
+   [
+    23.100000000093132,
+    1.5,
+    7.100000000093132,
+    33.299999999813735
+   ],
+   58.63902904677486
+  ],
+  [
+   [
+    24.100000000093132,
+    2.3999999999068677,
+    4.600000000093132,
+    31
+   ],
+   58.79939833174548
+  ],
+  [
+   [
+    25.899999999906868,
+    1.1000000000931323,
+    7.399999999906868,
+    24.799999999813735
+   ],
+   59.527882312707625
+  ]
+ ],
+ "load": 867.5,
+ "requests": 2,
+ "payload": [
+  [
+   "",
+   286645
+  ],
+  [
+   "market.json",
+   21645
+  ],
+  [
+   "favicon.ico",
+   335
+  ]
+ ],
+ "model": [
+  [
+   "300308",
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 25,
+      "trend": 15.360000000000003,
+      "dilution": 0,
+      "total": 55
+     },
+     "strength": 100,
+     "median": 100.72,
+     "primary": 10.937137170343338,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 80.61828940571326
+    },
+    "parts": [
+     100,
+     100,
+     100,
+     51.12463393649936,
+     100,
+     50,
+     50,
+     69.66666666666667,
+     55
+    ],
+    "coverage": 100,
+    "margin": 68.75103853195354,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 25,
+      "trend": 15.360000000000003,
+      "dilution": 0,
+      "total": 55
+     },
+     "strength": 100,
+     "median": 100.72,
+     "primary": 15.624481671919057,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 80.61828940571326
+    },
+    "parts": [
+     100,
+     100,
+     100,
+     51.12463393649936,
+     100,
+     50,
+     50,
+     69.66666666666667,
+     55
+    ],
+    "coverage": 100,
+    "margin": 55.35862647421936,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 25,
+      "trend": 15.360000000000003,
+      "dilution": 0,
+      "total": 55
+     },
+     "strength": 100,
+     "median": 100.72,
+     "primary": 18.74937800630287,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 80.61828940571326
+    },
+    "parts": [
+     100,
+     100,
+     100,
+     51.12463393649936,
+     100,
+     50,
+     50,
+     69.66666666666667,
+     55
+    ],
+    "coverage": 100,
+    "margin": 46.43035176906323,
+    "score": null,
+    "label": "风险"
+   }
+  ],
+  [
+   "300395",
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 25,
+      "capital": 75,
+      "founder": 50,
+      "trend": -7.759999999999998,
+      "dilution": 0,
+      "total": 45
+     },
+     "strength": 34.45,
+     "median": 53.17,
+     "primary": 4.01302190524707,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 48.49583333333334
+    },
+    "parts": [
+     34.45,
+     100,
+     0,
+     49.375,
+     100,
+     50,
+     50,
+     48.06666666666667,
+     45
+    ],
+    "coverage": 100,
+    "margin": -33.76758916039873,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 25,
+      "capital": 75,
+      "founder": 50,
+      "trend": -7.759999999999998,
+      "dilution": 0,
+      "total": 45
+     },
+     "strength": 34.45,
+     "median": 53.17,
+     "primary": 5.7328884360672445,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 48.49583333333334
+    },
+    "parts": [
+     34.45,
+     100,
+     0,
+     49.375,
+     100,
+     50,
+     50,
+     48.06666666666667,
+     45
+    ],
+    "coverage": 100,
+    "margin": -91.09655594342678,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 25,
+      "capital": 75,
+      "founder": 50,
+      "trend": -7.759999999999998,
+      "dilution": 0,
+      "total": 45
+     },
+     "strength": 34.45,
+     "median": 53.17,
+     "primary": 6.879466123280692,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 48.49583333333334
+    },
+    "parts": [
+     34.45,
+     100,
+     0,
+     49.375,
+     100,
+     50,
+     50,
+     48.06666666666667,
+     45
+    ],
+    "coverage": 100,
+    "margin": -129.31586713211215,
+    "score": null,
+    "label": "风险"
+   }
+  ],
+  [
+   "300408",
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 50,
+      "trend": 6.379999999999999,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 100,
+     "median": 53.17,
+     "primary": 17.717,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 65.62023135173888
+    },
+    "parts": [
+     100,
+     100,
+     8.537673464824387,
+     81.63358326756116,
+     100,
+     50,
+     50,
+     42.333333333333336,
+     65
+    ],
+    "coverage": 100,
+    "margin": -10.731163267587807,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 50,
+      "trend": 6.379999999999999,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 100,
+     "median": 53.17,
+     "primary": 25.31,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 63.912696658774
+    },
+    "parts": [
+     100,
+     100,
+     0,
+     81.63358326756116,
+     100,
+     50,
+     50,
+     42.333333333333336,
+     65
+    ],
+    "coverage": 100,
+    "margin": -58.187376096554,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 50,
+      "trend": 6.379999999999999,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 100,
+     "median": 53.17,
+     "primary": 30.371999999999996,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 63.912696658774
+    },
+    "parts": [
+     100,
+     100,
+     0,
+     81.63358326756116,
+     100,
+     50,
+     50,
+     42.333333333333336,
+     65
+    ],
+    "coverage": 100,
+    "margin": -89.82485131586479,
+    "score": null,
+    "label": "风险"
+   }
+  ],
+  [
+   "300476",
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 75,
+      "trend": 16.67,
+      "dilution": 0,
+      "total": 75
+     },
+     "strength": 79,
+     "median": 53.17,
+     "primary": 1.8853407928388746,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 78.0244
+    },
+    "parts": [
+     79,
+     77.89599999999999,
+     100,
+     95.75,
+     100,
+     50,
+     50,
+     0,
+     75
+    ],
+    "coverage": 100,
+    "margin": 37.15531092357347,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 75,
+      "trend": 16.67,
+      "dilution": 0,
+      "total": 75
+     },
+     "strength": 79,
+     "median": 53.17,
+     "primary": 2.693343989769821,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 68.11314909918484
+    },
+    "parts": [
+     79,
+     77.89599999999999,
+     50.44374549592418,
+     95.75,
+     100,
+     50,
+     50,
+     0,
+     75
+    ],
+    "coverage": 100,
+    "margin": 10.221872747962092,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 75,
+      "trend": 16.67,
+      "dilution": 0,
+      "total": 75
+     },
+     "strength": 79,
+     "median": 53.17,
+     "primary": 3.232012787723785,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 60.93089891902181
+    },
+    "parts": [
+     79,
+     77.89599999999999,
+     14.532494595109053,
+     95.75,
+     100,
+     50,
+     50,
+     0,
+     75
+    ],
+    "coverage": 100,
+    "margin": -7.733752702445473,
+    "score": null,
+    "label": "风险"
+   }
+  ],
+  [
+   "300502",
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 50,
+      "trend": 20.440000000000005,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 100,
+     "median": 100.72,
+     "primary": 10.31394218470197,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 80.11166666666666
+    },
+    "parts": [
+     100,
+     100,
+     100,
+     50,
+     100,
+     50,
+     50,
+     42.233333333333334,
+     65
+    ],
+    "coverage": 100,
+    "margin": 70.53159311182823,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 50,
+      "trend": 20.440000000000005,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 100,
+     "median": 100.72,
+     "primary": 14.734203121002814,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 80.11166666666666
+    },
+    "parts": [
+     100,
+     100,
+     100,
+     50,
+     100,
+     50,
+     50,
+     42.233333333333334,
+     65
+    ],
+    "coverage": 100,
+    "margin": 57.902275874040335,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 50,
+      "trend": 20.440000000000005,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 100,
+     "median": 100.72,
+     "primary": 17.68104374520337,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 80.11166666666666
+    },
+    "parts": [
+     100,
+     100,
+     100,
+     50,
+     100,
+     50,
+     50,
+     42.233333333333334,
+     65
+    ],
+    "coverage": 100,
+    "margin": 49.48273104884839,
+    "score": null,
+    "label": "风险"
+   }
+  ],
+  [
+   "300866",
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 50,
+      "capital": 75,
+      "founder": 75,
+      "trend": -0.6400000000000006,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 100,
+     "median": 2.11,
+     "primary": 17.48861564495039,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 65.47999311614049
+    },
+    "parts": [
+     100,
+     57.568,
+     83.09851839591141,
+     54.62296753020735,
+     30.275,
+     50,
+     50,
+     44.96666666666667,
+     65
+    ],
+    "coverage": 100,
+    "margin": 26.54925919795571,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 50,
+      "capital": 75,
+      "founder": 75,
+      "trend": -0.6400000000000006,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 100,
+     "median": 2.11,
+     "primary": 24.98373663564341,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 52.88843755007576
+    },
+    "parts": [
+     100,
+     57.568,
+     20.14074056558772,
+     54.62296753020735,
+     30.275,
+     50,
+     50,
+     44.96666666666667,
+     65
+    ],
+    "coverage": 100,
+    "margin": -4.929629717206141,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 50,
+      "capital": 75,
+      "founder": 75,
+      "trend": -0.6400000000000006,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 100,
+     "median": 2.11,
+     "primary": 29.980483962772094,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 48.86028943695821
+    },
+    "parts": [
+     100,
+     57.568,
+     0,
+     54.62296753020735,
+     30.275,
+     50,
+     50,
+     44.96666666666667,
+     65
+    ],
+    "coverage": 100,
+    "margin": -25.91555566064736,
+    "score": null,
+    "label": "风险"
+   }
+  ],
+  [
+   "600036",
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 50,
+      "capital": 50,
+      "founder": 50,
+      "trend": null,
+      "dilution": null,
+      "total": 50
+     },
+     "strength": 32.699999999999996,
+     "primary": 0.5668713994102971,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 48.62713742331289
+    },
+    "parts": [
+     32.699999999999996,
+     11.752,
+     92.57668711656444,
+     91.2,
+     null,
+     50,
+     50,
+     null,
+     50
+    ],
+    "coverage": 87,
+    "margin": 31.288343558282218,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 50,
+      "capital": 50,
+      "founder": 50,
+      "trend": null,
+      "dilution": null,
+      "total": 50
+     },
+     "strength": 32.699999999999996,
+     "primary": 0.809816284871853,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 36.84799631901841
+    },
+    "parts": [
+     32.699999999999996,
+     11.752,
+     33.68098159509205,
+     91.2,
+     null,
+     50,
+     50,
+     null,
+     50
+    ],
+    "coverage": 87,
+    "margin": 1.8404907975460238,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 50,
+      "capital": 50,
+      "founder": 50,
+      "trend": null,
+      "dilution": null,
+      "total": 50
+     },
+     "strength": 32.699999999999996,
+     "primary": 0.9717795418462235,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 30.111800000000002
+    },
+    "parts": [
+     32.699999999999996,
+     11.752,
+     0,
+     91.2,
+     null,
+     50,
+     50,
+     null,
+     50
+    ],
+    "coverage": 87,
+    "margin": -17.791411042944773,
+    "score": null,
+    "label": "风险"
+   }
+  ],
+  [
+   "600183",
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 50,
+      "trend": 7.160000000000001,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 100,
+     "median": 53.17,
+     "primary": 12.04891120117907,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 83.46166876787846
+    },
+    "parts": [
+     100,
+     100,
+     79.38872582941596,
+     88.19936334996062,
+     100,
+     50,
+     50,
+     100,
+     65
+    ],
+    "coverage": 100,
+    "margin": 24.69436291470798,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 50,
+      "trend": 7.160000000000001,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 100,
+     "median": 53.17,
+     "primary": 17.212730287398674,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 70.5521309818284
+    },
+    "parts": [
+     100,
+     100,
+     14.841036899165623,
+     88.19936334996062,
+     100,
+     50,
+     50,
+     100,
+     65
+    ],
+    "coverage": 100,
+    "margin": -7.579481550417189,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 50,
+      "trend": 7.160000000000001,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 100,
+     "median": 53.17,
+     "primary": 20.65527634487841,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 67.58392360199528
+    },
+    "parts": [
+     100,
+     100,
+     0,
+     88.19936334996062,
+     100,
+     50,
+     50,
+     100,
+     65
+    ],
+    "coverage": 100,
+    "margin": -29.095377860500626,
+    "score": null,
+    "label": "风险"
+   }
+  ],
+  [
+   "601899",
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 75,
+      "capital": 25,
+      "founder": 50,
+      "trend": 10.719999999999999,
+      "dilution": 2,
+      "total": 55
+     },
+     "strength": 100,
+     "primary": 2.1008447304907483,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 66.95243053502716
+    },
+    "parts": [
+     100,
+     91.08,
+     67.14381934180248,
+     92.375,
+     null,
+     50,
+     50,
+     15.533333333333333,
+     55
+    ],
+    "coverage": 92,
+    "margin": 18.571909670901242,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 75,
+      "capital": 25,
+      "founder": 50,
+      "trend": 10.719999999999999,
+      "dilution": 2,
+      "total": 55
+     },
+     "strength": 100,
+     "primary": 3.001206757843926,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 53.523666666666664
+    },
+    "parts": [
+     100,
+     91.08,
+     0,
+     92.375,
+     null,
+     50,
+     50,
+     15.533333333333333,
+     55
+    ],
+    "coverage": 92,
+    "margin": -16.325843327283952,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 75,
+      "capital": 25,
+      "founder": 50,
+      "trend": 10.719999999999999,
+      "dilution": 2,
+      "total": 55
+     },
+     "strength": 100,
+     "primary": 3.6014481094127118,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 53.523666666666664
+    },
+    "parts": [
+     100,
+     91.08,
+     0,
+     92.375,
+     null,
+     50,
+     50,
+     15.533333333333333,
+     55
+    ],
+    "coverage": 92,
+    "margin": -39.591011992740754,
+    "score": null,
+    "label": "风险"
+   }
+  ],
+  [
+   "GOOG",
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 50,
+      "trend": 4.609999999999999,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 100,
+     "median": 20.060000000000002,
+     "primary": 10.583999999999998,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 78.30163066957266
+    },
+    "parts": [
+     100,
+     100,
+     100,
+     66.03858891310551,
+     75.15,
+     25,
+     50,
+     57.300000000000004,
+     65
+    ],
+    "coverage": 100,
+    "margin": 53.53819156522177,
+    "score": 78.30163066957266,
+    "label": "复核"
+   },
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 50,
+      "trend": 4.609999999999999,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 100,
+     "median": 20.060000000000002,
+     "primary": 15.12,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 77.75202584969938
+    },
+    "parts": [
+     100,
+     100,
+     97.25197590063361,
+     66.03858891310551,
+     75.15,
+     25,
+     50,
+     57.300000000000004,
+     65
+    ],
+    "coverage": 100,
+    "margin": 33.625987950316805,
+    "score": 77.75202584969938,
+    "label": "复核"
+   },
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 50,
+      "trend": 4.609999999999999,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 100,
+     "median": 20.060000000000002,
+     "primary": 18.144,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 72.44210488572473
+    },
+    "parts": [
+     100,
+     100,
+     70.70237108076034,
+     66.03858891310551,
+     75.15,
+     25,
+     50,
+     57.300000000000004,
+     65
+    ],
+    "coverage": 100,
+    "margin": 20.35118554038017,
+    "score": 72.44210488572473,
+    "label": "区间"
+   }
+  ],
+  [
+   "NVDA",
+   {
+    "analysis": {
+     "peerCount": 5,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 75,
+      "trend": 6.260000000000005,
+      "dilution": 0,
+      "total": 75
+     },
+     "strength": 100,
+     "median": 93.33,
+     "primary": 10.668000000000001,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 80.2925872790676
+    },
+    "parts": [
+     100,
+     100,
+     100,
+     62.68822732556342,
+     100,
+     25,
+     25,
+     70.4,
+     75
+    ],
+    "coverage": 100,
+    "margin": 69.52000321743704,
+    "score": 80.2925872790676,
+    "label": "复核"
+   },
+   {
+    "analysis": {
+     "peerCount": 5,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 75,
+      "trend": 6.260000000000005,
+      "dilution": 0,
+      "total": 75
+     },
+     "strength": 100,
+     "median": 93.33,
+     "primary": 15.240000000000002,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 80.2925872790676
+    },
+    "parts": [
+     100,
+     100,
+     100,
+     62.68822732556342,
+     100,
+     25,
+     25,
+     70.4,
+     75
+    ],
+    "coverage": 100,
+    "margin": 56.45714745348147,
+    "score": 80.2925872790676,
+    "label": "复核"
+   },
+   {
+    "analysis": {
+     "peerCount": 5,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 75,
+      "trend": 6.260000000000005,
+      "dilution": 0,
+      "total": 75
+     },
+     "strength": 100,
+     "median": 93.33,
+     "primary": 18.288,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 80.2925872790676
+    },
+    "parts": [
+     100,
+     100,
+     100,
+     62.68822732556342,
+     100,
+     25,
+     25,
+     70.4,
+     75
+    ],
+    "coverage": 100,
+    "margin": 47.74857694417778,
+    "score": 80.2925872790676,
+    "label": "复核"
+   }
+  ],
+  [
+   "MSFT",
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 50,
+      "trend": 2.1400000000000006,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 100,
+     "median": 20.060000000000002,
+     "primary": 17.052,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 82.44566666666667
+    },
+    "parts": [
+     100,
+     95.82,
+     100,
+     96.5,
+     87.575,
+     25,
+     50,
+     59.73333333333334,
+     65
+    ],
+    "coverage": 100,
+    "margin": 45.85807413197735,
+    "score": 82.44566666666667,
+    "label": "复核"
+   },
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 50,
+      "trend": 2.1400000000000006,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 100,
+     "median": 20.060000000000002,
+     "primary": 24.36,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 77.50742331351086
+    },
+    "parts": [
+     100,
+     95.82,
+     75.30878323422095,
+     96.5,
+     87.575,
+     25,
+     50,
+     59.73333333333334,
+     65
+    ],
+    "coverage": 100,
+    "margin": 22.65439161711048,
+    "score": 77.50742331351086,
+    "label": "区间"
+   },
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 50,
+      "trend": 2.1400000000000006,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 100,
+     "median": 20.060000000000002,
+     "primary": 29.232,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 71.3197746428797
+    },
+    "parts": [
+     100,
+     95.82,
+     44.37053988106516,
+     96.5,
+     87.575,
+     25,
+     50,
+     59.73333333333334,
+     65
+    ],
+    "coverage": 100,
+    "margin": 7.18526994053258,
+    "score": 71.3197746428797,
+    "label": "等待"
+   }
+  ],
+  [
+   "000333",
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 50,
+      "capital": 25,
+      "founder": 50,
+      "trend": -0.08999999999999986,
+      "dilution": 2,
+      "total": 45
+     },
+     "strength": 70.55,
+     "median": 2.11,
+     "primary": 10.696,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 48.32991896321144
+    },
+    "parts": [
+     70.55,
+     20.659999999999997,
+     62.021905607293874,
+     65.18364868127225,
+     30.275,
+     50,
+     50,
+     null,
+     45
+    ],
+    "coverage": 95,
+    "margin": 16.010952803646937,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 50,
+      "capital": 25,
+      "founder": 50,
+      "trend": -0.08999999999999986,
+      "dilution": 2,
+      "total": 45
+     },
+     "strength": 70.55,
+     "median": 2.11,
+     "primary": 15.28,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 35.92553784175267
+    },
+    "parts": [
+     70.55,
+     20.659999999999997,
+     0,
+     65.18364868127225,
+     30.275,
+     50,
+     50,
+     null,
+     45
+    ],
+    "coverage": 95,
+    "margin": -19.98435313764726,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 50,
+      "capital": 25,
+      "founder": 50,
+      "trend": -0.08999999999999986,
+      "dilution": 2,
+      "total": 45
+     },
+     "strength": 70.55,
+     "median": 2.11,
+     "primary": 18.336,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 35.92553784175267
+    },
+    "parts": [
+     70.55,
+     20.659999999999997,
+     0,
+     65.18364868127225,
+     30.275,
+     50,
+     50,
+     null,
+     45
+    ],
+    "coverage": 95,
+    "margin": -43.9812237651767,
+    "score": null,
+    "label": "风险"
+   }
+  ],
+  [
+   "AVGO",
+   {
+    "analysis": {
+     "peerCount": 5,
+     "lead": {
+      "execution": 75,
+      "capital": 50,
+      "founder": 50,
+      "trend": 21.110000000000003,
+      "dilution": 1,
+      "total": 60
+     },
+     "strength": 100,
+     "median": 93.33,
+     "primary": 29.953,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 73.39463685379891
+    },
+    "parts": [
+     100,
+     100,
+     58.84001495147217,
+     81.99972664031523,
+     100,
+     25,
+     50,
+     55.733333333333334,
+     60
+    ],
+    "coverage": 100,
+    "margin": 14.420007475736085,
+    "score": 73.39463685379891,
+    "label": "接近"
+   },
+   {
+    "analysis": {
+     "peerCount": 5,
+     "lead": {
+      "execution": 75,
+      "capital": 50,
+      "founder": 50,
+      "trend": 21.110000000000003,
+      "dilution": 1,
+      "total": 60
+     },
+     "strength": 100,
+     "median": 93.33,
+     "primary": 42.79,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 61.626633863504495
+    },
+    "parts": [
+     100,
+     100,
+     0,
+     81.99972664031523,
+     100,
+     25,
+     50,
+     55.733333333333334,
+     60
+    ],
+    "coverage": 100,
+    "margin": -22.25713217751988,
+    "score": 61.626633863504495,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 5,
+     "lead": {
+      "execution": 75,
+      "capital": 50,
+      "founder": 50,
+      "trend": 21.110000000000003,
+      "dilution": 1,
+      "total": 60
+     },
+     "strength": 100,
+     "median": 93.33,
+     "primary": 51.34799999999999,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 61.626633863504495
+    },
+    "parts": [
+     100,
+     100,
+     0,
+     81.99972664031523,
+     100,
+     25,
+     50,
+     55.733333333333334,
+     60
+    ],
+    "coverage": 100,
+    "margin": -46.708558613023854,
+    "score": 61.626633863504495,
+    "label": "等待"
+   }
+  ],
+  [
+   "ASML",
+   {
+    "analysis": {
+     "peerCount": 5,
+     "lead": {
+      "execution": 50,
+      "capital": 75,
+      "founder": 50,
+      "trend": 1.7800000000000011,
+      "dilution": 0,
+      "total": 55
+     },
+     "strength": 100,
+     "median": 93.33,
+     "primary": 25.101999999999997,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 81.88866587416194
+    },
+    "parts": [
+     100,
+     100,
+     86.55999603747634,
+     98.875,
+     100,
+     25,
+     50,
+     84.23333333333333,
+     55
+    ],
+    "coverage": 100,
+    "margin": 28.279998018738173,
+    "score": 81.88866587416194,
+    "label": "区间"
+   },
+   {
+    "analysis": {
+     "peerCount": 5,
+     "lead": {
+      "execution": 50,
+      "capital": 75,
+      "founder": 50,
+      "trend": 1.7800000000000011,
+      "dilution": 0,
+      "total": 55
+     },
+     "strength": 100,
+     "median": 93.33,
+     "primary": 35.86,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 69.59380839165992
+    },
+    "parts": [
+     100,
+     100,
+     25.085708624966216,
+     98.875,
+     100,
+     25,
+     50,
+     84.23333333333333,
+     55
+    ],
+    "coverage": 100,
+    "margin": -2.457145687516893,
+    "score": 69.59380839165992,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 5,
+     "lead": {
+      "execution": 50,
+      "capital": 75,
+      "founder": 50,
+      "trend": 1.7800000000000011,
+      "dilution": 0,
+      "total": 55
+     },
+     "strength": 100,
+     "median": 93.33,
+     "primary": 43.032,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 64.57666666666667
+    },
+    "parts": [
+     100,
+     100,
+     0,
+     98.875,
+     100,
+     25,
+     50,
+     84.23333333333333,
+     55
+    ],
+    "coverage": 100,
+    "margin": -22.948574825020263,
+    "score": 64.57666666666667,
+    "label": "等待"
+   }
+  ],
+  [
+   "AMZN",
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 25,
+      "founder": 75,
+      "trend": 4.74,
+      "dilution": 2,
+      "total": 65
+     },
+     "strength": 40.3,
+     "median": 20.060000000000002,
+     "primary": 15.512,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 71.197
+    },
+    "parts": [
+     40.3,
+     90.7,
+     100,
+     93.75,
+     75.15,
+     25,
+     50,
+     55.7,
+     65
+    ],
+    "coverage": 100,
+    "margin": 55.67999881780696,
+    "score": 71.197,
+    "label": "复核"
+   },
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 25,
+      "founder": 75,
+      "trend": 4.74,
+      "dilution": 2,
+      "total": 65
+     },
+     "strength": 40.3,
+     "median": 20.060000000000002,
+     "primary": 22.16,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 71.197
+    },
+    "parts": [
+     40.3,
+     90.7,
+     100,
+     93.75,
+     75.15,
+     25,
+     50,
+     55.7,
+     65
+    ],
+    "coverage": 100,
+    "margin": 36.68571259686709,
+    "score": 71.197,
+    "label": "复核"
+   },
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 25,
+      "founder": 75,
+      "trend": 4.74,
+      "dilution": 2,
+      "total": 65
+     },
+     "strength": 40.3,
+     "median": 20.060000000000002,
+     "primary": 26.592,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 66.8061420464962
+    },
+    "parts": [
+     40.3,
+     90.7,
+     78.04571023248103,
+     93.75,
+     75.15,
+     25,
+     50,
+     55.7,
+     65
+    ],
+    "coverage": 100,
+    "margin": 24.022855116240514,
+    "score": 66.8061420464962,
+    "label": "区间"
+   }
+  ],
+  [
+   "002594",
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 50,
+      "capital": 50,
+      "founder": 25,
+      "trend": null,
+      "dilution": null,
+      "total": 40
+     },
+     "strength": 51.6,
+     "primary": 14.990298527443105,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 39.19422847178689
+    },
+    "parts": [
+     51.6,
+     0,
+     42.621142358934456,
+     95.25,
+     null,
+     50,
+     50,
+     null,
+     40
+    ],
+    "coverage": 87,
+    "margin": 6.310571179467228,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 50,
+      "capital": 50,
+      "founder": 25,
+      "trend": null,
+      "dilution": null,
+      "total": 40
+     },
+     "strength": 51.6,
+     "primary": 21.41471218206158,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 30.67
+    },
+    "parts": [
+     51.6,
+     0,
+     0,
+     95.25,
+     null,
+     50,
+     50,
+     null,
+     40
+    ],
+    "coverage": 87,
+    "margin": -33.842041172189674,
+    "score": null,
+    "label": "风险"
+   },
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 50,
+      "capital": 50,
+      "founder": 25,
+      "trend": null,
+      "dilution": null,
+      "total": 40
+     },
+     "strength": 51.6,
+     "primary": 25.697654618473894,
+     "conflict": false,
+     "unmatched": true,
+     "invalid": true,
+     "earned": 30.67
+    },
+    "parts": [
+     51.6,
+     0,
+     0,
+     95.25,
+     null,
+     50,
+     50,
+     null,
+     40
+    ],
+    "coverage": 87,
+    "margin": -60.61044940662761,
+    "score": null,
+    "label": "风险"
+   }
+  ],
+  [
+   "DELL",
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 50,
+      "capital": 75,
+      "founder": 25,
+      "trend": 1.0599999999999996,
+      "dilution": 0,
+      "total": 45
+     },
+     "strength": 100,
+     "primary": 10.926999999999998,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 58.18249791263575
+    },
+    "parts": [
+     100,
+     100,
+     93.41248956317878,
+     null,
+     null,
+     25,
+     50,
+     null,
+     45
+    ],
+    "coverage": 75,
+    "margin": 31.706244781589398,
+    "score": null,
+    "label": "复核"
+   },
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 50,
+      "capital": 75,
+      "founder": 25,
+      "trend": 1.0599999999999996,
+      "dilution": 0,
+      "total": 45
+     },
+     "strength": 100,
+     "primary": 15.609999999999998,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 46.474997018051084
+    },
+    "parts": [
+     100,
+     100,
+     34.874985090255414,
+     null,
+     null,
+     25,
+     50,
+     null,
+     45
+    ],
+    "coverage": 75,
+    "margin": 2.4374925451277063,
+    "score": null,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 50,
+      "capital": 75,
+      "founder": 25,
+      "trend": 1.0599999999999996,
+      "dilution": 0,
+      "total": 45
+     },
+     "strength": 100,
+     "primary": 18.732,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 39.5
+    },
+    "parts": [
+     100,
+     100,
+     0,
+     null,
+     null,
+     25,
+     50,
+     null,
+     45
+    ],
+    "coverage": 75,
+    "margin": -17.075008945846747,
+    "score": null,
+    "label": "等待"
+   }
+  ],
+  [
+   "CRDO",
+   {
+    "analysis": {
+     "peerCount": 5,
+     "lead": {
+      "execution": 75,
+      "capital": 25,
+      "founder": 50,
+      "trend": 52.53,
+      "dilution": 3,
+      "total": 55
+     },
+     "strength": 100,
+     "median": 93.33,
+     "primary": 20.762,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 81.30035748290992
+    },
+    "parts": [
+     100,
+     100,
+     100,
+     83.11409013536044,
+     100,
+     25,
+     50,
+     56.53333333333333,
+     55
+    ],
+    "coverage": 100,
+    "margin": 40.67999510354561,
+    "score": 81.30035748290992,
+    "label": "复核"
+   },
+   {
+    "analysis": {
+     "peerCount": 5,
+     "lead": {
+      "execution": 75,
+      "capital": 25,
+      "founder": 50,
+      "trend": 52.53,
+      "dilution": 3,
+      "total": 55
+     },
+     "strength": 100,
+     "median": 93.33,
+     "primary": 29.66,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 73.40321182779313
+    },
+    "parts": [
+     100,
+     100,
+     60.514271724416034,
+     83.11409013536044,
+     100,
+     25,
+     50,
+     56.53333333333333,
+     55
+    ],
+    "coverage": 100,
+    "margin": 15.257135862208015,
+    "score": 73.40321182779313,
+    "label": "接近"
+   },
+   {
+    "analysis": {
+     "peerCount": 5,
+     "lead": {
+      "execution": 75,
+      "capital": 25,
+      "founder": 50,
+      "trend": 52.53,
+      "dilution": 3,
+      "total": 55
+     },
+     "strength": 100,
+     "median": 93.33,
+     "primary": 35.592,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 66.62378269676977
+    },
+    "parts": [
+     100,
+     100,
+     26.61712606929922,
+     83.11409013536044,
+     100,
+     25,
+     50,
+     56.53333333333333,
+     55
+    ],
+    "coverage": 100,
+    "margin": -1.6914369653503902,
+    "score": 66.62378269676977,
+    "label": "等待"
+   }
+  ],
+  [
+   "MU",
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 75,
+      "capital": 50,
+      "founder": 50,
+      "trend": 69.4,
+      "dilution": 1,
+      "total": 60
+     },
+     "strength": 100,
+     "median": 220.31,
+     "primary": 3.276,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 64.34938463616106
+    },
+    "parts": [
+     100,
+     100,
+     0,
+     86.78653863467554,
+     100,
+     25,
+     50,
+     98.7,
+     60
+    ],
+    "coverage": 100,
+    "margin": -48.57144612113253,
+    "score": 64.34938463616106,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 75,
+      "capital": 50,
+      "founder": 50,
+      "trend": 69.4,
+      "dilution": 1,
+      "total": 60
+     },
+     "strength": 100,
+     "median": 220.31,
+     "primary": 4.68,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 64.34938463616106
+    },
+    "parts": [
+     100,
+     100,
+     0,
+     86.78653863467554,
+     100,
+     25,
+     50,
+     98.7,
+     60
+    ],
+    "coverage": 100,
+    "margin": -112.24492303018931,
+    "score": 64.34938463616106,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 75,
+      "capital": 50,
+      "founder": 50,
+      "trend": 69.4,
+      "dilution": 1,
+      "total": 60
+     },
+     "strength": 100,
+     "median": 220.31,
+     "primary": 5.616,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 64.34938463616106
+    },
+    "parts": [
+     100,
+     100,
+     0,
+     86.78653863467554,
+     100,
+     25,
+     50,
+     98.7,
+     60
+    ],
+    "coverage": 100,
+    "margin": -154.6939076362272,
+    "score": 64.34938463616106,
+    "label": "等待"
+   }
+  ],
+  [
+   "V",
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 25,
+      "capital": 75,
+      "founder": 50,
+      "trend": -4.330000000000005,
+      "dilution": 0,
+      "total": 45
+     },
+     "strength": 100,
+     "primary": 25.62,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 51.89660283683945
+    },
+    "parts": [
+     100,
+     80.064,
+     16.49999522809044,
+     78.98892048240023,
+     null,
+     25,
+     50,
+     52.166666666666664,
+     45
+    ],
+    "coverage": 92,
+    "margin": -6.750002385954779,
+    "score": null,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 25,
+      "capital": 75,
+      "founder": 50,
+      "trend": -4.330000000000005,
+      "dilution": 0,
+      "total": 45
+     },
+     "strength": 100,
+     "primary": 36.6,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 48.59660379122136
+    },
+    "parts": [
+     100,
+     80.064,
+     0,
+     78.98892048240023,
+     null,
+     25,
+     50,
+     52.166666666666664,
+     45
+    ],
+    "coverage": 92,
+    "margin": -52.50000340850682,
+    "score": null,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 25,
+      "capital": 75,
+      "founder": 50,
+      "trend": -4.330000000000005,
+      "dilution": 0,
+      "total": 45
+     },
+     "strength": 100,
+     "primary": 43.92,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 48.59660379122136
+    },
+    "parts": [
+     100,
+     80.064,
+     0,
+     78.98892048240023,
+     null,
+     25,
+     50,
+     52.166666666666664,
+     45
+    ],
+    "coverage": 92,
+    "margin": -83.00000409020821,
+    "score": null,
+    "label": "等待"
+   }
+  ],
+  [
+   "SKHY",
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 75,
+      "capital": 50,
+      "founder": 50,
+      "trend": 72.18,
+      "dilution": 1,
+      "total": 60
+     },
+     "strength": 100,
+     "median": 220.31,
+     "primary": 1.9459999999999997,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 63.92314588343273
+    },
+    "parts": [
+     100,
+     100,
+     3.7210253878977113,
+     76.49117338210988,
+     100,
+     25,
+     50,
+     100,
+     60
+    ],
+    "coverage": 100,
+    "margin": -13.139487306051144,
+    "score": 63.92314588343273,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 75,
+      "capital": 50,
+      "founder": 50,
+      "trend": 72.18,
+      "dilution": 1,
+      "total": 60
+     },
+     "strength": 100,
+     "median": 220.31,
+     "primary": 2.78,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 63.17894080585319
+    },
+    "parts": [
+     100,
+     100,
+     0,
+     76.49117338210988,
+     100,
+     25,
+     50,
+     100,
+     60
+    ],
+    "coverage": 100,
+    "margin": -61.62783900864448,
+    "score": 63.17894080585319,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 75,
+      "capital": 50,
+      "founder": 50,
+      "trend": 72.18,
+      "dilution": 1,
+      "total": 60
+     },
+     "strength": 100,
+     "median": 220.31,
+     "primary": 3.336,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 63.17894080585319
+    },
+    "parts": [
+     100,
+     100,
+     0,
+     76.49117338210988,
+     100,
+     25,
+     50,
+     100,
+     60
+    ],
+    "coverage": 100,
+    "margin": -93.95340681037338,
+    "score": 63.17894080585319,
+    "label": "等待"
+   }
+  ],
+  [
+   "STX",
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 75,
+      "capital": 25,
+      "founder": 50,
+      "trend": 28.209999999999997,
+      "dilution": 3,
+      "total": 55
+     },
+     "strength": 100,
+     "median": 220.31,
+     "primary": 22.064,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 63.48083777460029
+    },
+    "parts": [
+     100,
+     100,
+     0,
+     83.17364812166906,
+     100,
+     25,
+     50,
+     100,
+     55
+    ],
+    "coverage": 100,
+    "margin": -37.89998669251244,
+    "score": 63.48083777460029,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 75,
+      "capital": 25,
+      "founder": 50,
+      "trend": 28.209999999999997,
+      "dilution": 3,
+      "total": 55
+     },
+     "strength": 100,
+     "median": 220.31,
+     "primary": 31.52,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 63.48083777460029
+    },
+    "parts": [
+     100,
+     100,
+     0,
+     83.17364812166906,
+     100,
+     25,
+     50,
+     100,
+     55
+    ],
+    "coverage": 100,
+    "margin": -96.99998098930351,
+    "score": 63.48083777460029,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 75,
+      "capital": 25,
+      "founder": 50,
+      "trend": 28.209999999999997,
+      "dilution": 3,
+      "total": 55
+     },
+     "strength": 100,
+     "median": 220.31,
+     "primary": 37.824000000000005,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 63.48083777460029
+    },
+    "parts": [
+     100,
+     100,
+     0,
+     83.17364812166906,
+     100,
+     25,
+     50,
+     100,
+     55
+    ],
+    "coverage": 100,
+    "margin": -136.39997718716424,
+    "score": 63.48083777460029,
+    "label": "等待"
+   }
+  ],
+  [
+   "MDT",
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 50,
+      "capital": 75,
+      "founder": 50,
+      "trend": -1.120000000000001,
+      "dilution": 0,
+      "total": 55
+     },
+     "strength": 18.4,
+     "primary": 12.704999999999997,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 58.406000000000006
+    },
+    "parts": [
+     18.4,
+     78.34,
+     100,
+     92.75,
+     null,
+     25,
+     50,
+     45.3,
+     55
+    ],
+    "coverage": 92,
+    "margin": 47.06249052280423,
+    "score": null,
+    "label": "复核"
+   },
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 50,
+      "capital": 75,
+      "founder": 50,
+      "trend": -1.120000000000001,
+      "dilution": 0,
+      "total": 55
+     },
+     "strength": 18.4,
+     "primary": 18.15,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 54.15599458445957
+    },
+    "parts": [
+     18.4,
+     78.34,
+     78.74997292229781,
+     92.75,
+     null,
+     25,
+     50,
+     45.3,
+     55
+    ],
+    "coverage": 92,
+    "margin": 24.374986461148907,
+    "score": null,
+    "label": "区间"
+   },
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 50,
+      "capital": 75,
+      "founder": 50,
+      "trend": -1.120000000000001,
+      "dilution": 0,
+      "total": 55
+     },
+     "strength": 18.4,
+     "primary": 21.78,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 48.10599350135148
+    },
+    "parts": [
+     18.4,
+     78.34,
+     48.49996750675737,
+     92.75,
+     null,
+     25,
+     50,
+     45.3,
+     55
+    ],
+    "coverage": 92,
+    "margin": 9.249983753378688,
+    "score": null,
+    "label": "等待"
+   }
+  ],
+  [
+   "GLW",
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 50,
+      "trend": 7.51,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 36.10000000000001,
+     "median": 100.72,
+     "primary": 4.97,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 53.861666666666665
+    },
+    "parts": [
+     36.10000000000001,
+     97.6,
+     0,
+     92,
+     100,
+     25,
+     50,
+     65.33333333333334,
+     65
+    ],
+    "coverage": 100,
+    "margin": -77.81767385823817,
+    "score": 53.861666666666665,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 50,
+      "trend": 7.51,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 36.10000000000001,
+     "median": 100.72,
+     "primary": 7.1,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 53.861666666666665
+    },
+    "parts": [
+     36.10000000000001,
+     97.6,
+     0,
+     92,
+     100,
+     25,
+     50,
+     65.33333333333334,
+     65
+    ],
+    "coverage": 100,
+    "margin": -154.0252483689117,
+    "score": 53.861666666666665,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 50,
+      "trend": 7.51,
+      "dilution": 0,
+      "total": 65
+     },
+     "strength": 36.10000000000001,
+     "median": 100.72,
+     "primary": 8.519999999999998,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 53.861666666666665
+    },
+    "parts": [
+     36.10000000000001,
+     97.6,
+     0,
+     92,
+     100,
+     25,
+     50,
+     65.33333333333334,
+     65
+    ],
+    "coverage": 100,
+    "margin": -204.830298042694,
+    "score": 53.861666666666665,
+    "label": "等待"
+   }
+  ],
+  [
+   "ABBV",
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 50,
+      "capital": 75,
+      "founder": 50,
+      "trend": 0.990000000000002,
+      "dilution": 0,
+      "total": 55
+     },
+     "strength": 73.1,
+     "primary": 35.266,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 36.12733333333333
+    },
+    "parts": [
+     73.1,
+     81.36,
+     0,
+     null,
+     null,
+     25,
+     50,
+     49.166666666666664,
+     55
+    ],
+    "coverage": 80,
+    "margin": -46.94163913163871,
+    "score": null,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 50,
+      "capital": 75,
+      "founder": 50,
+      "trend": 0.990000000000002,
+      "dilution": 0,
+      "total": 55
+     },
+     "strength": 73.1,
+     "primary": 50.38,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 36.12733333333333
+    },
+    "parts": [
+     73.1,
+     81.36,
+     0,
+     null,
+     null,
+     25,
+     50,
+     49.166666666666664,
+     55
+    ],
+    "coverage": 80,
+    "margin": -109.91662733091245,
+    "score": null,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 0,
+     "lead": {
+      "execution": 50,
+      "capital": 75,
+      "founder": 50,
+      "trend": 0.990000000000002,
+      "dilution": 0,
+      "total": 55
+     },
+     "strength": 73.1,
+     "primary": 60.456,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 36.12733333333333
+    },
+    "parts": [
+     73.1,
+     81.36,
+     0,
+     null,
+     null,
+     25,
+     50,
+     49.166666666666664,
+     55
+    ],
+    "coverage": 80,
+    "margin": -151.89995279709495,
+    "score": null,
+    "label": "等待"
+   }
+  ],
+  [
+   "ALAB",
+   {
+    "analysis": {
+     "peerCount": 5,
+     "lead": {
+      "execution": 75,
+      "capital": 25,
+      "founder": 50,
+      "trend": 45.81,
+      "dilution": 3,
+      "total": 55
+     },
+     "strength": 100,
+     "median": 93.33,
+     "primary": 57.196999999999996,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 63.06901239920229
+    },
+    "parts": [
+     100,
+     100,
+     0,
+     81.65843666001908,
+     100,
+     25,
+     50,
+     95.39999999999999,
+     55
+    ],
+    "coverage": 100,
+    "margin": -63.419917080755496,
+    "score": 63.06901239920229,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 5,
+     "lead": {
+      "execution": 75,
+      "capital": 25,
+      "founder": 50,
+      "trend": 45.81,
+      "dilution": 3,
+      "total": 55
+     },
+     "strength": 100,
+     "median": 93.33,
+     "primary": 81.71,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 63.06901239920229
+    },
+    "parts": [
+     100,
+     100,
+     0,
+     81.65843666001908,
+     100,
+     25,
+     50,
+     95.39999999999999,
+     55
+    ],
+    "coverage": 100,
+    "margin": -133.4570244010793,
+    "score": 63.06901239920229,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 5,
+     "lead": {
+      "execution": 75,
+      "capital": 25,
+      "founder": 50,
+      "trend": 45.81,
+      "dilution": 3,
+      "total": 55
+     },
+     "strength": 100,
+     "median": 93.33,
+     "primary": 98.05199999999999,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 63.06901239920229
+    },
+    "parts": [
+     100,
+     100,
+     0,
+     81.65843666001908,
+     100,
+     25,
+     50,
+     95.39999999999999,
+     55
+    ],
+    "coverage": 100,
+    "margin": -180.14842928129517,
+    "score": 63.06901239920229,
+    "label": "等待"
+   }
+  ],
+  [
+   "01810",
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 50,
+      "capital": 50,
+      "founder": 25,
+      "trend": 1.6499999999999995,
+      "dilution": 1,
+      "total": 40
+     },
+     "strength": 5.899999999999999,
+     "median": 2.11,
+     "primary": 16.33982199367089,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 31.23801113223664
+    },
+    "parts": [
+     5.899999999999999,
+     0,
+     48.44672232784987,
+     47.875,
+     30.275,
+     50,
+     50,
+     19.933333333333334,
+     40
+    ],
+    "coverage": 100,
+    "margin": 9.223361163924936,
+    "score": 31.23801113223664,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 50,
+      "capital": 50,
+      "founder": 25,
+      "trend": 1.6499999999999995,
+      "dilution": 1,
+      "total": 40
+     },
+     "strength": 5.899999999999999,
+     "median": 2.11,
+     "primary": 23.34260284810127,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 21.548666666666666
+    },
+    "parts": [
+     5.899999999999999,
+     0,
+     0,
+     47.875,
+     30.275,
+     50,
+     50,
+     19.933333333333334,
+     40
+    ],
+    "coverage": 100,
+    "margin": -29.68091262296437,
+    "score": 21.548666666666666,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 3,
+     "lead": {
+      "execution": 50,
+      "capital": 50,
+      "founder": 25,
+      "trend": 1.6499999999999995,
+      "dilution": 1,
+      "total": 40
+     },
+     "strength": 5.899999999999999,
+     "median": 2.11,
+     "primary": 28.01112341772152,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 21.548666666666666
+    },
+    "parts": [
+     5.899999999999999,
+     0,
+     0,
+     47.875,
+     30.275,
+     50,
+     50,
+     19.933333333333334,
+     40
+    ],
+    "coverage": 100,
+    "margin": -55.61709514755726,
+    "score": 21.548666666666666,
+    "label": "等待"
+   }
+  ],
+  [
+   "META",
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 25,
+      "trend": 6.780000000000001,
+      "dilution": 0,
+      "total": 55
+     },
+     "strength": 100,
+     "median": 20.060000000000002,
+     "primary": 17.591,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 77.19949555765152
+    },
+    "parts": [
+     100,
+     100,
+     84.37914445492433,
+     94.75,
+     75.15,
+     25,
+     50,
+     48.833333333333336,
+     55
+    ],
+    "coverage": 100,
+    "margin": 27.189572227462165,
+    "score": 77.19949555765152,
+    "label": "区间"
+   },
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 25,
+      "trend": 6.780000000000001,
+      "dilution": 0,
+      "total": 55
+     },
+     "strength": 100,
+     "median": 20.060000000000002,
+     "primary": 25.13,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 64.71770793950219
+    },
+    "parts": [
+     100,
+     100,
+     21.970206364177628,
+     94.75,
+     75.15,
+     25,
+     50,
+     48.833333333333336,
+     55
+    ],
+    "coverage": 100,
+    "margin": -4.014896817911184,
+    "score": 64.71770793950219,
+    "label": "等待"
+   },
+   {
+    "analysis": {
+     "peerCount": 4,
+     "lead": {
+      "execution": 75,
+      "capital": 75,
+      "founder": 25,
+      "trend": 6.780000000000001,
+      "dilution": 0,
+      "total": 55
+     },
+     "strength": 100,
+     "median": 20.060000000000002,
+     "primary": 30.155999999999995,
+     "conflict": false,
+     "unmatched": false,
+     "invalid": false,
+     "earned": 60.32366666666667
+    },
+    "parts": [
+     100,
+     100,
+     0,
+     94.75,
+     75.15,
+     25,
+     50,
+     48.833333333333336,
+     55
+    ],
+    "coverage": 100,
+    "margin": -24.817876181493425,
+    "score": 60.32366666666667,
+    "label": "等待"
+   }
+  ]
+ ],
+ "warmRequests": 0,
+ "cache": {
+  "hits": 5,
+  "network": 0
+ }
+}
