@@ -281,6 +281,7 @@ window.addEventListener('popstate',e=>{
   if(j!==state.tab)page(state.tab)
   for(const id of state.layers.slice(layers.length)){
    if(id==='settings')menu()
+   else if(id==='fills')tradePanel()
    else if(id==='updates')center22()
    else if(id==='journal')openJournal()
    else if(id==='manual')manual()
@@ -720,6 +721,7 @@ if(i===2){
  view.innerHTML+='<h2>'+icon('newspaper')+'重要资讯</h2><small>固定池每日筛选 · '+(!state?'离线快照':(state.fed?'议息已检查':'议息未更新')+' · 公司来源 '+Number(state.company)+'/'+Number(state.total)+' 组')+'</small>'+stories()
 }
 if(i===3){
+ view.innerHTML+='<button class="lite" onclick="tradePanel()">本机成交记录</button>'
  const tracked=(book?holdingCodes():['01810','META']).filter(t=>pack.quotes[t]&&!watch.hidden.includes(t))
  if(tracked.length)view.innerHTML+='<h2>'+(book?'持仓关注':'股票池示例')+'</h2><section class="list">'+tracked.map(row).join('')+'</section>'
  const wallet='<div id="wallet22">'+holdings()+'</div>'

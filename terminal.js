@@ -499,7 +499,7 @@ async function technical(el, d, t) {
           color: r.breakout > 0 ? up : down,
           shape: r.breakout > 0 ? 'arrowUp' : 'arrowDown',
           size: 0.55,
-        })),
+        })).concat(fillMarkers(t,bars,rows,el)).sort((a,b)=>a.time.localeCompare(b.time)),
     )
     function lineSeries(key, c, scale = 'right') {
       const line = graph.addLineSeries({

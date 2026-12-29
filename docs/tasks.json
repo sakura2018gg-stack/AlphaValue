@@ -207,17 +207,18 @@
       ],
       "scope": "自动",
       "acceptance": "测正常行、缺字段、精度、币种、日期、错误行定位",
-      "status": "ACTIVE",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T11:09:25 北京 node qa/trades.cjs 统一模板、精度、币种、日期、行号通过"
+      ],
       "blocked_by": "",
-      "next_action": "测正常行、缺字段、精度、币种、日期、错误行定位",
-      "updated_at": "2026-12-29T11:09:04 北京",
-      "owner": "69f9810f-df63-47b1-a7dc-c97de527d57f",
+      "next_action": "继续按依赖验收",
+      "updated_at": "2026-12-29T11:09:25 北京",
       "branch": "work",
       "base": "87dc34162a575f5dcc3812c76fd3eb06390c143e",
-      "paths": "M PROGRESS.md\n M docs/tasks.json\n M market.cjs\n M qa/progress.cjs\n M qa/review.cjs\n M qa/schedule.cjs\n M review.cjs\n M service.cjs\n M terminal.js",
-      "last_test": "待验证"
+      "paths": "?? qa/trades.cjs\n?? trades.js",
+      "last_test": "node qa/trades.cjs 统一模板、精度、币种、日期、行号通过"
     },
     {
       "id": "B02",
@@ -228,12 +229,18 @@
       ],
       "scope": "自动",
       "acceptance": "同一文件二次导入新增为零，不误删同价同秒分笔",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T11:09:37 北京 node qa/trades.cjs 账户及编号去重、同秒分笔保留、分组费用通过。仅计算导入净额"
+      ],
       "blocked_by": "",
-      "next_action": "同一文件二次导入新增为零，不误删同价同秒分笔",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "继续按依赖验收",
+      "updated_at": "2026-12-29T11:09:37 北京",
+      "branch": "work",
+      "base": "d741809d4d345ba11956b6d6a9c2d858dd5d8e9f",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n?? qa/trades.cjs\n?? trades.js",
+      "last_test": "node qa/trades.cjs 账户及编号去重、同秒分笔保留、分组费用通过。仅计算导入净额"
     },
     {
       "id": "B03",
@@ -244,12 +251,18 @@
       ],
       "scope": "自动",
       "acceptance": "隔离数据库测试失败不留半批、撤销后数量和费用还原",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T11:10:34 北京 持仓页 trades.js · python qa/import24.py 隔离存储模拟配额失败、重试和批次撤销通过"
+      ],
       "blocked_by": "",
-      "next_action": "隔离数据库测试失败不留半批、撤销后数量和费用还原",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "继续按依赖验收",
+      "updated_at": "2026-12-29T11:10:34 北京",
+      "branch": "work",
+      "base": "d741809d4d345ba11956b6d6a9c2d858dd5d8e9f",
+      "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M docs/tasks.json\n?? qa/import24.py\n?? qa/trades.cjs\n?? trades.js",
+      "last_test": "持仓页 trades.js · python qa/import24.py 隔离存储模拟配额失败、重试和批次撤销通过"
     },
     {
       "id": "B04",
@@ -260,12 +273,18 @@
       ],
       "scope": "自动",
       "acceptance": "多账户、跨日美股、拆股、仅日期记录和不完整持仓均正确",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T11:10:42 北京 terminal.js 未复权日线按交易日定位 B/S 及原价明细。node qa/trades.cjs 多账户、跨日、仅日期、拆股价差及缺历史通过"
+      ],
       "blocked_by": "",
-      "next_action": "多账户、跨日美股、拆股、仅日期记录和不完整持仓均正确",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "继续按依赖验收",
+      "updated_at": "2026-12-29T11:10:42 北京",
+      "branch": "work",
+      "base": "d741809d4d345ba11956b6d6a9c2d858dd5d8e9f",
+      "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M docs/tasks.json\n M terminal.js\n?? qa/import24.py\n?? qa/trades.cjs\n?? trades.js",
+      "last_test": "terminal.js 未复权日线按交易日定位 B/S 及原价明细。node qa/trades.cjs 多账户、跨日、仅日期、拆股价差及缺历史通过"
     },
     {
       "id": "B05",
@@ -276,12 +295,18 @@
       ],
       "scope": "自动",
       "acceptance": "脱敏样本逐笔及金额核对",
-      "status": "TODO",
+      "status": "BLOCKED",
       "revision": 1,
-      "evidence": [],
-      "blocked_by": "",
-      "next_action": "脱敏样本逐笔及金额核对",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "evidence": [
+        "2026-12-29T11:10:43 北京 检查仓库及附件，缺少可核对成交样本"
+      ],
+      "blocked_by": "富途 需脱敏表头及示例行",
+      "next_action": "富途 需脱敏表头及示例行",
+      "updated_at": "2026-12-29T11:10:43 北京",
+      "branch": "work",
+      "base": "d741809d4d345ba11956b6d6a9c2d858dd5d8e9f",
+      "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M docs/tasks.json\n M terminal.js\n?? qa/import24.py\n?? qa/trades.cjs\n?? trades.js",
+      "last_test": "检查仓库及附件，缺少可核对成交样本"
     },
     {
       "id": "B06",
@@ -292,12 +317,18 @@
       ],
       "scope": "自动",
       "acceptance": "脱敏样本分市场、费用和金额核对",
-      "status": "TODO",
+      "status": "BLOCKED",
       "revision": 1,
-      "evidence": [],
-      "blocked_by": "",
-      "next_action": "脱敏样本分市场、费用和金额核对",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "evidence": [
+        "2026-12-29T11:10:43 北京 检查仓库及附件，缺少可核对成交样本"
+      ],
+      "blocked_by": "盈立 需脱敏表头及示例行",
+      "next_action": "盈立 需脱敏表头及示例行",
+      "updated_at": "2026-12-29T11:10:43 北京",
+      "branch": "work",
+      "base": "d741809d4d345ba11956b6d6a9c2d858dd5d8e9f",
+      "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M docs/tasks.json\n M terminal.js\n?? qa/import24.py\n?? qa/trades.cjs\n?? trades.js",
+      "last_test": "检查仓库及附件，缺少可核对成交样本"
     },
     {
       "id": "B07",
@@ -308,12 +339,18 @@
       ],
       "scope": "自动",
       "acceptance": "区分交易与资金流水，核对数量及币种",
-      "status": "TODO",
+      "status": "BLOCKED",
       "revision": 1,
-      "evidence": [],
-      "blocked_by": "",
-      "next_action": "区分交易与资金流水，核对数量及币种",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "evidence": [
+        "2026-12-29T11:10:43 北京 检查仓库及附件，缺少可核对成交样本"
+      ],
+      "blocked_by": "嘉信 需脱敏表头及示例行",
+      "next_action": "嘉信 需脱敏表头及示例行",
+      "updated_at": "2026-12-29T11:10:43 北京",
+      "branch": "work",
+      "base": "d741809d4d345ba11956b6d6a9c2d858dd5d8e9f",
+      "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M docs/tasks.json\n M terminal.js\n?? qa/import24.py\n?? qa/trades.cjs\n?? trades.js",
+      "last_test": "检查仓库及附件，缺少可核对成交样本"
     },
     {
       "id": "B08",
@@ -324,12 +361,18 @@
       ],
       "scope": "自动",
       "acceptance": "确认券商和脱敏字段，核对交易日期和税费",
-      "status": "TODO",
+      "status": "BLOCKED",
       "revision": 1,
-      "evidence": [],
-      "blocked_by": "",
-      "next_action": "确认券商和脱敏字段，核对交易日期和税费",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "evidence": [
+        "2026-12-29T11:10:44 北京 检查仓库及附件，缺少可核对成交样本"
+      ],
+      "blocked_by": "A 股券商 需脱敏表头及示例行",
+      "next_action": "A 股券商 需脱敏表头及示例行",
+      "updated_at": "2026-12-29T11:10:44 北京",
+      "branch": "work",
+      "base": "d741809d4d345ba11956b6d6a9c2d858dd5d8e9f",
+      "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M docs/tasks.json\n M terminal.js\n?? qa/import24.py\n?? qa/trades.cjs\n?? trades.js",
+      "last_test": "检查仓库及附件，缺少可核对成交样本"
     },
     {
       "id": "C01",
@@ -340,12 +383,17 @@
       ],
       "scope": "自动",
       "acceptance": "同输入同输出，未来发布数据被排除，正式模型输出不变",
-      "status": "TODO",
+      "status": "ACTIVE",
       "revision": 1,
       "evidence": [],
       "blocked_by": "",
       "next_action": "同输入同输出，未来发布数据被排除，正式模型输出不变",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "updated_at": "2026-12-29T11:10:44 北京",
+      "owner": "7535088a-242b-4813-97db-6f50cceabf65",
+      "branch": "work",
+      "base": "d741809d4d345ba11956b6d6a9c2d858dd5d8e9f",
+      "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M docs/tasks.json\n M terminal.js\n?? qa/import24.py\n?? qa/trades.cjs\n?? trades.js",
+      "last_test": "待验证"
     },
     {
       "id": "C02",
@@ -713,6 +761,6 @@
     }
   ],
   "release": "线上 2.2 · 2.3 起未合并、未部署、未在线验证。版本回归见任务证据。",
-  "updated": "2026-12-29T11:09:04 北京",
+  "updated": "2026-12-29T11:10:44 北京",
   "branch": "work"
 }
