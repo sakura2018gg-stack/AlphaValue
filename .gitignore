@@ -7,3 +7,4 @@
 /private/
 node_modules/
 __pycache__/
+/.progress.lock

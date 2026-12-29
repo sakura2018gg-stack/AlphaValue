@@ -1,0 +1,676 @@
+{
+  "revision": 2,
+  "tasks": [
+    {
+      "id": "A01",
+      "version": "2.3",
+      "title": "建立项目入口、任务表、进度页和变更记录",
+      "depends_on": [],
+      "scope": "自动",
+      "acceptance": "重复导入保留已有状态，手册和表内 ID 一致",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-29T11:07:14 北京 docs/tasks.json · node progress.cjs import 两次保留 A01 领取，check 40 项通过"
+      ],
+      "blocked_by": "",
+      "next_action": "继续按依赖验收",
+      "updated_at": "2026-12-29T11:07:14 北京",
+      "branch": "work",
+      "base": "910efb336c9ea3c122d989f35fb14d93417fd8b2",
+      "paths": "M .gitignore\n M AGENTS.md\n M DEVELOPMENT.md\n?? PROGRESS.md\n?? docs/\n?? progress.cjs",
+      "last_test": "docs/tasks.json · node progress.cjs import 两次保留 A01 领取，check 40 项通过"
+    },
+    {
+      "id": "A02",
+      "version": "2.3",
+      "title": "实现本地进度查询、依赖检查、选项及摘要生成",
+      "depends_on": [
+        "A01"
+      ],
+      "scope": "自动",
+      "acceptance": "测试断点恢复、重复领取、依赖环、缺样本跳过、全完成后停止",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-29T11:07:32 北京 node qa/progress.cjs 通过隔离恢复、重复领取、环路、跳过和停止"
+      ],
+      "blocked_by": "",
+      "next_action": "继续按依赖验收",
+      "updated_at": "2026-12-29T11:07:32 北京",
+      "branch": "work",
+      "base": "910efb336c9ea3c122d989f35fb14d93417fd8b2",
+      "paths": "M .gitignore\n M AGENTS.md\n M DEVELOPMENT.md\n?? PROGRESS.md\n?? docs/\n?? progress.cjs\n?? qa/progress.cjs",
+      "last_test": "node qa/progress.cjs 通过隔离恢复、重复领取、环路、跳过和停止"
+    },
+    {
+      "id": "A03",
+      "version": "2.3",
+      "title": "清点 2.0 新闻情绪、机构、K线、财报，2.1 四主页面及详情，2.2 后台任务和前端同步",
+      "depends_on": [
+        "A02"
+      ],
+      "scope": "自动",
+      "acceptance": "每模块列路径、已验收／部分／缺失／未验证及原因，旧规划不自动扩成新项目",
+      "status": "ACTIVE",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "每模块列路径、已验收／部分／缺失／未验证及原因，旧规划不自动扩成新项目",
+      "updated_at": "2026-12-29T11:07:32 北京",
+      "owner": "6c07721e-750c-485d-975a-d25c20643c04",
+      "branch": "work",
+      "base": "910efb336c9ea3c122d989f35fb14d93417fd8b2",
+      "paths": "M .gitignore\n M AGENTS.md\n M DEVELOPMENT.md\n?? PROGRESS.md\n?? docs/\n?? progress.cjs\n?? qa/progress.cjs",
+      "last_test": "待验证"
+    },
+    {
+      "id": "A04",
+      "version": "2.3",
+      "title": "追踪一只现有标的从行情源到页面的时间，定位自动更新故障",
+      "depends_on": [
+        "A03"
+      ],
+      "scope": "自动",
+      "acceptance": "区分报价、采集、入库、展示时间，断网、休市、旧缓存均不误报实时",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "区分报价、采集、入库、展示时间，断网、休市、旧缓存均不误报实时",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "A05",
+      "version": "2.3",
+      "title": "核对每小时新闻及重复调度，检查与持仓、自选的关联",
+      "depends_on": [
+        "A03"
+      ],
+      "scope": "自动",
+      "acceptance": "同一事件多源合并、有进展才更新，连续运行两次不重复，列出实际触发器",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "同一事件多源合并、有进展才更新，连续运行两次不重复，列出实际触发器",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "A06",
+      "version": "2.3",
+      "title": "建收盘快照及修订机制",
+      "depends_on": [
+        "A03"
+      ],
+      "scope": "自动",
+      "acceptance": "相同输入只存一次，修订可追溯，历史只读原时点信息，缺项不填零",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "相同输入只存一次，修订可追溯，历史只读原时点信息，缺项不填零",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "A07",
+      "version": "2.3",
+      "title": "接入现有收盘任务和日志",
+      "depends_on": [
+        "A06"
+      ],
+      "scope": "自动",
+      "acceptance": "模拟休市、失败补跑、跨时区，提供真实单次运行证据或标明待环境验证",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "模拟休市、失败补跑、跨时区，提供真实单次运行证据或标明待环境验证",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "A08",
+      "version": "2.3",
+      "title": "本地健康检查、周月复盘、任务锁及暂停入口",
+      "depends_on": [
+        "A02",
+        "A03"
+      ],
+      "scope": "自动",
+      "acceptance": "测试月初周日去重、无变化静默、异常写入待办，列出启用状态与停止命令",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "测试月初周日去重、无变化静默、异常写入待办，列出启用状态与停止命令",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "A09",
+      "version": "2.3",
+      "title": "做一次干净会话恢复演练",
+      "depends_on": [
+        "A02"
+      ],
+      "scope": "自动",
+      "acceptance": "用隔离测试副本模拟中途退出、修改需求和恢复，无聊天历史也选中正确 ID",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "用隔离测试副本模拟中途退出、修改需求和恢复，无聊天历史也选中正确 ID",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "B01",
+      "version": "2.4",
+      "title": "定义统一成交字段及本地 CSV 模板",
+      "depends_on": [
+        "A03"
+      ],
+      "scope": "自动",
+      "acceptance": "测正常行、缺字段、精度、币种、日期、错误行定位",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "测正常行、缺字段、精度、币种、日期、错误行定位",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "B02",
+      "version": "2.4",
+      "title": "文件解析、预览、去重、账户对账",
+      "depends_on": [
+        "B01"
+      ],
+      "scope": "自动",
+      "acceptance": "同一文件二次导入新增为零，不误删同价同秒分笔",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "同一文件二次导入新增为零，不误删同价同秒分笔",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "B03",
+      "version": "2.4",
+      "title": "确认入库、事务回滚及批次撤销",
+      "depends_on": [
+        "B02"
+      ],
+      "scope": "自动",
+      "acceptance": "隔离数据库测试失败不留半批、撤销后数量和费用还原",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "隔离数据库测试失败不留半批、撤销后数量和费用还原",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "B04",
+      "version": "2.4",
+      "title": "在现有 K 线叠加买卖标记和成交详情",
+      "depends_on": [
+        "B03"
+      ],
+      "scope": "自动",
+      "acceptance": "多账户、跨日美股、拆股、仅日期记录和不完整持仓均正确",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "多账户、跨日美股、拆股、仅日期记录和不完整持仓均正确",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "B05",
+      "version": "2.4",
+      "title": "富途成交适配",
+      "depends_on": [
+        "B02"
+      ],
+      "scope": "自动",
+      "acceptance": "脱敏样本逐笔及金额核对",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "脱敏样本逐笔及金额核对",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "B06",
+      "version": "2.4",
+      "title": "盈立成交适配",
+      "depends_on": [
+        "B02"
+      ],
+      "scope": "自动",
+      "acceptance": "脱敏样本分市场、费用和金额核对",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "脱敏样本分市场、费用和金额核对",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "B07",
+      "version": "2.4",
+      "title": "嘉信成交适配",
+      "depends_on": [
+        "B02"
+      ],
+      "scope": "自动",
+      "acceptance": "区分交易与资金流水，核对数量及币种",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "区分交易与资金流水，核对数量及币种",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "B08",
+      "version": "2.4",
+      "title": "实际使用的 A 股券商交割单适配",
+      "depends_on": [
+        "B02"
+      ],
+      "scope": "自动",
+      "acceptance": "确认券商和脱敏字段，核对交易日期和税费",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "确认券商和脱敏字段，核对交易日期和税费",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "C01",
+      "version": "3.0",
+      "title": "建实验模型输入输出、时点、适用性和版本契约",
+      "depends_on": [
+        "A06"
+      ],
+      "scope": "自动",
+      "acceptance": "同输入同输出，未来发布数据被排除，正式模型输出不变",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "同输入同输出，未来发布数据被排除，正式模型输出不变",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "C02",
+      "version": "3.0",
+      "title": "深度价值",
+      "depends_on": [
+        "C01"
+      ],
+      "scope": "自动",
+      "acceptance": "亏损、负净资产及周期高点不误判为便宜",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "亏损、负净资产及周期高点不误判为便宜",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "C03",
+      "version": "3.0",
+      "title": "企业质量",
+      "depends_on": [
+        "C01"
+      ],
+      "scope": "自动",
+      "acceptance": "缺少壁垒证据标未知，高质量高估值不直接投买入票",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "缺少壁垒证据标未知，高质量高估值不直接投买入票",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "C04",
+      "version": "3.0",
+      "title": "合理价格成长",
+      "depends_on": [
+        "C01"
+      ],
+      "scope": "自动",
+      "acceptance": "区分慢增长、稳定、快速、周期、困境反转、资产型，非正增长禁用常规 PEG",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "区分慢增长、稳定、快速、周期、困境反转、资产型，非正增长禁用常规 PEG",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "C05",
+      "version": "3.0",
+      "title": "长期成长",
+      "depends_on": [
+        "C01"
+      ],
+      "scope": "自动",
+      "acceptance": "研发投入与实际转化分列，缺份额数据不虚构",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "研发投入与实际转化分列，缺份额数据不虚构",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "C06",
+      "version": "3.0",
+      "title": "三情景 DCF、反向估值和敏感性",
+      "depends_on": [
+        "C01"
+      ],
+      "scope": "自动",
+      "acceptance": "统一现金流与折现口径，终值增长不低于折现率时阻断，反解无解明确显示",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "统一现金流与折现口径，终值增长不低于折现率时阻断，反解无解明确显示",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "C07",
+      "version": "3.0",
+      "title": "技术趋势",
+      "depends_on": [
+        "C01"
+      ],
+      "scope": "自动",
+      "acceptance": "指标与 K 线同一复权口径，历史不足和未收盘信号有提示",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "指标与 K 线同一复权口径，历史不足和未收盘信号有提示",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "C08",
+      "version": "3.0",
+      "title": "市场与行业周期",
+      "depends_on": [
+        "C01"
+      ],
+      "scope": "自动",
+      "acceptance": "按市场及发布时间匹配，缺失或过期不强行评分",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "按市场及发布时间匹配，缺失或过期不强行评分",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "C09",
+      "version": "3.0",
+      "title": "机构预期",
+      "depends_on": [
+        "C01"
+      ],
+      "scope": "自动",
+      "acceptance": "同机构去重，核验期限、币种、过期、拆股和小样本",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "同机构去重，核验期限、币种、过期、拆股和小样本",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "C10",
+      "version": "3.0",
+      "title": "实现加权、覆盖率、方向票数和分歧计算",
+      "depends_on": [
+        "C01"
+      ],
+      "scope": "自动",
+      "acceptance": "用隔离样例验算权重归一、缺失、全空、方向冲突和零分母",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "用隔离样例验算权重归一、缺失、全空、方向冲突和零分母",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "C11",
+      "version": "3.0",
+      "title": "集成八模型并按版本写入实验快照",
+      "depends_on": [
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "scope": "自动",
+      "acceptance": "验证普通股票、周期股、金融股、ETF，核对贡献之和和快照复现",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "验证普通股票、周期股、金融股、ETF，核对贡献之和和快照复现",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "D01",
+      "version": "3.1",
+      "title": "复用个股概览，展示质量、估值、时机、风险与数据日期",
+      "depends_on": [
+        "C10"
+      ],
+      "scope": "自动",
+      "acceptance": "隔离测试高质量但价格贵、长期强短期弱、数据不足三种情况",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "隔离测试高质量但价格贵、长期强短期弱、数据不足三种情况",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "D02",
+      "version": "3.1",
+      "title": "展示八模型分歧及可展开依据",
+      "depends_on": [
+        "D01",
+        "C11"
+      ],
+      "scope": "自动",
+      "acceptance": "票数、未评价数与模型明细一致，每项可追溯至来源、时间和权重",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "票数、未评价数与模型明细一致，每项可追溯至来源、时间和权重",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "D03",
+      "version": "3.1",
+      "title": "压缩成主要支持理由、反对理由和改变判断的条件",
+      "depends_on": [
+        "D02"
+      ],
+      "scope": "自动",
+      "acceptance": "每条有真实依据，无证据时不生成结论，实验标识清晰",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "每条有真实依据，无证据时不生成结论，实验标识清晰",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "D04",
+      "version": "3.1",
+      "title": "视觉和交互回归",
+      "depends_on": [
+        "D03"
+      ],
+      "scope": "自动",
+      "acceptance": "桌面 1440 与手机 390 宽度实测，无截断，切换不新增行情请求，正式页面可恢复",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "桌面 1440 与手机 390 宽度实测，无截断，切换不新增行情请求，正式页面可恢复",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "E01",
+      "version": "3.2",
+      "title": "详情内记录原始投资理由、证据、反证及失效条件",
+      "depends_on": [
+        "D02"
+      ],
+      "scope": "自动",
+      "acceptance": "更改追加版本，能还原原始观点，未知不等于失效",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "更改追加版本，能还原原始观点，未知不等于失效",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "E02",
+      "version": "3.2",
+      "title": "复用行情更新事件，支持价格和组合条件站内提醒",
+      "depends_on": [
+        "E01"
+      ],
+      "scope": "自动",
+      "acceptance": "连续满足仅提醒一次，恢复后再触发，过期数据不触发，无新增轮询",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "连续满足仅提醒一次，恢复后再触发，过期数据不触发，无新增轮询",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "E03",
+      "version": "3.2",
+      "title": "已卖出观察和重新评估条件",
+      "depends_on": [
+        "B04",
+        "E02"
+      ],
+      "scope": "自动",
+      "acceptance": "部分减仓不标清仓，分账户记录，缺历史不推断，绝不下单",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "部分减仓不标清仓，分账户记录，缺历史不推断，绝不下单",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "F01",
+      "version": "3.3",
+      "title": "建立快照到期与收益计算器",
+      "depends_on": [
+        "A06"
+      ],
+      "scope": "自动",
+      "acceptance": "30、90、180、365 自然日后取首个有效交易日，明确停牌、退市、复权、基准、币种和成本假设",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "30、90、180、365 自然日后取首个有效交易日，明确停牌、退市、复权、基准、币种和成本假设",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "F02",
+      "version": "3.3",
+      "title": "对比各模型与综合评价，按版本、市场、期限分组",
+      "depends_on": [
+        "F01",
+        "C11"
+      ],
+      "scope": "自动",
+      "acceptance": "显示样本、未到期、缺失、收益中位数、基准超额及区间回撤，不使用未来信息",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "显示样本、未到期、缺失、收益中位数、基准超额及区间回撤，不使用未来信息",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "F03",
+      "version": "3.3",
+      "title": "个人成交后表现与卖出后回顾",
+      "depends_on": [
+        "F01",
+        "B04"
+      ],
+      "scope": "自动",
+      "acceptance": "区分后续标的表现与真实账户收益，现金流不足不算完整收益",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "区分后续标的表现与真实账户收益，现金流不足不算完整收益",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "F04",
+      "version": "3.3",
+      "title": "月度汇总模型偏差、重复因子与权重敏感性",
+      "depends_on": [
+        "F02"
+      ],
+      "scope": "自动",
+      "acceptance": "分离样本内外，样本不足仅报告覆盖情况，禁止自动改正式权重",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "分离样本内外，样本不足仅报告覆盖情况，禁止自动改正式权重",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "F05",
+      "version": "3.3",
+      "title": "正式模型切换",
+      "depends_on": [
+        "F04"
+      ],
+      "scope": "候选",
+      "acceptance": "仅在用户明确批准具体版本、验证结果和回滚方案后实施",
+      "status": "DEFERRED",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "仅在用户明确批准具体版本、验证结果和回滚方案后实施",
+      "updated_at": "2026-12-29T11:07:09 北京"
+    }
+  ],
+  "release": "线上 2.2 · 2.3 起未合并、未部署、未在线验证。版本回归见任务证据。",
+  "updated": "2026-12-29T11:07:32 北京",
+  "branch": "work"
+}
