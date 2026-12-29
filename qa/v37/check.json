@@ -1,0 +1,116 @@
+[
+  {
+    "width": 360,
+    "errors": [],
+    "navigation": 3,
+    "resources": [
+      {
+        "name": "192.png",
+        "bytes": 2398
+      },
+      {
+        "name": "META.json",
+        "bytes": 326
+      },
+      {
+        "name": "charts.js",
+        "bytes": 163684
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "errors": [],
+    "navigation": 3,
+    "resources": [
+      {
+        "name": "192.png",
+        "bytes": 2398
+      },
+      {
+        "name": "META.json",
+        "bytes": 326
+      },
+      {
+        "name": "charts.js",
+        "bytes": 163684
+      }
+    ]
+  },
+  {
+    "width": 412,
+    "errors": [],
+    "navigation": 3,
+    "resources": [
+      {
+        "name": "192.png",
+        "bytes": 2398
+      },
+      {
+        "name": "META.json",
+        "bytes": 326
+      },
+      {
+        "name": "charts.js",
+        "bytes": 163684
+      }
+    ]
+  },
+  {
+    "width": 430,
+    "errors": [],
+    "navigation": 3,
+    "resources": [
+      {
+        "name": "192.png",
+        "bytes": 2398
+      },
+      {
+        "name": "META.json",
+        "bytes": 326
+      },
+      {
+        "name": "charts.js",
+        "bytes": 163684
+      }
+    ]
+  },
+  {
+    "width": 915,
+    "errors": [],
+    "navigation": 3,
+    "resources": [
+      {
+        "name": "192.png",
+        "bytes": 2398
+      },
+      {
+        "name": "META.json",
+        "bytes": 326
+      },
+      {
+        "name": "charts.js",
+        "bytes": 163684
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "errors": [],
+    "navigation": 3,
+    "resources": [
+      {
+        "name": "192.png",
+        "bytes": 2398
+      },
+      {
+        "name": "META.json",
+        "bytes": 326
+      },
+      {
+        "name": "charts.js",
+        "bytes": 163684
+      }
+    ]
+  }
+]

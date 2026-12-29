@@ -43,11 +43,11 @@ jobs:
             '30 23 * * *') mode=us ;;
             '0 9 * * *') mode=asia ;;
             '') mode=all ;;
-            *) mode=news ;;
+            *) mode=quotes ;;
           esac
           if [ ! -s data/market.json ]; then mode=all; fi
-          if [ "$mode" != skip ]; then node market.cjs "$mode"; fi
-          if [ "$mode" = news ]; then node live.cjs; fi
+          if [ "$mode" != skip ] && [ "$mode" != quotes ]; then node market.cjs "$mode"; fi
+          if [ "$mode" = quotes ]; then node live.cjs; fi
       - uses: actions/cache/save@v4
         with:
           path: |

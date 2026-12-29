@@ -20,12 +20,6 @@ function patchLive(rows) {
       localAV?.quotes[t]?.date >= r.date
     )
       continue
-    const rule=read('thesis:'+t)?.at(-1)
-    if(rule?.target){
-      const key='trigger:'+t+':'+rule.version
-      const result=Thesis.alertState(rule,r,Date.now(),read(key))
-      if(result)try{save(key,result);if(result.fire)UI.notice(t+' 价格达到复核条件 '+r.p)}catch{UI.notice('提醒状态保存失败',true)}
-    }
     const old = q.p
     Object.assign(q, r, { name: q.name })
     changed = true
@@ -52,7 +46,8 @@ function patchLive(rows) {
       panel.scrollTop = scroll
     }
   }
-  if (changed && j === 3 && !view.contains(document.activeElement)) {
+  if(changed&&j===0&&!document.querySelector('dialog[open]')){const y=scrollY;dashboard(rank());scrollTo(0,y)}
+  if (changed && j === 2 && !view.contains(document.activeElement)) {
     const opened = [...view.querySelectorAll('details')].map((x) => x.open),
       y = scrollY
     if ($('#wallet22')) $('#wallet22').innerHTML = holdings()
@@ -105,17 +100,11 @@ async function pollWorker(cmd = 'sync', factor) {
         warnWorker('持仓快照空间不足')
       }
     }
-    if (d.newsAt && seenNews !== d.newsAt) {
-      seenNews = d.newsAt
-      if ($('#pulse')) await marketPanel(true, true)
-      else pulse = await snapshot('market', true)
-    }
     const warning =
       d.error ||
       (d.stale.length && '行情超过20分钟或缺失 · ' + d.stale.length + ' 只') ||
-      Object.values(d.jobs).find((a) => a.failures)?.error ||
-      (d.markets.includes('日历到期') && '交易日历待更新') ||
-      (d.latest && Date.now() - d.latest > 72 * 3600000 && '财经事件已超过三天未更新')
+      Object.entries(d.jobs).filter(([k])=>k!=='新闻').map(([,v])=>v).find((a) => a.failures)?.error ||
+      (d.markets.includes('日历到期') && '交易日历待更新')
     if (warning && warning !== lastAlert) warnWorker(warning)
     if (!warning) lastAlert = ''
     if (cmd !== 'sync') UI.notice('后台已响应 · ' + (d.paused ? '已暂停' : '运行中'))
@@ -149,10 +138,8 @@ function paintWorker() {
       : '静态版 · 基础包每日 16:37，新闻每小时第 5 分钟计划更新。分钟行情和任务控制请启动本机服务。'
     return
   }
-  const errors = Object.values({ ...d.jobs, ...d.sources }).reduce((a, v) => Math.max(a, v.failures || 0), 0)
-  const important = (pulse.news || []).filter(
-    (g) => dayCN22(g[0].time) === d.day && rankNews(g).score >= 75,
-  ).length
+  const errors = Object.values({ ...Object.fromEntries(Object.entries(d.jobs).filter(([k])=>k!=='新闻')), ...d.sources }).reduce((a, v) => Math.max(a, v.failures || 0), 0)
+  const important=0
   const expanded = el.querySelector('details')?.open
   el.innerHTML = `<div class="line"><b>${icon('database')} ${d.paused ? '已暂停' : d.activeJob || '运行中'}</b><small>北京 · ${clockCN(d.beat)}</small></div>
  ${d.activeJob ? '<progress aria-label="任务执行中"></progress>' : ''}
@@ -160,13 +147,13 @@ function paintWorker() {
  <p>沪深 / 香港 / 美国　${d.markets.join(' · ')}</p>
  <small>上次成功 ${clockCN(d.ok)}　下次新闻 ${d.paused ? '暂停' : clockCN(d.next)}</small>
  <h2>今日采集</h2>
- <div class="line">行情批次 ${d.count}　事件 ${d.news}　重要 ${important}</div>
+ <div class="line">行情批次 ${d.count}　</div>
  <p>请求 ${d.requests} 次 · ${fmt(d.bytes / 1024)} KB · AI 0 次</p>
  <small>缓存命中 ${d.hits} 次 · 本机快照命中率 ${counts.hits + counts.network ? Math.round((100 * counts.hits) / (counts.hits + counts.network)) + '%' : '—'} · 连续失败 ${errors} 次 · 异常行情 ${d.stale.length} 只</small>
  <p>${esc(d.error || lastAlert || '')}</p>
  <p>本地复盘 · ${d.review?esc(d.review.date)+' · 异常来源或任务 '+d.review.failed.length+' · 过期 '+d.review.stale.length+' · 同小时重复 '+d.review.repeat:'待执行'}<br>${d.review?.week?esc(d.review.week.sunday+' 周报 · '+d.review.week.decision):'周日 09:00 汇总'}</p>
  <h2>来源与任务</h2>
- ${Object.entries({ ...d.jobs, ...d.sources })
+ ${Object.entries({ ...Object.fromEntries(Object.entries(d.jobs).filter(([k])=>k!=='新闻')), ...d.sources })
    .map(
      ([key, x]) =>
        `<div class="line"><span>${esc(key)}</span><small>${x.failures ? '异常 × ' + x.failures : x.errors ? '部分失败' : '正常'} · ${clockCN(x.at || x.ok).slice(5)}</small></div>`,
@@ -203,9 +190,7 @@ function startWorker() {
     window.addEventListener('focus', () => pollWorker())
     window.addEventListener('online', () => pollWorker())
   }
-  setInterval(() => {
-    if (!document.hidden && $('#pulse') && !workerMode) marketPanel(true, true)
-  }, 3600000)
+
 }
 const dayCN22 = (n) => new Date(n + 28800000).toISOString().slice(0, 10)
 async function cloudDelta() {
@@ -227,10 +212,10 @@ function indices22() {
   const el = $('#indices22')
   if (!el) return
   el.innerHTML = Object.entries(liveRows)
-    .filter(([t]) => t.startsWith('@'))
+    .filter(([t,q]) => t.startsWith('@')&&!t.includes('VIX')&&!t.includes('VHSI')&&q.stamp&&Date.now()-q.stamp<5*86400000)
     .map(
       ([t, q]) =>
-        `<div class="line"><span>${esc(q.name)}<small>${clockCN(q.stamp)} 北京</small></span><b>${UI.change(t, q.p, fmt(q.p))}</b>${move(q.change)}</div>`,
+        `<div class="line"><span>${esc(q.name)}</span><b>${UI.change(t, q.p, fmt(q.p))}</b>${move(q.change)}</div>`,
     )
     .join('')
   for (const [k, a] of Object.entries(workerState?.spot || {}))
@@ -245,5 +230,5 @@ function indices22() {
           fmt(value) +
           '</b></div>',
       )
-  el.closest('details').hidden = !el.childElementCount
+  el.parentNode.hidden = !el.childElementCount
 }

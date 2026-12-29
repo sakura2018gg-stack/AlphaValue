@@ -54,7 +54,7 @@ assert(!due(pending,n+59000).includes('META'))
 assert(due(pending,n+60000).includes('META'))
 pending.closed.META='2026-12-29-2'
 assert(!due(pending,n+60000).includes('META'))
-assert.equal(fs.globSync(dir+'/todo-*.json').length,1)
+assert.equal(fs.globSync(dir+'/todo-*.json').length,0)
 const clean={...s,beat:sunday,newsAt:new Date(sunday).toISOString()}
 review(clean,sunday,dir+'/clean')
 assert.equal(fs.globSync(dir+'/clean/todo-*.json').length,0)

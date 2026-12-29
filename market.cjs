@@ -481,7 +481,7 @@ function run() {
   const file = 'data/market.json',
     m = load(file, { version: 2, news: [], vix: [] })
   const mode = process.argv[2] || 'all'
-  if (['all', 'us', 'pulse'].includes(mode)) {
+  if (false) {
     const source = 'https://raw.githubusercontent.com/datasets/finance-vix/main/data/vix-daily.csv'
     try {
       const rows = get(source, 'vix', 20, (s) =>
@@ -499,7 +499,7 @@ function run() {
       m.vixFailed = true
     }
   }
-  if (['all', 'news', 'pulse'].includes(mode)) {
+  if (false) {
     let ok = 0
     const feeds = [
       ['美联储', 'https://www.federalreserve.gov/feeds/press_all.xml'],
@@ -523,38 +523,6 @@ function run() {
     }
     m.sources = ok
   }
-  for (const group of m.news)
-    for (const event of group) {
-      if (event.body)
-        event.body = event.body.replace(
-          /^[\s\S]*?(?=The Committee decided to |Recent indicators suggest |Available indicators suggest )/,
-          '',
-        )
-      if (event.translation) event.summary = event.translation
-      if (event.source === '美联储' && !event.body && /FOMC statement/i.test(event.title)) {
-        try {
-          const [body] = get(event.url, 'fed-' + event.time, 24 * 60, (s) => {
-            const e = { url: event.url }
-            require('./reader.cjs').federal(e, () => s)
-            return e.body
-              ? [
-                  {
-                    body: e.body
-                      .replace(
-                        /^[\s\S]*?(?=The Committee decided to |Recent indicators suggest |Available indicators suggest )/,
-                        '',
-                      )
-                      .slice(0, 920),
-                    summary: e.summary,
-                  },
-                ]
-              : []
-          })
-          Object.assign(event, body)
-          event.translation = body.summary
-        } catch {}
-      }
-    }
   const list = [
     ...new Set([...Object.keys(require('./pool.cjs').groups), '002281', '00700', 'MRVL', 'AAPL', 'IBIT']),
   ]

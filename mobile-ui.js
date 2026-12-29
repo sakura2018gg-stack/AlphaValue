@@ -1,6 +1,8 @@
 function securityBadge(t){
- const market=['CN','US','HK'][marketOf(t)]
- return '<span class="securityBadge" data-security="'+market+':'+esc(t)+'" aria-hidden="true">'+esc((pack.quotes[t]?.name||t).slice(0,2))+'</span>'
+ const key=['CN','US','HK'][marketOf(t)]+':'+t
+ const src=brandFiles[key]
+ if(!src)return ''
+ return '<img class="securityBadge" data-security="'+key+'" src="'+src+'" alt="" width="32" height="32" onerror="this.style.visibility=&quot;hidden&quot;">'
 }
 function restoreDetail(panel,t){
  const key='detailState:'+t,saved=read(key)||{}

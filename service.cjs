@@ -205,7 +205,7 @@ async function tick() {
       try{s.review=require('./review.cjs').review(s,n);log('本地复盘完成');persist()}catch(e){log('复盘失败 '+e.message)}
     }
     if (!s.paused || force) {
-      await task('新闻', slot(n), () => collect('news'), force)
+      // Global news collection retired by J12; directed financial feeds remain.
       if (!s.paused && process.env.AV_SPOT === '1') {
         await task('BTC', slot(n, hour / 6, 0), () =>
           spot('BTC', 'https://api.exchange.coinbase.com/products/BTC-USD/ticker'),
@@ -288,6 +288,9 @@ function status() {
     next: (slot(n) + 1) * hour + 300000,
   }
 }
+// The personal mapping is served only after the loopback Host check.
+const personalBrands = require('./brands.cjs')({personal:true})
+const brandPaths = new Set(Object.values(personalBrands))
 async function route(req, res) {
   const send = (code, x) => {
     res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
@@ -340,20 +343,25 @@ async function route(req, res) {
   }
   const key = p === '/' ? 'index.html' : p.slice(1)
   if (
-    !/^(index\.html|sw\.js|manifest\.webmanifest|latest\.json|192\.png|512\.png|vendor\/[\w.-]+\.js|data\/[\w.-]+\.json)$/.test(
+    key !== 'assets/logos/NOTICE.txt' && !brandPaths.has(key) && !/^(index\.html|sw\.js|manifest\.webmanifest|latest\.json|192\.png|512\.png|vendor\/[\w.-]+\.js|data\/[\w.-]+\.json)$/.test(
       key,
     )
   )
     return send(404, {})
-  const file = key.startsWith('data/') && fs.existsSync(key) ? key : 'public/' + key
+  const file = brandPaths.has(key) ? key : key.startsWith('data/') && fs.existsSync(key) ? key : 'public/' + key
   if (!fs.existsSync(file)) return send(404, {})
   res.writeHead(200, {
     'Content-Type':
-      { html: 'text/html; charset=utf-8', js: 'text/javascript', png: 'image/png' }[key.split('.').pop()] ||
+      { html: 'text/html; charset=utf-8', js: 'text/javascript', txt: 'text/plain; charset=utf-8', png: 'image/png' }[key.split('.').pop()] ||
       'application/json',
     'Cache-Control': 'no-cache',
     'X-Frame-Options': 'DENY',
   })
+  if (key === 'index.html') {
+    const html = await fs.promises.readFile(file,'utf8')
+    return res.end(html.replace(/const brandFiles=\{[^;]*\};/, () =>
+      'const brandFiles='+JSON.stringify(personalBrands)+';'))
+  }
   fs.createReadStream(file)
     .on('error', () => res.destroy())
     .pipe(res)
@@ -375,4 +383,4 @@ if (require.main === module) {
       tick()
     })
 }
-module.exports = { slot }
+module.exports = { slot, route }

@@ -130,7 +130,7 @@ function review(s, n = Date.now(), dir = 'private/reviews') {
     hits: s.hits,
     stale: stale(s, n),
     heartbeatOld: n - s.beat > 120000,
-    newsOld: !s.newsAt || n - Date.parse(s.newsAt) > 7200000,
+    newsOld: false,
     repeat: duplicate.length - new Set(duplicate).size,
     failed: Object.entries({ ...s.sources, ...s.jobs })
       .filter(([, v]) => v.failures || v.errors)

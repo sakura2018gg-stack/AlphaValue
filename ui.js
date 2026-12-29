@@ -125,7 +125,7 @@ function stockList(pool){
 function stockRow(t,q,a,flag,pending,tag){
  const months=pack.research?.[t]?.months
  const extra=a.score===null?(t==='IBIT'?'净值法':pending?'缺'+keys.filter((_,i)=>a.parts[i]===null).join('、'):'覆盖 '+a.coverage+'%'):fmt(a.score)+' 分'
- return `<div class="stock" data-t="${t}"><button class="stockMain" onclick="detail('${t}')">${securityBadge(t)}<span class="company"><strong>${esc(q.name)}</strong><small>${['沪深','美股','港股'][marketOf(t)]} ${t}</small></span>
+ return `<div class="stock" data-t="${t}"><button class="stockMain" onclick="detail('${t}')"><span class="securityName">${securityBadge(t)}<span class="company"><strong>${esc(q.name)}</strong><small>${['沪深','美股','港股'][marketOf(t)]} ${t}</small></span></span>
  <span class="mini" title="历史月末收盘 · 截至 2026-11">${months?.length>1?spark(months.slice(-12),months.at(-1)>=months.at(-12)?'var(--rise)':'var(--fall)'):'—'}</span>
  <b class="last">${UI.change('p'+t,q.p,money(t,q.p))}</b>${move(q.change)}
  <span class="stockInfo"><span class="avtag av${decisions.indexOf(flag)}">${tag}</span><span>${UI.change('s'+t,a.score,extra)}</span><span>边际 ${finite(a.margin)?fmt(a.margin)+'%':'—'}</span></span></button>${favorite(t)}</div>`
@@ -172,7 +172,7 @@ function polishMenu(){
 }
 function reviewBrief(t,a,inst,last,zones,v,conflict){
  const risk=a.label==='风险'?'需核查':a.label==='过期'?'数据过期':a.score==null?'证据不足':'未触发风险'
- return '<div class="briefGrid">'+UI.metric('质量',t==='IBIT'?'不适用':fmt(a.parts[0]))+UI.metric('估值',finite(a.margin)?'边际 '+fmt(a.margin)+'%':'证据不足')+UI.metric('时机',trend(last,20))+UI.metric('风险',risk)+'</div>'
+ return '<div class="briefGrid">'+UI.metric('质量',t==='IBIT'?'不适用':fmt(a.parts[0]))+UI.metric('估值',finite(a.margin)?'边际 '+fmt(a.margin)+'%':'证据不足')+UI.metric('介入条件',finite(a.margin)?a.margin>=20?'折让达到复核线':'等待折让':'证据不足')+UI.metric('风险',risk)+'</div>'
 }
 function selectJump(button,el){
  for(const b of button.parentElement.children)b.toggleAttribute('data-active',b===button)
@@ -190,7 +190,7 @@ function condense(panel){
  p.replaceWith(d);d.append(p)
  }
 }
-Object.assign(help,{EPS:'每股收益。基本与稀释口径须分开比较。',ROE:'净资产收益率。',ROIC:'投入资本回报率。',FCF:'自由现金流。',TTM:'最近连续十二个月。',YoY:'与上年同期相比。',VIX:'标普 500 未来约 30 天的预期波动率。',MA:'移动平均线，周期跟随图表。',MACD:'快慢指数均线之差与信号线，柱为两者之差的两倍。',BOLL:'布林带，20 期均值上下各两个总体标准差。',ATR:'平均真实波幅。',FY:'完整财年。'})
+Object.assign(help,{EPS:'每股收益。基本与稀释口径分别比较。',ROE:'净资产收益率。',ROIC:'投入资本回报率。',FCF:'自由现金流。',TTM:'最近连续十二个月。',FY:'完整财年。'})
 function iconFeedback(b){
  b.setAttribute('aria-busy','true')
  b.disabled=true

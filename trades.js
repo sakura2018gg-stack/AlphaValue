@@ -148,7 +148,7 @@ function tradePanel() {
           .map(
             ([k, v]) =>
               '<p>' +
-              esc(JSON.parse(k).join(' · ')) +
+              securityBadge(JSON.parse(k)[2]) + esc(JSON.parse(k).join(' · ')) +
               '<br>净数量 ' +
               v.qty.toFixed(8) +
               ' · 费用 ' +
@@ -159,7 +159,7 @@ function tradePanel() {
           )
           .join('') +
         '<details><summary>逐笔核对</summary>' +
-        p.rows.map((r) => '<p>' + esc(Object.values(r).join(' ')) + '</p>').join('') +
+        p.rows.map((r) => '<p>' + securityBadge(r.symbol) + esc(Object.values(r).join(' ')) + '</p>').join('') +
         '</details>'
       if (p.rows.length) {
         const b = document.createElement('button')

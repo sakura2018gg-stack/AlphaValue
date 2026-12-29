@@ -73,188 +73,10 @@ function spark(values, color = 'var(--brand)') {
     span = Math.max(...values) - min || 1
   return `<svg class="plot" viewBox="0 0 160 30"><polyline pathLength="1" fill="none" stroke="${color}" stroke-width="2" points="${values.map((v, i) => [(i * 158) / (values.length - 1 || 1) + 1, 27 - (24 * (v - min)) / span].join(',')).join(' ')}"/></svg>`
 }
-function sentiment(rows) {
-  return rows
-    .slice(251)
-    .map(([d, v], i) => [d, (100 * rows.slice(i, i + 252).filter((x) => x[1] > v).length) / 252])
+let pulse={}
+function diagnostics(){
+ return '<details><summary>数据读取诊断</summary><p>本机缓存 '+counts.hits+' 次 · 网络读取 '+counts.network+' 次</p></details>'
 }
-function dial(rows, own) {
-  if (rows.length < 2) return '<section>样本不足</section>'
-  const [date, value] = rows.at(-1),
-    delta = value - rows.at(-2)[1]
-  const cuts = own ? [0, 20, 40, 60, 80, 100] : [0, 12, 20, 30, 40, Math.max(60, Math.ceil(value))]
-  const names = own
-    ? ['极度恐惧', '恐惧', '中性', '贪婪', '极度贪婪']
-    : ['极低波动', '常态波动', '波动升高', '高度紧张', '极端波动']
-  const level = names[cuts.slice(1, -1).filter((x) => value >= x).length]
-  const point = (v, r) => {
-    const a = (v / cuts.at(-1)) * Math.PI
-    return [100 - r * Math.cos(a), 100 - r * Math.sin(a)]
-  }
-  const old = (n) => fmt(rows.findLast((x) => Date.parse(x[0]) <= Date.parse(date) - n * 86400000)?.[1])
-  const colors = ['#e35360', '#ea9144', '#a5b5c8', '#48baa3', '#009675']
-  if (!own) colors.reverse()
-  return `<section><div class="line"><b>${own ? 'AV 情绪 · 自建' : 'VIX · 美股'}</b><small>${date}</small></div><div class="dial"><div>
- <svg viewBox="0 0 200 141">${colors.map((c, i) => `<path d="M${point(cuts[i], 82)} A82 82 0 0 1 ${point(cuts[i + 1] - 0.5, 82)}" fill="none" stroke="${c}" stroke-width="13"/>`).join('')}
- <path class="needle" style="--turn:${Math.max(-50,Math.min(50,-180*delta/cuts.at(-1)))}deg" d="M${point(value, 64)} L${point(value, 95)}" stroke="var(--ink)" stroke-width="4"/>
- <text x="100" y="91" text-anchor="middle" class="bigval">${fmt(value)}</text><text x="100" y="114" text-anchor="middle">${level}</text><text x="14" y="119">0</text><text x="190" y="119" text-anchor="end">${cuts.at(-1)}</text></svg></div>
- <div>${[
-   ['日变化', (delta > 0 ? '+' : '') + fmt(delta)],
-   ['一周前', old(7)],
-   ['30 天前', old(30)],
-   ['一年前', old(365)],
- ]
-   .map(([k, v]) => `<div class="line"><small>${k}</small><b>${v}</b></div>`)
-   .join('')}${spark(rows.slice(-30).map((x) => x[1]))}</div></div></section>`
-}
-let pulse = {}
-function direction(r) {
-  if (!r.body) return '待判'
-  if (r.summary?.includes('上调至')) return '成长股承压'
-  if (r.summary?.includes('下调至')) return '估值利好'
-  if (r.summary?.includes('维持在')) return '中性'
-  return '待判'
-}
-function newsLine(g, i) {
-  const r = g[0],a=rankNews(g)
-  return `<button class="headline"  onclick="macro(${i})"><small> ${(read('seen22')||[]).includes(r.url+r.title)?'已读':'●'} ${a.risk?'风险优先':a.grade} · ${direction(r)}</small><b>${esc(NewsZH.get(r).title||'中文译文待核验 · '+r.category)}</b><small>${clockCN(r.time).slice(5)}</small></button>`
-}
-function macro(i) {
- const g=pulse.news[i],r=g[0],text=NewsZH.get(r),a=rankNews(g)
- save('seen22',[...new Set([r.url+r.title,...(read('seen22')||[])])].slice(0,200));drawEvents()
- const links=g.map(x=>{
- try{
- const u=new URL(x.url)
- if(u.protocol!=='https:')return '<span>原文链接不可用</span>'
- return sourceLink(x.url,x.source+' 原文')
- }catch{return '<span>原文链接不可用</span>'}
- }).join(' ')
- pop('全球财经','<div class="reading newsDetail"><h3>'+esc(text.title||'中文译文待核验')+'</h3>'+
- '<div data-news="industry">'+(a.industry.length?a.industry.map(k=>'<span>'+esc(k)+'</span>').join(' '):'影响行业待核验')+'</div>'+
- '<section data-news="content"><p>'+esc(text.content||'暂无可核验中文内容，请查阅原文。')+'</p></section>'+
- '<div data-news="source">'+links+'</div></div>','macro:'+i)
-}
-async function marketPanel(force = false,silent=false) {
-  const el = $('#pulse')
-  if (!el) return
-  const button=el.querySelector('.marketbox button')
-  if(force&&!silent&&button)iconFeedback(button)
-  const d = await snapshot('market', force)
-  if(force&&!silent&&el.isConnected)UI.notice(d.offline?'连接异常 · 保留缓存':'已读取快照 · '+clockCN(d.newsAt),d.offline)
-  if (!el.isConnected) return
-  pulse = d
-  const rows = d.vix || [],
-    items = d.news || [],
-    recent = items.filter((g) => Date.now() - g[0].time < 86400000).slice(0, 10)
-  el.innerHTML = `<h2>${icon('gauge')}市场情绪</h2>${
-    rows.length
-      ? `<div class="pulsegrid">${dial(rows, false)}${dial(sentiment(rows), true)}</div>
- <details><summary>${d.vixFailed || d.offline ? '更新失败 · ' : ''}历史收盘 · 指标口径与来源</summary>
- <p>VIX 衡量标普 500 未来约 30 天预期波动，不表示跌幅。产品分界为 12、20、30、40。AV 情绪是近 252 个交易日 VIX 高于当日的占比 × 100，每 20 分一档，与 VIX 同源，非 CNN 指数。曲线为最近 30 个交易日。</p>${sourceLink(d.vixSource, 'Cboe 数据镜像')} · 北京 ${clockCN(d.vixAt)}</details>`
-      : UI.status('暂无波动率快照',true,'marketPanel(true)')
-  }
- <section class="marketbox"><div class="line"><h2>${icon('newspaper')}全球财经</h2><button title="重新读取已发布快照" aria-label="刷新市场快照" onclick="marketPanel(true)">${icon('refresh-cw')}</button></div>
- ${d.offline||!d.sources?'<small>新闻暂未更新</small>':''}
- ${filters22()}</section>`
-}
-function diagnostics() {
-  const s = pulse.stats || {}
-  return `<details><summary>${icon('database')} 新模块流量 · ${pulse.day || '—'}</summary><p>本机命中 ${counts.hits} / ${counts.network + counts.hits} · AI 调用 0</p>${Object.entries(
-    s,
-  )
-    .map(
-      ([k, v]) =>
-        `<p>${esc(k)}<br>请求 ${v.requests} · ${v.bytes} B · 命中 ${v.hits} · 错误 ${v.errors} · 成功率 ${v.requests ? fmt(100 * (1 - v.errors / v.requests)) + '%' : '—'}</p>`,
-    )
-    .join('')}</details>`
-}
-function monthlyView(el, months, t) {
-  const data = AVMath.indicators(
-    months.map((close, i) => ({
-      close,
-      time: new Date(Date.UTC(2026, 11 - months.length + i, 1)).toISOString().slice(0, 7),
-    })),
-    true,
-  )
-  const last = data.at(-1)
-  let range = months.length
-  const keys = ['MA5', 'MA10', 'MA20', 'MA60', 'upper', 'lower'].filter((k) => finite(last[k]))
-  const active = new Set(['MA20'])
-  const colors = ['#e6a431', '#7c7ae0', '#ce8031', '#10a387', '#a26fc5', '#a26fc5']
-  const name = (k) => ({ upper: '布林上轨', lower: '布林下轨' })[k] || k
-  function draw() {
-    const subset = data.slice(-range)
-    const lines = ['close', ...keys.filter((k) => active.has(k))]
-    const values = subset.flatMap((b) => lines.map((k) => b[k])).filter(finite)
-    const lo = Math.min(...values),
-      hi = Math.max(...values)
-    const x = (i) => 5 + (i * 490) / (subset.length - 1 || 1),
-      y = (v) => 125 - (114 * (v - lo)) / (hi - lo || 1)
-    const line = (k, c) =>
-      '<polyline pathLength="1" fill="none" stroke="' +
-      c +
-      '" stroke-width="' +
-      (k === 'close' ? 2.8 : 1.8) +
-      '" points="' +
-      subset.map((b, i) => (finite(b[k]) ? [x(i), y(b[k])].join(',') : '')).join(' ') +
-      '"/>'
-    el.innerHTML = `<div class="tools">${[
-      [6, '6M'],
-      [12, '1Y'],
-      [36, '3Y'],
-      [months.length, 'MAX'],
-    ]
-      .filter(([n]) => n <= months.length)
-      .map(([n, k]) => `<button data-n="${n}" class="${range === n ? 'active' : ''}">${k}</button>`)
-      .join('')}<small>月收盘变化 ${pct2(last.close / subset[0].close - 1)}</small></div>
- <div class="readout" role="status"></div><svg class="plot" viewBox="0 0 500 140" aria-label="月末收盘与均线">
- ${[0, 0.5, 1].map((n) => `<path stroke="var(--edge)" d="M0 ${y(lo + n * (hi - lo))}h500"/>`).join('')}
- ${line('close', 'var(--brand)')}${keys.map((k, i) => (active.has(k) ? line(k, colors[i]) : '')).join('')}<circle r="4" fill="var(--brand)"/></svg>
- <div class="line"><small>${subset[0].time}</small><small>${last.time}</small></div>
- <div class="tools">${keys.map((k, i) => `<button data-key="${k}" style="border-bottom:2px solid ${colors[i]}" aria-pressed="${active.has(k)}" class="${active.has(k) ? 'active' : ''}">${name(k)}</button>`).join('')}</div>
- <details><summary>月线指标 · ${last.time}</summary><small>月收盘 ${money(t, last.close)} · MA20 ${fmt(last.MA20)} · DIF ${fmt(last.dif)} / DEA ${fmt(last.dea)} · MACD 柱 ${fmt(last.hist)}<br>布林带 ${fmt(last.lower)}–${fmt(last.upper)} · %B ${fmt(last.pb)}<br>研究快照 · ${months.length} 个月。均线为月数，MACD 柱为 2 × (DIF − DEA)，布林带为 20 月均值 ± 2 倍总体标准差。历史复权方式待核实，未拼接现价。</small></details>`
-    const svg = el.querySelector('svg'),
-      point = svg.querySelector('circle')
-    function select(i) {
-      const b = subset[i]
-      point.setAttribute('cx', x(i))
-      point.setAttribute('cy', y(b.close))
-      el.querySelector('.readout').textContent =
-        b.time +
-        ' · ' +
-        money(t, b.close) +
-        '　' +
-        keys
-          .filter((k) => active.has(k))
-          .map((k) => name(k) + ' ' + fmt(b[k]))
-          .join('　')
-    }
-    select(subset.length - 1)
-    svg.onpointermove = svg.onpointerdown = (e) => {
-      const rect = svg.getBoundingClientRect()
-      select(
-        Math.max(
-          0,
-          Math.min(
-            subset.length - 1,
-            Math.round(((e.clientX - rect.left) / rect.width) * (subset.length - 1)),
-          ),
-        ),
-      )
-    }
-    el.querySelectorAll('button').forEach(
-      (b) =>
-        (b.onclick = () => {
-          const k = b.dataset.key
-          if (k) active.has(k) ? active.delete(k) : active.add(k)
-          else range = +b.dataset.n
-          draw()
-        }),
-    )
-  }
-  draw()
-}
-
 let chartLib
 function loadCharts() {
   if (!chartLib)
@@ -273,341 +95,6 @@ function loadCharts() {
 function trend(a, n) {
   const v = a?.['MA' + n]
   return !v ? '—' : a.close > v ? '偏强' : a.close < v ? '偏弱' : '持平'
-}
-function technicalText(rows,zones){
- return '<div class="techSummary">'+AVDisplay.technical(rows).map(([name,value])=>'<div class="line"><b>'+name+'</b><span>'+value+'</span></div>').join('')+'</div>'
-}
-async function minutes(button, el, t, date) {
-  button.disabled = true
-  let box = el.querySelector('.minutes')
-  if (box) {
-    box.hidden = !box.hidden
-    button.disabled = false
-    return
-  }
-  try {
-    const r = await fetch('./data/' + encodeURIComponent(t) + '-minutes.json', {
-      signal: AbortSignal.timeout(8000),
-    })
-    const src = await r.json()
-    if (src.symbol !== t || src.date !== date || !src.data.length) throw Error()
-    const L = await loadCharts()
-    if (!el.isConnected) return
-    box = document.createElement('div')
-    box.className = 'minutes'
-    box.innerHTML =
-      '<small>' +
-      esc(date) +
-      ' · 正常交易时段 · ' +
-      sourceLink(src.source, '分时来源') +
-      '</small><div class="minuteChart" style="height:210px"></div>'
-    button.after(box)
-    const time = (v) =>
-      new Date(v * 1000).toLocaleTimeString('zh-CN', {
-        hour: '2-digit',
-        minute: '2-digit',
-        timeZone: marketOf(t) === 1 ? 'America/New_York' : 'Asia/Shanghai',
-      })
-    const graph = L.createChart(box.querySelector('.minuteChart'), {
-      autoSize: true,
-      localization: { timeFormatter: time },
-      timeScale: { timeVisible: true, tickMarkFormatter: time },
-    })
-    graph.addLineSeries().setData(src.data)
-    graph.timeScale().fitContent()
-    el.closest('dialog').addEventListener('close', () => graph.remove(), { once: true })
-  } catch {
-    button.textContent = '分时加载失败，重试'
-  } finally {
-    button.disabled = false
-  }
-}
-async function technical(el, d, t) {
-  const bars = d.bars?.length ? d.bars : d.daily || [],
-    source = d.bars?.length ? d.source : d.dailySource
-  const months = pack.research?.[t]?.months || []
-  const fallback = months.length
-    ? `<details open><summary>月末收盘 · 截至 2026-11</summary>${spark(months)}</details>`
-    : ''
-  el.innerHTML = `<div class="line"><h2>${icon('chart-candlestick')}技术分析</h2>${bars.length ? '<button aria-label="切换全屏" title="切换全屏" class="full">' + icon('maximize') + '</button>' : ''}</div><small>${d.offline || d.failed ? '历史源异常 · ' : ''}${bars.length ? sourceLink(source, d.sourceName || (d.bars?.length ? '东方财富' : '腾讯逐日快照')) + ' · 未复权 · ' + d.currency : '暂无日线'}</small>`
-  if (d.minutes) {
-    const b = document.createElement('button')
-    b.className = 'guide'
-    b.textContent = '1D 分时 · ' + d.minutes
-    b.onclick = () => minutes(b, el, t, d.minutes)
-    el.append(b)
-  }
-  if (bars.length < 2) {
-    el.insertAdjacentHTML('beforeend',technicalText([],[]))
-    el.querySelector('.full')?.remove()
-    el.insertAdjacentHTML(
-      'beforeend',
-      '<p role="status">日线不足' +
-        (months.length ? ' · 仅展示月收盘' : '') +
-        '</p><div class="monthly"></div>',
-    )
-    if (months.length) monthlyView(el.querySelector('.monthly'), months, t)
-    return
-  }
-  if(bars.length < 20 && months.length){el.insertAdjacentHTML("beforeend",'<p>日线不足 20 根 · 补充历史月末价</p><div class="monthly"></div>');monthlyView(el.querySelector(".monthly"),months,t)}
-  let L
-  try {
-    L = await loadCharts()
-  } catch {
-    el.innerHTML += fallback + '图表库加载失败'
-    return
-  }
-  if (!el.isConnected) return
-  const ranges = ['5D', '1M', '3M', '6M', '1Y', '3Y', '5Y', 'MAX']
-  const remembered=read('chart:'+t)||{}
-  let period = ['日','周','月'].includes(remembered.period)?remembered.period:'日',
-    range = remembered.range||'6M',
-    graph,
-    rows,
-    custom
-  const enabled = new Set(['MA5', 'MA20', 'MA60', 'MACD', '成交量', '关键区'])
-  const tools = (options, attr) => options.map((k) => `<button data-${attr}="${k}">${k}</button>`).join('')
-  el.insertAdjacentHTML(
-    'beforeend',
-    `<div class="tools">${tools(['日', '周', '月'], 'period')}${tools(ranges, 'range')}</div>
- <details><summary>指标与自定义日期</summary><div class="tools">${tools([...AVMath.ma.map((n) => 'MA' + n), 'MACD', 'BOLL', '成交量', '关键区'], 'ind')}<input type="date" aria-label="起始日期"><input type="date" aria-label="结束日期"><button class="apply">应用</button></div></details>
- <div class="readout" role="status"></div><div class="chart"></div><small class="change"></small><div class="signals"></div><small>TradingView Lightweight Charts™ © 2025 ${sourceLink('https://www.tradingview.com/', 'TradingView, Inc.')}</small>`,
-  )
-  const box = el.querySelector('.chart'),
-    info = el.querySelector('.readout')
-  const color = (k) =>
-    getComputedStyle(root)
-      .getPropertyValue('--' + k)
-      .trim()
-  const up = color('rise'),
-    down = color('fall')
-  function mark() {
-    el.querySelectorAll('.tools button').forEach((b) => {
-      const active = b.dataset.period === period || b.dataset.range === range || enabled.has(b.dataset.ind)
-      b.classList.toggle('active', active)
-      b.setAttribute('aria-pressed', active)
-    })
-  }
-  function zoom() {
-    mark()
-    const end = rows.at(-1).time
-    const from = new Date(end)
-    if (range !== 'MAX')
-      from.setUTCMonth(
-        from.getUTCMonth() - ({ '1M': 1, '3M': 3, '6M': 6, '1Y': 12, '3Y': 36, '5Y': 60 }[range] || 0),
-      )
-    const left =
-      custom?.[0] ||
-      (range === 'MAX'
-        ? rows[0].time
-        : range === '5D'
-          ? bars.at(-5)?.time || bars[0].time
-          : from.toISOString().slice(0, 10))
-    const right = custom?.[1] || end
-    const selected = rows.filter((x) => x.time >= left && x.time <= right)
-    const msg = el.querySelector('.change')
-    if (!selected.length) {
-      msg.textContent = '所选日期无数据，保留原视图'
-      return
-    }
-    graph
-      .timeScale()
-      .setVisibleLogicalRange({
-        from: rows.indexOf(selected[0]) - 0.5,
-        to: rows.indexOf(selected.at(-1)) + 1,
-      })
-    msg.textContent =
-      selected[0].time +
-      ' 至 ' +
-      selected.at(-1).time +
-      ' · 收盘变化 ' +
-      pct2(selected.at(-1).close / selected[0].close - 1)
-  }
-  function drawChart(keep=false) {
-    const current=keep?graph?.timeScale().getVisibleLogicalRange():null
-    graph?.remove()
-    rows = AVMath.indicators(AVMath.aggregate(bars, period))
-    const zones = AVMath.levels(rows)
-    if (!enabled.has('成交量') && !enabled.has('MACD')) box.style.height = '310px'
-    else box.style.height = ''
-    graph = L.createChart(box, {
-      autoSize: true,
-      layout: { background: { color: color('panel') }, textColor: color('muted') },
-      grid: { vertLines: { visible: false }, horzLines: { color: color('edge') } },
-      timeScale: { minBarSpacing: 0.1 },
-      rightPriceScale: {
-        scaleMargins: {
-          top: 0.08,
-          bottom: enabled.has('MACD') ? 0.39 : enabled.has('成交量') ? 0.24 : 0.06,
-        },
-      },
-    })
-    const candles = graph.addCandlestickSeries({
-      upColor: up,
-      downColor: down,
-      wickUpColor: up,
-      wickDownColor: down,
-      borderVisible: false,
-    })
-    candles.setData(rows)
-    if (rows.length >= 20 && enabled.has('关键区')) {
-      const win = rows.slice(-20),
-        mean = win.reduce((s, b) => s + b.close, 0) / 20
-      const slope = win.reduce((s, b, i) => s + (b.close - mean) * (i - 9.5), 0) / 665
-      const trendLine = graph.addLineSeries({
-        color: color('muted'),
-        lineStyle: 2,
-        lineWidth: 2,
-        lastValueVisible: false,
-        priceLineVisible: false,
-        crosshairMarkerVisible: false,
-      })
-      trendLine.setData([0, 19].map((i) => ({ time: win[i].time, value: mean + slope * (i - 9.5) })))
-    }
-    candles.setMarkers(
-      rows
-        .filter((r) => r.breakout)
-        .map((r) => ({
-          time: r.time,
-          position: r.breakout > 0 ? 'belowBar' : 'aboveBar',
-          color: r.breakout > 0 ? up : down,
-          shape: r.breakout > 0 ? 'arrowUp' : 'arrowDown',
-          size: 0.55,
-        })).concat(fillMarkers(t,bars,rows,el)).sort((a,b)=>a.time.localeCompare(b.time)),
-    )
-    function lineSeries(key, c, scale = 'right') {
-      const line = graph.addLineSeries({
-        color: c,
-        priceScaleId: scale,
-        lineWidth: 1,
-        priceLineVisible: false,
-        lastValueVisible: false,
-        crosshairMarkerVisible: false,
-      })
-      line.setData(rows.filter((b) => finite(b[key])).map((b) => ({ time: b.time, value: b[key] })))
-    }
-    AVMath.ma.forEach((n, i) => {
-      if (enabled.has('MA' + n))
-        lineSeries(
-          'MA' + n,
-          ['#cf8620', '#4889ff', '#8873df', '#069b92', '#da6393', '#35a155', '#bf783a', '#628ac1'][i],
-        )
-    })
-    if (enabled.has('BOLL')) for (const k of ['upper', 'lower', 'MA20']) lineSeries(k, '#3598b9')
-    for (const [name, key, top, bottom] of [
-      ['MACD', 'hist', 0.84, 0.01],
-      ['成交量', 'volume', enabled.has('MACD') ? 0.64 : 0.8, enabled.has('MACD') ? 0.18 : 0.01],
-    ]) {
-      if (!enabled.has(name)) continue
-      const series = graph.addHistogramSeries({
-        priceScaleId: key,
-        priceLineVisible: false,
-        lastValueVisible: false,
-      })
-      series.setData(
-        rows
-          .filter((b) => finite(b[key]))
-          .map((b) => ({
-            time: b.time,
-            value: b[key],
-            color: ((key === 'hist' ? b.hist : b.close - b.open) >= 0 ? up : down) + '99',
-          })),
-      )
-      graph.priceScale(key).applyOptions({ scaleMargins: { top, bottom } })
-      if (key === 'hist') {
-        lineSeries('dif', '#c28d23', key)
-        lineSeries('dea', '#4e91eb', key)
-      }
-    }
-    if (enabled.has('关键区'))
-      for (const z of zones) {
-        const c = z.diff > 0 ? '#dd941c' : '#368ae4'
-        const band = graph.addBaselineSeries({
-          baseValue: { type: 'price', price: z.lo },
-          topFillColor1: c + '21',
-          topFillColor2: c + '21',
-          topLineColor: c + '66',
-          lineWidth: 1,
-          priceLineVisible: false,
-          lastValueVisible: false,
-          crosshairMarkerVisible: false,
-        })
-        band.setData(rows.slice(-35).map((b) => ({ time: b.time, value: z.hi })))
-        candles.createPriceLine({
-          price: z.v,
-          title: z.id + ' ' + pct2(z.diff),
-          color: c,
-          lineStyle: 2,
-          lineWidth: 1,
-        })
-        for (const v of [z.lo, z.hi])
-          candles.createPriceLine({
-            price: v,
-            color: c + '66',
-            axisLabelVisible: false,
-            lineWidth: 1,
-            lineStyle: 1,
-          })
-      }
-    function show(b) {
-      info.textContent =
-        b.time +
-        '　开 ' +
-        fmt(b.open) +
-        ' 高 ' +
-        fmt(b.high) +
-        ' 低 ' +
-        fmt(b.low) +
-        ' 收 ' +
-        fmt(b.close) +
-        '　量 ' +
-        b.volume.toLocaleString() +
-        ' ' +
-        (d.bars?.length ? '源单位' : '股')
-    }
-    show(rows.at(-1))
-    graph.subscribeCrosshairMove((e) => show(rows.find((x) => x.time === e.time) || rows.at(-1)))
-    el.querySelector('.signals').innerHTML = technicalText(rows, zones)
-    zoom()
-    if(current)graph.timeScale().setVisibleLogicalRange(current)
-  }
-  box.ondblclick = () => {
-    range = '6M'
-    custom = null
-    zoom()
-  }
-  el.onclick = (e) => {
-    const b = e.target.closest('button')
-    if (!b) return
-    if (b.classList.contains('full')) {
-      if (document.fullscreenElement) document.exitFullscreen()
-      else el.requestFullscreen?.().catch(() => (info.textContent = '设备不支持全屏'))
-      return
-    }
-    const k = b.dataset.ind
-    if (k) {
-      if (enabled.has(k)) enabled.delete(k)
-      else enabled.add(k)
-      drawChart(true)
-    }
-    if (b.dataset.period) {
-      period = b.dataset.period;save('chart:'+t,{period,range})
-      drawChart()
-    }
-    if (b.dataset.range) {
-      range = b.dataset.range;save('chart:'+t,{period,range})
-      custom = null
-      save('chart:'+t,{period,range})
-      zoom()
-    }
-    if (b.classList.contains('apply')) {
-      custom = [...el.querySelectorAll('input')].map((x) => x.value)
-      range = '自定义'
-      zoom()
-    }
-  }
-  drawChart()
-  el.closest('dialog')?.addEventListener('close', () => graph.remove(), { once: true })
 }
 function institution(el, d, t) {
   const q = pack.quotes[t],
@@ -752,7 +239,7 @@ function opening(t) {
   const q = pack.quotes[t],
     m = pack.models[t],
     a = evaluate(pack, t)
-  return `<div class="overview" data-live="${t}"><div><span class="pricehero">${UI.change('hero'+t,q.p,money(t,q.p))}</span> ${move(q.change)} ${q.previous?'<span>'+money(t,q.p-q.previous)+'</span>':''}${!navigator.onLine?"<small>离线</small>":!q.stamp||Date.now()-q.stamp>1200000?"<small>行情可能延迟</small>":""}</div>
+  return `<div class="overview" data-live="${t}"><div><span class="pricehero">${UI.change('hero'+t,q.p,money(t,q.p))}</span> ${move(q.change)} ${q.previous?'<span>'+money(t,q.p-q.previous)+'</span>':''}${!navigator.onLine?"<small>离线</small>":!q.stamp||Date.now()-q.stamp>1200000?"":""}</div>
  ${t === 'IBIT' ? '<b>ETF · 净值跟踪</b>' : `<div><small>${m?.scenario ? '情景基准' : '自主估值'}</small><b>${m ? money(t, m.v) : '—'}</b></div>`}</div>
  <div data-block="brief" role="status"></div>
 
@@ -760,7 +247,7 @@ function opening(t) {
    price: t === 'IBIT' ? '行情' : '估值',
    tech: '行情',
    ...(t === 'IBIT' ? {} : { rating: '机构', fin: '财报' }),
-   stories: '逻辑',
+   stories: '复盘',
    ...(t === 'IBIT' ? {} : { basis: '依据' }),
  })
    .map(([k, v]) => `<button onclick="jumpTo(this,'${k}')">${v}</button>`)
@@ -811,18 +298,18 @@ function readPanels(panel,t,force=false){
     if (!price.isConnected) return
     if (d.imported?.length && (!d.bars?.length || d.imported.at(-1).time >= d.bars.at(-1).time))
       d = { ...d, bars: d.imported, sourceName: '授权导入', source: d.importSource, failed: false }
-    const rows = AVMath.indicators(d.bars?.length ? d.bars : d.daily || []),
-      last = rows.at(-1),
-      zones = AVMath.levels(rows)
+    const rows = d.bars?.length ? d.bars : d.daily || [],
+      last = null,
+      zones = []
     const q = pack.quotes[t],
       a = evaluate(pack, t),
-      v = pulse.vix?.at(-1)
+      v = null
     const inst = AVMath.ratings(d.ratings || [], t, ['CNY', 'USD', 'HKD'][marketOf(t)], today(), 180)
     const conflict =
       finite(a.margin) && last?.MA20 && last.time === q.date && a.margin * (last.close - last.MA20) < 0
-    brief.innerHTML=reviewBrief(t,a,inst,last,zones,v,conflict)
+    brief.innerHTML=reviewBrief(t,a,inst,null,[],null,false)
     showLab(panel,t,d)
-    performancePanel(t,d,panel)
+
     if(d.offline)brief.insertAdjacentHTML('beforeend',UI.status('研究数据未更新 · 保留可用快照',true,'retryDetail(this,"'+t+'")'))
     if(force&&d.offline&&take('tech').querySelector('h2'))return
     const fallback = (key) => {
@@ -841,6 +328,22 @@ function readPanels(panel,t,force=false){
       }
     }
     restoreDetail(panel,t)
-    technical(take('tech'), d, t).catch(() => fallback('tech'))
+    priceChart(take('tech'), d, t).catch(() => fallback('tech'))
   })
+}
+
+async function priceChart(el,d,t){
+ const rows=d.bars?.length?d.bars:d.daily||[]
+ if(!rows.length){el.remove();return}
+ el.innerHTML='<h2>行情</h2><div class="basicChart" style="height:220px"></div>'
+ try{
+ const L=await loadCharts()
+ if(!el.isConnected)return
+ const graph=L.createChart(el.querySelector('.basicChart'),{autoSize:true,height:220,layout:{background:{color:getComputedStyle(root).getPropertyValue('--panel').trim()},textColor:getComputedStyle(root).getPropertyValue('--ink').trim()}})
+ const candles=graph.addCandlestickSeries()
+ candles.setData(rows)
+ if(!privacy)candles.setMarkers(fillMarkers(t,rows,rows,el))
+ graph.timeScale().fitContent()
+ el.closest('dialog').addEventListener('close',()=>graph.remove(),{once:true})
+ }catch{el.textContent='行情图暂不可用'}
 }

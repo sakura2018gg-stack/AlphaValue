@@ -1,13 +1,12 @@
 function labOverview(r) {
-  const trend = r.rows[5],
-    quality = r.rows[1]
+  const quality = r.rows[1]
   return (
     '<small>实验 · ' +
     r.decision +
     ' · 长期质量 ' +
     (quality.score == null ? '—' : fmt(quality.score)) +
-    ' · 短期 ' +
-    trend.direction +
+    ' · 介入 ' +
+    '参考估值条件' +
     '</small>'
   )
 }
@@ -21,9 +20,10 @@ function showLab(panel, t, d) {
   box.querySelector('details').open = !!opened
 }
 function labPanel(r) {
-  const s = r.summary
+  const visible=r.rows.filter((a,i)=>i!==5)
+  const s=AVLab.combine(visible)
   const reason = (key, title) => {
-    const a = r.rows.find((x) => x.score != null && x.source && x[key].length)
+    const a = visible.find((x) => x.score != null && x.source && x[key].length)
     return a
       ? '<p>' +
           title +
@@ -36,12 +36,12 @@ function labPanel(r) {
           '</p>'
       : ''
   }
-  return `<details><summary>八模型 · 覆盖 ${fmt(s.coverage * 100)}% · ${s.conflict ? '方向分歧' : '查看依据'}</summary>
+  return `<details><summary>研究模型 · 覆盖 ${fmt(s.coverage * 100)}% · ${s.conflict ? '方向分歧' : '查看依据'}</summary>
  <small>AlphaValue 规则推演 · 买 / 中性 / 卖 / 证据不足　${s.votes.join(' / ')}</small>
  <p>${s.gap ? esc(s.gap[0] + ' 与 ' + s.gap[1] + ' 相差 ' + fmt(s.gap[2]) + ' 分') : '可比模型不足'}</p>
  ${reason('support', '支持')}${reason('against', '反对')}
  ${r.margin == null ? '' : '<p>实验安全边际 ' + fmt(r.margin) + '%，跨越 15% 时重新核对价格条件。覆盖不足 65% 暂停综合判断。</p>'}
- ${r.rows
+ ${visible
    .map(
      (
        a,

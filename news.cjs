@@ -58,54 +58,7 @@ function daily(quotes,day,seed,fetchText){
   }
   status.fed=true
  }catch{status.fed=false;console.warn('议息来源未更新')}
- const names=Object.fromEntries(Object.entries(quotes).map(([t,q])=>[t,q.name]))
- if(names.META)names.META='Meta'
- status.bulletins=false
- for(let page=1;page<=6;page++){
-  try{
-   const raw=fetchText('https://zhibo.sina.com.cn/api/zhibo/feed?page='+page+'&page_size=100&zhibo_id=152&tag_id=0&dire=f')
-   reports.push(...bulletins(raw,names,topics,day))
-   status.bulletins=true
-   if(reports.length>=15)break
-  }catch{break}
- }
- for(const lid of [2516,2518]){
-  try{
-   const raw=fetchText('https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid='+lid+'&num=100&page=1')
-   reports.push(...digest(raw,names,topics,day))
-  }catch{break}
- }
- for(const term of ['英伟达 芯片 出口管制','小米集团 业绩','Meta 财报','微软 资本开支','阿斯麦 出口管制']){
-  try{
-   const xml=fetchText('https://www.bing.com/news/search?format=rss&setlang=zh-cn&cc=cn&q='+encodeURIComponent(term))
-   if(!xml.includes('<channel>'))break
-   for(const [item] of xml.matchAll(/<item>[\s\S]*?<\/item>/g)){
-    const title=field(item,'title'),summary=excerpt(field(item,'description'),title)
-    const time=Date.parse(field(item,'pubDate'))
-    if(!summary||!Number.isFinite(time)||!/[一-龥]/.test(summary))continue
-    const date=new Date(time+28800000).toISOString().slice(0,10)
-    if(date>day||Date.parse(day)-Date.parse(date)>604800000)continue
-    const link=new URL(field(item,'link'))
-    const url=link.hostname.endsWith('.bing.com')?link.searchParams.get('url'):link.href
-    if(!/^https:\/\//.test(url))continue
-    const topic=topics.find(([,rule])=>rule.test(title+summary))
-    const tickers=Object.keys(names).filter(t=>(title+summary).toLowerCase().includes(names[t].toLowerCase()))
-    if(topic&&tickers.length)reports.push({title,summary,date,url,source:field(item,'News:Source')||new URL(url).hostname,category:topic[0],tickers})
-   }
-  }catch{break}
- }
- const symbols=Object.keys(names)
- status.company=0
- status.total=Math.ceil(symbols.length/10)
- for(let i=0;i<symbols.length;i+=10){
-  const query='('+symbols.slice(i,i+10).map(t=>'"'+names[t]+'"').join(' OR ')+') (财报 OR 业绩 OR 收购 OR 立案调查 OR 出口管制 OR 重组 OR 违约) when:7d'
-  try{
-   const xml=fetchText('https://news.google.com/rss/search?hl=zh-CN&gl=CN&ceid=CN:zh-Hans&q='+encodeURIComponent(query))
-   if(!xml.includes('<channel>'))throw Error()
-   reports.push(...headlines(xml,names,day));status.company++
-  }catch{if(i===0)break}
- }
- if(status.company<status.total)console.warn('公司要闻覆盖不完整',status.company,status.total)
+ // Retain only the existing directed official monetary-policy dependency.
  const retained=seed.filter(e=>e.risk||e.policyId||e.category.includes('贸易政策')||(!status.fed&&e.category==='货币政策'))
  const events=[...reports.filter(e=>e.body),...select(reports.filter(e=>!e.body&&!e.headlineOnly)).slice(0,10)]
  const headlinesOnly=select(reports.filter(e=>e.headlineOnly))

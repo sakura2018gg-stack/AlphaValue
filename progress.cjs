@@ -30,6 +30,11 @@ function spec() {
     out.push({id,version:id[0]==='G'?'3.4':id[0]==='H'?'3.5':'3.6',title:block.split('（')[0].slice(4).trim(),depends_on:deps[id],scope:'自动',acceptance:block.match(/验收[：:](.*)/)?.[1]?.trim()||block.split(String.fromCharCode(10)).slice(1).join(String.fromCharCode(10)).trim()})
    }
   }
+  if(fs.existsSync('docs/AlphaValue_V3.7.md'))for(const line of read('docs/AlphaValue_V3.7.md').split(String.fromCharCode(10))){
+    if(!/^\| J\d+(?:-R\d+)? /.test(line))continue
+    const [,id,dep,scope,title,acceptance]=line.split('|').map(v=>v.trim())
+    out.push({id,version:'3.7',title,depends_on:dep==='-'?[]:dep.split(','),scope,acceptance})
+  }
   assert(out.length && new Set(out.map((x) => x.id)).size === out.length)
   return out
 }
@@ -86,7 +91,7 @@ function render(d) {
             ? name(n) + ' · 按依赖及任务顺序'
             : brokers.length
               ? '收到对应样本后复核 ' + brokers.map((t) => t.id).join('、')
-              : '无可领取任务'),
+              : d.tasks.find(t=>t.id==='J02-R3' && t.status==='BLOCKED')?.next_action || '无可领取任务'),
       '需要你处理　' +
         (d.need ||
           (brokers.length

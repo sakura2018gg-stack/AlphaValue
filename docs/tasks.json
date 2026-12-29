@@ -728,18 +728,21 @@
       ],
       "scope": "自动",
       "acceptance": "更改追加版本，能还原原始观点，未知不等于失效",
-      "status": "DONE",
+      "status": "SUPERSEDED",
       "revision": 1,
       "evidence": [
-        "2026-12-29T13:16:38 北京 node qa/thesis.cjs · 本机追加投资逻辑及原版回读，缺证据保留待复核"
+        "2026-12-29T13:16:38 北京 node qa/thesis.cjs · 本机追加投资逻辑及原版回读，缺证据保留待复核",
+        "2026-12-29T20:08:26 北京 D-20261229-07用户取消相关前端，原实现与数据保留历史"
       ],
       "blocked_by": "",
       "next_action": "按依赖继续",
-      "updated_at": "2026-12-29T13:16:38 北京",
+      "updated_at": "2026-12-29T20:08:26 北京",
       "branch": "work",
       "base": "0567763048598cd4d9905d6080a80c68a5941737",
       "paths": "M app.html\n M build.cjs\n?? qa/thesis.cjs\n?? thesis.js",
-      "last_test": "node qa/thesis.cjs · 本机追加投资逻辑及原版回读，缺证据保留待复核"
+      "last_test": "node qa/thesis.cjs · 本机追加投资逻辑及原版回读，缺证据保留待复核",
+      "previous_status": "DONE",
+      "superseded_by": "J13"
     },
     {
       "id": "E02",
@@ -750,18 +753,21 @@
       ],
       "scope": "自动",
       "acceptance": "连续满足仅提醒一次，恢复后再触发，过期数据不触发，无新增轮询",
-      "status": "DONE",
+      "status": "SUPERSEDED",
       "revision": 1,
       "evidence": [
-        "2026-12-29T13:16:52 北京 node qa/thesis.cjs · updates.js 既有行情回调，价格与跌幅组合，过期抑制和重新触发通过"
+        "2026-12-29T13:16:52 北京 node qa/thesis.cjs · updates.js 既有行情回调，价格与跌幅组合，过期抑制和重新触发通过",
+        "2026-12-29T20:08:26 北京 D-20261229-07用户取消相关前端，原实现与数据保留历史"
       ],
       "blocked_by": "",
       "next_action": "按依赖继续",
-      "updated_at": "2026-12-29T13:16:52 北京",
+      "updated_at": "2026-12-29T20:08:26 北京",
       "branch": "work",
       "base": "0ae4584104e0cb5180034b4f61b3c229faa3620b",
       "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M docs/tasks.json\n M updates.js\n?? qa/thesis.cjs\n?? thesis.js",
-      "last_test": "node qa/thesis.cjs · updates.js 既有行情回调，价格与跌幅组合，过期抑制和重新触发通过"
+      "last_test": "node qa/thesis.cjs · updates.js 既有行情回调，价格与跌幅组合，过期抑制和重新触发通过",
+      "previous_status": "DONE",
+      "superseded_by": "J13"
     },
     {
       "id": "E03",
@@ -773,18 +779,21 @@
       ],
       "scope": "自动",
       "acceptance": "部分减仓不标清仓，分账户记录，缺历史不推断，绝不下单",
-      "status": "DONE",
+      "status": "SUPERSEDED",
       "revision": 1,
       "evidence": [
-        "2026-12-29T13:17:03 北京 node qa/thesis.cjs · 按账户仓位展示卖出记录，缺历史不推断清仓，复核条件本机版本化"
+        "2026-12-29T13:17:03 北京 node qa/thesis.cjs · 按账户仓位展示卖出记录，缺历史不推断清仓，复核条件本机版本化",
+        "2026-12-29T20:08:26 北京 D-20261229-07用户取消相关前端，原实现与数据保留历史"
       ],
       "blocked_by": "",
       "next_action": "按依赖继续",
-      "updated_at": "2026-12-29T13:17:03 北京",
+      "updated_at": "2026-12-29T20:08:26 北京",
       "branch": "work",
       "base": "0ae4584104e0cb5180034b4f61b3c229faa3620b",
       "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M docs/tasks.json\n M updates.js\n?? qa/thesis.cjs\n?? thesis.js",
-      "last_test": "node qa/thesis.cjs · 按账户仓位展示卖出记录，缺历史不推断清仓，复核条件本机版本化"
+      "last_test": "node qa/thesis.cjs · 按账户仓位展示卖出记录，缺历史不推断清仓，复核条件本机版本化",
+      "previous_status": "DONE",
+      "superseded_by": "J13"
     },
     {
       "id": "F01",
@@ -972,22 +981,25 @@
       ],
       "scope": "自动",
       "acceptance": "抽样至少20条（不足则全量），覆盖宏观、财报、政策及中英文混合，核对数字、方向、主体、术语；重复打开无重复翻译。",
-      "status": "DONE",
+      "status": "SUPERSEDED",
       "revision": 1,
       "evidence": [
         "2026-12-29T15:26:06 北京 G04已领取，G02/G03构建及模型回归通过，尚未改新闻翻译",
         "2026-12-29T18:44:05 北京 qa/news-zh.cjs 缓存及未核验文本保护通过，构建与回归通过，6组原新闻待完整翻译核对",
-        "2026-12-29T18:47:31 北京 qa/news-zh.cjs 全量6组逐字核验及数字、条件、内容变动缓存测试通过，标题之外缺正文明确显示，未联网未调用模型"
+        "2026-12-29T18:47:31 北京 qa/news-zh.cjs 全量6组逐字核验及数字、条件、内容变动缓存测试通过，标题之外缺正文明确显示，未联网未调用模型",
+        "2026-12-29T20:08:26 北京 D-20261229-07用户取消相关前端，原实现与数据保留历史"
       ],
       "blocked_by": "",
       "next_action": "G05新闻详情四层重构",
-      "updated_at": "2026-12-29T18:47:31 北京",
+      "updated_at": "2026-12-29T20:08:26 北京",
       "priority": "P0",
       "cost": "复用本地组件、缓存与计算，零新增采集或AI调用",
       "branch": "work",
       "base": "271f35ff1849f6405a991ee91b5254c5a2bd344e",
       "paths": "M build.cjs\n M news-zh.js\n M qa/news-zh.cjs\n?? news-translations.json",
-      "last_test": "qa/news-zh.cjs 全量6组逐字核验及数字、条件、内容变动缓存测试通过，标题之外缺正文明确显示，未联网未调用模型"
+      "last_test": "qa/news-zh.cjs 全量6组逐字核验及数字、条件、内容变动缓存测试通过，标题之外缺正文明确显示，未联网未调用模型",
+      "previous_status": "DONE",
+      "superseded_by": "J12"
     },
     {
       "id": "G05",
@@ -998,20 +1010,23 @@
       ],
       "scope": "自动",
       "acceptance": "详情只有四层，链接有效或明确不可用；移动端返回保留列表位置；打开详情不重复采集新闻。",
-      "status": "DONE",
+      "status": "SUPERSEDED",
       "revision": 1,
       "evidence": [
-        "2026-12-29T18:48:07 北京 python qa/ui36/news.py 手机桌面六组四层详情、原链接格式、返回位置及零请求通过；站外实时可达性未联网验证"
+        "2026-12-29T18:48:07 北京 python qa/ui36/news.py 手机桌面六组四层详情、原链接格式、返回位置及零请求通过；站外实时可达性未联网验证",
+        "2026-12-29T20:08:26 北京 D-20261229-07用户取消相关前端，原实现与数据保留历史"
       ],
       "blocked_by": "",
       "next_action": "G06个股首屏及模块顺序",
-      "updated_at": "2026-12-29T18:48:07 北京",
+      "updated_at": "2026-12-29T20:08:26 北京",
       "priority": "P0",
       "cost": "复用本地组件、缓存与计算，零新增采集或AI调用",
       "branch": "work",
       "base": "6b426be5c885216b277142bbb8ffe8bc69967891",
       "paths": "M DEVELOPMENT.md\n M PROGRESS.md\n M build.cjs\n M docs/tasks.json\n M news-zh.js\n M qa/news-zh.cjs\n M terminal.js\n?? news-translations.json\n?? qa/ui36/g05-1440.png\n?? qa/ui36/g05-390.png\n?? qa/ui36/news.py",
-      "last_test": "python qa/ui36/news.py 手机桌面六组四层详情、原链接格式、返回位置及零请求通过；站外实时可达性未联网验证"
+      "last_test": "python qa/ui36/news.py 手机桌面六组四层详情、原链接格式、返回位置及零请求通过；站外实时可达性未联网验证",
+      "previous_status": "DONE",
+      "superseded_by": "J12"
     },
     {
       "id": "G06",
@@ -1049,20 +1064,23 @@
       ],
       "scope": "自动",
       "acceptance": "三种方法各有可复现结论；缺数据不强行给方向；切换周期、复权、停牌、无历史数据均正常；无新增AI调用。",
-      "status": "DONE",
+      "status": "SUPERSEDED",
       "revision": 1,
       "evidence": [
-        "2026-12-29T18:53:02 北京 display.js三行结论边界测试通过，底层指标未改，已有K线标线保留。缺数据展示不足，周期本地计算，无AI新增"
+        "2026-12-29T18:53:02 北京 display.js三行结论边界测试通过，底层指标未改，已有K线标线保留。缺数据展示不足，周期本地计算，无AI新增",
+        "2026-12-29T20:08:26 北京 D-20261229-07用户取消相关前端，原实现与数据保留历史"
       ],
       "blocked_by": "",
       "next_action": "按依赖自动接续",
-      "updated_at": "2026-12-29T18:53:02 北京",
+      "updated_at": "2026-12-29T20:08:26 北京",
       "priority": "P0",
       "cost": "复用本地组件、缓存与计算，零新增采集或AI调用",
       "branch": "work",
       "base": "0019bf45504a3b927f793346ee4e3fb4cc608a37",
       "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M components.css\n M docs/tasks.json\n M qa/ui36/detail.py\n M terminal.js\n?? display.js\n?? mobile-ui.js\n?? qa/ui36/math.cjs",
-      "last_test": "display.js三行结论边界测试通过，底层指标未改，已有K线标线保留。缺数据展示不足，周期本地计算，无AI新增"
+      "last_test": "display.js三行结论边界测试通过，底层指标未改，已有K线标线保留。缺数据展示不足，周期本地计算，无AI新增",
+      "previous_status": "DONE",
+      "superseded_by": "J14"
     },
     {
       "id": "G08",
@@ -1330,11 +1348,348 @@
       "branch": "work",
       "base": "0019bf4",
       "paths": "display.js mobile-ui.js components.css terminal.js ui.js trades.js thesis.js"
+    },
+    {
+      "id": "J01",
+      "version": "3.7",
+      "title": "原V3.7启动定义缺失",
+      "depends_on": [],
+      "scope": "自动",
+      "acceptance": "取得原文或明确基线替代授权",
+      "status": "BLOCKED",
+      "revision": 1,
+      "evidence": [
+        "2026-12-29T20:08:27 北京 已检索仓库，无原V3.7九项定义"
+      ],
+      "blocked_by": "缺J01–J09原定义，待原文或明确替代授权",
+      "next_action": "核实原定义，不自行编造范围",
+      "updated_at": "2026-12-29T20:08:27 北京",
+      "priority": "P0"
+    },
+    {
+      "id": "J02",
+      "version": "3.7",
+      "title": "原定义缺失",
+      "depends_on": [
+        "J01"
+      ],
+      "scope": "自动",
+      "acceptance": "取得原文后逐项核对",
+      "status": "SUPERSEDED",
+      "revision": 2,
+      "evidence": [
+        "2026-12-29T20:08:27 北京 已检索仓库，无原V3.7九项定义",
+        "2026-12-29T21:53:33 北京 用户指定全幅方案A覆盖旧任务，原文未入库"
+      ],
+      "blocked_by": "",
+      "next_action": "不恢复旧方案",
+      "updated_at": "2026-12-29T21:53:33 北京",
+      "priority": "P0",
+      "superseded_by": "J02-R3"
+    },
+    {
+      "id": "J02-R1",
+      "version": "3.7",
+      "scope": "自动",
+      "revision": 1,
+      "priority": "P0",
+      "evidence": [
+        "2026-12-29T21:53:33 北京 用户指定全幅方案A覆盖旧任务，原文未入库"
+      ],
+      "title": "旧标识规范一",
+      "acceptance": "由J02-R3取代",
+      "depends_on": [],
+      "updated_at": "2026-12-29T21:53:33 北京",
+      "status": "SUPERSEDED",
+      "superseded_by": "J02-R3",
+      "blocked_by": "",
+      "next_action": "不恢复旧方案"
+    },
+    {
+      "id": "J02-R2",
+      "version": "3.7",
+      "scope": "自动",
+      "revision": 1,
+      "priority": "P0",
+      "evidence": [
+        "2026-12-29T21:53:33 北京 用户指定全幅方案A覆盖旧任务，原文未入库"
+      ],
+      "title": "旧标识规范二",
+      "acceptance": "由J02-R3取代",
+      "depends_on": [],
+      "updated_at": "2026-12-29T21:53:33 北京",
+      "status": "SUPERSEDED",
+      "superseded_by": "J02-R3",
+      "blocked_by": "",
+      "next_action": "不恢复旧方案"
+    },
+    {
+      "id": "J02-R3",
+      "version": "3.7",
+      "scope": "自动",
+      "revision": 2,
+      "priority": "P0",
+      "evidence": [
+        "2026-12-29T21:53:33 北京 qa/logos/REPORT.md，69只，五视口，35张候选可解码，未计入正式覆盖",
+        "2026-12-29T22:08:54 北京 自用版 qa/logos/personal/ 六视口通过，首页3/6，池15/29，双视口58次详情，搜索隐私、模型快照通过"
+      ],
+      "title": "方案A全幅企业品牌图标",
+      "acceptance": "全量真实、规范、容器及场景覆盖均100%，来源与权限、移动桌面截图、异常缓存及线上路径分项核验",
+      "depends_on": [],
+      "updated_at": "2026-12-29T22:08:54 北京",
+      "status": "BLOCKED",
+      "blocked_by": "自用36/69，余33缺可靠素材，官网访问受限，未公开发布",
+      "next_action": "J02-R3 继续补齐33只缺图，单独核实公开使用权限"
+    },
+    {
+      "id": "J03",
+      "version": "3.7",
+      "title": "原定义缺失",
+      "depends_on": [
+        "J01"
+      ],
+      "scope": "自动",
+      "acceptance": "取得原文后逐项核对",
+      "status": "BLOCKED",
+      "revision": 1,
+      "evidence": [
+        "2026-12-29T20:08:27 北京 已检索仓库，无原V3.7九项定义"
+      ],
+      "blocked_by": "缺J01–J09原定义，待原文或明确替代授权",
+      "next_action": "核实原定义，不自行编造范围",
+      "updated_at": "2026-12-29T20:08:27 北京",
+      "priority": "P0"
+    },
+    {
+      "id": "J04",
+      "version": "3.7",
+      "title": "原定义缺失",
+      "depends_on": [
+        "J01"
+      ],
+      "scope": "自动",
+      "acceptance": "取得原文后逐项核对",
+      "status": "BLOCKED",
+      "revision": 1,
+      "evidence": [
+        "2026-12-29T20:08:27 北京 已检索仓库，无原V3.7九项定义"
+      ],
+      "blocked_by": "缺J01–J09原定义，待原文或明确替代授权",
+      "next_action": "核实原定义，不自行编造范围",
+      "updated_at": "2026-12-29T20:08:27 北京",
+      "priority": "P0"
+    },
+    {
+      "id": "J05",
+      "version": "3.7",
+      "title": "全球财经标签清理，已被J12取代",
+      "depends_on": [
+        "J01"
+      ],
+      "scope": "自动",
+      "acceptance": "不恢复取消功能",
+      "status": "SUPERSEDED",
+      "revision": 1,
+      "evidence": [
+        "2026-12-29T20:08:27 北京 本轮明示由J12取代；未提供旧完整定义"
+      ],
+      "blocked_by": "",
+      "next_action": "不恢复全球财经",
+      "updated_at": "2026-12-29T20:08:27 北京",
+      "priority": "P0",
+      "superseded_by": "J12"
+    },
+    {
+      "id": "J06",
+      "version": "3.7",
+      "title": "原定义缺失",
+      "depends_on": [
+        "J01"
+      ],
+      "scope": "自动",
+      "acceptance": "取得原文后逐项核对",
+      "status": "BLOCKED",
+      "revision": 1,
+      "evidence": [
+        "2026-12-29T20:08:27 北京 已检索仓库，无原V3.7九项定义"
+      ],
+      "blocked_by": "缺J01–J09原定义，待原文或明确替代授权",
+      "next_action": "核实原定义，不自行编造范围",
+      "updated_at": "2026-12-29T20:08:27 北京",
+      "priority": "P0"
+    },
+    {
+      "id": "J07",
+      "version": "3.7",
+      "title": "原回归定义缺失，已知与J14协调",
+      "depends_on": [
+        "J01"
+      ],
+      "scope": "自动",
+      "acceptance": "同一回归不重复执行",
+      "status": "BLOCKED",
+      "revision": 1,
+      "evidence": [
+        "2026-12-29T20:08:27 北京 已检索仓库，无原V3.7九项定义"
+      ],
+      "blocked_by": "缺J01–J09原定义，待原文或明确替代授权",
+      "next_action": "核实原定义，不自行编造范围",
+      "updated_at": "2026-12-29T20:08:27 北京",
+      "priority": "P0"
+    },
+    {
+      "id": "J08",
+      "version": "3.7",
+      "title": "原定义缺失",
+      "depends_on": [
+        "J01"
+      ],
+      "scope": "自动",
+      "acceptance": "取得原文后逐项核对",
+      "status": "BLOCKED",
+      "revision": 1,
+      "evidence": [
+        "2026-12-29T20:08:27 北京 已检索仓库，无原V3.7九项定义"
+      ],
+      "blocked_by": "缺J01–J09原定义，待原文或明确替代授权",
+      "next_action": "核实原定义，不自行编造范围",
+      "updated_at": "2026-12-29T20:08:27 北京",
+      "priority": "P0"
+    },
+    {
+      "id": "J09",
+      "version": "3.7",
+      "title": "全球财经更新时间，已被J12取代",
+      "depends_on": [
+        "J01"
+      ],
+      "scope": "自动",
+      "acceptance": "不恢复取消功能",
+      "status": "SUPERSEDED",
+      "revision": 1,
+      "evidence": [
+        "2026-12-29T20:08:27 北京 本轮明示由J12取代；未提供旧完整定义"
+      ],
+      "blocked_by": "",
+      "next_action": "不恢复全球财经",
+      "updated_at": "2026-12-29T20:08:27 北京",
+      "priority": "P0",
+      "superseded_by": "J12"
+    },
+    {
+      "id": "J10",
+      "version": "3.7",
+      "title": "今日首页模块化重构",
+      "depends_on": [
+        "J01"
+      ],
+      "scope": "自动",
+      "acceptance": "资产有可靠数据才显示，主要指数及核心池复用原能力，统一截止时间，无装饰或新增请求，移动前后截图",
+      "status": "VERIFY",
+      "revision": 2,
+      "evidence": [
+        "2026-12-29T20:08:27 北京 qa/v37/check.py及resources.cjs通过，DEVELOPMENT.md记录共享依赖、历史保护及成本。J11按方案B完整取消。",
+        "2026-12-29T22:08:54 北京 自用版 qa/logos/personal/ 六视口通过，首页3/6，池15/29，双视口58次详情，搜索隐私、模型快照通过"
+      ],
+      "blocked_by": "J01基线定义待确认",
+      "next_action": "本轮明确需求已实现并局部验收，待原J01依赖处理后最终验收",
+      "updated_at": "2026-12-29T22:08:54 北京",
+      "priority": "P0"
+    },
+    {
+      "id": "J11",
+      "version": "3.7",
+      "title": "市场情绪可靠性及条件保留",
+      "depends_on": [
+        "J01"
+      ],
+      "scope": "自动",
+      "acceptance": "满足免费真实来源自动每日交易日更新且连续5交易日验证才可保留，否则取消前端和专属采集，历史不删",
+      "status": "VERIFY",
+      "revision": 1,
+      "evidence": [
+        "2026-12-29T20:08:27 北京 qa/v37/check.py及resources.cjs通过，DEVELOPMENT.md记录共享依赖、历史保护及成本。J11按方案B完整取消。",
+        "真实源快照最后2026-12-24，采集2026-12-29T00:17:18.745Z，不能将源历史日期改为采集日，按方案B取消。"
+      ],
+      "blocked_by": "J01基线定义待确认",
+      "next_action": "本轮明确需求已实现并局部验收，待原J01依赖处理后最终验收",
+      "updated_at": "2026-12-29T20:08:27 北京",
+      "priority": "P0"
+    },
+    {
+      "id": "J12",
+      "version": "3.7",
+      "title": "全面取消全球财经板块",
+      "depends_on": [
+        "J01"
+      ],
+      "scope": "自动",
+      "acceptance": "无阅读页、导航、搜索、分类、标签、已读及独立新闻调度，必要定向机构及模型共享依赖保护，历史保留",
+      "status": "VERIFY",
+      "revision": 1,
+      "evidence": [
+        "2026-12-29T20:08:27 北京 qa/v37/check.py及resources.cjs通过，DEVELOPMENT.md记录共享依赖、历史保护及成本。J11按方案B完整取消。"
+      ],
+      "blocked_by": "J01基线定义待确认",
+      "next_action": "本轮明确需求已实现并局部验收，待原J01依赖处理后最终验收",
+      "updated_at": "2026-12-29T20:08:27 北京",
+      "priority": "P0"
+    },
+    {
+      "id": "J13",
+      "version": "3.7",
+      "title": "取消独立投资逻辑及低价值占位",
+      "depends_on": [
+        "J01"
+      ],
+      "scope": "自动",
+      "acceptance": "无逻辑版本创建统计及专属提醒，保留真实成交和历史判断、研究模型依据；核心资产功能不得擅删",
+      "status": "VERIFY",
+      "revision": 1,
+      "evidence": [
+        "2026-12-29T20:08:27 北京 qa/v37/check.py及resources.cjs通过，DEVELOPMENT.md记录共享依赖、历史保护及成本。J11按方案B完整取消。"
+      ],
+      "blocked_by": "J01基线定义待确认",
+      "next_action": "本轮明确需求已实现并局部验收，待原J01依赖处理后最终验收",
+      "updated_at": "2026-12-29T20:08:27 北京",
+      "priority": "P0"
+    },
+    {
+      "id": "J14",
+      "version": "3.7",
+      "title": "收缩后全站回归",
+      "depends_on": [
+        "J02-R3",
+        "J03",
+        "J04",
+        "J05",
+        "J06",
+        "J07",
+        "J08",
+        "J09",
+        "J10",
+        "J11",
+        "J12",
+        "J13"
+      ],
+      "scope": "自动",
+      "acceptance": "技术指标、全球财经、独立逻辑无残留入口，统一更新时间、当前排序、有效报价财报、交易复盘保留；实测资源，iQOO真机限制及J02-R3四项全覆盖验收",
+      "status": "BLOCKED",
+      "revision": 3,
+      "evidence": [
+        "2026-12-29T20:08:27 北京 qa/v37/check.py、resources.cjs、performance.py通过，正式模型回归通过；DEVELOPMENT.md列缺口",
+        "2026-12-29T21:53:33 北京 按J02-R3补充验收，候选图与实际发布分列",
+        "2026-12-29T22:08:54 北京 自用版 qa/logos/personal/ 六视口通过，首页3/6，池15/29，双视口58次详情，搜索隐私、模型快照通过"
+      ],
+      "blocked_by": "J02-R3未通过，J03、04、06、07、08缺原定义，真机未连接",
+      "next_action": "本机回归已做，补齐范围及设备/Logo核验后统一收口",
+      "updated_at": "2026-12-29T22:08:54 北京",
+      "priority": "P0"
     }
   ],
-  "release": "3.6.0已上线。发布99eb57d，Actions 52507709517全部成功，线上390/1440版本、股票池及META详情核验通过。H03真机及4项最终验收状态保留。",
-  "updated": "2026-12-29T19:13:34 北京",
+  "release": "3.7.0-dev 本机自用已填充36张，正式发布未执行。J14独立回归已补测。",
+  "updated": "2026-12-29T22:08:54 北京",
   "branch": "work",
-  "validation": "构建、模型回归、全部相关Node与浏览器测试通过。360/390/412/430/915/1440共54视图无溢出或脚本错误。成本与未测项见DEVELOPMENT.md。",
-  "need": "iQOO 13真机当前未连接。无需补券商资料；本机模拟已完成，真机触摸、键盘、安全区及字体缩放待验证。"
+  "validation": "[自用核验](qa/logos/REPORT.md) · 36/69，首页3/6，池15/29。六视口、双视口全池详情、搜索隐私、模型快照通过。未验真机。",
+  "need": "企业官网域名仍受限。旧版 J01、J03、J04、J06、J07、J08 定义仍缺，未推测内容。"
 }

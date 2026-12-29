@@ -6,11 +6,9 @@ const indices = {
   '@SH': ['sh000001', '600036'],
   '@SZ': ['sz399001', '600036'],
   '@HK': ['hkHSI', '01810'],
-  '@VHSI': ['hkVHSI', '01810'],
   '@SP': ['us.INX', 'META'],
   '@NASDAQ': ['us.IXIC', 'META'],
   '@DJ': ['us.DJI', 'META'],
-  '@VIX': ['us.VIX', 'META'],
 }
 const fixed = [
   ...new Set([

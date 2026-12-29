@@ -1,0 +1,50 @@
+AlphaValue 3.7 · 品牌图标仅用于识别证券，商标属于各自权利人，不代表合作或背书。
+图形经等比缩放、画布填充及 PNG 转换，单色图按品牌色或黑白处理。
+CoreUI Brands by creativeLabs Łukasz Holeczek, https://github.com/coreui/coreui-icons
+Font Awesome Free by Fonticons, Inc. / Dave Gandy, https://fontawesome.com/license/free
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+SVG Logos by Gil Barbara, https://github.com/gilbarbara/logos (CC0)
+LobeHub https://github.com/lobehub/lobe-icons (MIT)
+HK:00700 @lobehub/icons-static-svg@1.107.0#tencent-brand-color MIT
+HK:01810 @iconify-json/cib@1.2.3#xiaomi CC BY 4.0
+HK:09988 @lobehub/icons-static-svg@1.107.0#alibaba-color MIT
+US:AMD @iconify-json/logos@1.2.21#amd CC0
+US:AMZN @iconify-json/fa7-brands@1.2.4#amazon CC BY 4.0
+US:AVGO @iconify-json/logos@1.2.21#broadcom-icon CC0
+US:BIDU @lobehub/icons-static-svg@1.107.0#baidu-color MIT
+US:CRWV @iconify-json/logos@1.2.21#coreweave-icon CC0
+US:DELL @iconify-json/cib@1.2.3#dell CC BY 4.0
+US:INTC @iconify-json/logos@1.2.21#intel CC0
+US:META @lobehub/icons-static-svg@1.107.0#meta-color MIT
+US:MSFT @lobehub/icons-static-svg@1.107.0#microsoft-color MIT
+US:MU @iconify-json/logos@1.2.21#micron-icon CC0
+US:NFLX @iconify-json/logos@1.2.21#netflix-icon CC0
+US:NVDA @lobehub/icons-static-svg@1.107.0#nvidia-color MIT
+US:SKHY @iconify-json/logos@1.2.21#sk-hynix CC0
+US:STX @iconify-json/cib@1.2.3#seagate CC BY 4.0
+US:TSLA @iconify-json/cib@1.2.3#tesla CC BY 4.0
+US:V @iconify-json/logos@1.2.21#visa CC0
+
+MIT License
+
+Copyright (c) 2023 LobeHub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Simple Icons and SVG Logos (Iconify) collections: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ . See audit.json for source versions. All trademarks belong to their respective owners.
