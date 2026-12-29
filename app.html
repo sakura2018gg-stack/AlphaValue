@@ -347,7 +347,7 @@ function article(i){
   present(tip,'news:'+i,'资讯详情')
  }else pop('资讯详情',content,'news:'+i)
 }
-function news(t){return '<h2>相关资讯</h2>'+eventList(t)+stories(t)}
+function news(t){return thesisPanel(t)+'<h2>相关资讯</h2>'+eventList(t)+stories(t)}
 Object.assign(help,{质量:'竞争壁垒和增量资本回报越高越好，缺少验证不能当作零分。',成长:'未来每股收益及过去收入增长越高越好，负基数不外推。',价格分:'安全边际越高分数越高，估值变化会改变结果。',财务:'现金转化越强、债务越低越好。银行看拨备和不良率。',行业:'订单增长与库存共同判断，越高表示相对景气。',宏观:'50为中性。高于50代表该公司对利率等冲击的净暴露偏有利。',政策:'50为中性。低分表示已核实政策偏不利，提案权重低于生效法规。',预期:'同一财年盈利预测在90日内上调越多越好。'})
 const move=n=>'<span class="move '+(n>0?'up':n<0?'down':'')+'">'+(finite(n)?(n>0?'↑ ':n<0?'↓ ':'')+fmt(Math.abs(n))+'%':'—')+'</span>'
 let decisionFilter=''

@@ -722,17 +722,18 @@
       ],
       "scope": "自动",
       "acceptance": "更改追加版本，能还原原始观点，未知不等于失效",
-      "status": "ACTIVE",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:16:38 北京 node qa/thesis.cjs · 本机追加投资逻辑及原版回读，缺证据保留待复核"
+      ],
       "blocked_by": "",
-      "next_action": "更改追加版本，能还原原始观点，未知不等于失效",
-      "updated_at": "2026-12-29T13:16:21 北京",
-      "owner": "61766f0b-cb99-4db5-bf55-56410917d39f",
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:16:38 北京",
       "branch": "work",
       "base": "0567763048598cd4d9905d6080a80c68a5941737",
-      "paths": "M PROGRESS.md\n M build.cjs\n M docs/tasks.json\n M qa/lab.cjs\n M terminal.js\n M updates.js\n?? qa/lab-ui.py\n?? research-ui.js",
-      "last_test": "待验证"
+      "paths": "M app.html\n M build.cjs\n?? qa/thesis.cjs\n?? thesis.js",
+      "last_test": "node qa/thesis.cjs · 本机追加投资逻辑及原版回读，缺证据保留待复核"
     },
     {
       "id": "E02",
@@ -743,12 +744,18 @@
       ],
       "scope": "自动",
       "acceptance": "连续满足仅提醒一次，恢复后再触发，过期数据不触发，无新增轮询",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:16:52 北京 node qa/thesis.cjs · updates.js 既有行情回调，价格与跌幅组合，过期抑制和重新触发通过"
+      ],
       "blocked_by": "",
-      "next_action": "连续满足仅提醒一次，恢复后再触发，过期数据不触发，无新增轮询",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:16:52 北京",
+      "branch": "work",
+      "base": "0ae4584104e0cb5180034b4f61b3c229faa3620b",
+      "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M docs/tasks.json\n M updates.js\n?? qa/thesis.cjs\n?? thesis.js",
+      "last_test": "node qa/thesis.cjs · updates.js 既有行情回调，价格与跌幅组合，过期抑制和重新触发通过"
     },
     {
       "id": "E03",
@@ -760,12 +767,18 @@
       ],
       "scope": "自动",
       "acceptance": "部分减仓不标清仓，分账户记录，缺历史不推断，绝不下单",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:17:03 北京 node qa/thesis.cjs · 按账户仓位展示卖出记录，缺历史不推断清仓，复核条件本机版本化"
+      ],
       "blocked_by": "",
-      "next_action": "部分减仓不标清仓，分账户记录，缺历史不推断，绝不下单",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:17:03 北京",
+      "branch": "work",
+      "base": "0ae4584104e0cb5180034b4f61b3c229faa3620b",
+      "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M docs/tasks.json\n M updates.js\n?? qa/thesis.cjs\n?? thesis.js",
+      "last_test": "node qa/thesis.cjs · 按账户仓位展示卖出记录，缺历史不推断清仓，复核条件本机版本化"
     },
     {
       "id": "F01",
@@ -776,12 +789,17 @@
       ],
       "scope": "自动",
       "acceptance": "30、90、180、365 自然日后取首个有效交易日，明确停牌、退市、复权、基准、币种和成本假设",
-      "status": "TODO",
+      "status": "ACTIVE",
       "revision": 1,
       "evidence": [],
       "blocked_by": "",
       "next_action": "30、90、180、365 自然日后取首个有效交易日，明确停牌、退市、复权、基准、币种和成本假设",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "updated_at": "2026-12-29T13:17:03 北京",
+      "owner": "6c9a63a9-eca3-4265-b615-3b086561add0",
+      "branch": "work",
+      "base": "0ae4584104e0cb5180034b4f61b3c229faa3620b",
+      "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M docs/tasks.json\n M updates.js\n?? qa/thesis.cjs\n?? thesis.js",
+      "last_test": "待验证"
     },
     {
       "id": "F02",
@@ -851,6 +869,6 @@
     }
   ],
   "release": "线上 2.2 · 2.3 起未合并、未部署、未在线验证。版本回归见任务证据。",
-  "updated": "2026-12-29T13:16:21 北京",
+  "updated": "2026-12-29T13:17:03 北京",
   "branch": "work"
 }

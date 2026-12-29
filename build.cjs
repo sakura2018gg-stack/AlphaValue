@@ -5,7 +5,7 @@ module.exports = () => {
     .embed(read('app.html'))
     .replace('/*DESIGN*/', () => read('design.css')+read('components.css')+read('motion.css'))
     .replace('/*V2*/', () =>
-      ['const icons=' + read('icons.json'), read('analytics.js'), read('terminal.js'),read('ui.js'),read('events.js'),read('updates.js'),read('trades.js'),read('lab.js'),read('research-ui.js')].join(';\n'),
+      ['const icons=' + read('icons.json'), read('analytics.js'), read('terminal.js'),read('ui.js'),read('events.js'),read('updates.js'),read('trades.js'),read('lab.js'),read('research-ui.js'),read('thesis.js')].join(';\n'),
     )
 }
 // A news-only publication must preserve quotes, model inputs and the journal exactly.

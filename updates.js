@@ -20,6 +20,12 @@ function patchLive(rows) {
       localAV?.quotes[t]?.date >= r.date
     )
       continue
+    const rule=read('thesis:'+t)?.at(-1)
+    if(rule?.target){
+      const key='trigger:'+t+':'+rule.version
+      const result=Thesis.alertState(rule,r,Date.now(),read(key))
+      if(result)try{save(key,result);if(result.fire)UI.notice(t+' 价格达到复核条件 '+r.p)}catch{UI.notice('提醒状态保存失败',true)}
+    }
     const old = q.p
     Object.assign(q, r, { name: q.name })
     changed = true
