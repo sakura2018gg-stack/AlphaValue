@@ -1,0 +1,182 @@
+{
+  "mode": "g06",
+  "checks": [
+    {
+      "width": 390,
+      "tab": 0,
+      "overflow": false,
+      "chars": 403,
+      "order": [
+        "01810"
+      ]
+    },
+    {
+      "width": 390,
+      "tab": 1,
+      "overflow": false,
+      "chars": 1640,
+      "order": [
+        "01810",
+        "300502",
+        "NVDA",
+        "300308",
+        "AMZN",
+        "GOOG",
+        "MDT",
+        "MSFT",
+        "CRDO",
+        "300476",
+        "DELL",
+        "600036",
+        "300866",
+        "ASML",
+        "META",
+        "600183",
+        "601899",
+        "000333",
+        "AVGO",
+        "002594",
+        "V",
+        "SKHY",
+        "300408",
+        "300395",
+        "STX",
+        "ABBV",
+        "MU",
+        "ALAB",
+        "GLW"
+      ]
+    },
+    {
+      "width": 390,
+      "tab": 2,
+      "overflow": false,
+      "chars": 259,
+      "order": []
+    },
+    {
+      "width": 390,
+      "tab": 3,
+      "overflow": false,
+      "chars": 153,
+      "order": [
+        "01810",
+        "META"
+      ]
+    },
+    {
+      "width": 390,
+      "tab": "detail",
+      "overflow": false,
+      "chars": 959
+    },
+    {
+      "width": 1440,
+      "tab": 0,
+      "overflow": false,
+      "chars": 403,
+      "order": [
+        "01810"
+      ]
+    },
+    {
+      "width": 1440,
+      "tab": 1,
+      "overflow": false,
+      "chars": 1640,
+      "order": [
+        "01810",
+        "300502",
+        "NVDA",
+        "300308",
+        "AMZN",
+        "GOOG",
+        "MDT",
+        "MSFT",
+        "CRDO",
+        "300476",
+        "DELL",
+        "600036",
+        "300866",
+        "ASML",
+        "META",
+        "600183",
+        "601899",
+        "000333",
+        "AVGO",
+        "002594",
+        "V",
+        "SKHY",
+        "300408",
+        "300395",
+        "STX",
+        "ABBV",
+        "MU",
+        "ALAB",
+        "GLW"
+      ]
+    },
+    {
+      "width": 1440,
+      "tab": 2,
+      "overflow": false,
+      "chars": 259,
+      "order": []
+    },
+    {
+      "width": 1440,
+      "tab": 3,
+      "overflow": false,
+      "chars": 153,
+      "order": [
+        "01810",
+        "META"
+      ]
+    },
+    {
+      "width": 1440,
+      "tab": "detail",
+      "overflow": false,
+      "chars": 959
+    }
+  ],
+  "errors": [],
+  "resources": [
+    [
+      {
+        "name": "market.json",
+        "bytes": 21001
+      },
+      {
+        "name": "192.png",
+        "bytes": 2398
+      },
+      {
+        "name": "META.json",
+        "bytes": 326
+      },
+      {
+        "name": "charts.js",
+        "bytes": 163684
+      }
+    ],
+    [
+      {
+        "name": "market.json",
+        "bytes": 21001
+      },
+      {
+        "name": "192.png",
+        "bytes": 2398
+      },
+      {
+        "name": "META.json",
+        "bytes": 326
+      },
+      {
+        "name": "charts.js",
+        "bytes": 163684
+      }
+    ]
+  ]
+}

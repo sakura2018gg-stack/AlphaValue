@@ -171,10 +171,8 @@ function polishMenu(){
  })
 }
 function reviewBrief(t,a,inst,last,zones,v,conflict){
- const risk=pack.events.filter(e=>e.risk&&e.tickers.includes(t)).length
- return `<div class="briefGrid">${t==='IBIT'?'':UI.metric('质量',fmt(a.parts[0]))+UI.metric('安全边际',finite(a.margin)?pct2(a.margin/100):'—')+UI.metric('机构空间',inst.mean?pct2(inst.mean/pack.quotes[t].p-1):'—')}${UI.metric('短期走势',trend(last,20))}</div>
- <div class="context"><small>VIX ${v?fmt(v[1])+' · '+v[0]:'—'}</small><small class="${risk?'warning':''}">${icon('triangle-alert')} 相关风险 ${risk}</small></div>
- ${last?.MA20?`<small>${last.time} · ${zones.filter(x=>x.id.endsWith('1')).map(x=>x.id+' '+pct2(x.diff)).join(' ')} ${conflict?'估值与走势分歧':''}</small>`:''}`
+ const risk=a.label==='风险'?'需核查':a.label==='过期'?'数据过期':a.score==null?'证据不足':'未触发风险'
+ return '<div class="briefGrid">'+UI.metric('质量',t==='IBIT'?'不适用':fmt(a.parts[0]))+UI.metric('估值',finite(a.margin)?'边际 '+fmt(a.margin)+'%':'证据不足')+UI.metric('时机',trend(last,20))+UI.metric('风险',risk)+'</div>'
 }
 function selectJump(button,el){
  for(const b of button.parentElement.children)b.toggleAttribute('data-active',b===button)

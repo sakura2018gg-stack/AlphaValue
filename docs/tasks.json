@@ -1026,18 +1026,19 @@
       "status": "ACTIVE",
       "revision": 1,
       "evidence": [
-        "2026-12-29T18:48:07 北京 G04/G05验收与快照模型回归通过。G06已领取，尚未重排个股模块"
+        "2026-12-29T18:48:07 北京 G04/G05验收与快照模型回归通过。G06已领取，尚未重排个股模块",
+        "2026-12-29T18:50:48 北京 qa/ui36/detail.py 普通股和银行390/1440顺序、首屏及证据入口通过，模型回归通过"
       ],
       "blocked_by": "",
-      "next_action": "核对个股同义模块，复用四维摘要，移除个股资讯并保持研究及历史入口",
-      "updated_at": "2026-12-29T18:48:07 北京",
+      "next_action": "补测ETF添加流程及研究子模块顺序，补公司占位后完成G06，随后G07",
+      "updated_at": "2026-12-29T18:50:48 北京",
       "priority": "P0",
       "cost": "复用本地组件、缓存与计算，零新增采集或AI调用",
       "owner": "28052592-8331-4469-aabb-a472f92d5a87",
       "branch": "work",
       "base": "6b426be5c885216b277142bbb8ffe8bc69967891",
-      "paths": "M DEVELOPMENT.md\n M PROGRESS.md\n M build.cjs\n M docs/tasks.json\n M news-zh.js\n M qa/news-zh.cjs\n M terminal.js\n?? news-translations.json\n?? qa/ui36/g05-1440.png\n?? qa/ui36/g05-390.png\n?? qa/ui36/news.py",
-      "last_test": "G04/G05验收与快照模型回归通过。G06已领取，尚未重排个股模块"
+      "paths": "M DEVELOPMENT.md\n M app.html\n M terminal.js\n M ui.js\n?? qa/ui36/detail.py\n?? qa/ui36/g06-1440-0.png\n?? qa/ui36/g06-1440-1.png\n?? qa/ui36/g06-1440-2.png\n?? qa/ui36/g06-1440-3.png\n?? qa/ui36/g06-1440-detail.png\n?? qa/ui36/g06-390-0.png\n?? qa/ui36/g06-390-1.png\n?? qa/ui36/g06-390-2.png\n?? qa/ui36/g06-390-3.png\n?? qa/ui36/g06-390-detail.png\n?? qa/ui36/g06.json",
+      "last_test": "qa/ui36/detail.py 普通股和银行390/1440顺序、首屏及证据入口通过，模型回归通过"
     },
     {
       "id": "G07",
@@ -1266,7 +1267,7 @@
     }
   ],
   "release": "线上3.3.0。3.4–3.6开发中，G01验收，G02检查点保存，未发布本轮UI修改。",
-  "updated": "2026-12-29T18:48:07 北京",
+  "updated": "2026-12-29T18:50:48 北京",
   "branch": "work",
   "validation": "390/1440基线及阶段截图已保存，无溢出和脚本错误。iQOO 13真机未测试。G02尚未全量清理。",
   "need": "无。历史券商记录已跳过，不再索要截图或导出文件。"

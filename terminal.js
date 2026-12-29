@@ -787,15 +787,15 @@ function opening(t) {
   const q = pack.quotes[t],
     m = pack.models[t],
     a = evaluate(pack, t)
-  return `<div class="overview" data-live="${t}"><div><span class="pricehero">${UI.change('hero'+t,q.p,money(t,q.p))}</span> ${move(q.change)}${!navigator.onLine?"<small>离线</small>":!q.stamp||Date.now()-q.stamp>1200000?"<small>行情可能延迟</small>":""}</div>
- ${t === 'IBIT' ? '<b>ETF · 净值跟踪</b>' : `<div><small>${m?.scenario ? '情景基准' : '自主估值'}</small><b>${m ? money(t, m.v) : '—'}</b></div><div class="scorelabel">${UI.ring(a.score)}<small>${a.label}</small></div>`}</div>
+  return `<div class="overview" data-live="${t}"><div><span class="pricehero">${UI.change('hero'+t,q.p,money(t,q.p))}</span> ${move(q.change)} ${q.previous?'<span>'+money(t,q.p-q.previous)+'</span>':''}${!navigator.onLine?"<small>离线</small>":!q.stamp||Date.now()-q.stamp>1200000?"<small>行情可能延迟</small>":""}</div>
+ ${t === 'IBIT' ? '<b>ETF · 净值跟踪</b>' : `<div><small>${m?.scenario ? '情景基准' : '自主估值'}</small><b>${m ? money(t, m.v) : '—'}</b></div>`}</div>
  <div data-block="brief" role="status"></div>
- <div data-lab></div>
+
  <div class="jump">${Object.entries({
    price: t === 'IBIT' ? '行情' : '估值',
-   tech: '技术',
+   tech: '行情',
    ...(t === 'IBIT' ? {} : { rating: '机构', fin: '财报' }),
-   stories: '资讯',
+   stories: '逻辑',
    ...(t === 'IBIT' ? {} : { basis: '依据' }),
  })
    .map(([k, v]) => `<button onclick="jumpTo(this,'${k}')">${v}</button>`)
@@ -822,6 +822,16 @@ function arrange(panel, t) {
   if (t !== 'IBIT') study.after(take('stories'), take('fin'))
   else study.after(take('stories'))
 
+  const price=take('price'),tech=take('tech')
+  price.before(tech)
+  const lab=document.createElement('section');lab.setAttribute('data-lab','');price.after(lab)
+  const history=take('study')
+  if(take('rating'))lab.after(take('rating'))
+  if(take('rating'))take('rating').after(history)
+  if(take('fin'))history.after(take('fin'))
+  panel.append(take('stories'),basis)
+  const brief=take('brief')
+  brief.innerHTML=reviewBrief(t,evaluate(pack,t),{},null,[],null,false)
   readPanels(panel,t)
 }
 function retryDetail(button,t){
@@ -849,7 +859,7 @@ function readPanels(panel,t,force=false){
     showLab(panel,t,d)
     performancePanel(t,d,panel)
     if(d.offline)brief.insertAdjacentHTML('beforeend',UI.status('研究数据未更新 · 保留可用快照',true,'retryDetail(this,"'+t+'")'))
-    if(force&&!silent&&d.offline&&take('tech').querySelector('h2'))return
+    if(force&&d.offline&&take('tech').querySelector('h2'))return
     const fallback = (key) => {
       take(key).textContent = '数据格式异常，未展示该模块'
     }
