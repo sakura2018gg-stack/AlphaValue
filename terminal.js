@@ -117,7 +117,7 @@ function direction(r) {
 }
 function newsLine(g, i) {
   const r = g[0],a=rankNews(g)
-  return `<button class="headline"  onclick="macro(${i})"><small> ${(read('seen22')||[]).includes(r.url+r.title)?'已读':'●'} ${a.risk?'风险优先':a.grade} · ${direction(r)}</small><b>${esc(r.zh===r.title?r.zh:r.zh+" · "+r.title)}</b><small>${clockCN(r.time).slice(5)}</small></button>`
+  return `<button class="headline"  onclick="macro(${i})"><small> ${(read('seen22')||[]).includes(r.url+r.title)?'已读':'●'} ${a.risk?'风险优先':a.grade} · ${direction(r)}</small><b>${esc(NewsZH.get(r).title||'中文译文待核验 · '+r.category)}</b><small>${clockCN(r.time).slice(5)}</small></button>`
 }
 function macro(i) {
   const g = pulse.news[i],

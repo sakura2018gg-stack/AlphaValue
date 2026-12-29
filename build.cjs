@@ -5,7 +5,7 @@ module.exports = () => {
     .embed(read('app.html'))
     .replace('/*DESIGN*/', () => read('design.css')+read('components.css')+read('motion.css'))
     .replace('/*V2*/', () =>
-      ['const icons=' + read('icons.json'), read('analytics.js'), read('terminal.js'),read('ui.js'),read('events.js'),read('updates.js'),read('trades.js'),read('lab.js'),read('research-ui.js'),read('thesis.js'),read('outcomes.js'),'const tradeDays='+JSON.stringify(Object.fromEntries(Object.entries(require('./sessions.json')).map(([market,days])=>[market,Object.keys(days).map(day=>Math.floor(Date.parse(day)/86400000))])))].join(';\n'),
+      ['const icons=' + read('icons.json'), read('analytics.js'), read('news-zh.js'),read('terminal.js'),read('ui.js'),read('events.js'),read('updates.js'),read('trades.js'),read('lab.js'),read('research-ui.js'),read('thesis.js'),read('outcomes.js'),'const tradeDays='+JSON.stringify(Object.fromEntries(Object.entries(require('./sessions.json')).map(([market,days])=>[market,Object.keys(days).map(day=>Math.floor(Date.parse(day)/86400000))])))].join(';\n'),
     )
 }
 // A news-only publication must preserve quotes, model inputs and the journal exactly.
