@@ -789,17 +789,18 @@
       ],
       "scope": "自动",
       "acceptance": "30、90、180、365 自然日后取首个有效交易日，明确停牌、退市、复权、基准、币种和成本假设",
-      "status": "ACTIVE",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:17:25 北京 node qa/outcomes.cjs · outcomes.js 实际日历和隔离价格验证四期限、停牌、币种、拆股、退市与成本"
+      ],
       "blocked_by": "",
-      "next_action": "30、90、180、365 自然日后取首个有效交易日，明确停牌、退市、复权、基准、币种和成本假设",
-      "updated_at": "2026-12-29T13:17:03 北京",
-      "owner": "6c9a63a9-eca3-4265-b615-3b086561add0",
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:17:25 北京",
       "branch": "work",
       "base": "0ae4584104e0cb5180034b4f61b3c229faa3620b",
-      "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M docs/tasks.json\n M updates.js\n?? qa/thesis.cjs\n?? thesis.js",
-      "last_test": "待验证"
+      "paths": "?? outcomes.js\n?? qa/outcomes.cjs",
+      "last_test": "node qa/outcomes.cjs · outcomes.js 实际日历和隔离价格验证四期限、停牌、币种、拆股、退市与成本"
     },
     {
       "id": "F02",
@@ -811,12 +812,18 @@
       ],
       "scope": "自动",
       "acceptance": "显示样本、未到期、缺失、收益中位数、基准超额及区间回撤，不使用未来信息",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:17:46 北京 node qa/outcomes.cjs · report.cjs 模型方向与综合按市场版本期限分组，隔离样本验算中位数、缺失、未到期及时间过滤。真实样本等待"
+      ],
       "blocked_by": "",
-      "next_action": "显示样本、未到期、缺失、收益中位数、基准超额及区间回撤，不使用未来信息",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:17:46 北京",
+      "branch": "work",
+      "base": "2a2e3daecd6267ee3def3acc4f1f25e2271fad08",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n?? outcomes.js\n?? qa/outcomes.cjs\n?? report.cjs",
+      "last_test": "node qa/outcomes.cjs · report.cjs 模型方向与综合按市场版本期限分组，隔离样本验算中位数、缺失、未到期及时间过滤。真实样本等待"
     },
     {
       "id": "F03",
@@ -828,12 +835,18 @@
       ],
       "scope": "自动",
       "acceptance": "区分后续标的表现与真实账户收益，现金流不足不算完整收益",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:18:07 北京 node qa/outcomes.cjs · trades.js 按需展开标的后续价格，隔离买卖同方向价格回顾，不推断账户收益"
+      ],
       "blocked_by": "",
-      "next_action": "区分后续标的表现与真实账户收益，现金流不足不算完整收益",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:18:07 北京",
+      "branch": "work",
+      "base": "2a2e3daecd6267ee3def3acc4f1f25e2271fad08",
+      "paths": "M PROGRESS.md\n M build.cjs\n M docs/tasks.json\n M terminal.js\n M trades.js\n?? outcomes.js\n?? qa/outcomes.cjs\n?? report.cjs",
+      "last_test": "node qa/outcomes.cjs · trades.js 按需展开标的后续价格，隔离买卖同方向价格回顾，不推断账户收益"
     },
     {
       "id": "F04",
@@ -844,12 +857,18 @@
       ],
       "scope": "自动",
       "acceptance": "分离样本内外，样本不足仅报告覆盖情况，禁止自动改正式权重",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:18:33 北京 node qa/outcomes.cjs && node qa/review.cjs · report.cjs 90 日样本内外、偏差与扰动测试通过，样本少于 30 只报告覆盖，实际样本 0"
+      ],
       "blocked_by": "",
-      "next_action": "分离样本内外，样本不足仅报告覆盖情况，禁止自动改正式权重",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:18:33 北京",
+      "branch": "work",
+      "base": "2a2e3daecd6267ee3def3acc4f1f25e2271fad08",
+      "paths": "M PROGRESS.md\n M build.cjs\n M docs/tasks.json\n M review.cjs\n M terminal.js\n M trades.js\n?? outcomes.js\n?? qa/outcomes.cjs\n?? report.cjs",
+      "last_test": "node qa/outcomes.cjs && node qa/review.cjs · report.cjs 90 日样本内外、偏差与扰动测试通过，样本少于 30 只报告覆盖，实际样本 0"
     },
     {
       "id": "F05",
@@ -868,7 +887,8 @@
       "updated_at": "2026-12-29T11:07:09 北京"
     }
   ],
-  "release": "线上 2.2 · 2.3 起未合并、未部署、未在线验证。版本回归见任务证据。",
-  "updated": "2026-12-29T13:17:03 北京",
-  "branch": "work"
+  "release": "3.3.0-dev · 自动范围已验收 35 / 39，2.4 部分完成。仅本机开发版，线上仍为 2.2。F05 待专项批准。",
+  "updated": "2026-12-29T13:20:03 北京",
+  "branch": "work",
+  "validation": "构建、快照回归、8 组 Node 测试与 390/1440 浏览器通过。真实实验样本 0，等待收盘积累。沪深日历至 2026-12-31。"
 }

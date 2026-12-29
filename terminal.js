@@ -857,6 +857,7 @@ function readPanels(panel,t,force=false){
       finite(a.margin) && last?.MA20 && last.time === q.date && a.margin * (last.close - last.MA20) < 0
     brief.innerHTML=reviewBrief(t,a,inst,last,zones,v,conflict)
     showLab(panel,t,d)
+    performancePanel(t,d,panel)
     if(d.offline)brief.insertAdjacentHTML('beforeend',UI.status('研究数据未更新 · 保留可用快照',true,'retryDetail(this,"'+t+'")'))
     if(force&&!silent&&d.offline&&take('tech').querySelector('h2'))return
     const fallback = (key) => {

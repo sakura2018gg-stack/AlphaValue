@@ -25,6 +25,11 @@ with sync_playwright() as pw:
   assert p.evaluate("document.querySelector('[data-lab]').scrollWidth<=document.querySelector('[data-lab]').clientWidth+1")
   p.locator('[data-lab] summary').first.click()
   assert len(requests)==count and not errors,(requests[count:],errors)
+  p.evaluate("document.querySelector('.thesis').open=true")
+  p.locator('.thesis [name=reason]').fill('测试原始逻辑')
+  p.locator('.thesis button').click()
+  assert p.evaluate("read('thesis:META')[0].reason")== '测试原始逻辑'
+  assert not errors,errors
   p.go_back()
   p.wait_for_selector('dialog[open]',state='hidden')
   print(w,'passed')

@@ -1,4 +1,4 @@
-**2.3 本机开发版** · [长期准则](AGENTS.md) · [分批路线与复盘记录](DEVELOPMENT.md) · 本地执行 node review.cjs。
+**3.3.0-dev 本机实验版** · [进度与恢复](PROGRESS.md) · [开发基准](docs/AlphaValue_Codex.md) · [维护说明](DEVELOPMENT.md) · node progress.cjs status
 
 **2.2 开发版** · [更新调度、安装、数据限制和实测](OPERATIONS22.md)。下方 2.0 / 2.1 记录保留供对照。
 

@@ -176,7 +176,7 @@ function review(s, n = Date.now(), dir = 'private/reviews') {
       summary.model = {
         samples: files.length,
         scored: files.filter((f) => read(f).score != null).length,
-        performance: '尚无已核实收益样本',
+        performance: require('./report.cjs')(n).diagnostics,
       }
       summary.duplicates =
         '检查同小时新闻任务重复完成 ' +
