@@ -39,3 +39,5 @@ V3.7功能收缩以 docs/AlphaValue_V3.7.md 和最新决定为准。不主动恢
 唯一有效方案 A，详见 DESIGN_SYSTEM.md。新增证券同步检查 qa/logos/inventory.py、原图、来源、使用权限、标准图和 assets/logos/audit.json。全站仅用 securityBadge，禁止首字母、仿制图、外框和第三方运行时取图。无可靠素材仅保留名称代码并登记缺口。候选仅隔离本地测试，不得进入发布目录。正式验收见 qa/logos/REPORT.md，模拟设备与线上分开记录。
 
 2026-12-29 用户允许先填充个人非商业识别图标。上条仅限测试的约束对 audit.json 中 personal=true 的条目放宽至本机自用。不得据此标记官方授权、公开分发或更改生产白名单。回归命令见 qa/logos/REPORT.md。
+
+公开仓库与 Pages 同时排除仅自用的原始文件、标准图与截图。自用分支 work 的历史含未批准的素材，禁止直接合入或推送至公开分支。生产更新从 origin/main 独立检出，核对差异后仅提交公开内容。approved 表示按图库许可选用，须维护 NOTICE.txt。
