@@ -144,17 +144,19 @@ assert.equal(governing.leadershipScore({checked:today(),role:'S'},today()).total
 assert.equal(governing.leadershipScore({checked:'2000-01-01'},today()),null)
 for(const g of Object.values(live.leadership))assert.ok(g.manager&&g.founder&&g.src.startsWith('https://')&&g.url.startsWith('https://'))
 const daily=JSON.parse(fs.readFileSync('imports/'+file))
+const archiveDay=process.argv.includes('--snapshot')?daily.day:today()
+assert.ok(archiveDay<=today()&&daily.day===archiveDay)
 assert.deepEqual(['A','B'].map(g=>Object.values(daily.quotes).filter(q=>q.tier===g).length),[10,19])
 for(const t of Object.keys(daily.quotes)){
  assert.ok(daily.reports[t].revenue>0&&daily.reports[t].end<=today())
  assert.ok(daily.notices[t].checked<=today())
  const records=daily.history[t]
- assert.ok(records.length&&records.at(-1).day===today())
+ assert.ok(records.length&&records.at(-1).day===archiveDay)
  assert.equal(new Set(records.map(a=>a.day)).size,records.length)
 }
 const original=JSON.stringify(daily.history)
 daily.quotes.NVDA.p=1
-require('./archive.cjs').archive(daily,daily,today())
+require('./archive.cjs').archive(daily,daily,archiveDay)
 assert.equal(JSON.stringify(daily.history),original)
 assert.throws(()=>require('./filings.cjs').filings('NVDA',today(),()=>({result:{data:[{SECURITY_CODE:'V'}]}})))
 console.log('Reports, A/B groups and daily archive passed')

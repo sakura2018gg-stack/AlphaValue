@@ -248,3 +248,8 @@ form:has(.fx){display:flex;align-items:center;gap:8px}
  .tech:fullscreen .chart{height:58vh}
  .tech:fullscreen{padding:8px}
 }
+.filters22{display:flex;flex-wrap:wrap;gap:6px;margin-block:10px}
+.filters22 :is(button,select),#workerInfo+section select{min-height:44px;max-width:100%;background:var(--tint);color:inherit;border:1px solid var(--edge);border-radius:12px;padding:6px 10px}
+.filters22 button[aria-pressed=true]{background:var(--brand);color:var(--white)}
+#workerInfo .line{flex-wrap:wrap;overflow-wrap:anywhere}
+#workerInfo progress{width:100%;accent-color:var(--brand)}

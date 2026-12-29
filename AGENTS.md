@@ -9,3 +9,5 @@
 - 修改后运行构建、node test.cjs、node qa/test.cjs、node publish.cjs。涉及交互时运行 qa 下的浏览器测试。检查工作流仅分发 public 及必需资源。说明未验证项和数据覆盖，未经请求不推送或发布。
 
 2.1 起所有新增页面复用 design.css、components.css、motion.css 与 ui.js。使用本地 Lucide，保留语义配色、44px 触控区域和系统减少动态效果偏好。新增数据优先使用现有图表，说明折叠但保留风险、日期和单位。新增交互提供统一反馈，逐页检查移动端、性能、流量及计算一致性。
+
+2.2 先读 OPERATIONS22.md。Windows 个人采集仅运行 service.cjs，保持回环、同源校验、任务互斥、超时、限频及 403 停抓。日历到期停抓并告警。Pages 只写公共数据，禁止发布 private、用户订阅及授权内容。增量报价不得改写模型锚点、模拟输入或图表范围。新闻分级不得传入 evaluate，未知预期差为 0。新组件沿用 2.1 语义色和 UI.change。额外执行 node qa/schedule.cjs，复用包用 node test.cjs --snapshot，隔离环境跑 qa/live.py、qa/recovery.py。标明真实网络、模拟时间与未验收范围。

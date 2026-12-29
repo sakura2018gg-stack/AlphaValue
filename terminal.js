@@ -13,7 +13,7 @@ const cache = new Map(),
   pending = new Map(),
   counts = { hits: 0, network: 0 }
 async function snapshot(k, force = false) {
-  const ttl = k === 'market' ? 3 : 12
+  const ttl = k === 'market' ? 1 : 12
   const key = 'v2:' + k
   let old = cache.get(k) || read(key)
   if (!old && 'caches' in window) {
@@ -116,12 +116,13 @@ function direction(r) {
   return '待判'
 }
 function newsLine(g, i) {
-  const r = g[0]
-  return `<button class="headline" onclick="macro(${i})"><small>${r.source === '美联储' ? '美股' : '全球'} · ${direction(r)}</small><b>${esc(r.zh)}</b><small>${clockCN(r.time).slice(5)}</small></button>`
+  const r = g[0],a=rankNews(g)
+  return `<button class="headline"  onclick="macro(${i})"><small> ${(read('seen22')||[]).includes(r.url+r.title)?'已读':'●'} ${a.risk?'风险优先':a.grade} · ${direction(r)}</small><b>${esc(r.zh===r.title?r.zh:r.zh+" · "+r.title)}</b><small>${clockCN(r.time).slice(5)}</small></button>`
 }
 function macro(i) {
   const g = pulse.news[i],
     r = g[0]
+  save('seen22',[...new Set([r.url+r.title,...(read('seen22')||[])])].slice(0,200));drawEvents()
   const bank = r.category === '金融风险',
     us = r.source === '美联储'
   const related = Object.keys(pack.quotes).filter(
@@ -135,21 +136,21 @@ function macro(i) {
   )
   pop(
     '全球财经 · ' + r.category,
-    `<div class="reading"><h3>${esc(r.zh)}</h3>
- ${g.map((x) => `<p>${esc(x.title)}</p><small>${esc(x.published)} · 北京 ${clockCN(x.time)}</small><p>${esc(x.summary || x.body || '仅依据标题初步判断，正文待核实')}</p>${sourceLink(x.url, x.source + ' 原文')}${x.body ? '<details><summary>原文节选</summary>' + esc(x.body) + '</details>' : ''}`).join('<hr>')}
+    `<div class="reading"><h3>${esc(r.zh)}</h3>${explain22(g)}
+ ${g.map((x) => `<p>${esc(x.title)}</p>${x.priorTitle?'<small>此前标题 · '+esc(x.priorTitle)+'</small>':''}<small>${esc(x.published)} · 北京 ${clockCN(x.time)}</small><p>${esc(x.summary || x.body || '仅依据标题初步判断，正文待核实')}</p>${sourceLink(x.url, x.source + ' 原文')}${x.body ? '<details><summary>原文节选</summary>' + esc(x.body) + '</details>' : ''}`).join('<hr>')}
  <p>${us ? '官方发布' : '媒体报道，待核实'} · ${new Set(g.map((x) => x.source)).size} 个来源 · 独立核实情况未知</p>
  <b>${us ? '美股' : '全球市场'} · ${direction(r)} · ${r.body ? '模型初判，短期关注利率重定价' : '强度待核实'}</b><p>${bank ? '若资本要求提高，银行可分配利润和信贷扩张空间可能收窄。跟踪最终生效日期与资本缓冲。' : r.category === '货币政策' ? '若利率路径高于预期，融资成本与估值折现率可能上升。关注两年期美债收益率和成长股估值。' : '关注后续官方数据、盈利修订和风险溢价变化。'}</p>
  <small>预期差、提前定价与持续期缺少证据。标题关联 · ${esc(related.join('、') || '—')}</small></div>`,
     'macro:' + i,
   )
 }
-async function marketPanel(force = false) {
+async function marketPanel(force = false,silent=false) {
   const el = $('#pulse')
   if (!el) return
   const button=el.querySelector('.marketbox button')
-  if(force&&button)iconFeedback(button)
+  if(force&&!silent&&button)iconFeedback(button)
   const d = await snapshot('market', force)
-  if(force&&el.isConnected)UI.notice(d.offline?'连接异常 · 保留缓存':'已读取快照 · '+clockCN(d.newsAt),d.offline)
+  if(force&&!silent&&el.isConnected)UI.notice(d.offline?'连接异常 · 保留缓存':'已读取快照 · '+clockCN(d.newsAt),d.offline)
   if (!el.isConnected) return
   pulse = d
   const rows = d.vix || [],
@@ -163,16 +164,8 @@ async function marketPanel(force = false) {
       : UI.status('暂无波动率快照',true,'marketPanel(true)')
   }
  <section class="marketbox"><div class="line"><h2>${icon('newspaper')}全球财经</h2><button title="重新读取已发布快照" aria-label="刷新市场快照" onclick="marketPanel(true)">${icon('refresh-cw')}</button></div>
- <small>北京 ${clockCN(d.newsAt)} · ${d.offline || !d.sources ? '更新失败' : d.sources + ' / 2 来源可用'}</small>
- ${recent.map(newsLine).join('') || UI.status(d.offline?'连接异常 · 保留缓存':'24 小时内暂无重要事件',d.offline,d.offline?'marketPanel(true)':'')}
- ${
-   items.length > recent.length
-     ? `<details><summary>更多事件 · ${items.length - recent.length}</summary>${items
-         .slice(recent.length)
-         .map((g, i) => newsLine(g, i + recent.length))
-         .join('')}</details>`
-     : ''
- }</section>`
+ <small>北京 ${clockCN(d.newsAt)} · ${d.offline || !d.sources ? '更新失败' : d.sources + ' / '+(d.feedCount||2)+' 来源可用'}</small>
+ ${filters22()}</section>`
 }
 function diagnostics() {
   const s = pulse.stats || {}
@@ -383,6 +376,7 @@ async function technical(el, d, t) {
     if (months.length) monthlyView(el.querySelector('.monthly'), months, t)
     return
   }
+  if(bars.length < 20 && months.length){el.insertAdjacentHTML("beforeend",'<p>日线不足 20 根 · 补充历史月末价</p><div class="monthly"></div>');monthlyView(el.querySelector(".monthly"),months,t)}
   let L
   try {
     L = await loadCharts()
@@ -803,7 +797,7 @@ function opening(t) {
   const q = pack.quotes[t],
     m = pack.models[t],
     a = evaluate(pack, t)
-  return `<div class="overview"><div><span class="pricehero">${money(t, q.p)}</span> ${move(q.change)}<small>${esc(q.updated || q.date)} · 行情快照</small></div>
+  return `<div class="overview" data-live="${t}"><div><span class="pricehero">${UI.change('hero'+t,q.p,money(t,q.p))}</span> ${move(q.change)}<small>${esc(q.updated || q.date)} · ${esc(q.source||"行情快照")}</small></div>
  ${t === 'IBIT' ? '<b>ETF · 净值跟踪</b>' : `<div><small>${m?.scenario ? '情景基准' : '自主估值'}</small><b>${m ? money(t, m.v) : '—'}</b></div><div class="scorelabel">${UI.ring(a.score)}<small>${a.label}</small></div>`}</div>
  <div data-block="brief" role="status"></div>
  <div class="jump">${Object.entries({
@@ -862,7 +856,7 @@ function readPanels(panel,t,force=false){
       finite(a.margin) && last?.MA20 && last.time === q.date && a.margin * (last.close - last.MA20) < 0
     brief.innerHTML=reviewBrief(t,a,inst,last,zones,v,conflict)
     if(d.offline)brief.insertAdjacentHTML('beforeend',UI.status('研究数据未更新 · 保留可用快照',true,'retryDetail(this,"'+t+'")'))
-    if(force&&d.offline&&take('tech').querySelector('h2'))return
+    if(force&&!silent&&d.offline&&take('tech').querySelector('h2'))return
     const fallback = (key) => {
       take(key).textContent = '数据格式异常，未展示该模块'
     }

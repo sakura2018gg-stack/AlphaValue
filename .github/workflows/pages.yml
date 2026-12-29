@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '37 8 * * *'
-    - cron: '0 1,4,7,10,13,16,19,22 * * *'
+    - cron: '5 * * * *'
     - cron: '30 23 * * *'
     - cron: '0 9 * * *'
 permissions:
@@ -47,6 +47,7 @@ jobs:
           esac
           if [ ! -s data/market.json ]; then mode=all; fi
           if [ "$mode" != skip ]; then node market.cjs "$mode"; fi
+          if [ "$mode" = news ]; then node live.cjs; fi
       - uses: actions/cache/save@v4
         with:
           path: |
@@ -66,7 +67,7 @@ jobs:
             curl -fsSL --max-time 12 https://sakura2018gg-stack.github.io/AlphaValue/latest.json -o prior.json || true
             node fallback.cjs
           fi
-          node test.cjs
+          if [ "${{ steps.refresh.outcome }}" = success ]; then node test.cjs; else node test.cjs --snapshot; fi
           node qa/test.cjs
           node publish.cjs
       - uses: actions/upload-pages-artifact@v3
