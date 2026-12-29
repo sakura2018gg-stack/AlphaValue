@@ -85,7 +85,7 @@ function render(d) {
               brokers.map((t) => t.blocked_by.split(' 需')[0]).join('、') +
               '的脱敏表头及少量示例行，A 股请注明券商。不要提供账号或凭证。'
             : '无')),
-      '|版本|验收 / 自动|阻塞|待验收|候选|取代|',
+      '|版本|验收 / 自动|阻塞|待验收|候选 / 暂缓|取代|',
       '|---|---|---|---|---|---|',
       ...[...new Set(ts.map((t) => t.version))].map((v) => {
         const list = ts.filter((t) => t.version === v),

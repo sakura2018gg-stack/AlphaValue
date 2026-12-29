@@ -295,15 +295,16 @@
       ],
       "scope": "自动",
       "acceptance": "脱敏样本逐笔及金额核对",
-      "status": "BLOCKED",
-      "revision": 1,
+      "status": "DEFERRED",
+      "revision": 2,
       "evidence": [
         "2026-12-29T11:10:43 北京 检查仓库及附件，缺少可核对成交样本",
-        "2026-12-29T14:21:19 北京 用户提供富途分享链接和历史订单长图。链接直接读取返回 HTTP 403，未重试。当前可见图片文字不足以逐笔核对，未导入、未保存原账户内容。"
+        "2026-12-29T14:21:19 北京 用户提供富途分享链接和历史订单长图。链接直接读取返回 HTTP 403，未重试。当前可见图片文字不足以逐笔核对，未导入、未保存原账户内容。",
+        "2026-12-29T14:25:27 北京 D-20261229-03 用户取消继续截图补录及历史买卖点投入。保留已有成果和暂存资料，不认定适配完成。"
       ],
-      "blocked_by": "富途 需可辨认的成交表头及示例行，优先 CSV 或 Excel。当前分享链接 HTTP 403，长图无法可靠逐笔核对。",
-      "next_action": "取得可读样本后核对订单与成交的区别、市场、时间、费用和编号，再解除 B05。",
-      "updated_at": "2026-12-29T14:21:19 北京",
+      "blocked_by": "",
+      "next_action": "用户明确要求恢复历史交易适配时再启动，不再索要截图、年份或样本",
+      "updated_at": "2026-12-29T14:25:27 北京",
       "branch": "work",
       "base": "d741809d4d345ba11956b6d6a9c2d858dd5d8e9f",
       "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M docs/tasks.json\n M terminal.js\n?? qa/import24.py\n?? qa/trades.cjs\n?? trades.js",
@@ -318,15 +319,16 @@
       ],
       "scope": "自动",
       "acceptance": "脱敏样本分市场、费用和金额核对",
-      "status": "BLOCKED",
-      "revision": 1,
+      "status": "DEFERRED",
+      "revision": 2,
       "evidence": [
         "2026-12-29T11:10:43 北京 检查仓库及附件，缺少可核对成交样本",
-        "2026-12-29T14:23:26 北京 已阅读四张盈立订单截图，本机提取23条全部成交订单摘要，剔除2条撤单和3处截图重叠。按成交均价核对金额。原始交易内容仅存忽略目录，未写真实持仓。"
+        "2026-12-29T14:23:26 北京 已阅读四张盈立订单截图，本机提取23条全部成交订单摘要，剔除2条撤单和3处截图重叠。按成交均价核对金额。原始交易内容仅存忽略目录，未写真实持仓。",
+        "2026-12-29T14:25:27 北京 D-20261229-03 用户取消继续截图补录及历史买卖点投入。保留已有成果和暂存资料，不认定适配完成。"
       ],
-      "blocked_by": "盈立 需确认截图年份、费用及订单编号，订单均价不能当作逐笔成交；当前暂存23条订单摘要。",
-      "next_action": "确认年份后生成日期完整的待核对订单导入，缺费用保留未知，不填零。",
-      "updated_at": "2026-12-29T14:23:26 北京",
+      "blocked_by": "",
+      "next_action": "用户明确要求恢复历史交易适配时再启动，不再索要截图、年份或样本",
+      "updated_at": "2026-12-29T14:25:27 北京",
       "branch": "work",
       "base": "d741809d4d345ba11956b6d6a9c2d858dd5d8e9f",
       "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M docs/tasks.json\n M terminal.js\n?? qa/import24.py\n?? qa/trades.cjs\n?? trades.js",
@@ -341,14 +343,15 @@
       ],
       "scope": "自动",
       "acceptance": "区分交易与资金流水，核对数量及币种",
-      "status": "BLOCKED",
-      "revision": 1,
+      "status": "DEFERRED",
+      "revision": 2,
       "evidence": [
-        "2026-12-29T11:10:43 北京 检查仓库及附件，缺少可核对成交样本"
+        "2026-12-29T11:10:43 北京 检查仓库及附件，缺少可核对成交样本",
+        "2026-12-29T14:25:27 北京 D-20261229-03 用户取消继续截图补录及历史买卖点投入。保留已有成果和暂存资料，不认定适配完成。"
       ],
-      "blocked_by": "嘉信 需脱敏表头及示例行",
-      "next_action": "嘉信 需脱敏表头及示例行",
-      "updated_at": "2026-12-29T11:10:43 北京",
+      "blocked_by": "",
+      "next_action": "用户明确要求恢复历史交易适配时再启动，不再索要截图、年份或样本",
+      "updated_at": "2026-12-29T14:25:27 北京",
       "branch": "work",
       "base": "d741809d4d345ba11956b6d6a9c2d858dd5d8e9f",
       "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M docs/tasks.json\n M terminal.js\n?? qa/import24.py\n?? qa/trades.cjs\n?? trades.js",
@@ -363,14 +366,15 @@
       ],
       "scope": "自动",
       "acceptance": "确认券商和脱敏字段，核对交易日期和税费",
-      "status": "BLOCKED",
-      "revision": 1,
+      "status": "DEFERRED",
+      "revision": 2,
       "evidence": [
-        "2026-12-29T11:10:44 北京 检查仓库及附件，缺少可核对成交样本"
+        "2026-12-29T11:10:44 北京 检查仓库及附件，缺少可核对成交样本",
+        "2026-12-29T14:25:27 北京 D-20261229-03 用户取消继续截图补录及历史买卖点投入。保留已有成果和暂存资料，不认定适配完成。"
       ],
-      "blocked_by": "A 股券商 需脱敏表头及示例行",
-      "next_action": "A 股券商 需脱敏表头及示例行",
-      "updated_at": "2026-12-29T11:10:44 北京",
+      "blocked_by": "",
+      "next_action": "用户明确要求恢复历史交易适配时再启动，不再索要截图、年份或样本",
+      "updated_at": "2026-12-29T14:25:27 北京",
       "branch": "work",
       "base": "d741809d4d345ba11956b6d6a9c2d858dd5d8e9f",
       "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M docs/tasks.json\n M terminal.js\n?? qa/import24.py\n?? qa/trades.cjs\n?? trades.js",
@@ -889,8 +893,8 @@
       "updated_at": "2026-12-29T11:07:09 北京"
     }
   ],
-  "release": "3.3.0-dev · 自动范围已验收 35 / 39，2.4 部分完成。仅本机开发版，线上仍为 2.2。F05 待专项批准。",
-  "updated": "2026-12-29T14:23:26 北京",
+  "release": "3.3.0-dev · 已验收 35 项，券商适配 4 项按用户决定暂缓，F05 候选。仅本机开发版，线上仍为 2.2。",
+  "updated": "2026-12-29T14:25:27 北京",
   "branch": "work",
   "validation": "构建、快照回归、8 组 Node 测试与 390/1440 浏览器通过。真实实验样本 0，等待收盘积累。沪深日历至 2026-12-31。"
 }
