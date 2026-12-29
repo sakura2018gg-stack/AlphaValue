@@ -144,7 +144,7 @@ async function quotesTick(force = false) {
               s.last[t] = n
               if (!q || q.stamp < s.quotes[t]?.stamp) {
                 skipped++
-                if (market.stage) s.closed[t] = market.date + '-' + market.stage
+                if (market.stage) s.last[t] = n + 540000
                 continue
               }
               q.received=Date.now()

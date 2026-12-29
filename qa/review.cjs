@@ -48,3 +48,13 @@ assert.equal(s.requests, 35)
 console.log(
   'Revision retention, missing fields, stale, weekend and monthly idempotency passed',
 )
+const {due}=require('../live.cjs')
+const pending={...s,closed:{},last:{META:n},factor:1}
+assert(!due(pending,n+59000).includes('META'))
+assert(due(pending,n+60000).includes('META'))
+pending.closed.META='2026-12-29-2'
+assert(!due(pending,n+60000).includes('META'))
+assert.equal(fs.globSync(dir+'/todo-*.json').length,1)
+const clean={...s,beat:sunday,newsAt:new Date(sunday).toISOString()}
+review(clean,sunday,dir+'/clean')
+assert.equal(fs.globSync(dir+'/clean/todo-*.json').length,0)

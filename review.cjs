@@ -42,8 +42,8 @@ function close(s, t, q, n, dir = 'private/baselines') {
   const ref = hash([input, code])
   once(dir + '/' + ref + '.json', { input, code })
   const { evaluate, weights, keys } = new Function(
-    code + ';return {evaluate,weights,keys}',
-  )()
+    'Date',code + ';return {evaluate,weights,keys}',
+  )(class extends Date {static now(){return n}})
   const { received, ...quote } = q
   const usable =
     input.quotes[t] && Date.parse(input.generated) <= n && input.day <= day(n)
@@ -135,7 +135,9 @@ function review(s, n = Date.now(), dir = 'private/reviews') {
     version: read('manifest.webmanifest').version,
   }
   const file = dir + '/' + date + '.json'
-  once(file, report)
+  if(once(file, report)&&(report.failed.length||report.stale.length||report.heartbeatOld||report.newsOld||report.repeat)){
+    once(dir+'/todo-'+date+'.json',{status:'待核查',date,source:date+'.json',action:'核对异常和恢复情况，开发前领取共享任务锁'})
+  }
   const week = dir + '/week-' + sunday + '.json'
   if (
     sunday === date &&
@@ -186,4 +188,7 @@ function review(s, n = Date.now(), dir = 'private/reviews') {
   }
 }
 module.exports = { review, close, stale }
-if (require.main === module) console.log(review(read('private/worker.json')))
+if(require.main===module){
+ const s=read('private/worker.json')
+ if(!s.paused&&!fs.existsSync('private/reviews/'+day(Date.now())+'.json'))console.log(review(s))
+}

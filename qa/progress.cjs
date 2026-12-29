@@ -24,3 +24,11 @@ const db=JSON.parse(fs.readFileSync(path))
 db.tasks[0].depends_on=['A02'];fs.writeFileSync(path,JSON.stringify(db))
 assert.match(cmd('check').stderr,/环路/)
 console.log('isolated recovery, claim, revision conflict, cycle, skip, stop passed')
+fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace('| A01 | A02 |','| A01 | - |').replace('实现本地进度查询','修订后的本地进度查询'))
+db.tasks[0].depends_on=[]
+db.tasks[1].title=db.tasks[1].title.replace('实现本地进度查询','修订后的本地进度查询')
+db.tasks[1].revision++
+db.tasks[1].status='VERIFY'
+fs.writeFileSync(path,JSON.stringify(db))
+run('render');run('check')
+assert.match(run('next'),/^A02/)

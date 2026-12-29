@@ -44,3 +44,10 @@ assert.equal(
   1,
 )
 console.log('交易日、半日、DST、休市、优先级、新闻时钟与双语样例通过')
+const {mergeEvents}=require('../market.cjs')
+const feed=['a','b'].map(url=>({url,time:Date.now(),title:'Meta earnings 50',summary:'50'}))
+const initial=mergeEvents([],feed,1)
+assert.equal(initial.length,1)
+assert.equal(initial[0].length,2)
+assert.deepEqual(mergeEvents(initial,feed,2),initial)
+assert.equal(mergeEvents(initial,[{...feed[0],summary:'51'}],3)[0][0].updated,3)

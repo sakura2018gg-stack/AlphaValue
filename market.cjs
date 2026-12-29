@@ -169,6 +169,15 @@ function rss(raw, source) {
   }
   return out
 }
+function mergeEvents(groups,data,at){
+ const byURL=new Map(groups.flat().map(x=>[x.url,x]))
+ for(const r of data){
+ const old=byURL.get(r.url)
+ if(old&&old.title===r.title&&(old.summary===r.summary||old.body))continue
+ byURL.set(r.url,{...r,updated:at,priorTitle:old&&old.title!==r.title?old.title:old?.priorTitle})
+ }
+ return group([...byURL.values()])
+}
 function group(rows) {
   const groups = []
   for (const r of [...new Map(rows.map((r) => [r.url, r])).values()].sort((a, b) => b.time - a.time)) {
@@ -507,21 +516,7 @@ function run() {
     for (const [name, url] of feeds) {
       try {
         const data = get(url, name + '-v2', 0.85, (s) => rss(s, name))
-        m.news = group([
-          ...m.news.flat(),
-          ...data.map((r) => ({
-            ...m.news.flat().find((e) => e.url === r.url && e.title === r.title),
-            ...r,
-            updated:
-              m.news
-                .flat()
-                .find((e) => e.url === r.url && e.title === r.title && (e.summary === r.summary || e.body))
-                ?.updated || stamp,
-            priorTitle:
-              m.news.flat().find((e) => e.url === r.url && e.title !== r.title)?.title ||
-              m.news.flat().find((e) => e.url === r.url)?.priorTitle,
-          })),
-        ])
+        m.news = mergeEvents(m.news,data,stamp)
         ok++
         m.newsAt = new Date(load('.cache/' + name + '-v2.json').checked).toISOString()
       } catch {}
@@ -637,4 +632,4 @@ function run() {
   console.log(JSON.stringify(stats))
 }
 if (require.main === module) run()
-module.exports = { closeCutoff, financial, bars, rss, group, merge }
+module.exports = { mergeEvents, closeCutoff, financial, bars, rss, group, merge }

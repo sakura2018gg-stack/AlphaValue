@@ -52,17 +52,18 @@
       ],
       "scope": "自动",
       "acceptance": "每模块列路径、已验收／部分／缺失／未验证及原因，旧规划不自动扩成新项目",
-      "status": "ACTIVE",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T11:07:45 北京 DEVELOPMENT.md A03 表逐项核验，node qa/test.cjs、qa/schedule.cjs 与快照回归通过"
+      ],
       "blocked_by": "",
-      "next_action": "每模块列路径、已验收／部分／缺失／未验证及原因，旧规划不自动扩成新项目",
-      "updated_at": "2026-12-29T11:07:32 北京",
-      "owner": "6c07721e-750c-485d-975a-d25c20643c04",
+      "next_action": "继续按依赖验收",
+      "updated_at": "2026-12-29T11:07:45 北京",
       "branch": "work",
       "base": "910efb336c9ea3c122d989f35fb14d93417fd8b2",
-      "paths": "M .gitignore\n M AGENTS.md\n M DEVELOPMENT.md\n?? PROGRESS.md\n?? docs/\n?? progress.cjs\n?? qa/progress.cjs",
-      "last_test": "待验证"
+      "paths": "",
+      "last_test": "DEVELOPMENT.md A03 表逐项核验，node qa/test.cjs、qa/schedule.cjs 与快照回归通过"
     },
     {
       "id": "A04",
@@ -73,12 +74,18 @@
       ],
       "scope": "自动",
       "acceptance": "区分报价、采集、入库、展示时间，断网、休市、旧缓存均不误报实时",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T11:08:06 北京 terminal.js · Chromium 300308 报价 11:07:03，接收及落盘批次 1798513627875，展示 1798513679877 仍为来源时间。qa/recovery.py 上轮真实恢复，node qa/schedule.cjs 休市通过，旧值标历史快照"
+      ],
       "blocked_by": "",
-      "next_action": "区分报价、采集、入库、展示时间，断网、休市、旧缓存均不误报实时",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "继续按依赖验收",
+      "updated_at": "2026-12-29T11:08:06 北京",
+      "branch": "work",
+      "base": "87dc34162a575f5dcc3812c76fd3eb06390c143e",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n M terminal.js",
+      "last_test": "terminal.js · Chromium 300308 报价 11:07:03，接收及落盘批次 1798513627875，展示 1798513679877 仍为来源时间。qa/recovery.py 上轮真实恢复，node qa/schedule.cjs 休市通过，旧值标历史快照"
     },
     {
       "id": "A05",
@@ -89,12 +96,18 @@
       ],
       "scope": "自动",
       "acceptance": "同一事件多源合并、有进展才更新，连续运行两次不重复，列出实际触发器",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T11:08:23 北京 node qa/schedule.cjs 多源重放与摘要修订通过。events.js 读取持仓与自选。service.cjs、.github/workflows/pages.yml 各自 :05，手动可触发，跨实例可能重复读取"
+      ],
       "blocked_by": "",
-      "next_action": "同一事件多源合并、有进展才更新，连续运行两次不重复，列出实际触发器",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "继续按依赖验收",
+      "updated_at": "2026-12-29T11:08:23 北京",
+      "branch": "work",
+      "base": "87dc34162a575f5dcc3812c76fd3eb06390c143e",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n M market.cjs\n M qa/schedule.cjs\n M terminal.js",
+      "last_test": "node qa/schedule.cjs 多源重放与摘要修订通过。events.js 读取持仓与自选。service.cjs、.github/workflows/pages.yml 各自 :05，手动可触发，跨实例可能重复读取"
     },
     {
       "id": "A06",
@@ -105,12 +118,18 @@
       ],
       "scope": "自动",
       "acceptance": "相同输入只存一次，修订可追溯，历史只读原时点信息，缺项不填零",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T11:08:32 北京 review.cjs 根据截止时间冻结模型时钟，node qa/review.cjs 缺项、只追加与修订通过。正式收盘交叉核实依赖同日有效日线"
+      ],
       "blocked_by": "",
-      "next_action": "相同输入只存一次，修订可追溯，历史只读原时点信息，缺项不填零",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "继续按依赖验收",
+      "updated_at": "2026-12-29T11:08:32 北京",
+      "branch": "work",
+      "base": "87dc34162a575f5dcc3812c76fd3eb06390c143e",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n M market.cjs\n M qa/schedule.cjs\n M review.cjs\n M terminal.js",
+      "last_test": "review.cjs 根据截止时间冻结模型时钟，node qa/review.cjs 缺项、只追加与修订通过。正式收盘交叉核实依赖同日有效日线"
     },
     {
       "id": "A07",
@@ -121,12 +140,18 @@
       ],
       "scope": "自动",
       "acceptance": "模拟休市、失败补跑、跨时区，提供真实单次运行证据或标明待环境验证",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T11:08:40 北京 service.cjs 不再把空响应标已校准。node qa/review.cjs 和 node qa/schedule.cjs 模拟补跑、休市、美股跨日通过，真实个人收盘待订阅验证"
+      ],
       "blocked_by": "",
-      "next_action": "模拟休市、失败补跑、跨时区，提供真实单次运行证据或标明待环境验证",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "继续按依赖验收",
+      "updated_at": "2026-12-29T11:08:40 北京",
+      "branch": "work",
+      "base": "87dc34162a575f5dcc3812c76fd3eb06390c143e",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n M market.cjs\n M qa/review.cjs\n M qa/schedule.cjs\n M review.cjs\n M service.cjs\n M terminal.js",
+      "last_test": "service.cjs 不再把空响应标已校准。node qa/review.cjs 和 node qa/schedule.cjs 模拟补跑、休市、美股跨日通过，真实个人收盘待订阅验证"
     },
     {
       "id": "A08",
@@ -138,12 +163,18 @@
       ],
       "scope": "自动",
       "acceptance": "测试月初周日去重、无变化静默、异常写入待办，列出启用状态与停止命令",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T11:08:57 北京 node qa/review.cjs 月初周日、静默及本地 todo 去重通过。service.cjs 已有每日 09:00 调度，新增逻辑需重启。windows.ps1 Stop 停止，未注册模型任务"
+      ],
       "blocked_by": "",
-      "next_action": "测试月初周日去重、无变化静默、异常写入待办，列出启用状态与停止命令",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "继续按依赖验收",
+      "updated_at": "2026-12-29T11:08:57 北京",
+      "branch": "work",
+      "base": "87dc34162a575f5dcc3812c76fd3eb06390c143e",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n M market.cjs\n M qa/review.cjs\n M qa/schedule.cjs\n M review.cjs\n M service.cjs\n M terminal.js",
+      "last_test": "node qa/review.cjs 月初周日、静默及本地 todo 去重通过。service.cjs 已有每日 09:00 调度，新增逻辑需重启。windows.ps1 Stop 停止，未注册模型任务"
     },
     {
       "id": "A09",
@@ -154,12 +185,18 @@
       ],
       "scope": "自动",
       "acceptance": "用隔离测试副本模拟中途退出、修改需求和恢复，无聊天历史也选中正确 ID",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T11:09:04 北京 node qa/progress.cjs 隔离副本变更及恢复正确选 A02。node build.cjs public/latest.json、test.cjs --snapshot、qa/test.cjs、publish.cjs 通过"
+      ],
       "blocked_by": "",
-      "next_action": "用隔离测试副本模拟中途退出、修改需求和恢复，无聊天历史也选中正确 ID",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "继续按依赖验收",
+      "updated_at": "2026-12-29T11:09:04 北京",
+      "branch": "work",
+      "base": "87dc34162a575f5dcc3812c76fd3eb06390c143e",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n M market.cjs\n M qa/progress.cjs\n M qa/review.cjs\n M qa/schedule.cjs\n M review.cjs\n M service.cjs\n M terminal.js",
+      "last_test": "node qa/progress.cjs 隔离副本变更及恢复正确选 A02。node build.cjs public/latest.json、test.cjs --snapshot、qa/test.cjs、publish.cjs 通过"
     },
     {
       "id": "B01",
@@ -170,12 +207,17 @@
       ],
       "scope": "自动",
       "acceptance": "测正常行、缺字段、精度、币种、日期、错误行定位",
-      "status": "TODO",
+      "status": "ACTIVE",
       "revision": 1,
       "evidence": [],
       "blocked_by": "",
       "next_action": "测正常行、缺字段、精度、币种、日期、错误行定位",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "updated_at": "2026-12-29T11:09:04 北京",
+      "owner": "69f9810f-df63-47b1-a7dc-c97de527d57f",
+      "branch": "work",
+      "base": "87dc34162a575f5dcc3812c76fd3eb06390c143e",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n M market.cjs\n M qa/progress.cjs\n M qa/review.cjs\n M qa/schedule.cjs\n M review.cjs\n M service.cjs\n M terminal.js",
+      "last_test": "待验证"
     },
     {
       "id": "B02",
@@ -671,6 +713,6 @@
     }
   ],
   "release": "线上 2.2 · 2.3 起未合并、未部署、未在线验证。版本回归见任务证据。",
-  "updated": "2026-12-29T11:07:32 北京",
+  "updated": "2026-12-29T11:09:04 北京",
   "branch": "work"
 }

@@ -797,7 +797,7 @@ function opening(t) {
   const q = pack.quotes[t],
     m = pack.models[t],
     a = evaluate(pack, t)
-  return `<div class="overview" data-live="${t}"><div><span class="pricehero">${UI.change('hero'+t,q.p,money(t,q.p))}</span> ${move(q.change)}<small>${esc(q.updated || q.date)} · ${esc(q.source||"行情快照")}</small></div>
+  return `<div class="overview" data-live="${t}"><div><span class="pricehero">${UI.change('hero'+t,q.p,money(t,q.p))}</span> ${move(q.change)}<small>${esc(q.updated || q.date)} · ${esc(q.source||"行情快照")}${!navigator.onLine?" · 离线":!q.stamp||Date.now()-q.stamp>1200000?" · 历史快照":""}</small></div>
  ${t === 'IBIT' ? '<b>ETF · 净值跟踪</b>' : `<div><small>${m?.scenario ? '情景基准' : '自主估值'}</small><b>${m ? money(t, m.v) : '—'}</b></div><div class="scorelabel">${UI.ring(a.score)}<small>${a.label}</small></div>`}</div>
  <div data-block="brief" role="status"></div>
  <div class="jump">${Object.entries({
