@@ -58,3 +58,4 @@ assert.equal(fs.globSync(dir+'/todo-*.json').length,1)
 const clean={...s,beat:sunday,newsAt:new Date(sunday).toISOString()}
 review(clean,sunday,dir+'/clean')
 assert.equal(fs.globSync(dir+'/clean/todo-*.json').length,0)
+for(const row of rows)assert.deepEqual(require('../lab.js').run(row.experimentInput),row.experiment)

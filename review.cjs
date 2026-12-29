@@ -56,6 +56,9 @@ function close(s, t, q, n, dir = 'private/baselines') {
     bars.symbol === t && !bars.failed && Date.parse(bars.checked) <= n
       ? bars.bars?.find((b) => b.time === m.date)
       : null
+  const lab=require('./lab.js')
+  const experimentInput=lab.inputs(input,t,quote,n,bars)
+  const experiment=lab.run(experimentInput)
   const row = {
     id,
     date: m.date,
@@ -87,12 +90,12 @@ function close(s, t, q, n, dir = 'private/baselines') {
     missing: keys.filter((k, i) => a?.parts[i] == null),
   }
   const files = fs.readdirSync(folder).filter((x) => x.endsWith('.json'))
-  const digest = hash(row)
+  const digest = hash([row,experiment.version,{...experimentInput,at:null}])
   if (files.some((f) => f.endsWith(digest + '.json'))) return
   const revision = files.length + 1
   if (
     once(folder + '/' + revision + '-' + digest + '.json', {
-      ...row,
+      ...row,experimentInput,experiment,
       revision,
       received: received ?? null,
       cutoff: n,

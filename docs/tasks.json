@@ -383,17 +383,18 @@
       ],
       "scope": "自动",
       "acceptance": "同输入同输出，未来发布数据被排除，正式模型输出不变",
-      "status": "ACTIVE",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:13:24 北京 node test.cjs --snapshot && node qa/lab.cjs · lab.js 时点、确定性、不可变输入与独立版本，正式模型回归通过"
+      ],
       "blocked_by": "",
-      "next_action": "同输入同输出，未来发布数据被排除，正式模型输出不变",
-      "updated_at": "2026-12-29T11:10:44 北京",
-      "owner": "7535088a-242b-4813-97db-6f50cceabf65",
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:13:24 北京",
       "branch": "work",
       "base": "d741809d4d345ba11956b6d6a9c2d858dd5d8e9f",
-      "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M docs/tasks.json\n M terminal.js\n?? qa/import24.py\n?? qa/trades.cjs\n?? trades.js",
-      "last_test": "待验证"
+      "paths": "?? lab.js\n?? qa/lab.cjs",
+      "last_test": "node test.cjs --snapshot && node qa/lab.cjs · lab.js 时点、确定性、不可变输入与独立版本，正式模型回归通过"
     },
     {
       "id": "C02",
@@ -404,12 +405,18 @@
       ],
       "scope": "自动",
       "acceptance": "亏损、负净资产及周期高点不误判为便宜",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:13:48 北京 node qa/lab.cjs · 价值模型拦截亏损、负净资产及未正常化周期"
+      ],
       "blocked_by": "",
-      "next_action": "亏损、负净资产及周期高点不误判为便宜",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:13:48 北京",
+      "branch": "work",
+      "base": "936136dd13df33b5367fb3d941236d2caf1b0f44",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n?? lab.js\n?? qa/lab.cjs",
+      "last_test": "node qa/lab.cjs · 价值模型拦截亏损、负净资产及未正常化周期"
     },
     {
       "id": "C03",
@@ -420,12 +427,18 @@
       ],
       "scope": "自动",
       "acceptance": "缺少壁垒证据标未知，高质量高估值不直接投买入票",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:13:48 北京 node qa/lab.cjs · 质量与价格分开，未知壁垒留空"
+      ],
       "blocked_by": "",
-      "next_action": "缺少壁垒证据标未知，高质量高估值不直接投买入票",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:13:48 北京",
+      "branch": "work",
+      "base": "936136dd13df33b5367fb3d941236d2caf1b0f44",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n?? lab.js\n?? qa/lab.cjs",
+      "last_test": "node qa/lab.cjs · 质量与价格分开，未知壁垒留空"
     },
     {
       "id": "C04",
@@ -436,12 +449,18 @@
       ],
       "scope": "自动",
       "acceptance": "区分慢增长、稳定、快速、周期、困境反转、资产型，非正增长禁用常规 PEG",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:13:49 北京 node qa/lab.cjs · 六种类型及非正增长 PEG 限制通过"
+      ],
       "blocked_by": "",
-      "next_action": "区分慢增长、稳定、快速、周期、困境反转、资产型，非正增长禁用常规 PEG",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:13:49 北京",
+      "branch": "work",
+      "base": "936136dd13df33b5367fb3d941236d2caf1b0f44",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n?? lab.js\n?? qa/lab.cjs",
+      "last_test": "node qa/lab.cjs · 六种类型及非正增长 PEG 限制通过"
     },
     {
       "id": "C05",
@@ -452,12 +471,18 @@
       ],
       "scope": "自动",
       "acceptance": "研发投入与实际转化分列，缺份额数据不虚构",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:13:49 北京 node qa/lab.cjs · 研发支出不代替转化，缺份额留空"
+      ],
       "blocked_by": "",
-      "next_action": "研发投入与实际转化分列，缺份额数据不虚构",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:13:49 北京",
+      "branch": "work",
+      "base": "936136dd13df33b5367fb3d941236d2caf1b0f44",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n?? lab.js\n?? qa/lab.cjs",
+      "last_test": "node qa/lab.cjs · 研发支出不代替转化，缺份额留空"
     },
     {
       "id": "C06",
@@ -468,12 +493,18 @@
       ],
       "scope": "自动",
       "acceptance": "统一现金流与折现口径，终值增长不低于折现率时阻断，反解无解明确显示",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:14:05 北京 node qa/lab.cjs · 三情景、反解、敏感性及非法终值测试通过"
+      ],
       "blocked_by": "",
-      "next_action": "统一现金流与折现口径，终值增长不低于折现率时阻断，反解无解明确显示",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:14:05 北京",
+      "branch": "work",
+      "base": "936136dd13df33b5367fb3d941236d2caf1b0f44",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n?? lab.js\n?? qa/lab.cjs",
+      "last_test": "node qa/lab.cjs · 三情景、反解、敏感性及非法终值测试通过"
     },
     {
       "id": "C07",
@@ -484,12 +515,18 @@
       ],
       "scope": "自动",
       "acceptance": "指标与 K 线同一复权口径，历史不足和未收盘信号有提示",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:14:26 北京 node qa/lab.cjs · 复用 analytics.js，未确认收盘、历史不足与复权冲突不出分"
+      ],
       "blocked_by": "",
-      "next_action": "指标与 K 线同一复权口径，历史不足和未收盘信号有提示",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:14:26 北京",
+      "branch": "work",
+      "base": "936136dd13df33b5367fb3d941236d2caf1b0f44",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n?? lab.js\n?? qa/lab.cjs",
+      "last_test": "node qa/lab.cjs · 复用 analytics.js，未确认收盘、历史不足与复权冲突不出分"
     },
     {
       "id": "C08",
@@ -500,12 +537,18 @@
       ],
       "scope": "自动",
       "acceptance": "按市场及发布时间匹配，缺失或过期不强行评分",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:14:27 北京 node qa/lab.cjs · 市场匹配及 45 日时效限制通过"
+      ],
       "blocked_by": "",
-      "next_action": "按市场及发布时间匹配，缺失或过期不强行评分",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:14:27 北京",
+      "branch": "work",
+      "base": "936136dd13df33b5367fb3d941236d2caf1b0f44",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n?? lab.js\n?? qa/lab.cjs",
+      "last_test": "node qa/lab.cjs · 市场匹配及 45 日时效限制通过"
     },
     {
       "id": "C09",
@@ -516,12 +559,18 @@
       ],
       "scope": "自动",
       "acceptance": "同机构去重，核验期限、币种、过期、拆股和小样本",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:14:27 北京 node qa/lab.cjs · 机构去重、期限、可比口径、币种及小样本通过"
+      ],
       "blocked_by": "",
-      "next_action": "同机构去重，核验期限、币种、过期、拆股和小样本",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:14:27 北京",
+      "branch": "work",
+      "base": "936136dd13df33b5367fb3d941236d2caf1b0f44",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n?? lab.js\n?? qa/lab.cjs",
+      "last_test": "node qa/lab.cjs · 机构去重、期限、可比口径、币种及小样本通过"
     },
     {
       "id": "C10",
@@ -532,12 +581,18 @@
       ],
       "scope": "自动",
       "acceptance": "用隔离样例验算权重归一、缺失、全空、方向冲突和零分母",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:14:42 北京 node qa/lab.cjs · 实验权重 20/10 得 70 分且覆盖仅 30%，零分母、冲突及空输入通过"
+      ],
       "blocked_by": "",
-      "next_action": "用隔离样例验算权重归一、缺失、全空、方向冲突和零分母",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:14:42 北京",
+      "branch": "work",
+      "base": "936136dd13df33b5367fb3d941236d2caf1b0f44",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n?? lab.js\n?? qa/lab.cjs",
+      "last_test": "node qa/lab.cjs · 实验权重 20/10 得 70 分且覆盖仅 30%，零分母、冲突及空输入通过"
     },
     {
       "id": "C11",
@@ -556,12 +611,18 @@
       ],
       "scope": "自动",
       "acceptance": "验证普通股票、周期股、金融股、ETF，核对贡献之和和快照复现",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:15:17 北京 node qa/lab.cjs && node qa/review.cjs · lab.js、review.cjs 八模型隔离复现、贡献和及分类通过，构建及快照回归通过"
+      ],
       "blocked_by": "",
-      "next_action": "验证普通股票、周期股、金融股、ETF，核对贡献之和和快照复现",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:15:17 北京",
+      "branch": "work",
+      "base": "936136dd13df33b5367fb3d941236d2caf1b0f44",
+      "paths": "M DEVELOPMENT.md\n M PROGRESS.md\n M docs/tasks.json\n M qa/review.cjs\n M review.cjs\n?? lab.js\n?? qa/lab.cjs",
+      "last_test": "node qa/lab.cjs && node qa/review.cjs · lab.js、review.cjs 八模型隔离复现、贡献和及分类通过，构建及快照回归通过"
     },
     {
       "id": "D01",
@@ -572,12 +633,17 @@
       ],
       "scope": "自动",
       "acceptance": "隔离测试高质量但价格贵、长期强短期弱、数据不足三种情况",
-      "status": "TODO",
+      "status": "ACTIVE",
       "revision": 1,
       "evidence": [],
       "blocked_by": "",
       "next_action": "隔离测试高质量但价格贵、长期强短期弱、数据不足三种情况",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "updated_at": "2026-12-29T13:15:18 北京",
+      "owner": "2e8d1320-ecab-4b03-bb8c-f335e75fd06d",
+      "branch": "work",
+      "base": "936136dd13df33b5367fb3d941236d2caf1b0f44",
+      "paths": "M DEVELOPMENT.md\n M PROGRESS.md\n M docs/tasks.json\n M qa/review.cjs\n M review.cjs\n?? lab.js\n?? qa/lab.cjs",
+      "last_test": "待验证"
     },
     {
       "id": "D02",
@@ -761,6 +827,6 @@
     }
   ],
   "release": "线上 2.2 · 2.3 起未合并、未部署、未在线验证。版本回归见任务证据。",
-  "updated": "2026-12-29T11:10:44 北京",
+  "updated": "2026-12-29T13:15:18 北京",
   "branch": "work"
 }
