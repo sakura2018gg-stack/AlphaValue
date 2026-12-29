@@ -157,6 +157,7 @@ function paintWorker() {
  <p>请求 ${d.requests} 次 · ${fmt(d.bytes / 1024)} KB · AI 0 次</p>
  <small>缓存命中 ${d.hits} 次 · 本机快照命中率 ${counts.hits + counts.network ? Math.round((100 * counts.hits) / (counts.hits + counts.network)) + '%' : '—'} · 连续失败 ${errors} 次 · 异常行情 ${d.stale.length} 只</small>
  <p>${esc(d.error || lastAlert || '')}</p>
+ <p>本地复盘 · ${d.review?esc(d.review.date)+' · 异常来源或任务 '+d.review.failed.length+' · 过期 '+d.review.stale.length+' · 同小时重复 '+d.review.repeat:'待执行'}<br>${d.review?.week?esc(d.review.week.sunday+' 周报 · '+d.review.week.decision):'周日 09:00 汇总'}</p>
  <h2>来源与任务</h2>
  ${Object.entries({ ...d.jobs, ...d.sources })
    .map(

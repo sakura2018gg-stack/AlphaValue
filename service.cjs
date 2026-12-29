@@ -147,7 +147,12 @@ async function quotesTick(force = false) {
                 if (market.stage) s.closed[t] = market.date + '-' + market.stage
                 continue
               }
+              q.received=Date.now()
               s.quotes[t] = q
+              if(market.stage===2)try{
+                const revision=require('./review.cjs').close(s,t,q,q.received)
+                if(revision)log(t+' 收盘基线 v'+revision)
+              }catch(e){log('收盘基线写入失败 '+e.message);continue}
               if (market.stage) {
                 if (
                   q.date === market.date &&
@@ -195,6 +200,10 @@ async function tick() {
       log('交易日历格式错误')
     }
     await quotesTick(force)
+    const reviewDay=day(n)
+    if(!s.paused&&n>=Date.parse(reviewDay+'T09:00:00+08:00')&&s.review?.date!==reviewDay){
+      try{s.review=require('./review.cjs').review(s,n);log('本地复盘完成');persist()}catch(e){log('复盘失败 '+e.message)}
+    }
     if (!s.paused || force) {
       await task('新闻', slot(n), () => collect('news'), force)
       if (!s.paused && process.env.AV_SPOT === '1') {
@@ -260,9 +269,7 @@ async function tick() {
 function status() {
   const n = Date.now(),
     markets = ['600036', '01810', 'META'].map((t) => session(t, n, s.calendar).state)
-  const stale = [...new Set([...fixed, ...s.watch, ...s.held])].filter(
-    (t) => session(t, n, s.calendar).state === '交易' && n - (s.quotes[t]?.stamp || 0) > 1200000,
-  )
+  const stale=require('./review.cjs').stale(s,n)
   return {
     ...s,
     closeRetry: undefined,
