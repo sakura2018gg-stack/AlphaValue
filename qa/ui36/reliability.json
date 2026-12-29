@@ -1,0 +1,35 @@
+{
+  "repeatDetailNetwork": 0,
+  "offlineAndFailureCache": true,
+  "resources": [
+    {
+      "name": "192.png",
+      "bytes": 2398
+    },
+    {
+      "name": "market.json",
+      "bytes": 21001
+    },
+    {
+      "name": "META.json",
+      "bytes": 326
+    },
+    {
+      "name": "charts.js",
+      "bytes": 163684
+    },
+    {
+      "name": "latest.json",
+      "bytes": 131481
+    },
+    {
+      "name": "META.json",
+      "bytes": 11
+    }
+  ],
+  "loadMs": 342.80000000447035,
+  "counts": {
+    "hits": 4,
+    "network": 3
+  }
+}

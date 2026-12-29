@@ -46,3 +46,4 @@ dialog:not([open]),dialog:not([open])::backdrop{pointer-events:none}
 [data-motion=limited] *{animation:none!important;transition-property:color,background-color,opacity!important;transition-duration:var(--time-instant)!important}
 [data-motion=off] *,[data-motion=off] *::before,[data-motion=off] *::after,[data-motion=off] dialog::backdrop,[data-motion=limited] *::before,[data-motion=limited] *::after,[data-motion=limited] dialog::backdrop{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.tick.gain,.tick.loss{animation-duration:180ms}

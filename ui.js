@@ -125,7 +125,7 @@ function stockList(pool){
 function stockRow(t,q,a,flag,pending,tag){
  const months=pack.research?.[t]?.months
  const extra=a.score===null?(t==='IBIT'?'净值法':pending?'缺'+keys.filter((_,i)=>a.parts[i]===null).join('、'):'覆盖 '+a.coverage+'%'):fmt(a.score)+' 分'
- return `<div class="stock" data-t="${t}"><button class="stockMain" onclick="detail('${t}')"><span class="company"><strong>${esc(q.name)}</strong><small>${['沪深','美股','港股'][marketOf(t)]} ${t}</small></span>
+ return `<div class="stock" data-t="${t}"><button class="stockMain" onclick="detail('${t}')">${securityBadge(t)}<span class="company"><strong>${esc(q.name)}</strong><small>${['沪深','美股','港股'][marketOf(t)]} ${t}</small></span>
  <span class="mini" title="历史月末收盘 · 截至 2026-11">${months?.length>1?spark(months.slice(-12),months.at(-1)>=months.at(-12)?'var(--rise)':'var(--fall)'):'—'}</span>
  <b class="last">${UI.change('p'+t,q.p,money(t,q.p))}</b>${move(q.change)}
  <span class="stockInfo"><span class="avtag av${decisions.indexOf(flag)}">${tag}</span><span>${UI.change('s'+t,a.score,extra)}</span><span>边际 ${finite(a.margin)?fmt(a.margin)+'%':'—'}</span></span></button>${favorite(t)}</div>`

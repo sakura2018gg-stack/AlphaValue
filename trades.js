@@ -94,6 +94,7 @@ const Trades = (() => {
 })()
 if (typeof module !== 'undefined') module.exports = Trades
 function tradePanel() {
+ if(privacy){pop('本机成交记录','<section>隐私模式已隐藏成交明细。请先在持仓页显示明细。</section>','fills');return}
   const db = read('fills24') || []
   const uri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(Trades.header + '\n')
   pop(
@@ -173,6 +174,7 @@ function tradePanel() {
   }
 }
 function fillMarkers(t, bars, rows, el) {
+ if(privacy){const old=el.querySelector('.fills24');if(old)old.remove();return []}
   const fills = (read('fills24') || []).flatMap((x) => x.rows).filter((r) => r.symbol === t)
   let panel = el.querySelector('.fills24')
   if (!panel) {
@@ -220,6 +222,7 @@ function fillMarkers(t, bars, rows, el) {
   return markers
 }
 function performancePanel(t, d, panel) {
+ if(privacy)return
   const fills = (read('fills24') || []).flatMap((x) => x.rows).filter((r) => r.symbol === t)
   const parent = panel.querySelector('.thesis')
   if (!parent || !fills.length || !d?.bars?.length || parent.querySelector('.afterFill')) return

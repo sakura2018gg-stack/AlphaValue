@@ -96,7 +96,7 @@ return {analysis,parts,coverage,margin,score,label}}
 /*MODEL*/
 const $=s=>document.querySelector(s),view=$('#view'),sheet=$('#sheet'),fmt=n=>finite(n)?n.toFixed(2):'—',esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const read=k=>{try{return JSON.parse(localStorage.getItem('av:'+k))}catch{return null}},save=(k,o)=>localStorage.setItem('av:'+k,JSON.stringify(['pack','old'].includes(k)?{...o,history:undefined}:o))
-let pack=/*PACK*/null,book=read('book'),j=0,filter='全部',privacy=true,prev=read('pack')
+let pack=/*PACK*/null,book=read('book'),j=0,filter='全部',privacy=read('privacy')!==false,prev=read('pack')
 function newer(x,current){
  if(current&&x.day===current.day&&x.poolVersion!==current.poolVersion)return (x.poolVersion||0)>(current.poolVersion||0)
  if(current&&x.day===current.day&&x.valuationVersion!==current.valuationVersion)return (x.valuationVersion||0)>(current.valuationVersion||0)
@@ -374,11 +374,11 @@ function studyPanel(t){
  const r=pack.research?.[t]
  if(!r)return ''
  const q=pack.quotes[t],a=evaluate(pack,t),m=pack.models[t],bank=t==='600036',etf=t==='IBIT',ar=a.analysis
- const ratio=r.unverified?null:r.series[0]*q.p/r.anchor
+ const ratio=r.unverified||!(r.series[0]>0)?null:r.series[0]*q.p/r.anchor
  const pct=n=>finite(n)?fmt(n)+'%':'—'
- const amt=n=>finite(n)?n.toLocaleString('zh-CN',{maximumFractionDigits:2}):'—'
+ const amt=n=>{const a=AVDisplay.amount(n,r.unit);return a.value==null?'—':(Math.abs(a.value)<.01?a.value.toPrecision(3):fmt(a.value))+' '+a.unit}
  const link=(src,name)=>url(src)?`<a href="${esc(src)}" target="_blank" rel="noopener">${name} ↗</a>`:''
- const gauge=(v)=>v===null?'<span class="rpempty">样本不足</span>':`<span class="rpg"><b>${v}%</b><i style="width:${v}%"></i></span>`
+ const gauge=(v)=>v===null?'<span class="rpempty">样本不足</span>':`<span class="rpg"><b>${v}%</b><i style="width:${v}%"></i><small>${v<30?'偏低':v>70?'偏高':'中位'}</small></span>`
  const yr=[1,3,5],years=r.months.slice().reverse()
  const history=yr.map(n=>historyRank(years,q.p,n*12))
  const valuationRank=yr.map(n=>ratio===null?null:historyRank(r.series.slice(1),ratio,n*4))
@@ -429,7 +429,7 @@ function studyPanel(t){
  ${line('ROE',pct(r.roe),'ROE')}${line('每股盈利同比',pct(r.eps))}${line('营收同比',pct(r.sales))}
  ${bank?line('不良贷款率','0.94%')+line('拨备覆盖率','389.39%'):line('ROIC',pct(r.roic),'ROIC')+line('经营现金流',amt(r.ocf))+line('FCF',amt(r.fcf),'FCF')}
  ${line('总债务',amt(r.debt))}${bank?'':line('债务 / 权益',r.de>=0&&finite(r.de)?fmt(r.de)+' 倍':'不适用')}
- <p>金额单位为百万 ${esc(r.unit)}。回报率截至 ${r.rd}。— 表示无有效可比值。${bank?'银行以拨备与不良衡量资产质量，企业自由现金流不适用。':''}</p>
+ <p>金额按原币种折算。回报率截至 ${r.rd}。— 表示无有效可比值。${bank?'银行以拨备与不良衡量资产质量，企业自由现金流不适用。':''}</p>
  <p><b>竞争优势待验证 · </b>${esc(edge)}。跟踪${esc(profiles[t]?.[2]||'经营指标')}，用持续回报及现金转化复核。</p>
  ${link(r.src,'财报数据')}　${bank?link(r.credit,'资产质量'):''}</section></details>
  <details class="fold"><summary>评分依据与权重</summary><section class="rph"><p>与各维度中性 50 分相比的加权影响，不是股价预测或前后两次评级之差。未核实的新闻不计分。财报每日检查，盈利预期与估值基期随研究快照更新。</p>
@@ -642,7 +642,7 @@ function dashboard(r){
  indices22();marketPanel()
 }
 function detail(t){let q=pack.quotes[t],m=pack.models[t],f=pack.factors[t]
-pop(q.name+' · '+t,`<div class="line"><b class="avtag av${decisions.indexOf(actionFor(evaluate(pack,t)))}">${displayAction(evaluate(pack,t))}</b><div>${UI.btn('copy','复制代码',"UI.copy(this,'"+t+"')")}${watch.hidden.includes(t)?'':favorite(t)}</div></div>`+opening(t)+'<details class="fold" data-block="price"><summary>'+icon('calculator')+(t==='IBIT'?' 行情明细':' 行情明细与估值试算')+'</summary><div class="liveFacts">'+facts(t,q)+'</div>'+(m&&t!=='IBIT'?line('基准价值',money(t,m.v),'基准')+line('压力价值',money(t,m.b),'压力')+'<details><summary>估值口径 · '+m.date+'</summary><p>'+m.date+" · "+esc(m.note)+' <a href="'+esc(m.source)+'">资料来源</a></p></details><label>模拟价格'+h('价格')+'<input id="price" type="number" step="any" value="'+q.p+'"></label><div class="presets">'+[q.p,m.v*.7,m.v*.8].map((z,i)=>'<button onclick="this.closest(\'dialog\').setPrice('+z+')">'+['重置','七折','八折'][i]+'</button>').join('')+'</div>':'')+'<div id="calc"></div><div class="line subhead"><button class="guide" onclick="manual()">说明手册</button><a target="_blank" rel="noopener" href="'+esc(q.url)+'">行情来源 ↗</a></div> '+(f?'<a href="'+esc(f.source)+'">指标来源</a>':'')+'</details><section class="tech" data-block="tech">'+UI.skeleton()+'</section>'+(t==='IBIT'?'':'<section data-block="rating">'+UI.skeleton('short')+'</section><div data-block="fin">'+UI.skeleton('short')+'</div>')+'<div data-block="study">'+studyPanel(t)+'</div><div data-block="stories">'+thesisPanel(t)+'</div><div data-block="basis"></div>',t)
+pop(q.name+' · '+t,`<div class="line detailActions">${securityBadge(t)}<b class="avtag av${decisions.indexOf(actionFor(evaluate(pack,t)))}">${displayAction(evaluate(pack,t))}</b><div>${UI.btn('copy','复制代码',"UI.copy(this,'"+t+"')")}${watch.hidden.includes(t)?'':favorite(t)}</div></div>`+opening(t)+'<details class="fold" data-block="price"><summary>'+icon('calculator')+(t==='IBIT'?' 行情明细':' 行情明细与估值试算')+'</summary><div class="liveFacts">'+facts(t,q)+'</div>'+(m&&t!=='IBIT'?line('基准价值',money(t,m.v),'基准')+line('压力价值',money(t,m.b),'压力')+'<details><summary>估值口径 · '+m.date+'</summary><p>'+m.date+" · "+esc(m.note)+' <a href="'+esc(m.source)+'">资料来源</a></p></details><label>模拟价格'+h('价格')+'<input id="price" type="number" step="any" value="'+q.p+'"></label><div class="presets">'+[q.p,m.v*.7,m.v*.8].map((z,i)=>'<button onclick="this.closest(\'dialog\').setPrice('+z+')">'+['重置','七折','八折'][i]+'</button>').join('')+'</div>':'')+'<div id="calc"></div><div class="line subhead"><button class="guide" onclick="manual()">说明手册</button><a target="_blank" rel="noopener" href="'+esc(q.url)+'">行情来源 ↗</a></div> '+(f?'<a href="'+esc(f.source)+'">指标来源</a>':'')+'</details><section class="tech" data-block="tech">'+UI.skeleton()+'</section>'+(t==='IBIT'?'':'<section data-block="rating">'+UI.skeleton('short')+'</section><div data-block="fin">'+UI.skeleton('short')+'</div>')+'<div data-block="study">'+studyPanel(t)+'</div><div data-block="stories">'+thesisPanel(t)+'</div><div data-block="basis"></div>',t)
 const panel=$('#relatedStock').open?$('#relatedStock'):sheet
 function refresh(p){let a=evaluate(pack,t,p);panel.querySelector('#calc').innerHTML=p>0&&finite(p)?(m&&t!=='IBIT'?line('安全边际 · '+a.label,fmt(a.margin)+'%','边际')+line('模拟 '+esc(pack.research?.[t]?.metric||'倍数'),fmt(a.analysis.primary)):'')+(t==='IBIT'?'':review(t,a,p)):'请输入正数'
 const dimensions=panel.querySelector('#calc .dimensions'),basis=panel.querySelector('[data-block="basis"]')
@@ -660,7 +660,7 @@ const prev=basis.querySelector('.weights'),expanded=prev?.open;prev?.remove()
  }
 }
 panel.querySelector('#price')?.addEventListener('input',e=>e.target.dataset.edited='1')
-refresh(q.p);arrange(panel,t);condense(panel)
+refresh(q.p);arrange(panel,t);condense(panel);compactEvidence(panel);restoreDetail(panel,t)
 if(m&&t!=='IBIT')UI.calculator(panel,t,m,q,refresh)}
 Object.assign(help,{集中度:'按证券市值计算，不含现金。同一证券先跨账户合并。占比越高，单项波动影响越大。行业为手动分类。',回本:'成本除以价格减一，最低显示零。越高表示恢复到平均成本所需涨幅越大，不含税费和历史已实现损益。',情景:'所有证券同步下跌，汇率保持不变。显示估计损失，不代表概率或最大亏损。',汇率:'每单位外币折合人民币。初始值仅供演示，按需要修改，汇率越高折算金额越大。',现金:'只列券商明确显示的可用金额，缺失不视为零，不计入证券市值。'})
 function riskView(data){
@@ -699,8 +699,8 @@ return '<h2>虚拟组合演示</h2>'+riskView({known,positions:{示例:'DE V 000
 }
 
 function holdings(){if(!book)return '<section class="noBook">'+icon('wallet')+'<b>尚未导入持仓</b><small>仅保存在本机浏览器</small><button class="cta" onclick="choose(true)">导入持仓</button></section><details><summary>查看虚拟组合演示</summary>'+demoRisk()+'</details>'
-let s='<button class="lite" onclick="privacy=!privacy;page(3)">'+(privacy?'显示持仓明细':'隐藏明细')+'</button>'
-if(!privacy)s+=riskView(book);for(let [account,tickers] of Object.entries(book.positions)){s+='<h2>'+esc(account==='A股'?'华泰证券':account)+'</h2><section>';for(let t of tickers.split(' ')){let q=pack.quotes[t],a=book.known[account+':'+t]||book.known[t]||{};s+='<div class="line"><b>'+esc(q?.name||a.name||t)+'</b>'+(privacy?'••••':q?money(t,q.p)+h('现价'):'仅记账')+'</div>';if(!privacy)s+=line('数量',esc(a.qty||'—'),'数量')+line('每股成本',(a.estimated?'约 ':'')+esc(a.cost||'—'),'成本')+(q&&a.qty&&a.cost?line('浮动盈亏',money(t,a.qty*(q.p-a.cost)),'盈亏'):'');s+='<hr>'}s+='</section>'}return s}
+let s='<button class="lite" onclick="privacy=!privacy;save(\'privacy\',privacy);page(3)">'+(privacy?'显示持仓明细':'隐藏明细')+'</button>'
+if(!privacy)s+=riskView(book);for(let [account,tickers] of Object.entries(book.positions)){s+='<h2>'+esc(account==='A股'?'华泰证券':account)+'</h2><section>';for(let t of tickers.split(' ')){let q=pack.quotes[t],a=book.known[account+':'+t]||book.known[t]||{};s+='<div class="line"><b>'+esc(q?.name||a.name||t)+'</b>'+(q?money(t,q.p)+h('现价'):'仅记账')+'</div>';if(!privacy)s+=line('数量',esc(a.qty||'—'),'数量')+line('每股成本',(a.estimated?'约 ':'')+esc(a.cost||'—'),'成本')+(q&&a.qty&&a.cost?line('浮动盈亏',money(t,a.qty*(q.p-a.cost)),'盈亏'):'');s+='<hr>'}s+='</section>'}return s}
 function page(i){
  const changed=i!==j
  positions[j]=window.scrollY
@@ -733,7 +733,7 @@ window.scrollTo(0,positions[j])
 }
 function choose(personal){let f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.onchange=async()=>{try{let file=f.files[0];if(!file||file.size>5242880)throw Error('请选择5MB以内的文件')
 let x=JSON.parse((await file.text()).replace(/^\uFEFF/,''))
-if(personal){if(!x.positions||!Object.values(x.positions).every(z=>typeof z==='string'&&/^[A-Z0-9 ]+$/.test(z))||!x.known)throw Error('请选择个人持仓配置');save('book',x);book=x;privacy=true;rebuild();refreshAdded(true);j=3}
+if(personal){if(!x.positions||!Object.values(x.positions).every(z=>typeof z==='string'&&/^[A-Z0-9 ]+$/.test(z))||!x.known)throw Error('请选择个人持仓配置');save('book',x);book=x;privacy=true;save('privacy',true);rebuild();refreshAdded(true);j=3}
 else{validate(x);if(!core.every(t=>x.quotes[t])||base&&(x.day<base.day||core.some(t=>base.quotes[t].date>x.quotes[t].date)))throw Error('过旧或股票不匹配')
 if(base)save('old',base);save('pack',x);base=x;rebuild()}finishAction();UI.notice('导入成功')}catch(e){UI.notice('导入失败，原数据保留。'+e.message,true)}};f.click()}
 function resize(on){document.body.classList.toggle('large',on);try{save('large',on)}catch{}}
@@ -774,7 +774,7 @@ async function installAV(){
  alert(matchMedia('(display-mode: standalone)').matches?'已在独立窗口运行':'请用 Chrome 打开 HTTPS 正式网址，在浏览器菜单中选择“添加到主屏幕”或“安装应用”。')
 }
 // A small manifest check also covers installed apps resumed from the background.
-const release='3.3.0'
+const release='3.6.0-dev'
 let pendingVersion='',checkingVersion=false,reloading=false
 function applyRelease(){
  if(!pendingVersion||reloading||document.hidden||layers.length||loading.size||

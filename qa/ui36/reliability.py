@@ -1,0 +1,37 @@
+exec(open('qa/ui36/baseline.py').read().split("out={'mode'")[0])
+out={}
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ context=b.new_context(viewport={'width':390,'height':844},service_workers='block')
+ p=context.new_page()
+ p.set_default_timeout(5000)
+ p.goto('http://127.0.0.1:%d/'%s.server_port)
+ p.wait_for_selector('.dial')
+ p.evaluate("detail('META')")
+ p.wait_for_selector('[data-lab] summary')
+ p.wait_for_timeout(200)
+ start=p.evaluate('counts.network')
+ p.go_back();p.wait_for_selector('dialog[open]',state='hidden')
+ for i in range(2):
+  p.evaluate("detail('META')")
+  p.wait_for_selector('[data-lab] summary')
+  p.go_back();p.wait_for_selector('dialog[open]',state='hidden')
+ assert p.evaluate('counts.network')==start
+ out['repeatDetailNetwork']=0
+ context.set_offline(True)
+ p.evaluate("detail('META')")
+ p.wait_for_selector('[data-lab] summary')
+ assert '离线' in p.locator('dialog[open]').inner_text()
+ p.go_back();p.wait_for_selector('dialog[open]',state='hidden')
+ context.set_offline(False)
+ p.route('**/data/META.json',lambda route:route.fulfill(status=503,body='unavailable'))
+ p.evaluate("cache.delete('META');detail('META');readPanels(sheet,'META',true)")
+ p.wait_for_selector('[data-lab] summary')
+ p.wait_for_timeout(400)
+ assert '未更新' in p.locator('dialog[open]').inner_text()
+ out['offlineAndFailureCache']=True
+ out['resources']=p.evaluate('performance.getEntriesByType("resource").map(x=>({name:x.name.split("/").pop(),bytes:x.encodedBodySize}))')
+ out['loadMs']=p.evaluate('performance.getEntriesByType("navigation")[0].loadEventEnd')
+ out['counts']=p.evaluate('counts')
+open('qa/ui36/reliability.json','w').write(json.dumps(out,ensure_ascii=False,indent=2))
+print('repeated detail, offline, recovery and failed source fallback passed')

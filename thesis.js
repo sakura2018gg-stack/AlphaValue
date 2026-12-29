@@ -37,7 +37,7 @@ function thesisPanel(t) {
   const history = read('thesis:' + t) || [],
     r = history.at(-1) || {}
   return `<details class="thesis"><summary>投资逻辑 · ${history.length} 版</summary>
- ${Thesis.sold(read('fills24') || [], t)
+ ${Thesis.sold(privacy?[]:read('fills24') || [], t)
    .map(
      (r) =>
        '<p>' +

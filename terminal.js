@@ -274,26 +274,8 @@ function trend(a, n) {
   const v = a?.['MA' + n]
   return !v ? '—' : a.close > v ? '偏强' : a.close < v ? '偏弱' : '持平'
 }
-function technicalText(rows, zones) {
-  const a = rows.at(-1),
-    p = rows.at(-2)
-  if (!a?.MA20) return '<small>少于 20 根，趋势与支撑压力暂不判断。</small>'
-  const range = (z) => (z ? fmt(z.lo) + '–' + fmt(z.hi) : '—')
-  const z = (k) => zones.find((x) => x.id === k)
-  const structure = !a.MA60
-    ? '样本不足'
-    : a.MA5 > a.MA20 && a.MA20 > a.MA60
-      ? '多头排列'
-      : a.MA5 < a.MA20 && a.MA20 < a.MA60
-        ? '空头排列'
-        : '交错'
-  return `<p>短 / 中 / 长　${[20, 60, 250].map((n) => trend(a, n)).join(' / ')} · ${structure} · 量比 ${fmt(a.vol)}×</p>
- <small>MA20 分界 ${fmt(a.MA20)} · ${a.cross ? '收盘' + (a.cross > 0 ? '上穿' : '下穿') + '中轨' : p.MA20 ? '中轨斜率 ' + fmt(a.MA20 - p.MA20) : ''} ${a.low > p.high ? '向上跳空' : a.high < p.low ? '向下跳空' : ''}<br>
- MACD　DIF ${fmt(a.dif)} / DEA ${fmt(a.dea)} / 柱 ${fmt(a.hist)} ${finite(p.hist) ? (a.hist * p.hist < 0 ? (a.hist > 0 ? '金叉' : '死叉') : Math.abs(a.hist) > Math.abs(p.hist) ? '动能增强' : '动能收缩') : ''}<br>
- ${AVMath.divergence(rows)}<br> BOLL　${[a.lower, a.MA20, a.upper].map(fmt).join(' / ')} · 带宽 ${fmt(100 * a.width)}% ${finite(p.width) ? (a.width > p.width ? '扩张' : '收窄') : ''} · %B ${fmt(a.pb)}</small>
- <details open><summary>关键区域 · ATR14 ${fmt(a.atr)}</summary>${zones.map((x) => `<div class="line smallrow"><b>${x.id}　${range(x)}</b><span>${pct2(x.diff)}</span></div><small>${x.labels.join('、')} · 触及 ${x.hits} 次 · ${x.strong ? '多重验证' : '参考'} · 距离 ${fmt(x.v - a.close)}</small>`).join('') || '有效区域不足'}</details>
- <p>条件推演 · ${z('R1') ? '收盘突破 ' + fmt(z('R1').hi) + '，关注 ' + range(z('R2')) : '上方样本不足'}。${z('S1') ? '跌破 ' + fmt(z('S1').lo) + '，关注 ' + range(z('S2')) : '下方样本不足'}。${z('R1') && z('S1') ? '其间按区间震荡观察。' : ''}</p>
- <details><summary>算法与失效条件</summary><small>短中长按收盘与 MA20 / 60 / 250 比较。量比相对前 20 根。背离要求收盘与 DIF 同时形成严格五根局部极值，相邻拐点至少相距五根，最近拐点在末八根内，价格创新极值而 DIF 反向。MACD 12/26/9，柱为 2 × (DIF − DEA)。布林带取 20 期均值 ± 2 倍总体标准差。近 250 根左右各两根确认极值，合并均线、轨道、放量新高低，区域半宽 0.45 ATR。高低触及至少间隔三根；三次且有两类依据为多重验证。收盘穿越外沿，原支撑或压力失效。箭头标记突破前 20 根极值。未复权，除权附近信号需复核。</small></details>`
+function technicalText(rows,zones){
+ return '<div class="techSummary">'+AVDisplay.technical(rows).map(([name,value])=>'<div class="line"><b>'+name+'</b><span>'+value+'</span></div>').join('')+'</div>'
 }
 async function minutes(button, el, t, date) {
   button.disabled = true
@@ -356,6 +338,7 @@ async function technical(el, d, t) {
     el.append(b)
   }
   if (bars.length < 2) {
+    el.insertAdjacentHTML('beforeend',technicalText([],[]))
     el.querySelector('.full')?.remove()
     el.insertAdjacentHTML(
       'beforeend',
@@ -376,8 +359,9 @@ async function technical(el, d, t) {
   }
   if (!el.isConnected) return
   const ranges = ['5D', '1M', '3M', '6M', '1Y', '3Y', '5Y', 'MAX']
-  let period = '日',
-    range = '6M',
+  const remembered=read('chart:'+t)||{}
+  let period = ['日','周','月'].includes(remembered.period)?remembered.period:'日',
+    range = remembered.range||'6M',
     graph,
     rows,
     custom
@@ -607,12 +591,13 @@ async function technical(el, d, t) {
       drawChart(true)
     }
     if (b.dataset.period) {
-      period = b.dataset.period
+      period = b.dataset.period;save('chart:'+t,{period,range})
       drawChart()
     }
     if (b.dataset.range) {
-      range = b.dataset.range
+      range = b.dataset.range;save('chart:'+t,{period,range})
       custom = null
+      save('chart:'+t,{period,range})
       zoom()
     }
     if (b.classList.contains('apply')) {
@@ -637,44 +622,14 @@ function institution(el, d, t) {
       today(),
       days,
     )
-    const lo = Math.min(min, q.p),
-      hi = Math.max(max, q.p)
-    const pos = (v) => (100 * (v - lo)) / (hi - lo || 1)
-    const count = (n) => samples.filter((r) => r.category === n).length
-    const trend = (n) => {
-      const items = samples.filter(
-        (r) => Date.parse(today()) - Date.parse(r.date) <= n * 86400000 && r.previous > 0,
-      )
-      return items.length
-        ? n +
-            ' 日 ↑' +
-            items.filter((r) => r.target > r.previous).length +
-            ' ↓' +
-            items.filter((r) => r.target < r.previous).length
-        : n + ' 日 —'
+    const absent=(d.ratings||[]).filter(r=>r.symbol===t&&r.currency===currency&&r.sameBasis===true&&r.target==null&&r.firm&&/^https:\/\//.test(r.url)&&r.date<=today()&&Date.parse(today())-Date.parse(r.date)<=days*86400000)
+    const records=new Map()
+    for(const r of [...samples,...absent].sort((a,b)=>b.date.localeCompare(a.date))){
+      const key=String(r.firmId||r.firm).trim().toLowerCase()
+      if(!records.has(key))records.set(key,r)
     }
-    el.innerHTML = `<h2>${icon('landmark')}机构评级与目标价</h2>
- <div class="line"><small>现价 · ${q.date}</small><b>${cash(q.p)}</b></div>
- <div class="line"><small>AlphaValue 基准</small><b>${m ? cash(m.v) : '—'}</b></div>
- ${clean.length ? `<div class="tools">${[90, 180, 365].map((v) => `<button data-days="${v}" class="${v === days ? 'active' : ''}">${v} 天</button>`).join('')}</div>` : ''}
- ${
-   samples.length
-     ? `<p>公开样本自汇总 · ${samples.length} 家 ${samples.length < 3 ? ' · 样本不足' : ''}</p>
- <div class="avscale" style="background:linear-gradient(to right,var(--edge) ${pos(min)}%,var(--brand) ${pos(min)}% ${pos(max)}%,var(--edge) ${pos(max)}%)"><i title="现价" style="left:${pos(q.p)}%"></i></div>
- <small>目标区间 ${cash(min)} – ${cash(max)} · 圆点为现价</small>
- <p>均值 ${cash(mean)}（${pct2(mean / q.p - 1)}） · 中位 ${cash(median)}</p>
- <small>买入 ${count('买入')} · 持有 ${count('持有')} · 卖出 ${count('卖出')} · ${trend(30)} / ${trend(90)}</small>`
-     : UI.status('暂无同期同币种目标价')
- }
- ${clean
-   .map(
-     (
-       r,
-     ) => `<details><summary>${esc(r.firm)} · ${cash(r.target)} · ${pct2(r.target / q.p - 1)} ${samples.includes(r) ? '' : '历史'} </summary>
- <p>${r.date} · ${esc(r.analyst || '—')} · ${esc(r.rating || '—')} · ${esc(r.action || '—')} · ${esc(r.horizon || '期限未披露')}</p>
- <p>前值 ${r.previous > 0 ? cash(r.previous) + ' · ' + pct2(r.target / r.previous - 1) : '—'}　${esc(r.note)} ${sourceLink(r.url, '研报来源')}</p></details>`,
-   )
-   .join('')}`
+    el.innerHTML='<h2>'+icon('landmark')+'机构评级与目标价</h2>'+
+      ([...records.values()].map(r=>'<details><summary>'+esc(r.firm)+' · '+(r.target>0?cash(r.target):'目标价未披露')+' · '+esc(r.rating||r.category||'评级未披露')+'</summary><p>'+esc(r.date)+' · '+esc(r.action||'')+'</p><p>旧目标价 '+(r.previous>0?cash(r.previous):'未披露')+' '+sourceLink(r.url,'原始报道')+'</p></details>').join('')||'<p>暂无可核验目标价</p>')
     el.querySelectorAll('[data-days]').forEach((b) => (b.onclick = () => show(+b.dataset.days)))
   }
   show()
@@ -697,7 +652,8 @@ function mini(name, arr, unit) {
         ? pct2(v / prev - 1)
         : '跨零或负基期，见原值'
     : '—'
-  return `<section><b>${name} · ${fmt(v)}</b><br><small>${date} · ${unit} · 同比 ${growth}</small>
+  const number=v=>finite(v)&&v!==0&&Math.abs(v)<.01?v.toPrecision(3):fmt(v)
+  return `<section><b>${name} · ${number(v)}</b><br><small>${date} · ${unit} · 同比 ${growth}</small>
  <svg class="plot" viewBox="0 0 260 134"><path d="M0 ${y(0)}H260" stroke="var(--muted)"/>${arr.map(([k, n], i) => `<g><title>${k} · ${fmt(n)} ${unit}</title>${finite(n) ? `<rect x="${step * (i + 0.18)}" y="${Math.min(y(n), y(0))}" width="${step * 0.64}" height="${Math.abs(y(n) - y(0))}" rx="2" fill="${n < 0 ? 'var(--bad)' : 'var(--brand)'}"/>` : ''}${arr.length <= 5 || i === 0 || i === arr.length - 1 ? `<text x="${step * (i + 0.5)}" y="126" text-anchor="middle">${String(k).slice(0, 4)}</text>` : ''}</g>`).join('')}</svg>
  <details><summary>明细</summary>${arr.map((x) => `<div class="line"><small>${x[0]}</small>${fmt(x[1])}</div>`).join('')}</details></section>`
 }
@@ -716,7 +672,7 @@ function financialPanel(el, d, t) {
   ]
   function render(idx) {
     const [kind, n] = tabs[idx],
-      rows = AVMath.periods(data, kind).slice(-n)
+      rows = AVMath.periods(data, kind).filter(r=>r.end<=today()).slice(-n)
     const unit = rows.at(-1)?.unit
     const metrics = [
       ['营业收入', 'revenue'],
@@ -755,7 +711,16 @@ function financialPanel(el, d, t) {
                   : k === 'shares'
                     ? '百万股'
                     : '百万 ' + unit
-              return mini(name, points, u)
+              let values=points,label=u
+              if(!den&&!['eps','shares'].includes(k)){
+                const valid=points.map(x=>x[1]).filter(finite)
+                const useYi=valid.some(v=>Math.abs(v)>=1)
+                const currency={USD:'美元',HKD:'港元',CNY:'元人民币'}[unit]
+                values=points.map(([date,v])=>[date,currency&&finite(v)?v*(useYi?.01:100):null])
+                label=currency?(useYi?'亿':'万')+currency:'币种待核'
+              }
+              const chart=mini(name, values, label)
+              return ['revenue','net','ocf','fcf'].includes(k)&&!den?chart:chart?'<details><summary>'+name+'</summary>'+chart+'</details>':''
             })
             .join('')
         : ''
@@ -875,6 +840,7 @@ function readPanels(panel,t,force=false){
         fallback('fin')
       }
     }
+    restoreDetail(panel,t)
     technical(take('tech'), d, t).catch(() => fallback('tech'))
   })
 }

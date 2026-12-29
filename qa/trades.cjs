@@ -24,7 +24,7 @@ assert.equal(
 const vm = require('vm'),
   fs = require('fs')
 const pnl = {},
-  ctx = { read: () => [T.preview([], file + '\n乙,US,META,2026-12-29,S,2,250,USD,0,,机动')], esc: (x) => x }
+  ctx = { privacy:false, read: () => [T.preview([], file + '\n乙,US,META,2026-12-29,S,2,250,USD,0,,机动')], esc: (x) => x }
 vm.runInNewContext(fs.readFileSync('trades.js', 'utf8'), ctx)
 const bars = [{ time: '2026-12-28' }, { time: '2026-12-29' }]
 assert.equal(ctx.fillMarkers('META', bars, bars, { querySelector: () => pnl }).length, 2)

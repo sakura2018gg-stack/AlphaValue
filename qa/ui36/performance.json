@@ -1,0 +1,54 @@
+{
+  "before": {
+    "resources": [
+      {
+        "name": "192.png",
+        "bytes": 2398
+      },
+      {
+        "name": "market.json",
+        "bytes": 21001
+      },
+      {
+        "name": "META.json",
+        "bytes": 326
+      },
+      {
+        "name": "charts.js",
+        "bytes": 163684
+      }
+    ],
+    "document": 378034,
+    "loadMs": 423.09999999403954,
+    "counts": {
+      "hits": 1,
+      "network": 2
+    }
+  },
+  "after": {
+    "resources": [
+      {
+        "name": "market.json",
+        "bytes": 21001
+      },
+      {
+        "name": "192.png",
+        "bytes": 2398
+      },
+      {
+        "name": "META.json",
+        "bytes": 326
+      },
+      {
+        "name": "charts.js",
+        "bytes": 163684
+      }
+    ],
+    "document": 382663,
+    "loadMs": 311.1000000014901,
+    "counts": {
+      "hits": 1,
+      "network": 2
+    }
+  }
+}

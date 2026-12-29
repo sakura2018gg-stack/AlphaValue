@@ -253,3 +253,33 @@ form:has(.fx){display:flex;align-items:center;gap:8px}
 .filters22 button[aria-pressed=true]{background:var(--brand);color:var(--white)}
 #workerInfo .line{flex-wrap:wrap;overflow-wrap:anywhere}
 #workerInfo progress{width:100%;accent-color:var(--brand)}
+.securityBadge{display:inline-grid;place-items:center;flex:0 0 32px;width:32px;height:32px;background:var(--tint);color:var(--ink);border:1px solid var(--edge);border-radius:8px;font-size:12px;font-weight:600}
+dialog .line>.securityBadge{width:40px;height:40px;flex-basis:40px}
+/* Mobile readability extends the existing semantic tokens. */
+:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--price-size:32px}
+body{font-size:15px;font-variant-numeric:tabular-nums}
+small,.stockMain .company small{font-size:12px}
+.pricehero{font-size:var(--price-size);font-weight:700;line-height:1.2}
+button,input,select,summary{min-height:44px}
+button,summary{touch-action:manipulation}
+.stockMain{min-width:0}
+.company{min-width:0}
+.company strong{overflow-wrap:anywhere}
+.stockMain .last{text-align:right;font-variant-numeric:tabular-nums}
+dialog{overscroll-behavior:contain}
+dialog .line{flex-wrap:wrap}
+.techSummary{margin-block:var(--space-3)}
+.fin>details{min-width:0}
+@media(max-width:460px){
+ .briefGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fin{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .overview{grid-template-columns:minmax(0,1fr) auto}
+ .overview .pricehero{font-size:30px}
+ dialog:not(#tip){padding-top:env(safe-area-inset-top);padding-bottom:calc(16px + env(safe-area-inset-bottom));max-height:96dvh}
+ .plot{max-width:100%}
+}
+@media(max-width:370px){.fin{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
+.detailActions{display:flex;align-items:center;gap:8px;margin-block:8px}
+.detailActions>div{display:inline-flex;gap:4px;width:auto;margin-left:auto}
+.detailActions>div button{width:44px;height:44px;padding:8px;margin:0}
