@@ -972,22 +972,22 @@
       ],
       "scope": "自动",
       "acceptance": "抽样至少20条（不足则全量），覆盖宏观、财报、政策及中英文混合，核对数字、方向、主体、术语；重复打开无重复翻译。",
-      "status": "ACTIVE",
+      "status": "DONE",
       "revision": 1,
       "evidence": [
         "2026-12-29T15:26:06 北京 G04已领取，G02/G03构建及模型回归通过，尚未改新闻翻译",
-        "2026-12-29T18:44:05 北京 qa/news-zh.cjs 缓存及未核验文本保护通过，构建与回归通过，6组原新闻待完整翻译核对"
+        "2026-12-29T18:44:05 北京 qa/news-zh.cjs 缓存及未核验文本保护通过，构建与回归通过，6组原新闻待完整翻译核对",
+        "2026-12-29T18:47:31 北京 qa/news-zh.cjs 全量6组逐字核验及数字、条件、内容变动缓存测试通过，标题之外缺正文明确显示，未联网未调用模型"
       ],
       "blocked_by": "",
-      "next_action": "核验6组标题与正文数字条件，完成中文译文缓存及G04验收；暂不推进G05",
-      "updated_at": "2026-12-29T18:44:05 北京",
+      "next_action": "G05新闻详情四层重构",
+      "updated_at": "2026-12-29T18:47:31 北京",
       "priority": "P0",
       "cost": "复用本地组件、缓存与计算，零新增采集或AI调用",
-      "owner": "b426b9cd-6da9-44e1-a7c5-d8833b628501",
       "branch": "work",
       "base": "271f35ff1849f6405a991ee91b5254c5a2bd344e",
-      "paths": "M DEVELOPMENT.md\n M build.cjs\n M terminal.js\n?? news-zh.js\n?? qa/news-zh.cjs\n?? qa/ui36/g04-1440-0.png\n?? qa/ui36/g04-1440-1.png\n?? qa/ui36/g04-1440-2.png\n?? qa/ui36/g04-1440-3.png\n?? qa/ui36/g04-1440-detail.png\n?? qa/ui36/g04-390-0.png\n?? qa/ui36/g04-390-1.png\n?? qa/ui36/g04-390-2.png\n?? qa/ui36/g04-390-3.png\n?? qa/ui36/g04-390-detail.png\n?? qa/ui36/g04.json",
-      "last_test": "qa/news-zh.cjs 缓存及未核验文本保护通过，构建与回归通过，6组原新闻待完整翻译核对"
+      "paths": "M build.cjs\n M news-zh.js\n M qa/news-zh.cjs\n?? news-translations.json",
+      "last_test": "qa/news-zh.cjs 全量6组逐字核验及数字、条件、内容变动缓存测试通过，标题之外缺正文明确显示，未联网未调用模型"
     },
     {
       "id": "G05",
@@ -998,14 +998,20 @@
       ],
       "scope": "自动",
       "acceptance": "详情只有四层，链接有效或明确不可用；移动端返回保留列表位置；打开详情不重复采集新闻。",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T18:48:07 北京 python qa/ui36/news.py 手机桌面六组四层详情、原链接格式、返回位置及零请求通过；站外实时可达性未联网验证"
+      ],
       "blocked_by": "",
-      "next_action": "详情只有四层，链接有效或明确不可用；移动端返回保留列表位置；打开详情不重复采集新闻。",
-      "updated_at": "2026-12-29T15:08:01 北京",
+      "next_action": "G06个股首屏及模块顺序",
+      "updated_at": "2026-12-29T18:48:07 北京",
       "priority": "P0",
-      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用",
+      "branch": "work",
+      "base": "6b426be5c885216b277142bbb8ffe8bc69967891",
+      "paths": "M DEVELOPMENT.md\n M PROGRESS.md\n M build.cjs\n M docs/tasks.json\n M news-zh.js\n M qa/news-zh.cjs\n M terminal.js\n?? news-translations.json\n?? qa/ui36/g05-1440.png\n?? qa/ui36/g05-390.png\n?? qa/ui36/news.py",
+      "last_test": "python qa/ui36/news.py 手机桌面六组四层详情、原链接格式、返回位置及零请求通过；站外实时可达性未联网验证"
     },
     {
       "id": "G06",
@@ -1017,14 +1023,21 @@
       ],
       "scope": "自动",
       "acceptance": "手机首屏可直接看到现价及核心判断，10秒测试能回答主要决策问题；模块无重复；原模型结果、持仓标记、历史记录不变。",
-      "status": "TODO",
+      "status": "ACTIVE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T18:48:07 北京 G04/G05验收与快照模型回归通过。G06已领取，尚未重排个股模块"
+      ],
       "blocked_by": "",
-      "next_action": "手机首屏可直接看到现价及核心判断，10秒测试能回答主要决策问题；模块无重复；原模型结果、持仓标记、历史记录不变。",
-      "updated_at": "2026-12-29T15:08:01 北京",
+      "next_action": "核对个股同义模块，复用四维摘要，移除个股资讯并保持研究及历史入口",
+      "updated_at": "2026-12-29T18:48:07 北京",
       "priority": "P0",
-      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用",
+      "owner": "28052592-8331-4469-aabb-a472f92d5a87",
+      "branch": "work",
+      "base": "6b426be5c885216b277142bbb8ffe8bc69967891",
+      "paths": "M DEVELOPMENT.md\n M PROGRESS.md\n M build.cjs\n M docs/tasks.json\n M news-zh.js\n M qa/news-zh.cjs\n M terminal.js\n?? news-translations.json\n?? qa/ui36/g05-1440.png\n?? qa/ui36/g05-390.png\n?? qa/ui36/news.py",
+      "last_test": "G04/G05验收与快照模型回归通过。G06已领取，尚未重排个股模块"
     },
     {
       "id": "G07",
@@ -1253,7 +1266,7 @@
     }
   ],
   "release": "线上3.3.0。3.4–3.6开发中，G01验收，G02检查点保存，未发布本轮UI修改。",
-  "updated": "2026-12-29T18:44:05 北京",
+  "updated": "2026-12-29T18:48:07 北京",
   "branch": "work",
   "validation": "390/1440基线及阶段截图已保存，无溢出和脚本错误。iQOO 13真机未测试。G02尚未全量清理。",
   "need": "无。历史券商记录已跳过，不再索要截图或导出文件。"

@@ -120,29 +120,19 @@ function newsLine(g, i) {
   return `<button class="headline"  onclick="macro(${i})"><small> ${(read('seen22')||[]).includes(r.url+r.title)?'已读':'●'} ${a.risk?'风险优先':a.grade} · ${direction(r)}</small><b>${esc(NewsZH.get(r).title||'中文译文待核验 · '+r.category)}</b><small>${clockCN(r.time).slice(5)}</small></button>`
 }
 function macro(i) {
-  const g = pulse.news[i],
-    r = g[0]
-  save('seen22',[...new Set([r.url+r.title,...(read('seen22')||[])])].slice(0,200));drawEvents()
-  const bank = r.category === '金融风险',
-    us = r.source === '美联储'
-  const related = Object.keys(pack.quotes).filter(
-    (t) =>
-      !watch.hidden.includes(t) &&
-      g.some(
-        (x) =>
-          x.title.toLowerCase().includes(pack.quotes[t].name.toLowerCase()) &&
-          pack.quotes[t].name.length > 2,
-      ),
-  )
-  pop(
-    '全球财经 · ' + r.category,
-    `<div class="reading"><h3>${esc(r.zh)}</h3>${explain22(g)}
- ${g.map((x) => `<p>${esc(x.title)}</p>${x.priorTitle?'<small>此前标题 · '+esc(x.priorTitle)+'</small>':''}<small>${esc(x.published)} · 北京 ${clockCN(x.time)}</small><p>${esc(x.summary || x.body || '仅依据标题初步判断，正文待核实')}</p>${sourceLink(x.url, x.source + ' 原文')}${x.body ? '<details><summary>原文节选</summary>' + esc(x.body) + '</details>' : ''}`).join('<hr>')}
- <p>${us ? '官方发布' : '媒体报道，待核实'} · ${new Set(g.map((x) => x.source)).size} 个来源 · 独立核实情况未知</p>
- <b>${us ? '美股' : '全球市场'} · ${direction(r)} · ${r.body ? '模型初判，短期关注利率重定价' : '强度待核实'}</b><p>${bank ? '若资本要求提高，银行可分配利润和信贷扩张空间可能收窄。跟踪最终生效日期与资本缓冲。' : r.category === '货币政策' ? '若利率路径高于预期，融资成本与估值折现率可能上升。关注两年期美债收益率和成长股估值。' : '关注后续官方数据、盈利修订和风险溢价变化。'}</p>
- <small>预期差、提前定价与持续期缺少证据。标题关联 · ${esc(related.join('、') || '—')}</small></div>`,
-    'macro:' + i,
-  )
+ const g=pulse.news[i],r=g[0],text=NewsZH.get(r),a=rankNews(g)
+ save('seen22',[...new Set([r.url+r.title,...(read('seen22')||[])])].slice(0,200));drawEvents()
+ const links=g.map(x=>{
+ try{
+ const u=new URL(x.url)
+ if(u.protocol!=='https:')return '<span>原文链接不可用</span>'
+ return sourceLink(x.url,x.source+' 原文')
+ }catch{return '<span>原文链接不可用</span>'}
+ }).join(' ')
+ pop('全球财经','<div class="reading newsDetail"><h3>'+esc(text.title||'中文译文待核验')+'</h3>'+
+ '<div data-news="industry">'+(a.industry.length?a.industry.map(k=>'<span>'+esc(k)+'</span>').join(' '):'影响行业待核验')+'</div>'+
+ '<section data-news="content"><p>'+esc(text.content||'暂无可核验中文内容，请查阅原文。')+'</p></section>'+
+ '<div data-news="source">'+links+'</div></div>','macro:'+i)
 }
 async function marketPanel(force = false,silent=false) {
   const el = $('#pulse')
