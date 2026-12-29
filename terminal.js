@@ -355,9 +355,9 @@ async function technical(el, d, t) {
     source = d.bars?.length ? d.source : d.dailySource
   const months = pack.research?.[t]?.months || []
   const fallback = months.length
-    ? `<details open><summary>月末收盘 · 截至 2026-11</summary>${spark(months)}<small>${months.length} 个月 · 研究快照，非日 K</small></details>`
+    ? `<details open><summary>月末收盘 · 截至 2026-11</summary>${spark(months)}</details>`
     : ''
-  el.innerHTML = `<div class="line"><h2>${icon('chart-candlestick')}技术分析</h2>${bars.length ? '<button aria-label="切换全屏" title="切换全屏" class="full">' + icon('maximize') + '</button>' : ''}</div><small>${d.offline || d.failed ? '历史源异常 · ' : ''}${bars.length ? sourceLink(source, d.sourceName || (d.bars?.length ? '东方财富' : '腾讯逐日快照')) + ' · 未复权 · ' + d.currency + ' · ' + '<span style="white-space:nowrap">' + bars.at(-1).time + '</span>' + ' · ' + bars.length + ' 日' : '暂无日线'}</small>`
+  el.innerHTML = `<div class="line"><h2>${icon('chart-candlestick')}技术分析</h2>${bars.length ? '<button aria-label="切换全屏" title="切换全屏" class="full">' + icon('maximize') + '</button>' : ''}</div><small>${d.offline || d.failed ? '历史源异常 · ' : ''}${bars.length ? sourceLink(source, d.sourceName || (d.bars?.length ? '东方财富' : '腾讯逐日快照')) + ' · 未复权 · ' + d.currency : '暂无日线'}</small>`
   if (d.minutes) {
     const b = document.createElement('button')
     b.className = 'guide'
@@ -785,9 +785,9 @@ function financialPanel(el, d, t) {
         : ''
     el.innerHTML = `<h2>${icon('chart-column')}财报趋势</h2>
  ${data.length ? `<div class="tools">${tabs.map(([k, n], i) => `<button data-tab="${i}" class="${i === idx ? 'active' : ''}">${k === 'FY' ? n + ' 年' : k === 'Q' ? n + ' 季' : k === 'YTD' ? '累计' : k}</button>`).join('')}</div>` : ''}
- <small>${(sec ? d.secFailed : d.finFailed) || d.offline ? '历史源异常 · ' : ''}${charts ? sourceLink(sec ? d.secSource : d.finSource, sec ? 'SEC · US GAAP' : '东方财富') + ' · ' + kind + ' · ' + rows.length + ' 期 · ' + clockCN(sec ? d.secAt : d.finChecked) : '缺少可比报表，不填补缺期'}</small>
+ <small>${(sec ? d.secFailed : d.finFailed) || d.offline ? '历史源异常 · ' : ''}${charts ? sourceLink(sec ? d.secSource : d.finSource, sec ? 'SEC · US GAAP' : '东方财富') + ' · ' + kind + ' · ' + rows.length + ' 期' : '缺少可比报表，不填补缺期'}</small>
  ${compound}<div class="fin">${charts}</div>
- ${kind === 'FY' && g?.margin && g?.dil ? `<p>已核验年度快照 · ${g.checked} · ${sourceLink(g.financial, '财务表')}</p><div class="fin">${mini('营业利润率', g.margin.slice(-n), '%')}${mini('净稀释', g.dil.slice(-n), '%')}</div>` : ''}
+ ${kind === 'FY' && g?.margin && g?.dil ? `<p>${sourceLink(g.financial, '财务表')}</p><div class="fin">${mini('营业利润率', g.margin.slice(-n), '%')}${mini('净稀释', g.dil.slice(-n), '%')}</div>` : ''}
  <details><summary>报告日期及口径说明</summary>${rows.map((x) => '<small>' + esc(x.start) + ' – ' + esc(x.end) + ' · 披露 ' + esc(x.filed || '—') + '</small><br>').join('')}<p>自由现金流为经营现金流减购建固定资产支出，流动比率为流动资产除以流动负债。FY 为完整财年，Q 仅取独立季度，TTM 为四个连续单季之和。归母净利率为归母净利润除以营业收入。会计准则以原报表为准。净稀释为正表示股数增加。</p></details>`
     el.querySelectorAll('[data-tab]').forEach((b) => (b.onclick = () => render(+b.dataset.tab)))
   }

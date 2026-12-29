@@ -213,10 +213,10 @@ async function refreshAdded(force=false){
 }
 function draw(){
  const raw=$('#query').value.trim().toUpperCase(),q=symbolFor(raw)
- const match=t=>!raw||t===q||(t+pack.quotes[t].name).toUpperCase().includes(raw)
- const pool=rank().filter(t=>(filter==='全部'||filter===pack.quotes[t].tier)&&match(t)&&(!decisionFilter||actionFor(evaluate(pack,t))===decisionFilter))
+ const match=t=>!raw||t===q||(t+pack.quotes[t].name).toUpperCase().includes(raw)||Object.entries(aliases).some(([name,code])=>code===t&&name.toUpperCase().includes(raw))
+ const pool=rank().filter(t=>match(t)&&(!decisionFilter||actionFor(evaluate(pack,t))===decisionFilter))
  stockList(pool)
- const choices=[...new Set([...watch.hidden.filter(()=>raw||filter==='新增'),...holdingCodes().filter(t=>!watch.hidden.includes(t)||raw),...Object.keys(base.catalog||{}).filter(t=>raw&&base.catalog[t].name.toUpperCase().includes(raw)),q])].filter(t=>codeFor(t)&&(!pack.quotes[t]||watch.hidden.includes(t))&&(t===q||!raw||t.includes(raw)||(base.quotes[t]||cachedQuote(t)?.quote)?.name.toUpperCase().includes(raw)))
+ const choices=raw?[...new Set([...watch.hidden.filter(()=>raw||filter==='新增'),...holdingCodes().filter(t=>!watch.hidden.includes(t)||raw),...Object.keys(base.catalog||{}).filter(t=>raw&&base.catalog[t].name.toUpperCase().includes(raw)),q])].filter(t=>codeFor(t)&&(!pack.quotes[t]||watch.hidden.includes(t))&&(t===q||!raw||t.includes(raw)||(base.quotes[t]||cachedQuote(t)?.quote)?.name.toUpperCase().includes(raw))):[]
  if(choices.length&&!pool.length)$('#list').innerHTML='<small>自选仅存本机</small>'
  $('#lookup').innerHTML=choices.map(t=>`<button class="cta" onclick="UI.busy(this,()=>addSymbol('${t}'))">${icon('star')} 添加 ${esc((base.quotes[t]||cachedQuote(t)?.quote)?.name||'')} ${t}</button>`).join('')||(!pool.length&&raw?'<small>可用美股字母、港股五位或沪深六位代码添加。</small>':'')
 }
@@ -357,7 +357,7 @@ function positionScore(q){
 }
 function decisionBar(){
  const all=rank().map(t=>actionFor(evaluate(pack,t)))
- return '<div class="avnote" id="avStatus">'+(localHandle?esc(localState):'网站快照 · '+base.day+' · 未连接富途')+'</div><div class="avbar">'+decisions.map((k,i)=>`<button class="av${i} ${j===1&&decisionFilter===k?'chosen':''}" onclick="selectDecision(${i})">${k}<b>${all.filter(v=>v===k).length}</b></button>`).join('')+'</div><div class="avnote">股票池 '+all.length+' 只 · 模型已评级 '+all.filter(v=>v!=='数据不足').length+' 只。情景评分 · 财务快照 2026-12-27'+(j===1&&decisionFilter?' <button onclick="selectDecision(-1)">清除操作筛选 ×</button>':'')+'</div>'
+ return '<div class="avbar">'+decisions.map((k,i)=>`<button class="av${i} ${j===1&&decisionFilter===k?'chosen':''}" onclick="selectDecision(${i})">${k}<b>${all.filter(v=>v===k).length}</b></button>`).join('')+'</div>'+(j===1&&decisionFilter?'<button onclick="selectDecision(-1)">清除筛选 ×</button>':'')
 }
 function selectDecision(i){
  decisionFilter=j===1&&decisionFilter===decisions[i]?'':decisions[i]||''
@@ -478,9 +478,10 @@ function facts(t,q){
  const market=marketOf(t)===2?'港股 · HKD':isNaN(t)?'美股 · USD':t.startsWith('6')?'沪市 · CNY':'深市 · CNY'
  const r=pack.research?.[t],c=r?.cn
  const valuation=c?`<section class="rph">${line('滚动市盈率 PE · TTM',fmt(c.pe)+'×')}${line('静态市盈率 PE · 上年',fmt(c.stat)+'×')}${line('市净率 PB · MRQ',fmt(c.pb)+'×')}<p><a href="${esc(c.url)}" target="_blank" rel="noopener">东方财富 · ${esc(c.date)} 收盘</a> · 模型用 ${r.metric==='PB'?'市净率':'滚动市盈率'}。历史目标倍数来自研究快照。</p>${q.date!==c.date||q.p!==r.anchor?'<p>行情与估值快照时间或价格不同，模拟倍数按现价折算。</p>':''}</section>`:r?.unverified?'<p>同日估值未核对，暂停评级。下方为历史情景。</p>':r&&t!=='IBIT'?line(esc(r.metric)+' · 统一口径',fmt(r.series[0]*q.p/r.anchor)+'×'):''
- return `<div class="headprice"><b>${price(q.p)}</b>${move(q.change)}</div><small>${market} · ${esc(q.updated||q.date)} · ${esc(q.source||"腾讯行情")}</small><div class="facts">${fields.filter(([,v])=>v!=="—").map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')}</div>${t==='IBIT'?'':'<div class="subhead">估值与研究</div>'}${valuation}`
+ return `<div class="headprice"><b>${price(q.p)}</b>${move(q.change)}</div><small>${market}</small><div class="facts">${fields.filter(([,v])=>v!=="—").map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')}</div>${t==='IBIT'?'':'<div class="subhead">估值与研究</div>'}${valuation}`
 }
-function rank(){return Object.keys(pack.quotes).filter(t=>!watch.hidden.includes(t)).sort((a,b)=>{let x=evaluate(pack,a),y=evaluate(pack,b);return (y.score??-1)-(x.score??-1)||(y.margin??-999)-(x.margin??-999)})}
+let stableOrder=null
+function rank(){const sorted=Object.keys(pack.quotes).filter(t=>!watch.hidden.includes(t)).sort((a,b)=>{let x=evaluate(pack,a),y=evaluate(pack,b);return (y.score??-1)-(x.score??-1)||(y.margin??-999)-(x.margin??-999)});if(!stableOrder)stableOrder=sorted;else stableOrder.push(...sorted.filter(t=>!stableOrder.includes(t)));return stableOrder.filter(t=>pack.quotes[t]&&!watch.hidden.includes(t))}
 // Research questions are editorial prompts, never inputs to the numerical rating.
 const profiles=Object.fromEntries(`00700|数字平台|社交网络与内容生态|游戏流水和广告收入|自由现金流与投资减值|消费与广告预算|游戏版号及平台监管
 TSLA|汽车|电驱制造和充电网络|汽车交付与储能装机|汽车毛利率与资本开支|汽车信贷利率|自动驾驶审批和税收抵免

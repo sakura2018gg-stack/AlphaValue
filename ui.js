@@ -93,11 +93,11 @@ const UI=(()=>{
 let sortKey='default',descending=true,cardMode=read('cardMode')===true
 function poolTools(){
  return `<div class="searchbox">${icon('search')}<input id="query" type="search" aria-label="搜索股票或代码" placeholder="名称或代码 · 搜索 / 添加" oninput="query=this.value;draw()"></div><div id="lookup" aria-live="polite"></div>
- <div class="pooltools"><div class="filters">${['全部','A','B'].map(k=>`<button onclick="setGroup(this)" aria-pressed="${k===filter}">${k}</button>`).join('')}</div>
+ <div class="pooltools">
  <select aria-label="排序指标" onchange="sortKey=this.value;draw()">${Object.entries({default:'综合排序',score:'评分',margin:'安全边际',change:'日涨跌',name:'名称'}).map(([k,v])=>`<option value="${k}" ${sortKey===k?'selected':''}>${v}</option>`).join('')}</select>
  ${UI.btn('arrow-down','切换升降序','descending=!descending;draw()','id="direction"')}
  ${UI.btn('layout-grid','切换列表或卡片','cardMode=!cardMode;draw();save("cardMode",cardMode)','id="layout"')}</div>
- <div class="line caption"><small id="found"></small><small>月末走势 · 截至 2026-11</small></div><section class="list" id="list"></section>`
+ <section class="list" id="list"></section>`
 }
 function setGroup(b){
  filter=b.textContent
@@ -116,7 +116,7 @@ function stockList(pool){
  $('#direction').classList.toggle('asc',!descending)
  $('#layout').innerHTML=icon(cardMode?'list':'layout-grid')
  $('#layout').setAttribute('aria-pressed',cardMode)
- $('#found').textContent=pool.length+' 只 · '+(descending?'降序':'升序')
+
  list.classList.toggle('cards',cardMode)
  list.innerHTML=pool.map(row).join('')||UI.status('无匹配股票',false,"decisionFilter='';query='';filter='全部';page(1)").replace('重试','重置筛选')
  const moves=[...list.children].map(el=>[el,old.get(el.dataset.t),el.getBoundingClientRect()])
@@ -125,7 +125,7 @@ function stockList(pool){
 function stockRow(t,q,a,flag,pending,tag){
  const months=pack.research?.[t]?.months
  const extra=a.score===null?(t==='IBIT'?'净值法':pending?'缺'+keys.filter((_,i)=>a.parts[i]===null).join('、'):'覆盖 '+a.coverage+'%'):fmt(a.score)+' 分'
- return `<div class="stock" data-t="${t}"><button class="stockMain" onclick="detail('${t}')"><span class="company"><strong>${esc(q.name)}</strong><small>${['沪深','美股','港股'][marketOf(t)]} ${t} · ${q.tier} · ${q.date.slice(5)}</small></span>
+ return `<div class="stock" data-t="${t}"><button class="stockMain" onclick="detail('${t}')"><span class="company"><strong>${esc(q.name)}</strong><small>${['沪深','美股','港股'][marketOf(t)]} ${t}</small></span>
  <span class="mini" title="历史月末收盘 · 截至 2026-11">${months?.length>1?spark(months.slice(-12),months.at(-1)>=months.at(-12)?'var(--rise)':'var(--fall)'):'—'}</span>
  <b class="last">${UI.change('p'+t,q.p,money(t,q.p))}</b>${move(q.change)}
  <span class="stockInfo"><span class="avtag av${decisions.indexOf(flag)}">${tag}</span><span>${UI.change('s'+t,a.score,extra)}</span><span>边际 ${finite(a.margin)?fmt(a.margin)+'%':'—'}</span></span></button>${favorite(t)}</div>`

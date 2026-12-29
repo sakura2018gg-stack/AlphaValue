@@ -923,19 +923,19 @@
       ],
       "scope": "自动",
       "acceptance": "逐页检查无残留冗余小字、空白容器；异常数据不被误认为实时；无数据库迁移删除。",
-      "status": "ACTIVE",
+      "status": "DONE",
       "revision": 1,
       "evidence": [
-        "2026-12-29T15:08:55 北京 qa/ui36/baseline.py after、node test.cjs --snapshot、node qa/test.cjs 通过，列表顺序保留"
+        "2026-12-29T15:08:55 北京 qa/ui36/baseline.py after、node test.cjs --snapshot、node qa/test.cjs 通过，列表顺序保留",
+        "2026-12-29T15:24:43 北京 qa/ui36/g02.json 手机及桌面四页详情无脚本错误。技术、财报、实验摘要不再展示采集时间，证据可展开，模型回归通过"
       ],
       "blocked_by": "",
-      "next_action": "继续清理技术、财报及实验摘要的更新时间备注，逐页验收G02后领取G03",
-      "updated_at": "2026-12-29T15:08:55 北京",
-      "owner": "62710ad2-e97d-498c-9cec-9cde782743be",
+      "next_action": "按依赖推进G03",
+      "updated_at": "2026-12-29T15:24:43 北京",
       "branch": "work",
       "base": "46599a6d46cff590419f6cf996b853dc1311e429",
-      "paths": "M AGENTS.md\n M DEVELOPMENT.md\n M PROGRESS.md\n M app.html\n M docs/decisions.md\n M docs/tasks.json\n M progress.cjs\n M terminal.js\n?? docs/AlphaValue_V3.4-3.6_Codex.md\n?? qa/ui36/",
-      "last_test": "qa/ui36/baseline.py after、node test.cjs --snapshot、node qa/test.cjs 通过，列表顺序保留",
+      "paths": "M app.html\n M research-ui.js\n M terminal.js\n?? qa/ui36/g02-1440-0.png\n?? qa/ui36/g02-1440-1.png\n?? qa/ui36/g02-1440-2.png\n?? qa/ui36/g02-1440-3.png\n?? qa/ui36/g02-1440-detail.png\n?? qa/ui36/g02-390-0.png\n?? qa/ui36/g02-390-1.png\n?? qa/ui36/g02-390-2.png\n?? qa/ui36/g02-390-3.png\n?? qa/ui36/g02-390-detail.png\n?? qa/ui36/g02.json",
+      "last_test": "qa/ui36/g02.json 手机及桌面四页详情无脚本错误。技术、财报、实验摘要不再展示采集时间，证据可展开，模型回归通过",
       "priority": "P0",
       "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
     },
@@ -948,14 +948,20 @@
       ],
       "scope": "自动",
       "acceptance": "前后证券集合及顺序完全一致；空搜索无弹层；输入、清空、无结果、返回页面均正确；无额外行情请求。",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T15:26:06 北京 python qa/ui36/search.py 390/1440 顺序、空搜索、别名、清空、返回、额外行情请求0通过"
+      ],
       "blocked_by": "",
-      "next_action": "前后证券集合及顺序完全一致；空搜索无弹层；输入、清空、无结果、返回页面均正确；无额外行情请求。",
-      "updated_at": "2026-12-29T15:08:01 北京",
+      "next_action": "下一项G04财经中文化",
+      "updated_at": "2026-12-29T15:26:06 北京",
       "priority": "P0",
-      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用",
+      "branch": "work",
+      "base": "271f35ff1849f6405a991ee91b5254c5a2bd344e",
+      "paths": "M DEVELOPMENT.md\n M PROGRESS.md\n M app.html\n M docs/tasks.json\n M research-ui.js\n M terminal.js\n M ui.js\n?? qa/ui36/g02-1440-0.png\n?? qa/ui36/g02-1440-1.png\n?? qa/ui36/g02-1440-2.png\n?? qa/ui36/g02-1440-3.png\n?? qa/ui36/g02-1440-detail.png\n?? qa/ui36/g02-390-0.png\n?? qa/ui36/g02-390-1.png\n?? qa/ui36/g02-390-2.png\n?? qa/ui36/g02-390-3.png\n?? qa/ui36/g02-390-detail.png\n?? qa/ui36/g02.json\n?? qa/ui36/g03-1440-0.png\n?? qa/ui36/g03-1440-1.png\n?? qa/ui36/g03-1440-2.png\n?? qa/ui36/g03-1440-3.png\n?? qa/ui36/g03-1440-detail.png\n?? qa/ui36/g03-390-0.png\n?? qa/ui36/g03-390-1.png\n?? qa/ui36/g03-390-2.png\n?? qa/ui36/g03-390-3.png\n?? qa/ui36/g03-390-detail.png\n?? qa/ui36/g03.json\n?? qa/ui36/search.py",
+      "last_test": "python qa/ui36/search.py 390/1440 顺序、空搜索、别名、清空、返回、额外行情请求0通过"
     },
     {
       "id": "G04",
@@ -966,14 +972,21 @@
       ],
       "scope": "自动",
       "acceptance": "抽样至少20条（不足则全量），覆盖宏观、财报、政策及中英文混合，核对数字、方向、主体、术语；重复打开无重复翻译。",
-      "status": "TODO",
+      "status": "ACTIVE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T15:26:06 北京 G04已领取，G02/G03构建及模型回归通过，尚未改新闻翻译"
+      ],
       "blocked_by": "",
-      "next_action": "抽样至少20条（不足则全量），覆盖宏观、财报、政策及中英文混合，核对数字、方向、主体、术语；重复打开无重复翻译。",
-      "updated_at": "2026-12-29T15:08:01 北京",
+      "next_action": "核对现有新闻中文化与术语字典，按内容缓存，不伪造中文",
+      "updated_at": "2026-12-29T15:26:06 北京",
       "priority": "P0",
-      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用",
+      "owner": "b426b9cd-6da9-44e1-a7c5-d8833b628501",
+      "branch": "work",
+      "base": "271f35ff1849f6405a991ee91b5254c5a2bd344e",
+      "paths": "M DEVELOPMENT.md\n M PROGRESS.md\n M app.html\n M docs/tasks.json\n M research-ui.js\n M terminal.js\n M ui.js\n?? qa/ui36/g02-1440-0.png\n?? qa/ui36/g02-1440-1.png\n?? qa/ui36/g02-1440-2.png\n?? qa/ui36/g02-1440-3.png\n?? qa/ui36/g02-1440-detail.png\n?? qa/ui36/g02-390-0.png\n?? qa/ui36/g02-390-1.png\n?? qa/ui36/g02-390-2.png\n?? qa/ui36/g02-390-3.png\n?? qa/ui36/g02-390-detail.png\n?? qa/ui36/g02.json\n?? qa/ui36/g03-1440-0.png\n?? qa/ui36/g03-1440-1.png\n?? qa/ui36/g03-1440-2.png\n?? qa/ui36/g03-1440-3.png\n?? qa/ui36/g03-1440-detail.png\n?? qa/ui36/g03-390-0.png\n?? qa/ui36/g03-390-1.png\n?? qa/ui36/g03-390-2.png\n?? qa/ui36/g03-390-3.png\n?? qa/ui36/g03-390-detail.png\n?? qa/ui36/g03.json\n?? qa/ui36/search.py",
+      "last_test": "G04已领取，G02/G03构建及模型回归通过，尚未改新闻翻译"
     },
     {
       "id": "G05",
@@ -1239,7 +1252,7 @@
     }
   ],
   "release": "线上3.3.0。3.4–3.6开发中，G01验收，G02检查点保存，未发布本轮UI修改。",
-  "updated": "2026-12-29T15:08:55 北京",
+  "updated": "2026-12-29T15:26:06 北京",
   "branch": "work",
   "validation": "390/1440基线及阶段截图已保存，无溢出和脚本错误。iQOO 13真机未测试。G02尚未全量清理。",
   "need": "无。历史券商记录已跳过，不再索要截图或导出文件。"

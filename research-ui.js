@@ -8,9 +8,7 @@ function labOverview(r) {
     (quality.score == null ? '—' : fmt(quality.score)) +
     ' · 短期 ' +
     trend.direction +
-    ' · ' +
-    clockCN(r.at) +
-    ' 北京</small>'
+    '</small>'
   )
 }
 function showLab(panel, t, d) {
@@ -34,12 +32,12 @@ function labPanel(r) {
           ' / ' +
           a[key][0] +
           ' · ' +
-          sourceLink(a.source, clockCN(a.published)) +
+          sourceLink(a.source, '依据') +
           '</p>'
       : ''
   }
   return `<details><summary>八模型 · 覆盖 ${fmt(s.coverage * 100)}% · ${s.conflict ? '方向分歧' : '查看依据'}</summary>
- <small>AlphaValue 规则推演 · ${r.version} · 买 / 中性 / 卖 / 证据不足　${s.votes.join(' / ')}</small>
+ <small>AlphaValue 规则推演 · 买 / 中性 / 卖 / 证据不足　${s.votes.join(' / ')}</small>
  <p>${s.gap ? esc(s.gap[0] + ' 与 ' + s.gap[1] + ' 相差 ' + fmt(s.gap[2]) + ' 分') : '可比模型不足'}</p>
  ${reason('support', '支持')}${reason('against', '反对')}
  ${r.margin == null ? '' : '<p>实验安全边际 ' + fmt(r.margin) + '%，跨越 15% 时重新核对价格条件。覆盖不足 65% 暂停综合判断。</p>'}
@@ -50,7 +48,7 @@ function labPanel(r) {
        i,
      ) => `<details><summary>${a.name} · ${a.term} · ${a.score == null ? '—' : fmt(a.score)} · ${a.direction}</summary>
  <p>原权重 ${a.weight}% · 有效 ${fmt(s.effective[i] * 100)}% · 覆盖 ${fmt(a.coverage * 100)}%</p>
- <small>${esc(a.reason || a.invalid)} · ${a.source ? sourceLink(a.source, '数据来源') : '缺来源'} · ${clockCN(a.published)} 北京</small>
+ <small>${esc(a.reason || a.invalid)} · ${a.source ? sourceLink(a.source, '数据来源') : '缺来源'}</small>
  ${a.parts.map((p) => '<p>' + p.name + '　' + (p.value == null ? '—' : fmt(p.value)) + ' 分 · ' + p.weight + '% → ' + fmt(p.effective * 100) + '%</p>').join('')}
  </details>`,
    )
