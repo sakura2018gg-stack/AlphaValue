@@ -1332,8 +1332,8 @@
       "paths": "display.js mobile-ui.js components.css terminal.js ui.js trades.js thesis.js"
     }
   ],
-  "release": "线上3.3.0不变。3.6.0-dev本机实现已完成；新增17项中12已验收、4待最终验收、1真机阻塞。未推送或发布。",
-  "updated": "2026-12-29T18:59:56 北京",
+  "release": "3.6.0发布中。用户已授权上线，保留H03真机阻塞及4项待最终验收，未改验收状态。",
+  "updated": "2026-12-29T19:08:54 北京",
   "branch": "work",
   "validation": "构建、模型回归、全部相关Node与浏览器测试通过。360/390/412/430/915/1440共54视图无溢出或脚本错误。成本与未测项见DEVELOPMENT.md。",
   "need": "iQOO 13真机当前未连接。无需补券商资料；本机模拟已完成，真机触摸、键盘、安全区及字体缩放待验证。"

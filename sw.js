@@ -1,4 +1,4 @@
-const key='av-360-dev-'+self.registration.scope
+const key='av-360-'+self.registration.scope
 const paths=['./','./manifest.webmanifest','./192.png','./512.png'].map(p=>new URL(p,self.location).href)
 self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(paths)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.delete('av-230-'+self.registration.scope)])))
