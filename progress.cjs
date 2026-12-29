@@ -21,6 +21,15 @@ function spec() {
       out.push({ id, version, title, depends_on: dep === '-' ? [] : dep.split(','), scope, acceptance })
     }
   }
+  if(fs.existsSync('docs/AlphaValue_V3.4-3.6_Codex.md')){
+   const extra=read('docs/AlphaValue_V3.4-3.6_Codex.md')
+   const deps={G01:[],G02:['G01'],G03:['G01'],G04:['G01'],G05:['G04'],G06:['G02','G03'],G07:['G06'],G08:['G06'],G09:['G06'],H01:['G01'],H02:['H01','G03','G06'],H03:['G02','G03','G04','G05','G06','G07','G08','G09','H01'],H04:['H03'],I01:['H03'],I02:['H01']}
+   deps.I03=['G04','G08','H04'];deps.I04=Object.keys(deps)
+   for(const block of extra.split('### ').slice(1)){
+    const id=block.slice(0,3);if(!deps[id])continue
+    out.push({id,version:id[0]==='G'?'3.4':id[0]==='H'?'3.5':'3.6',title:block.split('（')[0].slice(4).trim(),depends_on:deps[id],scope:'自动',acceptance:block.match(/验收[：:](.*)/)?.[1]?.trim()||block.split(String.fromCharCode(10)).slice(1).join(String.fromCharCode(10)).trim()})
+   }
+  }
   assert(out.length && new Set(out.map((x) => x.id)).size === out.length)
   return out
 }

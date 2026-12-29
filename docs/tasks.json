@@ -891,11 +891,356 @@
       "blocked_by": "",
       "next_action": "仅在用户明确批准具体版本、验证结果和回滚方案后实施",
       "updated_at": "2026-12-29T11:07:09 北京"
+    },
+    {
+      "id": "G01",
+      "version": "3.4",
+      "title": "基线盘点与进度接管",
+      "depends_on": [],
+      "scope": "自动",
+      "acceptance": "形成可复现基线；明确已完成/未验证/待修复，不把版本号当完成证据。",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-29T15:08:21 北京 qa/ui36/before.json 390/1440四页与详情截图，复现脚本通过"
+      ],
+      "blocked_by": "",
+      "next_action": "清理普通界面备注",
+      "updated_at": "2026-12-29T15:08:21 北京",
+      "branch": "work",
+      "base": "46599a6d46cff590419f6cf996b853dc1311e429",
+      "paths": "M AGENTS.md\n M DEVELOPMENT.md\n M PROGRESS.md\n M docs/decisions.md\n M docs/tasks.json\n M progress.cjs\n?? docs/AlphaValue_V3.4-3.6_Codex.md\n?? qa/ui36/",
+      "last_test": "qa/ui36/before.json 390/1440四页与详情截图，复现脚本通过",
+      "priority": "P0",
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+    },
+    {
+      "id": "G02",
+      "version": "3.4",
+      "title": "全站删除冗余备注",
+      "depends_on": [
+        "G01"
+      ],
+      "scope": "自动",
+      "acceptance": "逐页检查无残留冗余小字、空白容器；异常数据不被误认为实时；无数据库迁移删除。",
+      "status": "ACTIVE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-29T15:08:55 北京 qa/ui36/baseline.py after、node test.cjs --snapshot、node qa/test.cjs 通过，列表顺序保留"
+      ],
+      "blocked_by": "",
+      "next_action": "继续清理技术、财报及实验摘要的更新时间备注，逐页验收G02后领取G03",
+      "updated_at": "2026-12-29T15:08:55 北京",
+      "owner": "62710ad2-e97d-498c-9cec-9cde782743be",
+      "branch": "work",
+      "base": "46599a6d46cff590419f6cf996b853dc1311e429",
+      "paths": "M AGENTS.md\n M DEVELOPMENT.md\n M PROGRESS.md\n M app.html\n M docs/decisions.md\n M docs/tasks.json\n M progress.cjs\n M terminal.js\n?? docs/AlphaValue_V3.4-3.6_Codex.md\n?? qa/ui36/",
+      "last_test": "qa/ui36/baseline.py after、node test.cjs --snapshot、node qa/test.cjs 通过，列表顺序保留",
+      "priority": "P0",
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+    },
+    {
+      "id": "G03",
+      "version": "3.4",
+      "title": "股票栏与股票池",
+      "depends_on": [
+        "G01"
+      ],
+      "scope": "自动",
+      "acceptance": "前后证券集合及顺序完全一致；空搜索无弹层；输入、清空、无结果、返回页面均正确；无额外行情请求。",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "前后证券集合及顺序完全一致；空搜索无弹层；输入、清空、无结果、返回页面均正确；无额外行情请求。",
+      "updated_at": "2026-12-29T15:08:01 北京",
+      "priority": "P0",
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+    },
+    {
+      "id": "G04",
+      "version": "3.4",
+      "title": "全球财经中文化",
+      "depends_on": [
+        "G01"
+      ],
+      "scope": "自动",
+      "acceptance": "抽样至少20条（不足则全量），覆盖宏观、财报、政策及中英文混合，核对数字、方向、主体、术语；重复打开无重复翻译。",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "抽样至少20条（不足则全量），覆盖宏观、财报、政策及中英文混合，核对数字、方向、主体、术语；重复打开无重复翻译。",
+      "updated_at": "2026-12-29T15:08:01 北京",
+      "priority": "P0",
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+    },
+    {
+      "id": "G05",
+      "version": "3.4",
+      "title": "全球财经详情",
+      "depends_on": [
+        "G04"
+      ],
+      "scope": "自动",
+      "acceptance": "详情只有四层，链接有效或明确不可用；移动端返回保留列表位置；打开详情不重复采集新闻。",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "详情只有四层，链接有效或明确不可用；移动端返回保留列表位置；打开详情不重复采集新闻。",
+      "updated_at": "2026-12-29T15:08:01 北京",
+      "priority": "P0",
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+    },
+    {
+      "id": "G06",
+      "version": "3.4",
+      "title": "个股首屏与模块顺序",
+      "depends_on": [
+        "G02",
+        "G03"
+      ],
+      "scope": "自动",
+      "acceptance": "手机首屏可直接看到现价及核心判断，10秒测试能回答主要决策问题；模块无重复；原模型结果、持仓标记、历史记录不变。",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "手机首屏可直接看到现价及核心判断，10秒测试能回答主要决策问题；模块无重复；原模型结果、持仓标记、历史记录不变。",
+      "updated_at": "2026-12-29T15:08:01 北京",
+      "priority": "P0",
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+    },
+    {
+      "id": "G07",
+      "version": "3.4",
+      "title": "技术分析精简",
+      "depends_on": [
+        "G06"
+      ],
+      "scope": "自动",
+      "acceptance": "三种方法各有可复现结论；缺数据不强行给方向；切换周期、复权、停牌、无历史数据均正常；无新增AI调用。",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "三种方法各有可复现结论；缺数据不强行给方向；切换周期、复权、停牌、无历史数据均正常；无新增AI调用。",
+      "updated_at": "2026-12-29T15:08:01 北京",
+      "priority": "P0",
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+    },
+    {
+      "id": "G08",
+      "version": "3.4",
+      "title": "机构评级与目标价",
+      "depends_on": [
+        "G06"
+      ],
+      "scope": "自动",
+      "acceptance": "覆盖同机构修订、不同币种、无目标价、过期记录、转载去重；默认卡片无更新日期；请求量与基线对比。",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "覆盖同机构修订、不同币种、无目标价、过期记录、转载去重；默认卡片无更新日期；请求量与基线对比。",
+      "updated_at": "2026-12-29T15:08:01 北京",
+      "priority": "P0",
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+    },
+    {
+      "id": "G09",
+      "version": "3.4",
+      "title": "财报趋势、历史分位与财务证据",
+      "depends_on": [
+        "G06"
+      ],
+      "scope": "自动",
+      "acceptance": "五年图与原始财报一致，币种/单位/财年/缺失/负值正确；分位与原算法一致；ETF及金融股不套用不适用指标。",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "五年图与原始财报一致，币种/单位/财年/缺失/负值正确；分位与原算法一致；ETF及金融股不套用不适用指标。",
+      "updated_at": "2026-12-29T15:08:01 北京",
+      "priority": "P0",
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+    },
+    {
+      "id": "H01",
+      "version": "3.5",
+      "title": "统一设计令牌",
+      "depends_on": [
+        "G01"
+      ],
+      "scope": "自动",
+      "acceptance": "四主页面及个股共用组件，不新增平行样式系统；无颜色单独传达重要信息。",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "四主页面及个股共用组件，不新增平行样式系统；无颜色单独传达重要信息。",
+      "updated_at": "2026-12-29T15:08:01 北京",
+      "priority": "P0",
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+    },
+    {
+      "id": "H02",
+      "version": "3.5",
+      "title": "公司Logo与操作图标",
+      "depends_on": [
+        "H01",
+        "G03",
+        "G06"
+      ],
+      "scope": "自动",
+      "acceptance": "同一证券跨页一致，离线/缺图可用，列表不抖动，重复访问不重复下载Logo。",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "同一证券跨页一致，离线/缺图可用，列表不抖动，重复访问不重复下载Logo。",
+      "updated_at": "2026-12-29T15:08:01 北京",
+      "priority": "P1",
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+    },
+    {
+      "id": "H03",
+      "version": "3.5",
+      "title": "iQOO 13 全站响应式",
+      "depends_on": [
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "H01"
+      ],
+      "scope": "自动",
+      "acceptance": "每个视口逐页截图及交互测试；无溢出、遮挡、误触、布局跳动；真机未测不得标记真机通过。",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "每个视口逐页截图及交互测试；无溢出、遮挡、误触、布局跳动；真机未测不得标记真机通过。",
+      "updated_at": "2026-12-29T15:08:01 北京",
+      "priority": "P0",
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+    },
+    {
+      "id": "H04",
+      "version": "3.5",
+      "title": "动效与状态记忆",
+      "depends_on": [
+        "H03"
+      ],
+      "scope": "自动",
+      "acceptance": "低性能/减少动效模式正常；前后导航状态正确；无明显卡顿。",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "低性能/减少动效模式正常；前后导航状态正确；无明显卡顿。",
+      "updated_at": "2026-12-29T15:08:01 北京",
+      "priority": "P1",
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+    },
+    {
+      "id": "I01",
+      "version": "3.6",
+      "title": "快速切换与搜索复用",
+      "depends_on": [
+        "H03"
+      ],
+      "scope": "自动",
+      "acceptance": "手机和桌面切换不丢状态、不重复抓取行情。",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "手机和桌面切换不丢状态、不重复抓取行情。",
+      "updated_at": "2026-12-29T15:08:01 北京",
+      "priority": "P1",
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+    },
+    {
+      "id": "I02",
+      "version": "3.6",
+      "title": "隐私与数字展示",
+      "depends_on": [
+        "H01"
+      ],
+      "scope": "自动",
+      "acceptance": "敏感字段不漏显，公开行情正常，设置本地保存。",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "敏感字段不漏显，公开行情正常，设置本地保存。",
+      "updated_at": "2026-12-29T15:08:01 北京",
+      "priority": "P1",
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+    },
+    {
+      "id": "I03",
+      "version": "3.6",
+      "title": "性能与数据可靠性",
+      "depends_on": [
+        "G04",
+        "G08",
+        "H04"
+      ],
+      "scope": "自动",
+      "acceptance": "相同操作无无理由请求增长；实测结果记录，无法测量标未知，不编造性能提升比例。",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "相同操作无无理由请求增长；实测结果记录，无法测量标未知，不编造性能提升比例。",
+      "updated_at": "2026-12-29T15:08:01 北京",
+      "priority": "P1",
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
+    },
+    {
+      "id": "I04",
+      "version": "3.6",
+      "title": "全量回归与版本收口",
+      "depends_on": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "I01",
+        "I02",
+        "I03"
+      ],
+      "scope": "自动",
+      "acceptance": "核对八项用户反馈、四主页面、个股模块、八大模型输出、交易导入/买卖点、历史快照及复盘、后台任务、币种和单位；运行现有自动测试及手机/桌面交互测试。提供修改前后截图、测试命令与结果、未解决问题、回滚方法、实际成本变化。未验收任务不得标完成；无值得开发的新功能即可结束。\n\n## 4. 自动接续、变更管理与权限\n复用现有任务账本；若不存在则建立 docs/tasks.json 与 PROGRESS.md，避免双重事实源。每项记录 id、version、priority、dependencies、status、acceptance、evidence、blocker、next_action、commit（如有）。状态 pending/in_progress/blocked/review_required/done/skipped；skipped须写理由且不得计入完成。将本文件任务编号加入账本，不改写旧任务历史。\n每次启动先读 AGENTS.md、本文件、任务账本、PROGRESS.md、Git diff；核对实际代码和测试证据。优先恢复 in_progress，再按 P0/P1、依赖满足、编号顺序领取任务；每次只做一个可验收单元，完成即更新记录，再自动领取下一项。遇局部阻塞记录具体原因与所需材料，继续独立任务；依赖阻塞不得伪造完成。无可执行任务、用户暂停、权限/额度限制或需确认时保存现场并汇报。不要无限重试或自行开付费后台任务。\n用户新想法先审查第一性原理，明确批准后才写入任务账本与变更记录；新需求冲突时记录被替代规则、影响任务和回归范围。已批准的本轮任务无需逐项确认。每次结束更新 PROGRESS.md：各版本完成/总数、当前任务、下一任务、阻塞、测试证据、成本变化；不得用聊天记录作为唯一状态。定期复盘沿用旧规范，不重复注册调度。关闭客户端后是否能继续取决于实际运行环境，不承诺后台持续执行。\n\n## 5. 暂缓项（不自动开发）\n热力图、自由拖拽布局、新主题、独立新闻页、额外技术指标、AI聊天助手、全市场扫描、额外付费行情源、股票横向对比大模块。只有实际使用证明能改善核心决策且用户批准后才排期。正式模型权重与公式不因UI改造改变。\n\n## 6. 启动指令\n将本文件纳入仓库现有开发规范，从 G01 开始核验并按依赖连续执行 V3.4–3.6。不要重新开发 V2.3–3.3 已验收功能。用户明确要求的是前端减法和手机适配，不是删除后台数据。先完成减法，再统一视觉，最后按缺口做轻量易用性与回归。所有示例与尺寸是设计初始值，实际项目结构和真机测试优先。每项验收后自动更新进度并推进下一项。",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "核对八项用户反馈、四主页面、个股模块、八大模型输出、交易导入/买卖点、历史快照及复盘、后台任务、币种和单位；运行现有自动测试及手机/桌面交互测试。提供修改前后截图、测试命令与结果、未解决问题、回滚方法、实际成本变化。未验收任务不得标完成；无值得开发的新功能即可结束。\n\n## 4. 自动接续、变更管理与权限\n复用现有任务账本；若不存在则建立 docs/tasks.json 与 PROGRESS.md，避免双重事实源。每项记录 id、version、priority、dependencies、status、acceptance、evidence、blocker、next_action、commit（如有）。状态 pending/in_progress/blocked/review_required/done/skipped；skipped须写理由且不得计入完成。将本文件任务编号加入账本，不改写旧任务历史。\n每次启动先读 AGENTS.md、本文件、任务账本、PROGRESS.md、Git diff；核对实际代码和测试证据。优先恢复 in_progress，再按 P0/P1、依赖满足、编号顺序领取任务；每次只做一个可验收单元，完成即更新记录，再自动领取下一项。遇局部阻塞记录具体原因与所需材料，继续独立任务；依赖阻塞不得伪造完成。无可执行任务、用户暂停、权限/额度限制或需确认时保存现场并汇报。不要无限重试或自行开付费后台任务。\n用户新想法先审查第一性原理，明确批准后才写入任务账本与变更记录；新需求冲突时记录被替代规则、影响任务和回归范围。已批准的本轮任务无需逐项确认。每次结束更新 PROGRESS.md：各版本完成/总数、当前任务、下一任务、阻塞、测试证据、成本变化；不得用聊天记录作为唯一状态。定期复盘沿用旧规范，不重复注册调度。关闭客户端后是否能继续取决于实际运行环境，不承诺后台持续执行。\n\n## 5. 暂缓项（不自动开发）\n热力图、自由拖拽布局、新主题、独立新闻页、额外技术指标、AI聊天助手、全市场扫描、额外付费行情源、股票横向对比大模块。只有实际使用证明能改善核心决策且用户批准后才排期。正式模型权重与公式不因UI改造改变。\n\n## 6. 启动指令\n将本文件纳入仓库现有开发规范，从 G01 开始核验并按依赖连续执行 V3.4–3.6。不要重新开发 V2.3–3.3 已验收功能。用户明确要求的是前端减法和手机适配，不是删除后台数据。先完成减法，再统一视觉，最后按缺口做轻量易用性与回归。所有示例与尺寸是设计初始值，实际项目结构和真机测试优先。每项验收后自动更新进度并推进下一项。",
+      "updated_at": "2026-12-29T15:08:01 北京",
+      "priority": "P1",
+      "cost": "复用本地组件、缓存与计算，零新增采集或AI调用"
     }
   ],
-  "release": "3.3.0 已上线 · 发布提交 9eec7ce，Actions 52464981495 部署成功。线上 manifest 与 390px META 详情实验模块核验通过，无脚本错误。",
-  "updated": "2026-12-29T14:34:52 北京",
+  "release": "线上3.3.0。3.4–3.6开发中，G01验收，G02检查点保存，未发布本轮UI修改。",
+  "updated": "2026-12-29T15:08:55 北京",
   "branch": "work",
-  "validation": "本轮复核 lab、thesis、outcomes 测试通过。后续自动任务已有验收，无可领取项。真实模型样本仍待积累，F05 未授权切换。",
+  "validation": "390/1440基线及阶段截图已保存，无溢出和脚本错误。iQOO 13真机未测试。G02尚未全量清理。",
   "need": "无。历史券商记录已跳过，不再索要截图或导出文件。"
 }

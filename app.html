@@ -713,12 +713,12 @@ function page(i){
  })
 if(!pack){view.innerHTML='<section>首次使用请导入每日 JSON 数据包<button class="cta" onclick="choose(false)">选择数据包</button></section>';return}
 
-view.innerHTML='<small>快照 '+pack.day+'</small>'
+view.innerHTML=''
 if(!i){dashboard(rank());if(!rank().length)view.insertAdjacentHTML('beforeend','<button class="cta" onclick="navigate(1)">添加股票</button>')}
-if(i===1){view.innerHTML='<div class="line"><small>'+marketDates()+'</small><button class="guide" onclick="manual()">手册</button></div>'+decisionBar()+poolTools();$('#query').value=query;draw()}
+if(i===1){view.innerHTML='<div class="line"><button class="guide" onclick="manual()">手册</button></div>'+decisionBar()+poolTools();$('#query').value=query;draw()}
 if(i===2){
  const state=pack.newsStatus
- view.innerHTML+='<h2>'+icon('newspaper')+'重要资讯</h2><small>固定池每日筛选 · '+(!state?'离线快照':(state.fed?'议息已检查':'议息未更新')+' · 公司来源 '+Number(state.company)+'/'+Number(state.total)+' 组')+'</small>'+stories()
+ view.innerHTML+='<h2>'+icon('newspaper')+'重要资讯</h2>'+stories()
 }
 if(i===3){
  view.innerHTML+='<button class="lite" onclick="tradePanel()">本机成交记录</button>'

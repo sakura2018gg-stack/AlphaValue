@@ -164,7 +164,7 @@ async function marketPanel(force = false,silent=false) {
       : UI.status('暂无波动率快照',true,'marketPanel(true)')
   }
  <section class="marketbox"><div class="line"><h2>${icon('newspaper')}全球财经</h2><button title="重新读取已发布快照" aria-label="刷新市场快照" onclick="marketPanel(true)">${icon('refresh-cw')}</button></div>
- <small>北京 ${clockCN(d.newsAt)} · ${d.offline || !d.sources ? '更新失败' : d.sources + ' / '+(d.feedCount||2)+' 来源可用'}</small>
+ ${d.offline||!d.sources?'<small>新闻暂未更新</small>':''}
  ${filters22()}</section>`
 }
 function diagnostics() {
@@ -663,7 +663,7 @@ function institution(el, d, t) {
             items.filter((r) => r.target < r.previous).length
         : n + ' 日 —'
     }
-    el.innerHTML = `<h2>${icon('landmark')}机构评级与目标价</h2>${d.ratingAt ? '<small>采集 ' + clockCN(d.ratingAt) + '</small>' : ''}
+    el.innerHTML = `<h2>${icon('landmark')}机构评级与目标价</h2>
  <div class="line"><small>现价 · ${q.date}</small><b>${cash(q.p)}</b></div>
  <div class="line"><small>AlphaValue 基准</small><b>${m ? cash(m.v) : '—'}</b></div>
  ${clean.length ? `<div class="tools">${[90, 180, 365].map((v) => `<button data-days="${v}" class="${v === days ? 'active' : ''}">${v} 天</button>`).join('')}</div>` : ''}
@@ -797,7 +797,7 @@ function opening(t) {
   const q = pack.quotes[t],
     m = pack.models[t],
     a = evaluate(pack, t)
-  return `<div class="overview" data-live="${t}"><div><span class="pricehero">${UI.change('hero'+t,q.p,money(t,q.p))}</span> ${move(q.change)}<small>${esc(q.updated || q.date)} · ${esc(q.source||"行情快照")}${!navigator.onLine?" · 离线":!q.stamp||Date.now()-q.stamp>1200000?" · 历史快照":""}</small></div>
+  return `<div class="overview" data-live="${t}"><div><span class="pricehero">${UI.change('hero'+t,q.p,money(t,q.p))}</span> ${move(q.change)}${!navigator.onLine?"<small>离线</small>":!q.stamp||Date.now()-q.stamp>1200000?"<small>行情可能延迟</small>":""}</div>
  ${t === 'IBIT' ? '<b>ETF · 净值跟踪</b>' : `<div><small>${m?.scenario ? '情景基准' : '自主估值'}</small><b>${m ? money(t, m.v) : '—'}</b></div><div class="scorelabel">${UI.ring(a.score)}<small>${a.label}</small></div>`}</div>
  <div data-block="brief" role="status"></div>
  <div data-lab></div>
