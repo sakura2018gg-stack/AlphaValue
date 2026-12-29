@@ -59,3 +59,18 @@ for(const [t,kind] of [['META','普通'],['600036','金融'],['IBIT','ETF']]){
  if(kind!=='普通')assert.equal(result.rows[0].score,null)
 }
 assert.equal(sum.contributions.reduce((n,v)=>n+v,0),sum.weighted)
+const ui={fmt:n=>n.toFixed(2),clockCN:n=>String(n)}
+require('node:vm').runInNewContext(require('fs').readFileSync('research-ui.js','utf8'),ui)
+assert(!ui.labOverview(run(quality)).includes('实验 · 偏买入'))
+assert(ui.labOverview(run()).includes('证据不足'))
+const weak={...tech,bars:tech.bars.map((v,i)=>({...v,close:100-i,high:101-i,low:99-i}))}
+const split=run({...quality,value:120},{tech:weak})
+assert(split.rows[1].score>=70&&split.rows[5].score<=35)
+assert(ui.labOverview(split).includes('短期 偏卖出'))
+Object.assign(ui,{esc:String,sourceLink:String})
+const html=ui.labPanel(split)
+assert.equal(html.split('<details>').length-1,9)
+assert.equal(split.summary.votes.reduce((n,v)=>n+v,0),8)
+assert(html.includes(split.summary.votes.join(' / '))&&html.includes('有效'))
+assert(ui.labPanel(split).includes('支持 ·'))
+assert(!ui.labPanel(run()).includes('支持 ·'))

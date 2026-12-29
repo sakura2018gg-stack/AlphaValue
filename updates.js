@@ -35,6 +35,7 @@ function patchLive(rows) {
         tmp = document.createElement('div')
       tmp.innerHTML = opening(t)
       hero.innerHTML = tmp.firstElementChild.innerHTML
+      showLab(panel,t,panel.querySelector("[data-lab]")?.data)
       const section = panel.querySelector('.liveFacts')
       if (section) section.innerHTML = facts(t, q)
       const reset = panel.querySelector('.presets button')

@@ -633,17 +633,18 @@
       ],
       "scope": "自动",
       "acceptance": "隔离测试高质量但价格贵、长期强短期弱、数据不足三种情况",
-      "status": "ACTIVE",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:15:37 北京 node qa/lab.cjs · research-ui.js 概览显示质量、短期和时间，复用风险与边际，三种隔离场景通过"
+      ],
       "blocked_by": "",
-      "next_action": "隔离测试高质量但价格贵、长期强短期弱、数据不足三种情况",
-      "updated_at": "2026-12-29T13:15:18 北京",
-      "owner": "2e8d1320-ecab-4b03-bb8c-f335e75fd06d",
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:15:37 北京",
       "branch": "work",
       "base": "936136dd13df33b5367fb3d941236d2caf1b0f44",
-      "paths": "M DEVELOPMENT.md\n M PROGRESS.md\n M docs/tasks.json\n M qa/review.cjs\n M review.cjs\n?? lab.js\n?? qa/lab.cjs",
-      "last_test": "待验证"
+      "paths": "M build.cjs\n M qa/lab.cjs\n M terminal.js\n M updates.js\n?? research-ui.js",
+      "last_test": "node qa/lab.cjs · research-ui.js 概览显示质量、短期和时间，复用风险与边际，三种隔离场景通过"
     },
     {
       "id": "D02",
@@ -655,12 +656,18 @@
       ],
       "scope": "自动",
       "acceptance": "票数、未评价数与模型明细一致，每项可追溯至来源、时间和权重",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:15:49 北京 node qa/lab.cjs · 八行模型与票数一致，来源、时点及有效权重展开查看"
+      ],
       "blocked_by": "",
-      "next_action": "票数、未评价数与模型明细一致，每项可追溯至来源、时间和权重",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:15:49 北京",
+      "branch": "work",
+      "base": "0567763048598cd4d9905d6080a80c68a5941737",
+      "paths": "M PROGRESS.md\n M build.cjs\n M docs/tasks.json\n M qa/lab.cjs\n M terminal.js\n M updates.js\n?? research-ui.js",
+      "last_test": "node qa/lab.cjs · 八行模型与票数一致，来源、时点及有效权重展开查看"
     },
     {
       "id": "D03",
@@ -671,12 +678,18 @@
       ],
       "scope": "自动",
       "acceptance": "每条有真实依据，无证据时不生成结论，实验标识清晰",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:15:56 北京 node qa/lab.cjs · 支持与反对依赖有效分数及来源，空模型不生成理由"
+      ],
       "blocked_by": "",
-      "next_action": "每条有真实依据，无证据时不生成结论，实验标识清晰",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:15:56 北京",
+      "branch": "work",
+      "base": "0567763048598cd4d9905d6080a80c68a5941737",
+      "paths": "M PROGRESS.md\n M build.cjs\n M docs/tasks.json\n M qa/lab.cjs\n M terminal.js\n M updates.js\n?? research-ui.js",
+      "last_test": "node qa/lab.cjs · 支持与反对依赖有效分数及来源，空模型不生成理由"
     },
     {
       "id": "D04",
@@ -687,12 +700,18 @@
       ],
       "scope": "自动",
       "acceptance": "桌面 1440 与手机 390 宽度实测，无截断，切换不新增行情请求，正式页面可恢复",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-29T13:16:21 北京 python qa/lab-ui.py · 390 与 1440 像素展开、收起、返回、无溢出、额外请求 0，构建与回归通过"
+      ],
       "blocked_by": "",
-      "next_action": "桌面 1440 与手机 390 宽度实测，无截断，切换不新增行情请求，正式页面可恢复",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "next_action": "按依赖继续",
+      "updated_at": "2026-12-29T13:16:21 北京",
+      "branch": "work",
+      "base": "0567763048598cd4d9905d6080a80c68a5941737",
+      "paths": "M PROGRESS.md\n M build.cjs\n M docs/tasks.json\n M qa/lab.cjs\n M terminal.js\n M updates.js\n?? qa/lab-ui.py\n?? research-ui.js",
+      "last_test": "python qa/lab-ui.py · 390 与 1440 像素展开、收起、返回、无溢出、额外请求 0，构建与回归通过"
     },
     {
       "id": "E01",
@@ -703,12 +722,17 @@
       ],
       "scope": "自动",
       "acceptance": "更改追加版本，能还原原始观点，未知不等于失效",
-      "status": "TODO",
+      "status": "ACTIVE",
       "revision": 1,
       "evidence": [],
       "blocked_by": "",
       "next_action": "更改追加版本，能还原原始观点，未知不等于失效",
-      "updated_at": "2026-12-29T11:07:09 北京"
+      "updated_at": "2026-12-29T13:16:21 北京",
+      "owner": "61766f0b-cb99-4db5-bf55-56410917d39f",
+      "branch": "work",
+      "base": "0567763048598cd4d9905d6080a80c68a5941737",
+      "paths": "M PROGRESS.md\n M build.cjs\n M docs/tasks.json\n M qa/lab.cjs\n M terminal.js\n M updates.js\n?? qa/lab-ui.py\n?? research-ui.js",
+      "last_test": "待验证"
     },
     {
       "id": "E02",
@@ -827,6 +851,6 @@
     }
   ],
   "release": "线上 2.2 · 2.3 起未合并、未部署、未在线验证。版本回归见任务证据。",
-  "updated": "2026-12-29T13:15:18 北京",
+  "updated": "2026-12-29T13:16:21 北京",
   "branch": "work"
 }

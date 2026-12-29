@@ -800,6 +800,7 @@ function opening(t) {
   return `<div class="overview" data-live="${t}"><div><span class="pricehero">${UI.change('hero'+t,q.p,money(t,q.p))}</span> ${move(q.change)}<small>${esc(q.updated || q.date)} · ${esc(q.source||"行情快照")}${!navigator.onLine?" · 离线":!q.stamp||Date.now()-q.stamp>1200000?" · 历史快照":""}</small></div>
  ${t === 'IBIT' ? '<b>ETF · 净值跟踪</b>' : `<div><small>${m?.scenario ? '情景基准' : '自主估值'}</small><b>${m ? money(t, m.v) : '—'}</b></div><div class="scorelabel">${UI.ring(a.score)}<small>${a.label}</small></div>`}</div>
  <div data-block="brief" role="status"></div>
+ <div data-lab></div>
  <div class="jump">${Object.entries({
    price: t === 'IBIT' ? '行情' : '估值',
    tech: '技术',
@@ -855,6 +856,7 @@ function readPanels(panel,t,force=false){
     const conflict =
       finite(a.margin) && last?.MA20 && last.time === q.date && a.margin * (last.close - last.MA20) < 0
     brief.innerHTML=reviewBrief(t,a,inst,last,zones,v,conflict)
+    showLab(panel,t,d)
     if(d.offline)brief.insertAdjacentHTML('beforeend',UI.status('研究数据未更新 · 保留可用快照',true,'retryDetail(this,"'+t+'")'))
     if(force&&!silent&&d.offline&&take('tech').querySelector('h2'))return
     const fallback = (key) => {
