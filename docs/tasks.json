@@ -1849,15 +1849,16 @@
       ],
       "scope": "自动",
       "acceptance": "当前实际股票池30只Logo，池外DEFERRED；许可、素材、方案A和构建分别验收，403停抓",
-      "status": "VERIFY",
+      "status": "DEFERRED",
       "revision": 1,
       "evidence": [
         "qa/v38/REPORT.md",
         "33 个自用缺图，公开包只含 19 项，待可靠来源",
-        "3.8.1 补验 P02/P03 见 qa/v381/REPORT.md"
+        "3.8.1 补验 P02/P03 见 qa/v381/REPORT.md",
+        "R01–R02 当前Logo范围及暂缓规则"
       ],
       "blocked_by": "",
-      "next_action": "PDD Holdings 母公司图形未核实，68/69",
+      "next_action": "当前池26/30线上通过，余四只后续按需复核",
       "updated_at": "2026-12-30T08:08:27 北京",
       "audit_status": "partial",
       "release": false,
@@ -2822,15 +2823,16 @@
         "K06",
         "P03"
       ],
-      "status": "BLOCKED",
+      "status": "DEFERRED",
       "revision": 1,
       "evidence": [
         "2026-12-30T10:02:31 北京 69只三列实图已核，19公开文件200，68自用可见，版本哈希和异常兜底已验证",
         "REV382-02 纠正未approved等同禁止公开的结论",
-        "qa/revision382/REPORT.md：30项MIT审核嵌入，49/69显示，20项逐只保留缺口，未发布"
+        "qa/revision382/REPORT.md：30项MIT审核嵌入，49/69显示，20项逐只保留缺口，未发布",
+        "R01–R02：ASML新增上线，余四只按用户补丁DEFERRED，未虚报全覆盖"
       ],
-      "blocked_by": "当前池25/30；谷歌、Credo、阿斯麦、Astera、艾伯维图形许可待核",
-      "next_action": "仅处理池内5只，池外DEFERRED；403停止重试",
+      "blocked_by": "",
+      "next_action": "当前股票池26/30线上通过，余下四只候选暂缓，不阻塞发布",
       "updated_at": "2026-12-30T10:02:31 北京",
       "delivery": "blocked",
       "branch": "work",
@@ -3076,14 +3078,15 @@
       "scope": "自动",
       "depends_on": [],
       "acceptance": "逐只Logo审查，见docs/REV382.md",
-      "status": "BLOCKED",
+      "status": "DEFERRED",
       "revision": 1,
       "evidence": [
         "docs/REV382.md",
-        "qa/revision382/REPORT.md：30项MIT审核嵌入，49/69显示，20项逐只保留缺口，未发布"
+        "qa/revision382/REPORT.md：30项MIT审核嵌入，49/69显示，20项逐只保留缺口，未发布",
+        "R01–R02：ASML新增上线，余四只按用户补丁DEFERRED，未虚报全覆盖"
       ],
-      "blocked_by": "当前池25/30；谷歌、Credo、阿斯麦、Astera、艾伯维图形许可待核",
-      "next_action": "仅处理池内5只，池外DEFERRED；403停止重试",
+      "blocked_by": "",
+      "next_action": "当前股票池26/30线上通过，余下四只候选暂缓，不阻塞发布",
       "updated_at": "2026-12-30T10:12:25 北京"
     },
     {
@@ -3128,17 +3131,21 @@
         "R01"
       ],
       "acceptance": "docs/AlphaValue_Logo_Release_Patch.md R02",
-      "status": "ACTIVE",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-30T15:05:16 北京 32ab407 · Actions52665477189成功；正式站3.8.2.1，池26/30，ASML解码256，新缓存av-382-r1与数据缓存并存；qa/release-patch/online.json"
+      ],
       "blocked_by": "",
-      "next_action": "按发布补丁执行",
-      "updated_at": "2026-12-30T10:44:03 北京",
-      "owner": "d4eb98be-e10a-4b42-b930-7beb778601b5",
+      "next_action": "执行R03观察期规划",
+      "updated_at": "2026-12-30T15:05:16 北京",
       "branch": "work",
       "base": "8a2142a1d059d74a2185197d2faf9ae7570d97cc",
       "paths": "M PROGRESS.md\n M app.html\n M assets/logos/NOTICE.txt\n M assets/logos/audit.json\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n M sw.js\n?? docs/AlphaValue_Logo_Release_Patch.md\n?? qa/release-patch/",
-      "last_test": "待验证"
+      "last_test": "32ab407 · Actions52665477189成功；正式站3.8.2.1，池26/30，ASML解码256，新缓存av-382-r1与数据缓存并存；qa/release-patch/online.json",
+      "production_commit": "32ab407987b0b23d2b346edd0ca1ef9f4a8b55b6",
+      "online_evidence": "qa/release-patch/online.json",
+      "delivery": "online-verified"
     },
     {
       "id": "R03",
@@ -3149,18 +3156,24 @@
         "R02"
       ],
       "acceptance": "docs/AlphaValue_Logo_Release_Patch.md R03",
-      "status": "TODO",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-30T15:05:40 北京 qa/release-patch/REPORT.md R03观察期规划完成；仅按实际反馈修复，不开启新版本或周期任务"
+      ],
       "blocked_by": "",
-      "next_action": "按发布补丁执行",
-      "updated_at": "2026-12-30T10:33:06 北京"
+      "next_action": "观察期，无新增问题停止",
+      "updated_at": "2026-12-30T15:05:40 北京",
+      "branch": "work",
+      "base": "8a2142a1d059d74a2185197d2faf9ae7570d97cc",
+      "paths": "M PROGRESS.md\n M app.html\n M assets/logos/NOTICE.txt\n M assets/logos/audit.json\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n M sw.js\n?? docs/AlphaValue_Logo_Release_Patch.md\n?? qa/release-patch/",
+      "last_test": "qa/release-patch/REPORT.md R03观察期规划完成；仅按实际反馈修复，不开启新版本或周期任务"
     }
   ],
-  "release": "生产 4ca0032 · Actions 52659998346 成功，正式站 3.8.2。",
-  "updated": "2026-12-30T10:44:03 北京",
+  "release": "生产32ab407 · Actions52665477189成功 · 正式站3.8.2.1",
+  "updated": "2026-12-30T15:05:40 北京",
   "branch": "work",
-  "validation": "[发布实测](qa/v382/REPORT.md) · 412/1440 在线通过，安卓真机待验。",
-  "need": "本轮无需真机或持仓补验；生产发布未授权。",
-  "phase": "I03及I01浏览器补验通过，Logo当前池25/30；池外暂缓，未发布。"
+  "validation": "qa/release-patch/REPORT.md、online.json及site-*实际截图。",
+  "need": "无需发布确认。四只Logo暂缓；模型缺输入保持证据不足，按实际问题继续。",
+  "phase": "R01–R03完成，当前池26/30线上实测通过，观察期。"
 }

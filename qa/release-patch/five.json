@@ -1,0 +1,52 @@
+[
+  {
+    "symbol": "GOOG",
+    "name": "Alphabet",
+    "material": "assets/logos/original/US-GOOG.svg",
+    "normalized": "assets/logos/normalized/US-GOOG.png",
+    "public": false,
+    "status": "DEFERRED",
+    "evidence": "qa/release-patch/REPORT.md",
+    "next": "观察期按需复核，不阻塞发布"
+  },
+  {
+    "symbol": "CRDO",
+    "name": "Credo",
+    "material": "assets/logos/original/US-CRDO.png",
+    "normalized": "assets/logos/normalized/US-CRDO.png",
+    "public": false,
+    "status": "DEFERRED",
+    "evidence": "qa/release-patch/REPORT.md",
+    "next": "观察期按需复核，不阻塞发布"
+  },
+  {
+    "symbol": "ASML",
+    "name": "阿斯麦",
+    "material": "assets/logos/original/US-ASML.png",
+    "normalized": "assets/logos/normalized/US-ASML.png",
+    "public": true,
+    "status": "local-verified",
+    "evidence": "qa/release-patch/REPORT.md",
+    "next": "已纳发布包"
+  },
+  {
+    "symbol": "ALAB",
+    "name": "Astera",
+    "material": "assets/logos/original/US-ALAB.png",
+    "normalized": "assets/logos/normalized/US-ALAB.png",
+    "public": false,
+    "status": "DEFERRED",
+    "evidence": "qa/release-patch/REPORT.md",
+    "next": "观察期按需复核，不阻塞发布"
+  },
+  {
+    "symbol": "ABBV",
+    "name": "艾伯维",
+    "material": "assets/logos/original/US-ABBV.svg",
+    "normalized": "assets/logos/normalized/US-ABBV.png",
+    "public": false,
+    "status": "DEFERRED",
+    "evidence": "qa/release-patch/REPORT.md",
+    "next": "观察期按需复核，不阻塞发布"
+  }
+]
