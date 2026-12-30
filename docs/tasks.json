@@ -3237,16 +3237,19 @@
       "status": "DONE",
       "revision": 1,
       "evidence": [
-        "2026-12-30T15:26:54 北京 qa/s3822/ui.py 四一级页头部移除，手册到我的偏好，详情关闭保留；旧菜单按钮角色错误已修"
+        "2026-12-30T15:26:54 北京 qa/s3822/ui.py 四一级页头部移除，手册到我的偏好，详情关闭保留；旧菜单按钮角色错误已修",
+        "S10 3.8.2.2真实站证据：qa/release3822/online.json；非本人账本实测"
       ],
       "blocked_by": "",
-      "next_action": "继续S06隐私验收",
+      "next_action": "已发布，按真实反馈观察",
       "updated_at": "2026-12-30T15:26:54 北京",
-      "delivery": "local-verified",
+      "delivery": "online-verified",
       "branch": "work",
       "base": "c6fb42512f5f0f1f8e2f11b4a0b0a666a2e601c6",
       "paths": "M PROGRESS.md\n M app.html\n M components.css\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n M sw.js\n M today.js\n M ui.js\n?? docs/AlphaValue_V3.8.2.2_Patch.md\n?? qa/s3822/",
-      "last_test": "qa/s3822/ui.py 四一级页头部移除，手册到我的偏好，详情关闭保留；旧菜单按钮角色错误已修"
+      "last_test": "qa/s3822/ui.py 四一级页头部移除，手册到我的偏好，详情关闭保留；旧菜单按钮角色错误已修",
+      "production_commit": "77c71711c6cd450e1dd2daa0fb07b0933ab6dd68",
+      "online_evidence": "qa/release3822/online.json"
     },
     {
       "id": "S06",
@@ -3262,16 +3265,19 @@
       "status": "DONE",
       "revision": 1,
       "evidence": [
-        "2026-12-30T15:28:33 北京 qa/s3822/ui.py 新加载默认遮蔽、金额旁44px眼睛、跨页保留、重载遮蔽、展开独立；本人持仓源未接入单独保留"
+        "2026-12-30T15:28:33 北京 qa/s3822/ui.py 新加载默认遮蔽、金额旁44px眼睛、跨页保留、重载遮蔽、展开独立；本人持仓源未接入单独保留",
+        "S10 3.8.2.2真实站证据：qa/release3822/online.json；非本人账本实测"
       ],
       "blocked_by": "",
-      "next_action": "继续时间与开屏预览",
+      "next_action": "已发布，按真实反馈观察",
       "updated_at": "2026-12-30T15:28:33 北京",
-      "delivery": "local-verified",
+      "delivery": "online-verified",
       "branch": "work",
       "base": "c6fb42512f5f0f1f8e2f11b4a0b0a666a2e601c6",
       "paths": "M PROGRESS.md\n M app.html\n M components.css\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n M sw.js\n M today.js\n M ui.js\n?? docs/AlphaValue_V3.8.2.2_Patch.md\n?? preview/\n?? qa/s3822/",
-      "last_test": "qa/s3822/ui.py 新加载默认遮蔽、金额旁44px眼睛、跨页保留、重载遮蔽、展开独立；本人持仓源未接入单独保留"
+      "last_test": "qa/s3822/ui.py 新加载默认遮蔽、金额旁44px眼睛、跨页保留、重载遮蔽、展开独立；本人持仓源未接入单独保留",
+      "production_commit": "77c71711c6cd450e1dd2daa0fb07b0933ab6dd68",
+      "online_evidence": "qa/release3822/online.json"
     },
     {
       "id": "S07",
@@ -3286,16 +3292,19 @@
       "status": "DONE",
       "revision": 1,
       "evidence": [
-        "2026-12-30T15:29:06 北京 今日唯一quoteFooter位于列表之后，时间仅来自报价stamp/date，分市场展开；无新请求/计时器，qa/s3822/ui.py通过"
+        "2026-12-30T15:29:06 北京 今日唯一quoteFooter位于列表之后，时间仅来自报价stamp/date，分市场展开；无新请求/计时器，qa/s3822/ui.py通过",
+        "S10 3.8.2.2真实站证据：qa/release3822/online.json；非本人账本实测"
       ],
       "blocked_by": "",
-      "next_action": "继续四只Logo及开屏预览",
+      "next_action": "已发布，按真实反馈观察",
       "updated_at": "2026-12-30T15:29:06 北京",
-      "delivery": "local-verified",
+      "delivery": "online-verified",
       "branch": "work",
       "base": "c6fb42512f5f0f1f8e2f11b4a0b0a666a2e601c6",
       "paths": "M PROGRESS.md\n M app.html\n M components.css\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n M sw.js\n M today.js\n M ui.js\n?? docs/AlphaValue_V3.8.2.2_Patch.md\n?? preview/\n?? qa/s3822/",
-      "last_test": "今日唯一quoteFooter位于列表之后，时间仅来自报价stamp/date，分市场展开；无新请求/计时器，qa/s3822/ui.py通过"
+      "last_test": "今日唯一quoteFooter位于列表之后，时间仅来自报价stamp/date，分市场展开；无新请求/计时器，qa/s3822/ui.py通过",
+      "production_commit": "77c71711c6cd450e1dd2daa0fb07b0933ab6dd68",
+      "online_evidence": "qa/release3822/online.json"
     },
     {
       "id": "S02",
@@ -3375,16 +3384,19 @@
       "revision": 1,
       "evidence": [
         "2026-12-30T15:31:18 北京 qa/s3822/integration.json 390/430/1366少动效、旧settings/review链接及返回、搜索、默认隐私、时间不虚增和无新行情请求通过；本人数据阻塞独立保留",
-        "qa/s3822-followup/startup.json与chain.json，开屏和3只素材补充本地证据"
+        "qa/s3822-followup/startup.json与chain.json，开屏和3只素材补充本地证据",
+        "S10 3.8.2.2真实站证据：qa/release3822/online.json；非本人账本实测"
       ],
       "blocked_by": "",
-      "next_action": "本轮A及三只图形增量已补验，生产未授权",
+      "next_action": "已发布，按真实反馈观察",
       "updated_at": "2026-12-30T15:31:18 北京",
-      "delivery": "build-verified",
+      "delivery": "online-verified",
       "branch": "work",
       "base": "c6fb42512f5f0f1f8e2f11b4a0b0a666a2e601c6",
       "paths": "M PROGRESS.md\n M app.html\n M components.css\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n M sw.js\n M today.js\n M ui.js\n?? docs/AlphaValue_V3.8.2.2_Patch.md\n?? preview/\n?? qa/s3822/",
-      "last_test": "qa/s3822/integration.json 390/430/1366少动效、旧settings/review链接及返回、搜索、默认隐私、时间不虚增和无新行情请求通过；本人数据阻塞独立保留"
+      "last_test": "qa/s3822/integration.json 390/430/1366少动效、旧settings/review链接及返回、搜索、默认隐私、时间不虚增和无新行情请求通过；本人数据阻塞独立保留",
+      "production_commit": "77c71711c6cd450e1dd2daa0fb07b0933ab6dd68",
+      "online_evidence": "qa/release3822/online.json"
     },
     {
       "id": "S09",
@@ -3400,16 +3412,19 @@
       "revision": 1,
       "evidence": [
         "2026-12-30T15:32:28 北京 qa/s3822/REPORT.md及build.json，本地目标构建与预览已准备，S05本人数据未生效独立列出；生产未授权",
-        "qa/s3822-followup/startup.json与chain.json，开屏和3只素材补充本地证据"
+        "qa/s3822-followup/startup.json与chain.json，开屏和3只素材补充本地证据",
+        "S10 3.8.2.2真实站证据：qa/release3822/online.json；非本人账本实测"
       ],
       "blocked_by": "",
-      "next_action": "本轮A及三只图形增量已补验，生产未授权",
+      "next_action": "已发布，按真实反馈观察",
       "updated_at": "2026-12-30T15:32:28 北京",
-      "delivery": "build-verified",
+      "delivery": "online-verified",
       "branch": "work",
       "base": "c6fb42512f5f0f1f8e2f11b4a0b0a666a2e601c6",
       "paths": "M AGENTS.md\n M DESIGN_SYSTEM.md\n M PROGRESS.md\n M app.html\n M components.css\n M docs/decisions.md\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n M sw.js\n M today.js\n M ui.js\n?? docs/AlphaValue_V3.8.2.2_Patch.md\n?? preview/\n?? qa/s3822/",
-      "last_test": "qa/s3822/REPORT.md及build.json，本地目标构建与预览已准备，S05本人数据未生效独立列出；生产未授权"
+      "last_test": "qa/s3822/REPORT.md及build.json，本地目标构建与预览已准备，S05本人数据未生效独立列出；生产未授权",
+      "production_commit": "77c71711c6cd450e1dd2daa0fb07b0933ab6dd68",
+      "online_evidence": "qa/release3822/online.json"
     },
     {
       "id": "S03-final",
@@ -3426,12 +3441,13 @@
       "evidence": [
         "用户已确认A并要求四只重新实查，旧完成/待选择状态重新打开",
         "2026-12-30T15:55:49 北京 qa/s3822-followup/startup.json A已接入；提前就绪、reduce、失败/超时、暗色及不重播通过，选择等待解除，正式站未发布",
-        "qa/s3822-followup/REPORT.md，用户确认A，选择等待已解除"
+        "qa/s3822-followup/REPORT.md，用户确认A，选择等待已解除",
+        "S10 3.8.2.2真实站证据：qa/release3822/online.json；非本人账本实测"
       ],
       "blocked_by": "",
-      "next_action": "A已确认并正式接入本地源代码，等待本轮生产发布授权",
+      "next_action": "已发布，按真实反馈观察",
       "updated_at": "2026-12-30T15:55:49 北京",
-      "delivery": "build-verified",
+      "delivery": "online-verified",
       "inputs": [
         "preview/splash-template.html",
         "qa/s3822/REPORT.md"
@@ -3439,7 +3455,9 @@
       "branch": "work",
       "base": "af7393e28728e5c1a3ec0287557c4f71cc0989c0",
       "paths": "M PROGRESS.md\n M app.html\n M assets/logos/NOTICE.txt\n M assets/logos/audit.json\n M assets/logos/normalized/US-ABBV.png\n M assets/logos/normalized/US-CRDO.png\n M build.cjs\n M components.css\n M docs/tasks.json\n M manifest.webmanifest\n M preview/build.cjs\n M qa/revision382/logos.json\n M qa/s3822/build.json\n M sw.js\n?? assets/logos/original/US-ABBV-full.svg\n?? assets/logos/original/US-CRDO-full.svg\n?? preview/selected-A-template.html\n?? qa/s3822-followup/\n?? startup.html",
-      "last_test": "qa/s3822-followup/startup.json A已接入；提前就绪、reduce、失败/超时、暗色及不重播通过，选择等待解除，正式站未发布"
+      "last_test": "qa/s3822-followup/startup.json A已接入；提前就绪、reduce、失败/超时、暗色及不重播通过，选择等待解除，正式站未发布",
+      "production_commit": "77c71711c6cd450e1dd2daa0fb07b0933ab6dd68",
+      "online_evidence": "qa/release3822/online.json"
     },
     {
       "id": "S10",
@@ -3451,24 +3469,27 @@
         "S09"
       ],
       "acceptance": "本轮用户明确授权；发布已验公开构建29/30，核对A开屏、隐私、导航、时间和真实资源，保留本人数据与ALAB自用渠道",
-      "status": "ACTIVE",
+      "status": "DONE",
       "revision": 1,
-      "evidence": [],
+      "evidence": [
+        "2026-12-30T21:58:04 北京 77c7171 · Actions52764391009成功；真实站390/1366 3.8.2.2、A开屏、隐私、我的、时间和29图通过，见qa/release3822/online.json"
+      ],
       "blocked_by": "",
-      "next_action": "构建烟雾→公开main→线上核验",
-      "delivery": "in-progress",
-      "updated_at": "2026-12-30T21:54:24 北京",
-      "owner": "9eb73f13-edf0-44ee-ba23-805321574837",
+      "next_action": "使用观察期，按真实问题维护",
+      "delivery": "online-verified",
+      "updated_at": "2026-12-30T21:58:04 北京",
       "branch": "work",
       "base": "0e9a35fc93aa295ac4cddd012d11d41b5716385f",
-      "paths": "M PROGRESS.md\n M app.html\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n M sw.js\n?? qa/release3822/",
-      "last_test": "待验证"
+      "paths": "M AGENTS.md\n M PROGRESS.md\n M app.html\n M docs/decisions.md\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n M sw.js\n?? qa/release3822/",
+      "last_test": "77c7171 · Actions52764391009成功；真实站390/1366 3.8.2.2、A开屏、隐私、我的、时间和29图通过，见qa/release3822/online.json",
+      "production_commit": "77c71711c6cd450e1dd2daa0fb07b0933ab6dd68",
+      "online_evidence": "qa/release3822/online.json"
     }
   ],
-  "release": "生产32ab407 · Actions52665477189成功 · 正式站3.8.2.1",
-  "updated": "2026-12-30T21:54:24 北京",
+  "release": "生产77c7171 · Actions52764391009成功 · 正式站3.8.2.2",
+  "updated": "2026-12-30T21:58:04 北京",
   "branch": "work",
-  "validation": "qa/s3822-followup/REPORT.md、startup.json、chain.json，29/30目标构建实测。",
-  "need": "用户已明确授权本次3.8.2.2正式发布，不再请求确认；公开包29/30，自用30/30。",
-  "phase": "用户确认现有同款SVG，ALAB自用四页及最终构建30/30；公开构建29/30，未发布。"
+  "validation": "qa/release3822/REPORT.md及online.json，390/1366浏览器实测通过。",
+  "need": "无需重复上线确认。ALAB公开使用条件及本人浏览器数据接入仍独立记录，不阻塞本次发布。",
+  "phase": "3.8.2.2已上线并真实站核验，公开29/30，自用30/30，进入观察期。"
 }

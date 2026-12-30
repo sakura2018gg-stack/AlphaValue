@@ -1,0 +1,32 @@
+{
+  "390": {
+    "version": "3.8.2.2",
+    "boot": {
+      "seen": true,
+      "removed": true
+    },
+    "logos": 29,
+    "pool": 30,
+    "cache": [
+      "av-3822-release-http://127.0.0.1:41625/",
+      "av-v2-data"
+    ],
+    "privacyDefaultHidden": true,
+    "errors": []
+  },
+  "1366": {
+    "version": "3.8.2.2",
+    "boot": {
+      "seen": true,
+      "removed": true
+    },
+    "logos": 29,
+    "pool": 30,
+    "cache": [
+      "av-3822-release-http://127.0.0.1:41625/",
+      "av-v2-data"
+    ],
+    "privacyDefaultHidden": true,
+    "errors": []
+  }
+}
