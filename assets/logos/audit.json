@@ -4,65 +4,90 @@
     "symbol": "000063",
     "name": "中兴通讯",
     "attempt": "https://www.zte.com.cn/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/000063.svg",
+    "original": "assets/logos/original/CN-000063.svg",
+    "normalized": "assets/logos/normalized/CN-000063.png",
+    "background": "#F0F3FA",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:000333": {
     "market": "CN",
     "symbol": "000333",
     "name": "美的集团",
     "attempt": "https://www.midea.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/000333.svg",
+    "original": "assets/logos/original/CN-000333.svg",
+    "normalized": "assets/logos/normalized/CN-000333.png",
+    "background": "#009CE2",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:002281": {
     "market": "CN",
     "symbol": "002281",
     "name": "光迅科技",
     "attempt": "https://www.accelink.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/002281.svg",
+    "original": "assets/logos/original/CN-002281.svg",
+    "normalized": "assets/logos/normalized/CN-002281.png",
+    "background": "#F0F3FA",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:002384": {
     "market": "CN",
     "symbol": "002384",
     "name": "东山精密",
     "attempt": "https://www.dsdstechnology.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/002384.svg",
+    "original": "assets/logos/original/CN-002384.svg",
+    "normalized": "assets/logos/normalized/CN-002384.png",
+    "background": "#F0F3FA",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:002594": {
     "market": "CN",
     "symbol": "002594",
     "name": "比亚迪",
     "attempt": "https://www.byd.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/002594.svg",
+    "original": "assets/logos/original/CN-002594.svg",
+    "normalized": "assets/logos/normalized/CN-002594.png",
+    "background": "#DA261D",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "HK:00700": {
     "market": "HK",
@@ -82,13 +107,18 @@
     "symbol": "01211",
     "name": "比亚迪股份",
     "attempt": "https://www.bydglobal.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/hongkong/1211.svg",
+    "original": "assets/logos/original/HK-01211.svg",
+    "normalized": "assets/logos/normalized/HK-01211.png",
+    "background": "#DA261D",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "HK:01810": {
     "market": "HK",
@@ -110,12 +140,12 @@
     "name": "理想汽车-W",
     "attempt": "https://www.lixiang.com/",
     "source": "us-stock-logos@1.0.1#LI",
-    "original": null,
-    "normalized": null,
+    "original": "assets/logos/original/HK-02015.png",
+    "normalized": "assets/logos/normalized/HK-02015.png",
     "background": "#FFFFFF",
     "permission": "工具许可不覆盖商标，仅本机核对",
-    "status": "未加入公开版",
-    "personal": false
+    "status": "自用识别，未确认公开发布权限",
+    "personal": true
   },
   "HK:03690": {
     "market": "HK",
@@ -123,13 +153,13 @@
     "name": "美团-W",
     "attempt": "https://www.meituan.com/",
     "source": "simple-icons@16.42.0#meituan",
-    "original": null,
-    "normalized": null,
+    "original": "assets/logos/original/HK-03690.svg",
+    "normalized": "assets/logos/normalized/HK-03690.png",
     "background": "#FFD100",
     "permission": "CC0 图库，商标权归品牌方",
-    "status": "未加入公开版",
+    "status": "自用识别，未确认公开发布权限",
     "reference": "https://www.meituan.com/media",
-    "personal": false
+    "personal": true
   },
   "HK:09868": {
     "market": "HK",
@@ -137,12 +167,12 @@
     "name": "小鹏集团-W",
     "attempt": "https://www.xpeng.com/",
     "source": "us-stock-logos@1.0.1#XPEV",
-    "original": null,
-    "normalized": null,
+    "original": "assets/logos/original/HK-09868.png",
+    "normalized": "assets/logos/normalized/HK-09868.png",
     "background": "#FFFFFF",
     "permission": "工具许可不覆盖商标，仅本机核对",
-    "status": "未加入公开版",
-    "personal": false
+    "status": "自用识别，未确认公开发布权限",
+    "personal": true
   },
   "HK:09988": {
     "market": "HK",
@@ -162,260 +192,355 @@
     "symbol": "300124",
     "name": "汇川技术",
     "attempt": "https://www.inovance.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/300124.svg",
+    "original": "assets/logos/original/CN-300124.svg",
+    "normalized": "assets/logos/normalized/CN-300124.png",
+    "background": "#F0F3FA",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:300207": {
     "market": "CN",
     "symbol": "300207",
     "name": "欣旺达",
     "attempt": "https://www.sunwoda.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/300207.svg",
+    "original": "assets/logos/original/CN-300207.svg",
+    "normalized": "assets/logos/normalized/CN-300207.png",
+    "background": "#F0F3FA",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:300274": {
     "market": "CN",
     "symbol": "300274",
     "name": "阳光电源",
     "attempt": "https://www.sungrowpower.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/300274.svg",
+    "original": "assets/logos/original/CN-300274.svg",
+    "normalized": "assets/logos/normalized/CN-300274.png",
+    "background": "#F0F3FA",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:300308": {
     "market": "CN",
     "symbol": "300308",
     "name": "中际旭创",
     "attempt": "https://www.zj-innolight.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/300308.svg",
+    "original": "assets/logos/original/CN-300308.svg",
+    "normalized": "assets/logos/normalized/CN-300308.png",
+    "background": "#F0F3FA",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:300395": {
     "market": "CN",
     "symbol": "300395",
     "name": "菲利华",
     "attempt": "https://www.feilihua.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/300395.svg",
+    "original": "assets/logos/original/CN-300395.svg",
+    "normalized": "assets/logos/normalized/CN-300395.png",
+    "background": "#F0F3FA",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:300408": {
     "market": "CN",
     "symbol": "300408",
     "name": "三环集团",
     "attempt": "https://www.cctc.cc/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/300408.svg",
+    "original": "assets/logos/original/CN-300408.svg",
+    "normalized": "assets/logos/normalized/CN-300408.png",
+    "background": "#F0F3FA",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:300442": {
     "market": "CN",
     "symbol": "300442",
     "name": "润泽科技",
     "attempt": "https://www.rangeidc.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/300442.svg",
+    "original": "assets/logos/original/CN-300442.svg",
+    "normalized": "assets/logos/normalized/CN-300442.png",
+    "background": "#F0F3FA",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:300476": {
     "market": "CN",
     "symbol": "300476",
     "name": "胜宏科技",
     "attempt": "https://www.shpcb.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/300476.svg",
+    "original": "assets/logos/original/CN-300476.svg",
+    "normalized": "assets/logos/normalized/CN-300476.png",
+    "background": "#F0F3FA",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:300502": {
     "market": "CN",
     "symbol": "300502",
     "name": "新易盛",
     "attempt": "https://www.eoptolink.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/300502.svg",
+    "original": "assets/logos/original/CN-300502.svg",
+    "normalized": "assets/logos/normalized/CN-300502.png",
+    "background": "#F0F3FA",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:300604": {
     "market": "CN",
     "symbol": "300604",
     "name": "长川科技",
     "attempt": "https://www.hzcctech.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/300604.svg",
+    "original": "assets/logos/original/CN-300604.svg",
+    "normalized": "assets/logos/normalized/CN-300604.png",
+    "background": "#F0F3FA",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:300750": {
     "market": "CN",
     "symbol": "300750",
     "name": "宁德时代",
     "attempt": "https://www.catl.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/300750.svg",
+    "original": "assets/logos/original/CN-300750.svg",
+    "normalized": "assets/logos/normalized/CN-300750.png",
+    "background": "#F0F3FA",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:300866": {
     "market": "CN",
     "symbol": "300866",
     "name": "安克创新",
     "attempt": "https://www.anker-in.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/300866.svg",
+    "original": "assets/logos/original/CN-300866.svg",
+    "normalized": "assets/logos/normalized/CN-300866.png",
+    "background": "#F0F3FA",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:600036": {
     "market": "CN",
     "symbol": "600036",
     "name": "招商银行",
     "attempt": "https://www.cmbchina.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/600036.svg",
+    "original": "assets/logos/original/CN-600036.svg",
+    "normalized": "assets/logos/normalized/CN-600036.png",
+    "background": "#FF0000",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:600183": {
     "market": "CN",
     "symbol": "600183",
     "name": "生益科技",
     "attempt": "https://www.sye.com.cn/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/600183.svg",
+    "original": "assets/logos/original/CN-600183.svg",
+    "normalized": "assets/logos/normalized/CN-600183.png",
+    "background": "#F0F3FA",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:600519": {
     "market": "CN",
     "symbol": "600519",
     "name": "贵州茅台",
     "attempt": "https://www.moutaichina.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/600519.svg",
+    "original": "assets/logos/original/CN-600519.svg",
+    "normalized": "assets/logos/normalized/CN-600519.png",
+    "background": "#F0F3FA",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:600900": {
     "market": "CN",
     "symbol": "600900",
     "name": "长江电力",
     "attempt": "https://www.cypc.com.cn/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/600900.svg",
+    "original": "assets/logos/original/CN-600900.svg",
+    "normalized": "assets/logos/normalized/CN-600900.png",
+    "background": "#F0F3FA",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:601318": {
     "market": "CN",
     "symbol": "601318",
     "name": "中国平安",
     "attempt": "https://www.pingan.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/601318.svg",
+    "original": "assets/logos/original/CN-601318.svg",
+    "normalized": "assets/logos/normalized/CN-601318.png",
+    "background": "#EA5504",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:601899": {
     "market": "CN",
     "symbol": "601899",
     "name": "紫金矿业",
     "attempt": "https://www.zijinmining.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/601899.svg",
+    "original": "assets/logos/original/CN-601899.svg",
+    "normalized": "assets/logos/normalized/CN-601899.png",
+    "background": "#F0F3FA",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "CN:688825": {
     "market": "CN",
     "symbol": "688825",
     "name": "长鑫科技",
     "attempt": "https://www.cxmt.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/tribulnation/catalogue/blob/main/icons/asset/cxmt.svg",
+    "original": "assets/logos/original/CN-688825.svg",
+    "normalized": "assets/logos/normalized/CN-688825.png",
+    "background": "#FFFFFF",
+    "permission": "仅自用识别。图库 MIT，保留 CXMT-LICENSE.txt",
+    "status": "personal-only",
+    "personal": true
   },
   "CN:688981": {
     "market": "CN",
     "symbol": "688981",
     "name": "中芯国际",
     "attempt": "https://www.smics.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/china/688981.svg",
+    "original": "assets/logos/original/CN-688981.svg",
+    "normalized": "assets/logos/normalized/CN-688981.png",
+    "background": "#213F98",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "US:AAPL": {
     "market": "US",
@@ -423,12 +548,12 @@
     "name": "苹果",
     "attempt": "https://www.apple.com/",
     "source": "@iconify-json/logos@1.2.21#apple",
-    "original": null,
-    "normalized": null,
+    "original": "assets/logos/original/US-AAPL.svg",
+    "normalized": "assets/logos/normalized/US-AAPL.png",
     "background": "#FFFFFF",
     "permission": "CC0 图库，商标权归品牌方",
-    "status": "未加入公开版",
-    "personal": false
+    "status": "自用识别，未确认公开发布权限",
+    "personal": true
   },
   "US:ABBV": {
     "market": "US",
@@ -436,13 +561,13 @@
     "name": "艾伯维",
     "attempt": "https://www.abbvie.com/",
     "source": "simple-icons@16.42.0#abbvie",
-    "original": null,
-    "normalized": null,
+    "original": "assets/logos/original/US-ABBV.svg",
+    "normalized": "assets/logos/normalized/US-ABBV.png",
     "background": "#FFFFFF",
     "permission": "CC0 图库，商标权归品牌方",
-    "status": "未加入公开版",
+    "status": "自用识别，未确认公开发布权限",
     "reference": "https://www.abbvie.com",
-    "personal": false
+    "personal": true
   },
   "US:ALAB": {
     "market": "US",
@@ -450,12 +575,12 @@
     "name": "Astera",
     "attempt": "https://www.asteralabs.com/",
     "source": "us-stock-logos@1.0.1#ALAB",
-    "original": null,
-    "normalized": null,
+    "original": "assets/logos/original/US-ALAB.png",
+    "normalized": "assets/logos/normalized/US-ALAB.png",
     "background": "#FFFFFF",
     "permission": "工具许可不覆盖商标，仅本机核对",
-    "status": "未加入公开版",
-    "personal": false
+    "status": "自用识别，未确认公开发布权限",
+    "personal": true
   },
   "US:AMD": {
     "market": "US",
@@ -489,12 +614,18 @@
     "name": "阿斯麦",
     "attempt": "https://www.asml.com/",
     "source": "us-stock-logos@1.0.1#ASML",
-    "original": null,
-    "normalized": null,
+    "original": "assets/logos/original/US-ASML.png",
+    "normalized": "assets/logos/normalized/US-ASML.png",
     "background": "#FFFFFF",
-    "permission": "工具许可不覆盖商标，仅本机核对",
-    "status": "未加入公开版",
-    "personal": false
+    "permission": "Wikimedia具体文件说明为简单文字图形公有领域；保留商标归属，仅证券识别，不代表背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "自用识别，未确认公开发布权限",
+      "permission": "工具许可不覆盖商标，仅本机核对"
+    },
+    "reference": "https://commons.wikimedia.org/wiki/File:ASML_Holding_N.V._logo.svg",
+    "reviewEvidence": "R01：具体文件页PD-textlogo说明与现有蓝色ASML字标视觉核对；复用现有PNG，不声称取得企业独立授权"
   },
   "US:AVGO": {
     "market": "US",
@@ -528,13 +659,18 @@
     "symbol": "COST",
     "name": "好市多",
     "attempt": "https://www.costco.com/",
-    "source": "us-stock-logos@1.0.1#COST",
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/us/COST.svg",
+    "original": "assets/logos/original/US-COST.svg",
+    "normalized": "assets/logos/normalized/US-COST.png",
+    "background": "#1A1E21",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "US:CRDO": {
     "market": "US",
@@ -542,12 +678,12 @@
     "name": "Credo",
     "attempt": "https://www.credosemi.com/",
     "source": "us-stock-logos@1.0.1#CRDO",
-    "original": null,
-    "normalized": null,
+    "original": "assets/logos/original/US-CRDO.png",
+    "normalized": "assets/logos/normalized/US-CRDO.png",
     "background": "#FFFFFF",
     "permission": "工具许可不覆盖商标，仅本机核对",
-    "status": "未加入公开版",
-    "personal": false
+    "status": "自用识别，未确认公开发布权限",
+    "personal": true
   },
   "US:CRWV": {
     "market": "US",
@@ -568,12 +704,12 @@
     "name": "迪尔",
     "attempt": "https://www.deere.com/",
     "source": "us-stock-logos@1.0.1#DE",
-    "original": null,
-    "normalized": null,
+    "original": "assets/logos/original/US-DE.png",
+    "normalized": "assets/logos/normalized/US-DE.png",
     "background": "#FFFFFF",
     "permission": "工具许可不覆盖商标，仅本机核对",
-    "status": "未加入公开版",
-    "personal": false
+    "status": "自用识别，未确认公开发布权限",
+    "personal": true
   },
   "US:DELL": {
     "market": "US",
@@ -595,52 +731,63 @@
     "name": "飞塔",
     "attempt": "https://www.fortinet.com/",
     "source": "simple-icons@16.42.0#fortinet",
-    "original": null,
-    "normalized": null,
+    "original": "assets/logos/original/US-FTNT.svg",
+    "normalized": "assets/logos/normalized/US-FTNT.png",
     "background": "#FFFFFF",
     "permission": "CC0 图库，商标权归品牌方",
-    "status": "未加入公开版",
+    "status": "自用识别，未确认公开发布权限",
     "reference": "https://www.fortinet.com",
-    "personal": false
+    "personal": true
   },
   "US:GLW": {
     "market": "US",
     "symbol": "GLW",
     "name": "康宁",
     "attempt": "https://www.corning.com/",
-    "source": "us-stock-logos@1.0.1#GLW",
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/us/GLW.svg",
+    "original": "assets/logos/original/US-GLW.svg",
+    "normalized": "assets/logos/normalized/US-GLW.png",
+    "background": "#0042C2",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "US:GOOG": {
     "market": "US",
     "symbol": "GOOG",
     "name": "Alphabet",
     "attempt": "https://abc.xyz/",
-    "source": "us-stock-logos@1.0.1#GOOG",
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/EliasMuscarella/RiskDiff/blob/main/web/public/logos/GOOGL.svg",
+    "original": "assets/logos/original/US-GOOG.svg",
+    "normalized": "assets/logos/normalized/US-GOOG.png",
+    "background": "#FFFFFF",
+    "permission": "仅自用识别。Commons Alphabet Inc Logo 2015.svg，GOOG 与 GOOGL 同发行人",
+    "status": "personal-only",
+    "candidate": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/us/GOOG.svg",
+    "personal": true
   },
   "US:IBIT": {
     "market": "US",
     "symbol": "IBIT",
     "name": "iShares Bitcoin Trust ETF",
     "attempt": "https://www.ishares.com/",
-    "source": null,
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/us/IBIT.svg",
+    "original": "assets/logos/original/US-IBIT.svg",
+    "normalized": "assets/logos/normalized/US-IBIT.png",
+    "background": "#1DA8DC",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "US:INTC": {
     "market": "US",
@@ -661,12 +808,12 @@
     "name": "京东集团",
     "attempt": "https://www.jd.com/",
     "source": "us-stock-logos@1.0.1#JD",
-    "original": null,
-    "normalized": null,
+    "original": "assets/logos/original/US-JD.png",
+    "normalized": "assets/logos/normalized/US-JD.png",
     "background": "#FFFFFF",
     "permission": "工具许可不覆盖商标，仅本机核对",
-    "status": "未加入公开版",
-    "personal": false
+    "status": "自用识别，未确认公开发布权限",
+    "personal": true
   },
   "US:LITE": {
     "market": "US",
@@ -674,25 +821,30 @@
     "name": "Lumentum",
     "attempt": "https://www.lumentum.com/",
     "source": "us-stock-logos@1.0.1#LITE",
-    "original": null,
-    "normalized": null,
+    "original": "assets/logos/original/US-LITE.png",
+    "normalized": "assets/logos/normalized/US-LITE.png",
     "background": "#FFFFFF",
     "permission": "工具许可不覆盖商标，仅本机核对",
-    "status": "未加入公开版",
-    "personal": false
+    "status": "自用识别，未确认公开发布权限",
+    "personal": true
   },
   "US:MDT": {
     "market": "US",
     "symbol": "MDT",
     "name": "美敦力",
     "attempt": "https://www.medtronic.com/",
-    "source": "us-stock-logos@1.0.1#MDT",
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/us/MDT.svg",
+    "original": "assets/logos/original/US-MDT.svg",
+    "normalized": "assets/logos/normalized/US-MDT.png",
+    "background": "#016EA9",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "US:META": {
     "market": "US",
@@ -713,12 +865,12 @@
     "name": "Marvell Technology",
     "attempt": "https://www.marvell.com/",
     "source": "us-stock-logos@1.0.1#MRVL",
-    "original": null,
-    "normalized": null,
+    "original": "assets/logos/original/US-MRVL.png",
+    "normalized": "assets/logos/normalized/US-MRVL.png",
     "background": "#FFFFFF",
     "permission": "工具许可不覆盖商标，仅本机核对",
-    "status": "未加入公开版",
-    "personal": false
+    "status": "自用识别，未确认公开发布权限",
+    "personal": true
   },
   "US:MSFT": {
     "market": "US",
@@ -752,12 +904,12 @@
     "name": "MaxLinear",
     "attempt": "https://www.maxlinear.com/",
     "source": "us-stock-logos@1.0.1#MXL",
-    "original": null,
-    "normalized": null,
+    "original": "assets/logos/original/US-MXL.png",
+    "normalized": "assets/logos/normalized/US-MXL.png",
     "background": "#FFFFFF",
     "permission": "工具许可不覆盖商标，仅本机核对",
-    "status": "未加入公开版",
-    "personal": false
+    "status": "自用识别，未确认公开发布权限",
+    "personal": true
   },
   "US:NFLX": {
     "market": "US",
@@ -791,13 +943,18 @@
     "symbol": "ONDS",
     "name": "Ondas",
     "attempt": "https://www.ondas.com/",
-    "source": "us-stock-logos@1.0.1#ONDS",
-    "original": null,
-    "normalized": null,
-    "background": null,
-    "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/us/ONDS.svg",
+    "original": "assets/logos/original/US-ONDS.svg",
+    "normalized": "assets/logos/normalized/US-ONDS.png",
+    "background": "#0D1836",
+    "permission": "上游MIT许可，README明确投研及界面识别用途；保留版权许可与商标归属，不表示企业背书",
+    "status": "approved",
+    "personal": true,
+    "previous_review": {
+      "status": "personal-only",
+      "permission": "来源声明限识别展示，个人投研使用，未取得公开再分发授权"
+    },
+    "reviewEvidence": "qa/revision382/source-LICENSE.txt + source-README.md；本地原始SVG安全检查，非企业官方授权"
   },
   "US:PDD": {
     "market": "US",
@@ -809,8 +966,8 @@
     "normalized": null,
     "background": null,
     "permission": "未取得",
-    "status": "未加入公开版",
-    "personal": false
+    "status": "候选为拼多多应用图形，不能确认上市母公司使用，未纳入",
+    "candidate": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/us/PDD.svg"
   },
   "US:PENG": {
     "market": "US",
@@ -818,12 +975,12 @@
     "name": "Penguin",
     "attempt": "https://www.penguinsolutions.com/",
     "source": "us-stock-logos@1.0.1#PENG",
-    "original": null,
-    "normalized": null,
+    "original": "assets/logos/original/US-PENG.png",
+    "normalized": "assets/logos/normalized/US-PENG.png",
     "background": "#FFFFFF",
     "permission": "工具许可不覆盖商标，仅本机核对",
-    "status": "未加入公开版",
-    "personal": false
+    "status": "自用识别，未确认公开发布权限",
+    "personal": true
   },
   "US:SKHY": {
     "market": "US",
@@ -872,12 +1029,12 @@
     "name": "台积电",
     "attempt": "https://www.tsmc.com/",
     "source": "us-stock-logos@1.0.1#TSM",
-    "original": null,
-    "normalized": null,
+    "original": "assets/logos/original/US-TSM.png",
+    "normalized": "assets/logos/normalized/US-TSM.png",
     "background": "#FFFFFF",
     "permission": "工具许可不覆盖商标，仅本机核对",
-    "status": "未加入公开版",
-    "personal": false
+    "status": "自用识别，未确认公开发布权限",
+    "personal": true
   },
   "US:V": {
     "market": "US",
@@ -898,11 +1055,11 @@
     "name": "废物管理",
     "attempt": "https://www.wm.com/",
     "source": "us-stock-logos@1.0.1#WM",
-    "original": null,
-    "normalized": null,
+    "original": "assets/logos/original/US-WM.png",
+    "normalized": "assets/logos/normalized/US-WM.png",
     "background": "#FFFFFF",
     "permission": "工具许可不覆盖商标，仅本机核对",
-    "status": "未加入公开版",
-    "personal": false
+    "status": "自用识别，未确认公开发布权限",
+    "personal": true
   }
 }

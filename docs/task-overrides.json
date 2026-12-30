@@ -1,0 +1,101 @@
+{
+  "H03": {
+    "acceptance": "每个视口逐页截图及交互测试；无溢出、遮挡、误触、布局跳动；浏览器移动视口未测不得标记浏览器移动视口通过。"
+  },
+  "H04": {
+    "depends_on": []
+  },
+  "I01": {
+    "depends_on": []
+  },
+  "I04": {
+    "depends_on": [
+      "G01",
+      "G02",
+      "G03",
+      "G06",
+      "G08",
+      "G09",
+      "H01",
+      "H02",
+      "H04",
+      "I01",
+      "I02",
+      "I03"
+    ],
+    "acceptance": "当前四页、详情、缓存及请求回归；取消财经、技术图表及历史补录要求，复用已验模型和持仓证据，剩余独立阻塞单列。"
+  },
+  "J14": {
+    "acceptance": "技术指标、全球财经、独立逻辑无残留入口，统一更新时间、当前排序、有效报价财报、交易复盘保留；实测资源，iQOO浏览器移动视口限制及J02-R3四项全覆盖验收"
+  },
+  "K18": {
+    "acceptance": "实测性能、截图、覆盖报告、阻塞、回滚，发布浏览器移动视口分列"
+  },
+  "P13": {
+    "acceptance": "缺口、构建、发布及浏览器移动视口分列，输出实测证据"
+  },
+  "Q09": {
+    "acceptance": "逐页验证构建、响应式、隐私和性能，浏览器移动视口状态单列"
+  },
+  "REV382-01": {
+    "id": "REV382-01",
+    "version": "3.8.2修订",
+    "title": "取消真机阻塞",
+    "scope": "自动",
+    "depends_on": [],
+    "acceptance": "取消真机阻塞，见docs/REV382.md"
+  },
+  "REV382-02": {
+    "id": "REV382-02",
+    "version": "3.8.2修订",
+    "title": "逐只Logo审查",
+    "scope": "自动",
+    "depends_on": [],
+    "acceptance": "逐只Logo审查，见docs/REV382.md"
+  },
+  "REV382-03": {
+    "id": "REV382-03",
+    "version": "3.8.2修订",
+    "title": "用户清仓对账",
+    "scope": "自动",
+    "depends_on": [],
+    "acceptance": "用户清仓对账，见docs/REV382.md"
+  },
+  "I03": {
+    "depends_on": [
+      "G08",
+      "H04"
+    ]
+  },
+  "K06": {
+    "acceptance": "当前实际股票池30只Logo，池外DEFERRED；许可、素材、方案A和构建分别验收，403停抓"
+  },
+  "R01": {
+    "id": "R01",
+    "version": "3.8.2发布补丁",
+    "title": "五只Logo来源结论",
+    "scope": "自动",
+    "depends_on": [],
+    "acceptance": "docs/AlphaValue_Logo_Release_Patch.md R01"
+  },
+  "R02": {
+    "id": "R02",
+    "version": "3.8.2发布补丁",
+    "title": "发布当前已验版本",
+    "scope": "自动",
+    "depends_on": [
+      "R01"
+    ],
+    "acceptance": "docs/AlphaValue_Logo_Release_Patch.md R02"
+  },
+  "R03": {
+    "id": "R03",
+    "version": "3.8.2发布补丁",
+    "title": "观察期规划",
+    "scope": "自动",
+    "depends_on": [
+      "R02"
+    ],
+    "acceptance": "docs/AlphaValue_Logo_Release_Patch.md R03"
+  }
+}

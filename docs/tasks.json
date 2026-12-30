@@ -1196,69 +1196,74 @@
         "H01"
       ],
       "scope": "自动",
-      "acceptance": "每个视口逐页截图及交互测试；无溢出、遮挡、误触、布局跳动；真机未测不得标记真机通过。",
-      "status": "BLOCKED",
+      "acceptance": "每个视口逐页截图及交互测试；无溢出、遮挡、误触、布局跳动；浏览器移动视口未测不得标记浏览器移动视口通过。",
+      "status": "SUPERSEDED",
       "revision": 1,
       "evidence": [
-        "2026-12-29T18:55:36 北京 qa/ui36/responsive.py 6视口54页面截图及减少动效无溢出/脚本错误。模拟通过，真机未验"
+        "2026-12-29T18:55:36 北京 qa/ui36/responsive.py 6视口54页面截图及减少动效无溢出/脚本错误。模拟通过，真机未验",
+        "REV382-01 用户取消真机要求，未声称完成真机验证",
+        "原验收 每个视口逐页截图及交互测试；无溢出、遮挡、误触、布局跳动；真机未测不得标记真机通过。；真机子条件由REV382-01取代"
       ],
-      "blocked_by": "需iQOO13真机核对触摸、键盘、系统字体缩放及安全区，H03最终验收未通过",
-      "next_action": "需iQOO13真机核对触摸、键盘、系统字体缩放及安全区，H03最终验收未通过",
+      "blocked_by": "",
+      "next_action": "真机要求已取消，浏览器检查保留",
       "updated_at": "2026-12-29T18:55:36 北京",
       "priority": "P0",
       "cost": "复用本地组件、缓存与计算，零新增采集或AI调用",
       "branch": "work",
       "base": "0019bf45504a3b927f793346ee4e3fb4cc608a37",
       "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M components.css\n M docs/tasks.json\n M qa/ui36/detail.py\n M terminal.js\n M ui.js\n?? display.js\n?? mobile-ui.js\n?? qa/ui36/final-1440-detail.png\n?? qa/ui36/final-1440-expanded.png\n?? qa/ui36/final-1440-news.png\n?? qa/ui36/final-1440-settings.png\n?? qa/ui36/final-1440-tab0.png\n?? qa/ui36/final-1440-tab1.png\n?? qa/ui36/final-1440-tab2.png\n?? qa/ui36/final-1440-tab3.png\n?? qa/ui36/final-1440-trades.png\n?? qa/ui36/final-360-detail.png\n?? qa/ui36/final-360-expanded.png\n?? qa/ui36/final-360-news.png\n?? qa/ui36/final-360-settings.png\n?? qa/ui36/final-360-tab0.png\n?? qa/ui36/final-360-tab1.png\n?? qa/ui36/final-360-tab2.png\n?? qa/ui36/final-360-tab3.png\n?? qa/ui36/final-360-trades.png\n?? qa/ui36/final-390-detail.png\n?? qa/ui36/final-390-expanded.png\n?? qa/ui36/final-390-news.png\n?? qa/ui36/final-390-settings.png\n?? qa/ui36/final-390-tab0.png\n?? qa/ui36/final-390-tab1.png\n?? qa/ui36/final-390-tab2.png\n?? qa/ui36/final-390-tab3.png\n?? qa/ui36/final-390-trades.png\n?? qa/ui36/final-412-detail.png\n?? qa/ui36/final-412-expanded.png\n?? qa/ui36/final-412-news.png\n?? qa/ui36/final-412-settings.png\n?? qa/ui36/final-412-tab0.png\n?? qa/ui36/final-412-tab1.png\n?? qa/ui36/final-412-tab2.png\n?? qa/ui36/final-412-tab3.png\n?? qa/ui36/final-412-trades.png\n?? qa/ui36/final-430-detail.png\n?? qa/ui36/final-430-expanded.png\n?? qa/ui36/final-430-news.png\n?? qa/ui36/final-430-settings.png\n?? qa/ui36/final-430-tab0.png\n?? qa/ui36/final-430-tab1.png\n?? qa/ui36/final-430-tab2.png\n?? qa/ui36/final-430-tab3.png\n?? qa/ui36/final-430-trades.png\n?? qa/ui36/final-915-detail.png\n?? qa/ui36/final-915-expanded.png\n?? qa/ui36/final-915-news.png\n?? qa/ui36/final-915-settings.png\n?? qa/ui36/final-915-tab0.png\n?? qa/ui36/final-915-tab1.png\n?? qa/ui36/final-915-tab2.png\n?? qa/ui36/final-915-tab3.png\n?? qa/ui36/final-915-trades.png\n?? qa/ui36/h01-1440-0.png\n?? qa/ui36/h01-1440-1.png\n?? qa/ui36/h01-1440-2.png\n?? qa/ui36/h01-1440-3.png\n?? qa/ui36/h01-1440-detail.png\n?? qa/ui36/h01-390-0.png\n?? qa/ui36/h01-390-1.png\n?? qa/ui36/h01-390-2.png\n?? qa/ui36/h01-390-3.png\n?? qa/ui36/h01-390-detail.png\n?? qa/ui36/h01.json\n?? qa/ui36/math.cjs\n?? qa/ui36/responsive.json\n?? qa/ui36/responsive.py",
-      "last_test": "qa/ui36/responsive.py 6视口54页面截图及减少动效无溢出/脚本错误。模拟通过，真机未验"
+      "last_test": "qa/ui36/responsive.py 6视口54页面截图及减少动效无溢出/脚本错误。模拟通过，真机未验",
+      "superseded_by": "REV382-01"
     },
     {
       "id": "H04",
       "version": "3.5",
       "title": "动效与状态记忆",
-      "depends_on": [
-        "H03"
-      ],
+      "depends_on": [],
       "scope": "自动",
       "acceptance": "低性能/减少动效模式正常；前后导航状态正确；无明显卡顿。",
-      "status": "VERIFY",
+      "status": "DONE",
       "revision": 1,
       "evidence": [
-        "2026-12-29T18:59:56 北京 qa/ui36/state.py 已通过Ctrl+K之外的返回、折叠和减少动效；原图表周期本机保存。等待H03真机触摸及缩放后最终验收。"
+        "2026-12-29T18:59:56 北京 qa/ui36/state.py 已通过Ctrl+K之外的返回、折叠和减少动效；原图表周期本机保存。等待H03真机触摸及缩放后最终验收。",
+        "REV382-01 取消真机阻塞，其余条件未批量标完成",
+        "2026-12-30T10:24:38 北京 qa/revision382/h04.py 390/412双视口导航、排序、返回滚动、搜索清空、减少动效及无重复行情通过；旧取消图表未恢复"
       ],
-      "blocked_by": "H03真机验收及其依赖链",
-      "next_action": "qa/ui36/state.py 已通过Ctrl+K之外的返回、折叠和减少动效；原图表周期本机保存。等待H03真机触摸及缩放后最终验收。",
-      "updated_at": "2026-12-29T18:59:56 北京",
+      "blocked_by": "",
+      "next_action": "继续Logo复核",
+      "updated_at": "2026-12-30T10:24:38 北京",
       "priority": "P1",
       "cost": "复用本地组件、缓存与计算，零新增采集或AI调用",
-      "last_test": "qa/ui36/state.py 已通过Ctrl+K之外的返回、折叠和减少动效；原图表周期本机保存。等待H03真机触摸及缩放后最终验收。",
+      "last_test": "qa/revision382/h04.py 390/412双视口导航、排序、返回滚动、搜索清空、减少动效及无重复行情通过；旧取消图表未恢复",
       "branch": "work",
-      "base": "0019bf4",
-      "paths": "display.js mobile-ui.js components.css terminal.js ui.js trades.js thesis.js"
+      "base": "14e53a752eed10dd513090f4e3f752850e8d243d",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n?? qa/revision382/h04-390.png\n?? qa/revision382/h04-412.png\n?? qa/revision382/h04.py",
+      "prior_blocked_by": "H03真机验收及其依赖链"
     },
     {
       "id": "I01",
       "version": "3.6",
       "title": "快速切换与搜索复用",
-      "depends_on": [
-        "H03"
-      ],
+      "depends_on": [],
       "scope": "自动",
       "acceptance": "手机和桌面切换不丢状态、不重复抓取行情。",
-      "status": "VERIFY",
+      "status": "DONE",
       "revision": 1,
       "evidence": [
-        "2026-12-29T18:59:56 北京 qa/ui36/state.py、search.py 已通过原搜索Ctrl+K、返回排序与位置；未新增上下股入口或新请求。等待H03真机键盘确认。"
+        "2026-12-29T18:59:56 北京 qa/ui36/state.py、search.py 已通过原搜索Ctrl+K、返回排序与位置；未新增上下股入口或新请求。等待H03真机键盘确认。",
+        "REV382-01 取消真机阻塞，其余条件未批量标完成",
+        "2026-12-30T10:32:05 北京 复用H04 390/412返回状态与导航及qa/revision382/i03.json重复请求0，浏览器补验通过"
       ],
-      "blocked_by": "H03真机验收及其依赖链",
-      "next_action": "qa/ui36/state.py、search.py 已通过原搜索Ctrl+K、返回排序与位置；未新增上下股入口或新请求。等待H03真机键盘确认。",
-      "updated_at": "2026-12-29T18:59:56 北京",
+      "blocked_by": "",
+      "next_action": "I03缓存与请求验收",
+      "updated_at": "2026-12-30T10:32:05 北京",
       "priority": "P1",
       "cost": "复用本地组件、缓存与计算，零新增采集或AI调用",
-      "last_test": "qa/ui36/state.py、search.py 已通过原搜索Ctrl+K、返回排序与位置；未新增上下股入口或新请求。等待H03真机键盘确认。",
+      "last_test": "复用H04 390/412返回状态与导航及qa/revision382/i03.json重复请求0，浏览器补验通过",
       "branch": "work",
-      "base": "0019bf4",
-      "paths": "display.js mobile-ui.js components.css terminal.js ui.js trades.js thesis.js"
+      "base": "c3df01ac0483733de84f555a28403b1fd051feba",
+      "paths": "M PROGRESS.md\n M docs/task-overrides.json\n M docs/tasks.json\n M qa/revision382/logos.json\n?? qa/revision382/i03.json\n?? qa/revision382/i03.py\n?? qa/revision382/pool-scope.json\n?? qa/revision382/pool-scope.py",
+      "prior_blocked_by": "H03真机验收及其依赖链"
     },
     {
       "id": "I02",
@@ -1289,26 +1294,29 @@
       "version": "3.6",
       "title": "性能与数据可靠性",
       "depends_on": [
-        "G04",
         "G08",
         "H04"
       ],
       "scope": "自动",
       "acceptance": "相同操作无无理由请求增长；实测结果记录，无法测量标未知，不编造性能提升比例。",
-      "status": "VERIFY",
+      "status": "DONE",
       "revision": 1,
       "evidence": [
-        "2026-12-29T18:59:56 北京 qa/ui36/performance.json 请求4→4，响应体565443→570072，缓存相同；reliability.py 断网恢复503缓存通过，qa/schedule.cjs休市通过。等待H04依赖验收。"
+        "2026-12-29T18:59:56 北京 qa/ui36/performance.json 请求4→4，响应体565443→570072，缓存相同；reliability.py 断网恢复503缓存通过，qa/schedule.cjs休市通过。等待H04依赖验收。",
+        "REV382-01 取消真机阻塞，其余条件未批量标完成",
+        "H04浏览器补验通过，依赖已解除；其余任务独立验收未据此标完成",
+        "2026-12-30T10:32:17 北京 qa/revision382/i03.json：重复详情3次新增请求0，财报缓存命中4/网络1，断网保留缓存；无性能提升比例推断"
       ],
-      "blocked_by": "H03真机验收及其依赖链",
-      "next_action": "qa/ui36/performance.json 请求4→4，响应体565443→570072，缓存相同；reliability.py 断网恢复503缓存通过，qa/schedule.cjs休市通过。等待H04依赖验收。",
-      "updated_at": "2026-12-29T18:59:56 北京",
+      "blocked_by": "",
+      "next_action": "按依赖选择下一项",
+      "updated_at": "2026-12-30T10:32:17 北京",
       "priority": "P1",
       "cost": "复用本地组件、缓存与计算，零新增采集或AI调用",
-      "last_test": "qa/ui36/performance.json 请求4→4，响应体565443→570072，缓存相同；reliability.py 断网恢复503缓存通过，qa/schedule.cjs休市通过。等待H04依赖验收。",
+      "last_test": "qa/revision382/i03.json：重复详情3次新增请求0，财报缓存命中4/网络1，断网保留缓存；无性能提升比例推断",
       "branch": "work",
-      "base": "0019bf4",
-      "paths": "display.js mobile-ui.js components.css terminal.js ui.js trades.js thesis.js"
+      "base": "c3df01ac0483733de84f555a28403b1fd051feba",
+      "paths": "M PROGRESS.md\n M docs/task-overrides.json\n M docs/tasks.json\n M qa/revision382/logos.json\n?? qa/revision382/i03.json\n?? qa/revision382/i03.py\n?? qa/revision382/pool-scope.json\n?? qa/revision382/pool-scope.py",
+      "prior_blocked_by": "H03真机验收及其依赖链"
     },
     {
       "id": "I04",
@@ -1318,36 +1326,37 @@
         "G01",
         "G02",
         "G03",
-        "G04",
-        "G05",
         "G06",
-        "G07",
         "G08",
         "G09",
         "H01",
         "H02",
-        "H03",
         "H04",
         "I01",
         "I02",
         "I03"
       ],
       "scope": "自动",
-      "acceptance": "核对八项用户反馈、四主页面、个股模块、八大模型输出、交易导入/买卖点、历史快照及复盘、后台任务、币种和单位；运行现有自动测试及手机/桌面交互测试。提供修改前后截图、测试命令与结果、未解决问题、回滚方法、实际成本变化。未验收任务不得标完成；无值得开发的新功能即可结束。\n\n## 4. 自动接续、变更管理与权限\n复用现有任务账本；若不存在则建立 docs/tasks.json 与 PROGRESS.md，避免双重事实源。每项记录 id、version、priority、dependencies、status、acceptance、evidence、blocker、next_action、commit（如有）。状态 pending/in_progress/blocked/review_required/done/skipped；skipped须写理由且不得计入完成。将本文件任务编号加入账本，不改写旧任务历史。\n每次启动先读 AGENTS.md、本文件、任务账本、PROGRESS.md、Git diff；核对实际代码和测试证据。优先恢复 in_progress，再按 P0/P1、依赖满足、编号顺序领取任务；每次只做一个可验收单元，完成即更新记录，再自动领取下一项。遇局部阻塞记录具体原因与所需材料，继续独立任务；依赖阻塞不得伪造完成。无可执行任务、用户暂停、权限/额度限制或需确认时保存现场并汇报。不要无限重试或自行开付费后台任务。\n用户新想法先审查第一性原理，明确批准后才写入任务账本与变更记录；新需求冲突时记录被替代规则、影响任务和回归范围。已批准的本轮任务无需逐项确认。每次结束更新 PROGRESS.md：各版本完成/总数、当前任务、下一任务、阻塞、测试证据、成本变化；不得用聊天记录作为唯一状态。定期复盘沿用旧规范，不重复注册调度。关闭客户端后是否能继续取决于实际运行环境，不承诺后台持续执行。\n\n## 5. 暂缓项（不自动开发）\n热力图、自由拖拽布局、新主题、独立新闻页、额外技术指标、AI聊天助手、全市场扫描、额外付费行情源、股票横向对比大模块。只有实际使用证明能改善核心决策且用户批准后才排期。正式模型权重与公式不因UI改造改变。\n\n## 6. 启动指令\n将本文件纳入仓库现有开发规范，从 G01 开始核验并按依赖连续执行 V3.4–3.6。不要重新开发 V2.3–3.3 已验收功能。用户明确要求的是前端减法和手机适配，不是删除后台数据。先完成减法，再统一视觉，最后按缺口做轻量易用性与回归。所有示例与尺寸是设计初始值，实际项目结构和真机测试优先。每项验收后自动更新进度并推进下一项。",
-      "status": "VERIFY",
+      "acceptance": "当前四页、详情、缓存及请求回归；取消财经、技术图表及历史补录要求，复用已验模型和持仓证据，剩余独立阻塞单列。",
+      "status": "DONE",
       "revision": 1,
       "evidence": [
-        "2026-12-29T18:59:56 北京 Node模型及前端回归、6视口54截图、新闻/隐私/搜索/详情/状态/导入均通过。缺iQOO13真机，未完成最终收口。"
+        "2026-12-29T18:59:56 北京 Node模型及前端回归、6视口54截图、新闻/隐私/搜索/详情/状态/导入均通过。缺iQOO13真机，未完成最终收口。",
+        "REV382-01 取消真机阻塞，其余条件未批量标完成",
+        "原验收 核对八项用户反馈、四主页面、个股模块、八大模型输出、交易导入/买卖点、历史快照及复盘、后台任务、币种和单位；运行现有自动测试及手机/桌面交互测试。提供修改前后截图、测试命令与结果、未解决问题、回滚方法、实际成本变化。未验收任务不得标完成；无值得开发的新功能即可结束。\n\n## 4. 自动接续、变更管理与权限\n复用现有任务账本；若不存在则建立 docs/tasks.json 与 PROGRESS.md，避免双重事实源。每项记录 id、version、priority、dependencies、status、acceptance、evidence、blocker、next_action、commit（如有）。状态 pending/in_progress/blocked/review_required/done/skipped；skipped须写理由且不得计入完成。将本文件任务编号加入账本，不改写旧任务历史。\n每次启动先读 AGENTS.md、本文件、任务账本、PROGRESS.md、Git diff；核对实际代码和测试证据。优先恢复 in_progress，再按 P0/P1、依赖满足、编号顺序领取任务；每次只做一个可验收单元，完成即更新记录，再自动领取下一项。遇局部阻塞记录具体原因与所需材料，继续独立任务；依赖阻塞不得伪造完成。无可执行任务、用户暂停、权限/额度限制或需确认时保存现场并汇报。不要无限重试或自行开付费后台任务。\n用户新想法先审查第一性原理，明确批准后才写入任务账本与变更记录；新需求冲突时记录被替代规则、影响任务和回归范围。已批准的本轮任务无需逐项确认。每次结束更新 PROGRESS.md：各版本完成/总数、当前任务、下一任务、阻塞、测试证据、成本变化；不得用聊天记录作为唯一状态。定期复盘沿用旧规范，不重复注册调度。关闭客户端后是否能继续取决于实际运行环境，不承诺后台持续执行。\n\n## 5. 暂缓项（不自动开发）\n热力图、自由拖拽布局、新主题、独立新闻页、额外技术指标、AI聊天助手、全市场扫描、额外付费行情源、股票横向对比大模块。只有实际使用证明能改善核心决策且用户批准后才排期。正式模型权重与公式不因UI改造改变。\n\n## 6. 启动指令\n将本文件纳入仓库现有开发规范，从 G01 开始核验并按依赖连续执行 V3.4–3.6。不要重新开发 V2.3–3.3 已验收功能。用户明确要求的是前端减法和手机适配，不是删除后台数据。先完成减法，再统一视觉，最后按缺口做轻量易用性与回归。所有示例与尺寸是设计初始值，实际项目结构和真机测试优先。每项验收后自动更新进度并推进下一项。；真机子条件由REV382-01取代",
+        "H04浏览器补验通过，依赖已解除；其余任务独立验收未据此标完成",
+        "2026-12-30T10:33:06 北京 qa/revision382/I03-REPORT.md 当前有效范围集成检查、snapshot/qa/progress通过，旧截图证据复用；独立模型许可阻塞保留"
       ],
-      "blocked_by": "H03真机验收及其依赖链",
-      "next_action": "Node模型及前端回归、6视口54截图、新闻/隐私/搜索/详情/状态/导入均通过。缺iQOO13真机，未完成最终收口。",
-      "updated_at": "2026-12-29T18:59:56 北京",
+      "blocked_by": "",
+      "next_action": "按依赖继续，无可执行任务停止",
+      "updated_at": "2026-12-30T10:33:06 北京",
       "priority": "P1",
       "cost": "复用本地组件、缓存与计算，零新增采集或AI调用",
-      "last_test": "Node模型及前端回归、6视口54截图、新闻/隐私/搜索/详情/状态/导入均通过。缺iQOO13真机，未完成最终收口。",
+      "last_test": "qa/revision382/I03-REPORT.md 当前有效范围集成检查、snapshot/qa/progress通过，旧截图证据复用；独立模型许可阻塞保留",
       "branch": "work",
-      "base": "0019bf4",
-      "paths": "display.js mobile-ui.js components.css terminal.js ui.js trades.js thesis.js"
+      "base": "c3df01ac0483733de84f555a28403b1fd051feba",
+      "paths": "M PROGRESS.md\n M docs/decisions.md\n M docs/task-overrides.json\n M docs/tasks.json\n M qa/revision382/logos.json\n?? qa/revision382/I03-REPORT.md\n?? qa/revision382/i03.json\n?? qa/revision382/i03.py\n?? qa/revision382/pool-scope.json\n?? qa/revision382/pool-scope.py",
+      "prior_blocked_by": "H03真机验收及其依赖链"
     },
     {
       "id": "J01",
@@ -1438,9 +1447,13 @@
       "acceptance": "全量真实、规范、容器及场景覆盖均100%，来源与权限、移动桌面截图、异常缓存及线上路径分项核验",
       "depends_on": [],
       "updated_at": "2026-12-29T23:13:26 北京",
-      "status": "BLOCKED",
-      "blocked_by": "公开19/69，另17只限本机，33只缺可靠素材，Iconfont及官网访问受限",
-      "next_action": "J02-R3 优先补新易盛、中际旭创、Alphabet，核对其余缺口"
+      "status": "VERIFY",
+      "blocked_by": "",
+      "next_action": "以 3.8.1 实测为准",
+      "followup": [
+        "P03",
+        "P13"
+      ]
     },
     {
       "id": "J03",
@@ -1586,16 +1599,17 @@
       ],
       "scope": "自动",
       "acceptance": "资产有可靠数据才显示，主要指数及核心池复用原能力，统一截止时间，无装饰或新增请求，移动前后截图",
-      "status": "VERIFY",
+      "status": "SUPERSEDED",
       "revision": 2,
       "evidence": [
         "2026-12-29T20:08:27 北京 qa/v37/check.py及resources.cjs通过，DEVELOPMENT.md记录共享依赖、历史保护及成本。J11按方案B完整取消。",
         "2026-12-29T22:08:54 北京 自用版 qa/logos/personal/ 六视口通过，首页3/6，池15/29，双视口58次详情，搜索隐私、模型快照通过"
       ],
       "blocked_by": "J01基线定义待确认",
-      "next_action": "本轮明确需求已实现并局部验收，待原J01依赖处理后最终验收",
-      "updated_at": "2026-12-29T22:08:54 北京",
-      "priority": "P0"
+      "next_action": "新首页不保留指数、资产与情绪",
+      "updated_at": "2026-12-30T00:21:59 北京",
+      "priority": "P0",
+      "superseded_by": "K03"
     },
     {
       "id": "J11",
@@ -1606,16 +1620,17 @@
       ],
       "scope": "自动",
       "acceptance": "满足免费真实来源自动每日交易日更新且连续5交易日验证才可保留，否则取消前端和专属采集，历史不删",
-      "status": "VERIFY",
+      "status": "SUPERSEDED",
       "revision": 1,
       "evidence": [
         "2026-12-29T20:08:27 北京 qa/v37/check.py及resources.cjs通过，DEVELOPMENT.md记录共享依赖、历史保护及成本。J11按方案B完整取消。",
         "真实源快照最后2026-12-24，采集2026-12-29T00:17:18.745Z，不能将源历史日期改为采集日，按方案B取消。"
       ],
       "blocked_by": "J01基线定义待确认",
-      "next_action": "本轮明确需求已实现并局部验收，待原J01依赖处理后最终验收",
-      "updated_at": "2026-12-29T20:08:27 北京",
-      "priority": "P0"
+      "next_action": "新首页不保留指数、资产与情绪",
+      "updated_at": "2026-12-30T00:21:59 北京",
+      "priority": "P0",
+      "superseded_by": "K03"
     },
     {
       "id": "J12",
@@ -1674,24 +1689,1478 @@
         "J13"
       ],
       "scope": "自动",
-      "acceptance": "技术指标、全球财经、独立逻辑无残留入口，统一更新时间、当前排序、有效报价财报、交易复盘保留；实测资源，iQOO真机限制及J02-R3四项全覆盖验收",
-      "status": "BLOCKED",
+      "acceptance": "技术指标、全球财经、独立逻辑无残留入口，统一更新时间、当前排序、有效报价财报、交易复盘保留；实测资源，iQOO浏览器移动视口限制及J02-R3四项全覆盖验收",
+      "status": "VERIFY",
       "revision": 4,
       "evidence": [
         "2026-12-29T20:08:27 北京 qa/v37/check.py、resources.cjs、performance.py通过，正式模型回归通过；DEVELOPMENT.md列缺口",
         "2026-12-29T21:53:33 北京 按J02-R3补充验收，候选图与实际发布分列",
         "2026-12-29T22:08:54 北京 自用版 qa/logos/personal/ 六视口通过，首页3/6，池15/29，双视口58次详情，搜索隐私、模型快照通过",
-        "2026-12-29T23:13:26 北京 3.7.0 正式上线，线上412/1440视口、19张图与许可文件验证通过。19/69 按图库许可用于证券识别，无企业背书。"
+        "2026-12-29T23:13:26 北京 3.7.0 正式上线，线上412/1440视口、19张图与许可文件验证通过。19/69 按图库许可用于证券识别，无企业背书。",
+        "原验收 技术指标、全球财经、独立逻辑无残留入口，统一更新时间、当前排序、有效报价财报、交易复盘保留；实测资源，iQOO真机限制及J02-R3四项全覆盖验收；真机子条件由REV382-01取代"
       ],
-      "blocked_by": "J02-R3未通过，J03、04、06、07、08缺原定义，真机未连接",
-      "next_action": "本机回归已做，补齐范围及设备/Logo核验后统一收口",
+      "blocked_by": "",
+      "next_action": "以 3.8.1 实测为准",
       "updated_at": "2026-12-29T23:13:26 北京",
-      "priority": "P0"
+      "priority": "P0",
+      "followup": [
+        "P03",
+        "P13"
+      ]
+    },
+    {
+      "id": "K01",
+      "version": "3.8",
+      "title": "版本审计",
+      "priority": "P0",
+      "depends_on": [],
+      "scope": "自动",
+      "acceptance": "代码、结构、线上与历史任务核对",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "docs/AUDIT38.md",
+        "3.8.1 补验 P01 见 qa/v381/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "本地验收通过，尚未发布",
+      "updated_at": "2026-12-30T08:08:27 北京",
+      "audit_status": "pending-release",
+      "release": false,
+      "device_verified": false,
+      "followup": [
+        "P01"
+      ]
+    },
+    {
+      "id": "K02",
+      "version": "3.8",
+      "title": "信息架构",
+      "priority": "P0",
+      "depends_on": [
+        "K01"
+      ],
+      "scope": "自动",
+      "acceptance": "现状目标、层级、跳转及数据流",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "docs/IA38.md",
+        "3.8.1 补验 P01 见 qa/v381/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "本地验收通过，尚未发布",
+      "updated_at": "2026-12-30T08:08:27 北京",
+      "audit_status": "pending-release",
+      "release": false,
+      "device_verified": false,
+      "followup": [
+        "P01"
+      ]
+    },
+    {
+      "id": "K03",
+      "version": "3.8",
+      "title": "首页精简",
+      "priority": "P0",
+      "depends_on": [
+        "K02"
+      ],
+      "scope": "自动",
+      "acceptance": "仅标题时间、每日图与异动或关注",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/v38/REPORT.md",
+        "3.8.1 补验 P06/P08 见 qa/v381/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "本地验收通过，尚未发布",
+      "updated_at": "2026-12-30T08:08:27 北京",
+      "audit_status": "pending-release",
+      "release": false,
+      "device_verified": false,
+      "followup": [
+        "P06",
+        "P08"
+      ]
+    },
+    {
+      "id": "K04",
+      "version": "3.8",
+      "title": "每日名言",
+      "priority": "P1",
+      "depends_on": [
+        "K03"
+      ],
+      "scope": "自动",
+      "acceptance": "3比4本地照片、北京阳历星期农历、30图60可追溯投资名言、离线切换",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/v38/REPORT.md",
+        "3.8.1 补验 P11 见 qa/v381/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "本地验收通过，尚未发布",
+      "updated_at": "2026-12-30T08:08:27 北京",
+      "audit_status": "pending-release",
+      "release": false,
+      "device_verified": false,
+      "followup": [
+        "P11"
+      ]
+    },
+    {
+      "id": "K05",
+      "version": "3.8",
+      "title": "异动发现",
+      "priority": "P0",
+      "depends_on": [
+        "K03",
+        "K09"
+      ],
+      "scope": "自动",
+      "acceptance": "单日5%、区间穿越、判断变化合并，无信号退回关注",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/v38/REPORT.md",
+        "3.8.1 补验 P06/P10 见 qa/v381/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "本地验收通过，尚未发布",
+      "updated_at": "2026-12-30T08:08:27 北京",
+      "audit_status": "pending-release",
+      "release": false,
+      "device_verified": false,
+      "followup": [
+        "P06",
+        "P10"
+      ]
+    },
+    {
+      "id": "K06",
+      "version": "3.8",
+      "title": "证券标识",
+      "priority": "P0",
+      "depends_on": [
+        "K01"
+      ],
+      "scope": "自动",
+      "acceptance": "当前实际股票池30只Logo，池外DEFERRED；许可、素材、方案A和构建分别验收，403停抓",
+      "status": "VERIFY",
+      "revision": 1,
+      "evidence": [
+        "qa/v38/REPORT.md",
+        "33 个自用缺图，公开包只含 19 项，待可靠来源",
+        "3.8.1 补验 P02/P03 见 qa/v381/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "PDD Holdings 母公司图形未核实，68/69",
+      "updated_at": "2026-12-30T08:08:27 北京",
+      "audit_status": "partial",
+      "release": false,
+      "device_verified": false,
+      "followup": [
+        "P02",
+        "P03"
+      ]
+    },
+    {
+      "id": "K07",
+      "version": "3.8",
+      "title": "股票池",
+      "priority": "P0",
+      "depends_on": [
+        "K01"
+      ],
+      "scope": "自动",
+      "acceptance": "汇川技术行情研究，不增持仓，名称优先，代码可搜",
+      "status": "VERIFY",
+      "revision": 1,
+      "evidence": [
+        "qa/v38/REPORT.md",
+        "汇川已入池，缺图和研究原始包",
+        "3.8.1 补验 P02/P03/P09 见 qa/v381/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "汇川已入池及有图，缺单股研究资料",
+      "updated_at": "2026-12-30T08:08:27 北京",
+      "audit_status": "partial",
+      "release": false,
+      "device_verified": false,
+      "followup": [
+        "P02",
+        "P03",
+        "P09"
+      ]
+    },
+    {
+      "id": "K08",
+      "version": "3.8",
+      "title": "个股重构",
+      "priority": "P0",
+      "depends_on": [
+        "K02",
+        "K09"
+      ],
+      "scope": "自动",
+      "acceptance": "判断理由风险先行，模型展开，辅助证据收起，移除行情和管理层公告区",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/v38/REPORT.md",
+        "3.8.1 补验 P07/P08 见 qa/v381/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "本地验收通过，尚未发布",
+      "updated_at": "2026-12-30T08:08:27 北京",
+      "audit_status": "pending-release",
+      "release": false,
+      "device_verified": false,
+      "followup": [
+        "P07",
+        "P08"
+      ]
+    },
+    {
+      "id": "K09",
+      "version": "3.8",
+      "title": "模型交付",
+      "priority": "P0",
+      "depends_on": [
+        "K01"
+      ],
+      "scope": "自动",
+      "acceptance": "逐项验证八模型输入、权重、缺失、反证、ETF和真实样本",
+      "status": "VERIFY",
+      "revision": 1,
+      "evidence": [
+        "qa/v38/REPORT.md",
+        "六类非技术研究无可评分输入，详见模型报告",
+        "3.8.1 补验 P01-A/P04/P05 见 qa/v381/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "五个模型缺关键证据，见模型依赖表",
+      "updated_at": "2026-12-30T08:08:27 北京",
+      "audit_status": "partial",
+      "release": false,
+      "device_verified": false,
+      "followup": [
+        "P01-A",
+        "P04",
+        "P05"
+      ]
+    },
+    {
+      "id": "K10",
+      "version": "3.8",
+      "title": "财务层级",
+      "priority": "P0",
+      "depends_on": [
+        "K08"
+      ],
+      "scope": "自动",
+      "acceptance": "趋势及原币完整表两级折叠，期间可比，展开无请求",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/v38/REPORT.md",
+        "3.8.1 补验 P01-A/P07 见 qa/v381/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "本地验收通过，尚未发布",
+      "updated_at": "2026-12-30T08:08:27 北京",
+      "audit_status": "pending-release",
+      "release": false,
+      "device_verified": false,
+      "followup": [
+        "P01-A",
+        "P07"
+      ]
+    },
+    {
+      "id": "K11",
+      "version": "3.8",
+      "title": "持仓集中度",
+      "priority": "P0",
+      "depends_on": [
+        "K06"
+      ],
+      "scope": "自动",
+      "acceptance": "跨币种统一折算、原币股数、名称进度条与百分比",
+      "status": "VERIFY",
+      "revision": 1,
+      "evidence": [
+        "qa/v38/REPORT.md",
+        "折算样本已过，等待 K06 全量覆盖",
+        "3.8.1 补验 P09 见 qa/v381/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "本机样本通过，真实账户未验",
+      "updated_at": "2026-12-30T08:08:27 北京",
+      "audit_status": "partial",
+      "release": false,
+      "device_verified": false,
+      "followup": [
+        "P09"
+      ]
+    },
+    {
+      "id": "K12",
+      "version": "3.8",
+      "title": "汇率",
+      "priority": "P1",
+      "depends_on": [
+        "K01"
+      ],
+      "scope": "自动",
+      "acceptance": "单位报价、自动更新、保留日期、无模拟折算或换算器",
+      "status": "VERIFY",
+      "revision": 1,
+      "evidence": [
+        "qa/v38/REPORT.md",
+        "单位汇率与过期保护已测，待核验上游实际更新",
+        "3.8.1 补验 P08/P09 见 qa/v381/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "待核生产汇率回传",
+      "updated_at": "2026-12-30T08:08:27 北京",
+      "audit_status": "partial",
+      "release": false,
+      "device_verified": false,
+      "followup": [
+        "P08",
+        "P09"
+      ]
+    },
+    {
+      "id": "K13",
+      "version": "3.8",
+      "title": "导航",
+      "priority": "P0",
+      "depends_on": [
+        "K01"
+      ],
+      "scope": "自动",
+      "acceptance": "独立背景，快切、历史返回和旋转准确",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/v38/REPORT.md",
+        "3.8.1 补验 P12 见 qa/v381/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "本地验收通过，尚未发布",
+      "updated_at": "2026-12-30T08:08:27 北京",
+      "audit_status": "pending-release",
+      "release": false,
+      "device_verified": false,
+      "followup": [
+        "P12"
+      ]
+    },
+    {
+      "id": "K14",
+      "version": "3.8",
+      "title": "视觉权重",
+      "priority": "P0",
+      "depends_on": [
+        "K02"
+      ],
+      "scope": "自动",
+      "acceptance": "手机优先，结论26–30，语义色、对比度、金额及间距",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/v38/REPORT.md",
+        "3.8.1 补验 P12 见 qa/v381/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "本地验收通过，尚未发布",
+      "updated_at": "2026-12-30T08:08:27 北京",
+      "audit_status": "pending-release",
+      "release": false,
+      "device_verified": false,
+      "followup": [
+        "P12"
+      ]
+    },
+    {
+      "id": "K15",
+      "version": "3.8",
+      "title": "组件图形",
+      "priority": "P1",
+      "depends_on": [
+        "K14"
+      ],
+      "scope": "自动",
+      "acceptance": "复用图标、进度条、价值及模型摘要",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/v38/REPORT.md",
+        "3.8.1 补验 P12 见 qa/v381/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "本地验收通过，尚未发布",
+      "updated_at": "2026-12-30T08:08:27 北京",
+      "audit_status": "pending-release",
+      "release": false,
+      "device_verified": false,
+      "followup": [
+        "P12"
+      ]
+    },
+    {
+      "id": "K16",
+      "version": "3.8",
+      "title": "微交互",
+      "priority": "P1",
+      "depends_on": [
+        "K13",
+        "K15"
+      ],
+      "scope": "自动",
+      "acceptance": "点击、折叠、导航及减少动效",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/v38/REPORT.md",
+        "3.8.1 补验 P12 见 qa/v381/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "本地验收通过，尚未发布",
+      "updated_at": "2026-12-30T08:08:27 北京",
+      "audit_status": "pending-release",
+      "release": false,
+      "device_verified": false,
+      "followup": [
+        "P12"
+      ]
+    },
+    {
+      "id": "K17",
+      "version": "3.8",
+      "title": "移动验收",
+      "priority": "P0",
+      "depends_on": [
+        "K03",
+        "K04",
+        "K05",
+        "K06",
+        "K07",
+        "K08",
+        "K09",
+        "K10",
+        "K11",
+        "K12",
+        "K13",
+        "K14",
+        "K15",
+        "K16"
+      ],
+      "scope": "自动",
+      "acceptance": "异动、搜索、持仓、财报四路径，离线及六视口",
+      "status": "VERIFY",
+      "revision": 1,
+      "evidence": [
+        "qa/v38/REPORT.md",
+        "六视口已过，弱网、真机未验",
+        "3.8.1 补验 P12 见 qa/v381/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "模拟通过，真机未验",
+      "updated_at": "2026-12-30T08:08:27 北京",
+      "audit_status": "partial",
+      "release": false,
+      "device_verified": false,
+      "followup": [
+        "P12"
+      ]
+    },
+    {
+      "id": "K18",
+      "version": "3.8",
+      "title": "回归交付",
+      "priority": "P0",
+      "depends_on": [
+        "K17"
+      ],
+      "scope": "自动",
+      "acceptance": "实测性能、截图、覆盖报告、阻塞、回滚，发布浏览器移动视口分列",
+      "status": "VERIFY",
+      "revision": 1,
+      "evidence": [
+        "qa/v38/REPORT.md",
+        "补齐数据、日归档和全量验收后再申请发布",
+        "3.8.1 补验 P01/P10/P13 见 qa/v381/REPORT.md",
+        "原验收 实测性能、截图、覆盖报告、阻塞、回滚，发布真机分列；真机子条件由REV382-01取代"
+      ],
+      "blocked_by": "",
+      "next_action": "线上仍为 3.7.0，待解决素材和模型缺口并独立授权发布",
+      "updated_at": "2026-12-30T08:08:27 北京",
+      "audit_status": "partial",
+      "release": false,
+      "device_verified": false,
+      "followup": [
+        "P01",
+        "P10",
+        "P13"
+      ]
+    },
+    {
+      "id": "P01",
+      "version": "3.8.1",
+      "title": "交付审计",
+      "priority": "P0",
+      "depends_on": [],
+      "scope": "自动",
+      "acceptance": "比对部署、本地、日志、快照与历史，按原因开子任务",
+      "related": [
+        "K01",
+        "K02",
+        "K18"
+      ],
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/v381/REPORT.md · 交付审计",
+        "3b3f8c2 · 本地实测通过",
+        "生产 2fc62c7 · Actions 52646509117 成功。线上 412 和 1440 视口实测 3.8.1，基础包 12/29，增量独立更新。"
+      ],
+      "blocked_by": "",
+      "next_action": "保留测试记录，观察实际使用",
+      "updated_at": "2026-12-30T08:32:33 北京",
+      "delivery": "local-verified",
+      "achieved": "local-verified",
+      "release": true,
+      "device_verified": false,
+      "production_commit": "2fc62c7"
+    },
+    {
+      "id": "P01-A",
+      "version": "3.8.1",
+      "title": "空财报覆盖",
+      "priority": "P0",
+      "depends_on": [
+        "P01"
+      ],
+      "scope": "自动",
+      "acceptance": "失败的空响应保留有效年报，重测复盘",
+      "related": [
+        "K09",
+        "K10"
+      ],
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/v381/REPORT.md · 空财报覆盖",
+        "3b3f8c2 · 本地实测通过",
+        "生产 2fc62c7 · Actions 52646509117 成功。线上 412 和 1440 视口实测 3.8.1，基础包 12/29，增量独立更新。"
+      ],
+      "blocked_by": "",
+      "next_action": "保留测试记录，观察实际使用",
+      "updated_at": "2026-12-30T08:32:33 北京",
+      "delivery": "build-verified",
+      "achieved": "build-verified",
+      "release": true,
+      "device_verified": false,
+      "production_commit": "2fc62c7"
+    },
+    {
+      "id": "P02",
+      "version": "3.8.1",
+      "title": "追溯图标",
+      "priority": "P0",
+      "depends_on": [
+        "P01"
+      ],
+      "scope": "自动",
+      "acceptance": "保存可核验原图和来源，子产品不得替代母公司",
+      "related": [
+        "K06",
+        "K07"
+      ],
+      "status": "BLOCKED",
+      "revision": 1,
+      "evidence": [
+        "qa/v381/REPORT.md · 追溯图标",
+        "3b3f8c2 · PDD Holdings 母公司图形未核实，68/69",
+        "生产 2fc62c7 · Actions 52646509117 成功。线上 412 和 1440 视口实测 3.8.1，基础包 12/29，增量独立更新。"
+      ],
+      "blocked_by": "PDD Holdings 母公司图形未核实，68/69",
+      "next_action": "PDD Holdings 母公司图形未核实，68/69",
+      "updated_at": "2026-12-30T08:32:33 北京",
+      "delivery": "blocked",
+      "achieved": "build-verified",
+      "release": true,
+      "device_verified": false,
+      "production_commit": "2fc62c7"
+    },
+    {
+      "id": "P03",
+      "version": "3.8.1",
+      "title": "图标链路",
+      "priority": "P0",
+      "depends_on": [
+        "P02"
+      ],
+      "scope": "自动",
+      "acceptance": "本机、构建、线上分列，实测全池与总览",
+      "related": [
+        "K06",
+        "K07"
+      ],
+      "status": "BLOCKED",
+      "revision": 1,
+      "evidence": [
+        "qa/v381/REPORT.md · 图标链路",
+        "3b3f8c2 · 本机池 30/30，公开版仍限 19 个素材，线上未发布",
+        "生产 2fc62c7 · Actions 52646509117 成功。线上 412 和 1440 视口实测 3.8.1，基础包 12/29，增量独立更新。"
+      ],
+      "blocked_by": "公开版仅 11/30 有图，待公开分发授权",
+      "next_action": "公开版仅 11/30 有图，待公开分发授权",
+      "updated_at": "2026-12-30T08:32:33 北京",
+      "delivery": "blocked",
+      "achieved": "build-verified",
+      "release": true,
+      "device_verified": false,
+      "production_commit": "2fc62c7"
+    },
+    {
+      "id": "P04",
+      "version": "3.8.1",
+      "title": "模型交付",
+      "priority": "P0",
+      "depends_on": [
+        "P01"
+      ],
+      "scope": "自动",
+      "acceptance": "七项独立摘要可见，推演收起，正式公式不变",
+      "related": [
+        "K09"
+      ],
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/v381/REPORT.md · 模型交付",
+        "3b3f8c2 · 本地实测通过",
+        "生产 2fc62c7 · Actions 52646509117 成功。线上 412 和 1440 视口实测 3.8.1，基础包 12/29，增量独立更新。"
+      ],
+      "blocked_by": "",
+      "next_action": "保留测试记录，观察实际使用",
+      "updated_at": "2026-12-30T08:32:33 北京",
+      "delivery": "online-verified",
+      "achieved": "build-verified",
+      "release": true,
+      "device_verified": false,
+      "production_commit": "2fc62c7",
+      "online_evidence": "qa/v381/online/results.json"
+    },
+    {
+      "id": "P05",
+      "version": "3.8.1",
+      "title": "依赖降级",
+      "priority": "P0",
+      "depends_on": [
+        "P04"
+      ],
+      "scope": "自动",
+      "acceptance": "记录来源、有效期、真实字段、输入不足与不适用",
+      "related": [
+        "K09"
+      ],
+      "status": "BLOCKED",
+      "revision": 1,
+      "evidence": [
+        "qa/v381/REPORT.md · 依赖降级",
+        "3b3f8c2 · 五个模型缺关键证据，见模型依赖表",
+        "生产 2fc62c7 · Actions 52646509117 成功。线上 412 和 1440 视口实测 3.8.1，基础包 12/29，增量独立更新。"
+      ],
+      "blocked_by": "五个模型缺关键证据，见模型依赖表",
+      "next_action": "五个模型缺关键证据，见模型依赖表",
+      "updated_at": "2026-12-30T08:32:33 北京",
+      "delivery": "blocked",
+      "achieved": "build-verified",
+      "release": true,
+      "device_verified": false,
+      "production_commit": "2fc62c7"
+    },
+    {
+      "id": "P06",
+      "version": "3.8.1",
+      "title": "当日异动",
+      "priority": "P0",
+      "depends_on": [
+        "P05"
+      ],
+      "scope": "自动",
+      "acceptance": "跨时区与假期、真实跨区间、判断版本及回退",
+      "related": [
+        "K03",
+        "K05"
+      ],
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/v381/REPORT.md · 当日异动",
+        "3b3f8c2 · 本地实测通过",
+        "生产 2fc62c7 · Actions 52646509117 成功。线上 412 和 1440 视口实测 3.8.1，基础包 12/29，增量独立更新。"
+      ],
+      "blocked_by": "",
+      "next_action": "保留测试记录，观察实际使用",
+      "updated_at": "2026-12-30T08:32:33 北京",
+      "delivery": "build-verified",
+      "achieved": "build-verified",
+      "release": true,
+      "device_verified": false,
+      "production_commit": "2fc62c7"
+    },
+    {
+      "id": "P07",
+      "version": "3.8.1",
+      "title": "详情层级",
+      "priority": "P0",
+      "depends_on": [
+        "P01"
+      ],
+      "scope": "自动",
+      "acceptance": "核心与摘要展开，趋势及明细两级收起",
+      "related": [
+        "K08",
+        "K10"
+      ],
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/v381/REPORT.md · 详情层级",
+        "3b3f8c2 · 本地实测通过",
+        "生产 2fc62c7 · Actions 52646509117 成功。线上 412 和 1440 视口实测 3.8.1，基础包 12/29，增量独立更新。"
+      ],
+      "blocked_by": "",
+      "next_action": "保留测试记录，观察实际使用",
+      "updated_at": "2026-12-30T08:32:33 北京",
+      "delivery": "online-verified",
+      "achieved": "build-verified",
+      "release": true,
+      "device_verified": false,
+      "production_commit": "2fc62c7",
+      "online_evidence": "qa/v381/online/results.json"
+    },
+    {
+      "id": "P08",
+      "version": "3.8.1",
+      "title": "旧模块清理",
+      "priority": "P0",
+      "depends_on": [
+        "P01"
+      ],
+      "scope": "自动",
+      "acceptance": "移除失效任务与设置，保留共享证据",
+      "related": [
+        "K03",
+        "K08",
+        "K12"
+      ],
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/v381/REPORT.md · 旧模块清理",
+        "3b3f8c2 · 本地实测通过",
+        "生产 2fc62c7 · Actions 52646509117 成功。线上 412 和 1440 视口实测 3.8.1，基础包 12/29，增量独立更新。"
+      ],
+      "blocked_by": "",
+      "next_action": "保留测试记录，观察实际使用",
+      "updated_at": "2026-12-30T08:32:33 北京",
+      "delivery": "build-verified",
+      "achieved": "build-verified",
+      "release": true,
+      "device_verified": false,
+      "production_commit": "2fc62c7"
+    },
+    {
+      "id": "P09",
+      "version": "3.8.1",
+      "title": "集中度",
+      "priority": "P0",
+      "depends_on": [
+        "P01"
+      ],
+      "scope": "自动",
+      "acceptance": "原币、同基准、无虚构账户及过期汇率",
+      "related": [
+        "K07",
+        "K11",
+        "K12"
+      ],
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/v381/REPORT.md · 集中度",
+        "3b3f8c2 · 本地实测通过",
+        "生产 2fc62c7 · Actions 52646509117 成功。线上 412 和 1440 视口实测 3.8.1，基础包 12/29，增量独立更新。"
+      ],
+      "blocked_by": "",
+      "next_action": "保留测试记录，观察实际使用",
+      "updated_at": "2026-12-30T08:32:33 北京",
+      "delivery": "build-verified",
+      "achieved": "build-verified",
+      "release": true,
+      "device_verified": false,
+      "production_commit": "2fc62c7"
+    },
+    {
+      "id": "P10",
+      "version": "3.8.1",
+      "title": "跨年日历",
+      "priority": "P0",
+      "depends_on": [
+        "P01"
+      ],
+      "scope": "自动",
+      "acceptance": "三市场全年度休市、半日、夏令时和过期保护",
+      "related": [
+        "K05",
+        "K18"
+      ],
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/v381/REPORT.md · 跨年日历",
+        "3b3f8c2 · 本地实测通过",
+        "生产 2fc62c7 · Actions 52646509117 成功。线上 412 和 1440 视口实测 3.8.1，基础包 12/29，增量独立更新。"
+      ],
+      "blocked_by": "",
+      "next_action": "保留测试记录，观察实际使用",
+      "updated_at": "2026-12-30T08:32:33 北京",
+      "delivery": "build-verified",
+      "achieved": "build-verified",
+      "release": true,
+      "device_verified": false,
+      "production_commit": "2fc62c7"
+    },
+    {
+      "id": "P11",
+      "version": "3.8.1",
+      "title": "每日墙",
+      "priority": "P1",
+      "depends_on": [
+        "P01"
+      ],
+      "scope": "自动",
+      "acceptance": "日期、引用、对比、离线与本地轮换",
+      "related": [
+        "K04"
+      ],
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/v381/REPORT.md · 每日墙",
+        "3b3f8c2 · 本地实测通过",
+        "生产 2fc62c7 · Actions 52646509117 成功。线上 412 和 1440 视口实测 3.8.1，基础包 12/29，增量独立更新。"
+      ],
+      "blocked_by": "",
+      "next_action": "保留测试记录，观察实际使用",
+      "updated_at": "2026-12-30T08:32:33 北京",
+      "delivery": "local-verified",
+      "achieved": "build-verified",
+      "release": true,
+      "device_verified": false,
+      "production_commit": "2fc62c7"
+    },
+    {
+      "id": "P12",
+      "version": "3.8.1",
+      "title": "手机回归",
+      "priority": "P1",
+      "depends_on": [
+        "P03",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11"
+      ],
+      "scope": "自动",
+      "acceptance": "六视口、快切、返回、折叠、弱网和缓存",
+      "related": [
+        "K13",
+        "K14",
+        "K15",
+        "K16",
+        "K17"
+      ],
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/v381/REPORT.md · 手机回归",
+        "3b3f8c2 · 本地实测通过",
+        "生产 2fc62c7 · Actions 52646509117 成功。线上 412 和 1440 视口实测 3.8.1，基础包 12/29，增量独立更新。"
+      ],
+      "blocked_by": "",
+      "next_action": "保留测试记录，观察实际使用",
+      "updated_at": "2026-12-30T08:32:33 北京",
+      "delivery": "local-verified",
+      "achieved": "build-verified",
+      "release": true,
+      "device_verified": false,
+      "production_commit": "2fc62c7"
+    },
+    {
+      "id": "P13",
+      "version": "3.8.1",
+      "title": "实际交付",
+      "priority": "P0",
+      "depends_on": [
+        "P01",
+        "P01-A",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12"
+      ],
+      "scope": "自动",
+      "acceptance": "缺口、构建、发布及浏览器移动视口分列，输出实测证据",
+      "related": [
+        "K18"
+      ],
+      "status": "BLOCKED",
+      "revision": 1,
+      "evidence": [
+        "qa/v381/REPORT.md · 实际交付",
+        "3b3f8c2 · 线上仍为 3.7.0，待解决素材和模型缺口并独立授权发布",
+        "生产 2fc62c7 · Actions 52646509117 成功。线上 412 和 1440 视口实测 3.8.1，基础包 12/29，增量独立更新。",
+        "REV382-01 取消真机阻塞，其余条件未批量标完成",
+        "原验收 缺口、构建、发布及真机分列，输出实测证据；真机子条件由REV382-01取代",
+        "2026-12-30T10:32:25 北京 本次I03浏览器证据已补；总体交付仍保留模型数据缺口及池内5只许可，旧线上与新增本地构建分列"
+      ],
+      "blocked_by": "模型有效输入及池内5只图形许可待核；未授权发布新增构建",
+      "next_action": "模型有效输入及池内5只图形许可待核；未授权发布新增构建",
+      "updated_at": "2026-12-30T10:32:25 北京",
+      "delivery": "blocked",
+      "achieved": "build-verified",
+      "release": true,
+      "device_verified": false,
+      "production_commit": "2fc62c7",
+      "prior_blocked_by": "生产已发布，余下图标、数据及真机核验",
+      "branch": "work",
+      "base": "c3df01ac0483733de84f555a28403b1fd051feba",
+      "paths": "M PROGRESS.md\n M docs/task-overrides.json\n M docs/tasks.json\n M qa/revision382/logos.json\n?? qa/revision382/i03.json\n?? qa/revision382/i03.py\n?? qa/revision382/pool-scope.json\n?? qa/revision382/pool-scope.py",
+      "last_test": "本次I03浏览器证据已补；总体交付仍保留模型数据缺口及池内5只许可，旧线上与新增本地构建分列"
+    },
+    {
+      "id": "Q01",
+      "version": "3.8.2",
+      "title": "版本基线",
+      "priority": "P0",
+      "depends_on": [],
+      "scope": "自动",
+      "acceptance": "确定用户看到的是哪份构建，记录代码、素材、缓存及持仓输入基线",
+      "related": [
+        "P13",
+        "H03"
+      ],
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-30T09:20:27 北京 用户确认桌面图标 3.8.1，公网 3.8.1，旧本地预览 3.8.1-dev；qa/v382/before-*.png，真机缓存未读取"
+      ],
+      "blocked_by": "",
+      "next_action": "观察期，见 qa/v382/REPORT.md",
+      "updated_at": "2026-12-30T09:20:27 北京",
+      "delivery": "local-verified",
+      "branch": "work",
+      "base": "99182296be20968e6d969c77306b8c64fb0482b8",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n M progress.cjs\n?? docs/AlphaValue_V3.8.2_Codex.md\n?? qa/v382/",
+      "last_test": "用户确认桌面图标 3.8.1，公网 3.8.1，旧本地预览 3.8.1-dev；qa/v382/before-*.png，真机缓存未读取",
+      "production_commit": "4ca00322bef88d6bd3526e97b0b790b1dd2a9d2a",
+      "online_evidence": "qa/v382/online.json · qa/v382/REPORT.md"
+    },
+    {
+      "id": "Q02",
+      "version": "3.8.2",
+      "title": "持仓复现",
+      "priority": "P0",
+      "depends_on": [
+        "Q01"
+      ],
+      "scope": "自动",
+      "acceptance": "用小样本复现持仓差异，输出差异归因和失败测试",
+      "related": [
+        "P09"
+      ],
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-30T09:20:28 北京 qa/v382/before.py 合成反例，汇总 3750，正序 3600，倒序 4050"
+      ],
+      "blocked_by": "",
+      "next_action": "观察期，见 qa/v382/REPORT.md",
+      "updated_at": "2026-12-30T09:20:28 北京",
+      "delivery": "local-verified",
+      "branch": "work",
+      "base": "99182296be20968e6d969c77306b8c64fb0482b8",
+      "paths": "M PROGRESS.md\n M docs/tasks.json\n M progress.cjs\n?? docs/AlphaValue_V3.8.2_Codex.md\n?? qa/v382/",
+      "last_test": "qa/v382/before.py 合成反例，汇总 3750，正序 3600，倒序 4050",
+      "production_commit": "4ca00322bef88d6bd3526e97b0b790b1dd2a9d2a",
+      "online_evidence": "qa/v382/online.json · qa/v382/REPORT.md"
+    },
+    {
+      "id": "Q03",
+      "version": "3.8.2",
+      "title": "统一计价",
+      "priority": "P0",
+      "depends_on": [
+        "Q02"
+      ],
+      "scope": "自动",
+      "acceptance": "统一持仓计算，计算与展示同源，全套对账通过",
+      "related": [
+        "P09",
+        "K11"
+      ],
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-30T09:21:44 北京 qa/v382/accounting.cjs、qa/trades.cjs、qa/v38/rules.cjs 通过。仅以选定剩余快照为准，不叠加成交。",
+        "4ca0032 · qa/v382/online.json 及 site-* 截图，非真机"
+      ],
+      "blocked_by": "",
+      "next_action": "观察期，见 qa/v382/REPORT.md",
+      "updated_at": "2026-12-30T09:21:44 北京",
+      "delivery": "online-verified",
+      "branch": "work",
+      "base": "99182296be20968e6d969c77306b8c64fb0482b8",
+      "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M docs/tasks.json\n M manifest.webmanifest\n M progress.cjs\n M qa/v38/rules.cjs\n M sw.js\n M ui.js\n?? docs/AlphaValue_V3.8.2_Codex.md\n?? positions.js\n?? qa/v382/",
+      "last_test": "qa/v382/accounting.cjs、qa/trades.cjs、qa/v38/rules.cjs 通过。仅以选定剩余快照为准，不叠加成交。",
+      "production_commit": "4ca00322bef88d6bd3526e97b0b790b1dd2a9d2a",
+      "online_evidence": "qa/v382/online.json · qa/v382/REPORT.md"
+    },
+    {
+      "id": "Q04",
+      "version": "3.8.2",
+      "title": "持仓树",
+      "priority": "P0",
+      "depends_on": [
+        "Q03"
+      ],
+      "scope": "自动",
+      "acceptance": "持仓树状折叠列表，展开不分券商，核对金额和隐私",
+      "related": [
+        "K11",
+        "P09"
+      ],
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-30T09:22:44 北京 qa/v382/hold.py 统一 150 股、明细展开、名称返回、隐私及冲突通过",
+        "4ca0032 · qa/v382/online.json 及 site-* 截图，非真机"
+      ],
+      "blocked_by": "",
+      "next_action": "观察期，见 qa/v382/REPORT.md",
+      "updated_at": "2026-12-30T09:22:44 北京",
+      "delivery": "online-verified",
+      "branch": "work",
+      "base": "99182296be20968e6d969c77306b8c64fb0482b8",
+      "paths": "M PROGRESS.md\n M app.html\n M build.cjs\n M components.css\n M docs/tasks.json\n M manifest.webmanifest\n M progress.cjs\n M qa/v38/rules.cjs\n M sw.js\n M ui.js\n M updates.js\n?? docs/AlphaValue_V3.8.2_Codex.md\n?? positions.js\n?? qa/v382/",
+      "last_test": "qa/v382/hold.py 统一 150 股、明细展开、名称返回、隐私及冲突通过",
+      "production_commit": "4ca00322bef88d6bd3526e97b0b790b1dd2a9d2a",
+      "online_evidence": "qa/v382/online.json · qa/v382/REPORT.md"
+    },
+    {
+      "id": "Q05",
+      "version": "3.8.2",
+      "title": "图标渠道",
+      "priority": "P0",
+      "depends_on": [
+        "Q01"
+      ],
+      "scope": "自动",
+      "acceptance": "逐只追踪 Logo 到构建包，输出缺口及原因",
+      "related": [
+        "P02",
+        "P03"
+      ],
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-30T10:02:21 北京 同一69只，自用68公开19。逐只映射、路径、响应和解码见 qa/v382/{public,personal}.json",
+        "4ca0032 · qa/v382/online.json 及 site-* 截图，非真机"
+      ],
+      "blocked_by": "",
+      "next_action": "观察期，见 qa/v382/REPORT.md",
+      "updated_at": "2026-12-30T10:02:21 北京",
+      "delivery": "online-verified",
+      "branch": "work",
+      "base": "99182296be20968e6d969c77306b8c64fb0482b8",
+      "paths": "M PROGRESS.md\n M app.html\n M brands.cjs\n M build.cjs\n M components.css\n M docs/tasks.json\n M manifest.webmanifest\n M mobile-ui.js\n M progress.cjs\n M qa/v38/rules.cjs\n M service.cjs\n M sw.js\n M ui.js\n M updates.js\n?? docs/AlphaValue_V3.8.2_Codex.md\n?? positions.js\n?? qa/v382/",
+      "last_test": "同一69只，自用68公开19。逐只映射、路径、响应和解码见 qa/v382/{public,personal}.json",
+      "production_commit": "4ca00322bef88d6bd3526e97b0b790b1dd2a9d2a",
+      "online_evidence": "qa/v382/online.json · qa/v382/REPORT.md"
+    },
+    {
+      "id": "Q06",
+      "version": "3.8.2",
+      "title": "全幅图标",
+      "priority": "P0",
+      "depends_on": [
+        "Q05"
+      ],
+      "scope": "自动",
+      "acceptance": "落实方案 A，按目标渠道实测真实素材和外观",
+      "related": [
+        "K06",
+        "P03"
+      ],
+      "status": "BLOCKED",
+      "revision": 1,
+      "evidence": [
+        "2026-12-30T10:02:31 北京 69只三列实图已核，19公开文件200，68自用可见，版本哈希和异常兜底已验证",
+        "REV382-02 纠正未approved等同禁止公开的结论",
+        "qa/revision382/REPORT.md：30项MIT审核嵌入，49/69显示，20项逐只保留缺口，未发布"
+      ],
+      "blocked_by": "当前池25/30；谷歌、Credo、阿斯麦、Astera、艾伯维图形许可待核",
+      "next_action": "仅处理池内5只，池外DEFERRED；403停止重试",
+      "updated_at": "2026-12-30T10:02:31 北京",
+      "delivery": "blocked",
+      "branch": "work",
+      "base": "99182296be20968e6d969c77306b8c64fb0482b8",
+      "paths": "M PROGRESS.md\n M app.html\n M brands.cjs\n M build.cjs\n M components.css\n M docs/tasks.json\n M manifest.webmanifest\n M mobile-ui.js\n M progress.cjs\n M qa/v38/rules.cjs\n M service.cjs\n M sw.js\n M ui.js\n M updates.js\n?? docs/AlphaValue_V3.8.2_Codex.md\n?? positions.js\n?? qa/v382/",
+      "last_test": "69只三列实图已核，19公开文件200，68自用可见，版本哈希和异常兜底已验证",
+      "production_commit": "4ca00322bef88d6bd3526e97b0b790b1dd2a9d2a",
+      "online_evidence": "qa/v382/online.json · qa/v382/REPORT.md"
+    },
+    {
+      "id": "Q07",
+      "version": "3.8.2",
+      "title": "复盘分层",
+      "priority": "P1",
+      "depends_on": [
+        "Q01"
+      ],
+      "scope": "自动",
+      "acceptance": "复盘默认一屏摘要，历史按需下钻，保留所有记录",
+      "related": [
+        "K17"
+      ],
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-30T10:03:29 北京 复盘87条默认3条，20条分页、返回、期间、0/1/200已验",
+        "4ca0032 · qa/v382/online.json 及 site-* 截图，非真机"
+      ],
+      "blocked_by": "",
+      "next_action": "观察期，见 qa/v382/REPORT.md",
+      "updated_at": "2026-12-30T10:03:29 北京",
+      "delivery": "online-verified",
+      "branch": "work",
+      "base": "99182296be20968e6d969c77306b8c64fb0482b8",
+      "paths": "M PROGRESS.md\n M app.html\n M brands.cjs\n M build.cjs\n M components.css\n M docs/tasks.json\n M manifest.webmanifest\n M mobile-ui.js\n M progress.cjs\n M qa/v38/rules.cjs\n M service.cjs\n M sw.js\n M today.js\n M ui.js\n M updates.js\n?? docs/AlphaValue_V3.8.2_Codex.md\n?? positions.js\n?? qa/v382/",
+      "last_test": "复盘87条默认3条，20条分页、返回、期间、0/1/200已验",
+      "production_commit": "4ca00322bef88d6bd3526e97b0b790b1dd2a9d2a",
+      "online_evidence": "qa/v382/online.json · qa/v382/REPORT.md"
+    },
+    {
+      "id": "Q08",
+      "version": "3.8.2",
+      "title": "视觉规范",
+      "priority": "P1",
+      "depends_on": [
+        "Q01"
+      ],
+      "scope": "自动",
+      "acceptance": "共享视觉层级、空间与交互规则，应用四主页面和详情",
+      "related": [
+        "P12"
+      ],
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-30T10:04:48 北京 五页截图及7种视口无页面溢出，保留行业分布为折叠项",
+        "4ca0032 · qa/v382/online.json 及 site-* 截图，非真机"
+      ],
+      "blocked_by": "",
+      "next_action": "观察期，见 qa/v382/REPORT.md",
+      "updated_at": "2026-12-30T10:04:48 北京",
+      "delivery": "online-verified",
+      "branch": "work",
+      "base": "99182296be20968e6d969c77306b8c64fb0482b8",
+      "paths": "M PROGRESS.md\n M app.html\n M brands.cjs\n M build.cjs\n M components.css\n M docs/tasks.json\n M manifest.webmanifest\n M mobile-ui.js\n M progress.cjs\n M qa/v38/rules.cjs\n M service.cjs\n M sw.js\n M today.js\n M ui.js\n M updates.js\n?? docs/AlphaValue_V3.8.2_Codex.md\n?? positions.js\n?? qa/v382/",
+      "last_test": "五页截图及7种视口无页面溢出，保留行业分布为折叠项",
+      "production_commit": "4ca00322bef88d6bd3526e97b0b790b1dd2a9d2a",
+      "online_evidence": "qa/v382/online.json · qa/v382/REPORT.md"
+    },
+    {
+      "id": "Q09",
+      "version": "3.8.2",
+      "title": "回归测试",
+      "priority": "P0",
+      "depends_on": [
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08"
+      ],
+      "scope": "自动",
+      "acceptance": "逐页验证构建、响应式、隐私和性能，浏览器移动视口状态单列",
+      "related": [
+        "H03",
+        "P12"
+      ],
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-30T10:06:12 北京 公开独立构建、七视口、隐私、离线、升级后联网重载及32次导航通过；真机待验",
+        "4ca0032 · qa/v382/online.json 及 site-* 截图，非真机",
+        "原验收 逐页验证构建、响应式、隐私和性能，真机状态单列；真机子条件由REV382-01取代"
+      ],
+      "blocked_by": "",
+      "next_action": "浏览器验收有效，真机要求已取消，本轮未发布",
+      "updated_at": "2026-12-30T10:06:12 北京",
+      "delivery": "online-verified",
+      "branch": "work",
+      "base": "99182296be20968e6d969c77306b8c64fb0482b8",
+      "paths": "M PROGRESS.md\n M app.html\n M brands.cjs\n M build.cjs\n M components.css\n M docs/tasks.json\n M manifest.webmanifest\n M mobile-ui.js\n M progress.cjs\n M qa/v38/rules.cjs\n M service.cjs\n M sw.js\n M today.js\n M ui.js\n M updates.js\n?? docs/AlphaValue_V3.8.2_Codex.md\n?? positions.js\n?? qa/v382/",
+      "last_test": "公开独立构建、七视口、隐私、离线、升级后联网重载及32次导航通过；真机待验",
+      "production_commit": "4ca00322bef88d6bd3526e97b0b790b1dd2a9d2a",
+      "online_evidence": "qa/v382/online.json · qa/v382/REPORT.md"
+    },
+    {
+      "id": "Q10",
+      "version": "3.8.2",
+      "title": "阶段交付",
+      "priority": "P0",
+      "depends_on": [
+        "Q09"
+      ],
+      "scope": "自动",
+      "acceptance": "同步任务账本，给出验收、版本差异、回退及发布准备报告",
+      "related": [
+        "P13"
+      ],
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-30T10:07:57 北京 4ca0032 正式站 412/1440 复验通过，详见 qa/v382/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "浏览器验收有效，真机要求已取消，本轮未发布",
+      "updated_at": "2026-12-30T10:07:57 北京",
+      "delivery": "online-verified",
+      "branch": "work",
+      "base": "99182296be20968e6d969c77306b8c64fb0482b8",
+      "paths": "M  AGENTS.md\nM  DESIGN_SYSTEM.md\nM  PROGRESS.md\nM  ROADMAP.md\nM  app.html\nM  brands.cjs\nM  build.cjs\nM  components.css\nA  docs/AlphaValue_V3.8.2_Codex.md\nM  docs/decisions.md\nMM docs/tasks.json\nM  manifest.webmanifest\nM  mobile-ui.js\nA  positions.js\nM  progress.cjs\nM  qa/v38/rules.cjs\nA  qa/v382/REPORT.md\nA  qa/v382/accounting.cjs\nA  qa/v382/after-detail.png\nA  qa/v382/after-holding.png\nA  qa/v382/after-pool.png\nA  qa/v382/after-review.png\nA  qa/v382/after-today.png\nA  qa/v382/before-detail.png\nA  qa/v382/before-holding.png\nA  qa/v382/before-local.png\nA  qa/v382/before-pool.png\nA  qa/v382/before-review.png\nA  qa/v382/before-site.png\nA  qa/v382/before-today.png\nA  qa/v382/before.py\nA  qa/v382/conflict-False.png\nA  qa/v382/conflict-True.png\nA  qa/v382/conflict-fixed.png\nA  qa/v382/hold.py\nA  qa/v382/logos.py\nA  qa/v382/mobile.py\nA  qa/v382/offline.cjs\nA  qa/v382/offline.py\nA  qa/v382/online.json\nA  qa/v382/online.py\nA  qa/v382/performance.json\nA  qa/v382/performance.py\nA  qa/v382/personal-detail.png\nA  qa/v382/personal-holding.png\nA  qa/v382/personal-icons.png\nA  qa/v382/personal-pool.png\nA  qa/v382/personal-review.png\nA  qa/v382/personal-today.png\nA  qa/v382/personal.cjs\nA  qa/v382/personal.json\nA  qa/v382/public-detail.png\nA  qa/v382/public-holding.png\nA  qa/v382/public-icons.png\nA  qa/v382/public-pool.png\nA  qa/v382/public-review.png\nA  qa/v382/public-today.png\nA  qa/v382/public.json\nA  qa/v382/repro.py\nA  qa/v382/review.py\nA  qa/v382/sample.js\nA  qa/v382/site-1440-detail.png\nA  qa/v382/site-1440-expanded.png\nA  qa/v382/site-1440-holding.png\nA  qa/v382/site-1440-pool.png\nA  qa/v382/site-1440-review.png\nA  qa/v382/site-1440-today.png\nA  qa/v382/site-412-detail.png\nA  qa/v382/site-412-expanded.png\nA  qa/v382/site-412-holding.png\nA  qa/v382/site-412-pool.png\nA  qa/v382/site-412-review.png\nA  qa/v382/site-412-today.png\nA  qa/v382/upgrade.py\nM  service.cjs\nM  sw.js\nM  today.js\nM  ui.js\nM  updates.js",
+      "last_test": "4ca0032 正式站 412/1440 复验通过，详见 qa/v382/REPORT.md",
+      "production_commit": "4ca00322bef88d6bd3526e97b0b790b1dd2a9d2a",
+      "online_evidence": "qa/v382/online.json · qa/v382/REPORT.md"
+    },
+    {
+      "id": "L01",
+      "version": "流程L1",
+      "title": "盘点与去冲突",
+      "scope": "自动",
+      "depends_on": [],
+      "acceptance": "docs/AlphaValue_Codex_Lean.md L01",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/lean/REPORT.md · 已按各项完成，node qa/lean/test.cjs 与 node qa/progress.cjs 通过"
+      ],
+      "blocked_by": "",
+      "next_action": "观察期，不启动业务开发",
+      "updated_at": "2026-12-30T10:12:25 北京"
+    },
+    {
+      "id": "L02",
+      "version": "流程L1",
+      "title": "只读查询",
+      "scope": "自动",
+      "depends_on": [
+        "L01"
+      ],
+      "acceptance": "docs/AlphaValue_Codex_Lean.md L02",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/lean/REPORT.md · 已按各项完成，node qa/lean/test.cjs 与 node qa/progress.cjs 通过"
+      ],
+      "blocked_by": "",
+      "next_action": "观察期，不启动业务开发",
+      "updated_at": "2026-12-30T10:12:25 北京"
+    },
+    {
+      "id": "L03",
+      "version": "流程L1",
+      "title": "任务拆分与上下文控制",
+      "scope": "自动",
+      "depends_on": [
+        "L02"
+      ],
+      "acceptance": "docs/AlphaValue_Codex_Lean.md L03",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/lean/REPORT.md · 已按各项完成，node qa/lean/test.cjs 与 node qa/progress.cjs 通过"
+      ],
+      "blocked_by": "",
+      "next_action": "观察期，不启动业务开发",
+      "updated_at": "2026-12-30T10:12:25 北京"
+    },
+    {
+      "id": "L04",
+      "version": "流程L1",
+      "title": "控制工具输出与联网",
+      "scope": "自动",
+      "depends_on": [
+        "L02"
+      ],
+      "acceptance": "docs/AlphaValue_Codex_Lean.md L04",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/lean/REPORT.md · 已按各项完成，node qa/lean/test.cjs 与 node qa/progress.cjs 通过"
+      ],
+      "blocked_by": "",
+      "next_action": "观察期，不启动业务开发",
+      "updated_at": "2026-12-30T10:12:25 北京"
+    },
+    {
+      "id": "L05",
+      "version": "流程L1",
+      "title": "安装验证与回退",
+      "scope": "自动",
+      "depends_on": [
+        "L03",
+        "L04"
+      ],
+      "acceptance": "docs/AlphaValue_Codex_Lean.md L05",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/lean/REPORT.md · 已按各项完成，node qa/lean/test.cjs 与 node qa/progress.cjs 通过"
+      ],
+      "blocked_by": "",
+      "next_action": "观察期，不启动业务开发",
+      "updated_at": "2026-12-30T10:12:25 北京"
+    },
+    {
+      "id": "REV382-01",
+      "version": "3.8.2修订",
+      "title": "取消真机阻塞",
+      "scope": "自动",
+      "depends_on": [],
+      "acceptance": "取消真机阻塞，见docs/REV382.md",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "docs/REV382.md"
+      ],
+      "blocked_by": "",
+      "next_action": "已取消真机条件",
+      "updated_at": "2026-12-30T10:12:25 北京"
+    },
+    {
+      "id": "REV382-02",
+      "version": "3.8.2修订",
+      "title": "逐只Logo审查",
+      "scope": "自动",
+      "depends_on": [],
+      "acceptance": "逐只Logo审查，见docs/REV382.md",
+      "status": "BLOCKED",
+      "revision": 1,
+      "evidence": [
+        "docs/REV382.md",
+        "qa/revision382/REPORT.md：30项MIT审核嵌入，49/69显示，20项逐只保留缺口，未发布"
+      ],
+      "blocked_by": "当前池25/30；谷歌、Credo、阿斯麦、Astera、艾伯维图形许可待核",
+      "next_action": "仅处理池内5只，池外DEFERRED；403停止重试",
+      "updated_at": "2026-12-30T10:12:25 北京"
+    },
+    {
+      "id": "REV382-03",
+      "version": "3.8.2修订",
+      "title": "用户清仓对账",
+      "scope": "自动",
+      "depends_on": [],
+      "acceptance": "用户清仓对账，见docs/REV382.md",
+      "status": "BLOCKED",
+      "revision": 1,
+      "evidence": [
+        "docs/REV382.md",
+        "最新三券商截图私有对账，统一入口验证清仓排除与跨户聚合；未提交私人数据"
+      ],
+      "blocked_by": "最新截图已私有保存，IBIT数量与快照日期未显示，手机book尚未写入",
+      "next_action": "补齐未显示字段后按现有入口导入；保留原记录",
+      "updated_at": "2026-12-30T10:12:25 北京"
+    },
+    {
+      "id": "R01",
+      "version": "3.8.2发布补丁",
+      "title": "五只Logo来源结论",
+      "scope": "自动",
+      "depends_on": [],
+      "acceptance": "docs/AlphaValue_Logo_Release_Patch.md R01",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "qa/release-patch/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "按发布补丁执行",
+      "updated_at": "2026-12-30T10:33:06 北京"
+    },
+    {
+      "id": "R02",
+      "version": "3.8.2发布补丁",
+      "title": "发布当前已验版本",
+      "scope": "自动",
+      "depends_on": [
+        "R01"
+      ],
+      "acceptance": "docs/AlphaValue_Logo_Release_Patch.md R02",
+      "status": "ACTIVE",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "按发布补丁执行",
+      "updated_at": "2026-12-30T10:44:03 北京",
+      "owner": "d4eb98be-e10a-4b42-b930-7beb778601b5",
+      "branch": "work",
+      "base": "8a2142a1d059d74a2185197d2faf9ae7570d97cc",
+      "paths": "M PROGRESS.md\n M app.html\n M assets/logos/NOTICE.txt\n M assets/logos/audit.json\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n M sw.js\n?? docs/AlphaValue_Logo_Release_Patch.md\n?? qa/release-patch/",
+      "last_test": "待验证"
+    },
+    {
+      "id": "R03",
+      "version": "3.8.2发布补丁",
+      "title": "观察期规划",
+      "scope": "自动",
+      "depends_on": [
+        "R02"
+      ],
+      "acceptance": "docs/AlphaValue_Logo_Release_Patch.md R03",
+      "status": "TODO",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "按发布补丁执行",
+      "updated_at": "2026-12-30T10:33:06 北京"
     }
   ],
-  "release": "3.7.0 正式上线，线上412/1440视口、19张图与许可文件验证通过。提交 f7a39ae · Actions 52548818583。覆盖仍未达标。",
-  "updated": "2026-12-29T23:13:26 北京",
+  "release": "生产 4ca0032 · Actions 52659998346 成功，正式站 3.8.2。",
+  "updated": "2026-12-30T10:44:03 北京",
   "branch": "work",
-  "validation": "公开版 19/69，本机自用 36/69。六视口本地回归、快照及模型测试通过，iQOO 未真机验收。详见 [核验报告](qa/logos/REPORT.md)。",
-  "need": "官网和 Iconfont 被云网络策略拦截。保留缺图清单，未新增收费服务。旧版 J01、J03、J04、J06、J07、J08 仍缺原文。"
+  "validation": "[发布实测](qa/v382/REPORT.md) · 412/1440 在线通过，安卓真机待验。",
+  "need": "本轮无需真机或持仓补验；生产发布未授权。",
+  "phase": "I03及I01浏览器补验通过，Logo当前池25/30；池外暂缓，未发布。"
 }
