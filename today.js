@@ -96,3 +96,17 @@ function nextMidnight(){
  setTimeout(()=>{renewDay();nextMidnight()},50+Math.min(untilNY,86400000-(now+28800000)%86400000))
 }
 nextMidnight()
+
+function quoteFooter(){
+ const groups=new Map()
+ for(const [t,q] of Object.entries(pack.quotes)){
+  const label=['沪深','美股','港股'][marketOf(t)]
+  const stamp=finite(q.stamp)&&q.stamp>0?clockCN(q.stamp):q.date
+  if(!stamp)continue
+  if(!groups.has(label))groups.set(label,new Set())
+  groups.get(label).add(stamp)
+ }
+ const all=[...new Set([...groups.values()].flatMap(x=>[...x]))]
+ const title=all.length===1?'行情截至 '+all[0].replace(/^\d{4}-/,''):'行情时间'
+ return '<details class="quoteFooter"><summary>'+esc(all.length?title:'行情时间待核')+'</summary><p>北京时间 · 按价格来源记录</p>'+[...groups].map(([label,values])=>{const a=[...values].sort();return line(label,esc(a[0]+(a.length>1?' 至 '+a.at(-1):'')))}).join('')+'</details>'
+}

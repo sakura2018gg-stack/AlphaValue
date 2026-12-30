@@ -1,5 +1,5 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="./192.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102e31"><title>AlphaValue · 今日</title>
-<style>/*DESIGN*/</style><main><header><b><svg viewBox="0 0 32 32"><path d="M2 27L15 4l14 23M9 27l7-12 7 12M4 21h22" stroke-width="3"/></svg><span id="title">AlphaValue</span></b><button onclick="menu()" aria-label="设置与菜单"><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></button></header><div id="view"><div class="skeleton" role="status" aria-label="加载中"><i></i><i></i><i></i></div></div></main><nav aria-label="主导航"></nav><dialog id="sheet"></dialog><dialog id="relatedStock"></dialog><dialog id="tip"></dialog><script>/*MODEL*/const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10)
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="./192.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#f2f5fa"><title>AlphaValue · 今日</title>
+<style>/*DESIGN*/</style><main><div id="view"><div class="skeleton" role="status" aria-label="加载中"><i></i><i></i><i></i></div></div></main><nav aria-label="主导航"></nav><dialog id="sheet"></dialog><dialog id="relatedStock"></dialog><dialog id="tip"></dialog>/*STARTUP*/<script>/*MODEL*/const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10)
 const weights=[15,15,20,12,8,10,5,5,10],keys=['质量','成长','价格','财务','行业','宏观','政策','预期','管理与创始人']
 const L=(x,a,b)=>Math.max(0,Math.min(100,100*(x-a)/(b-a)))
 const finite=Number.isFinite
@@ -96,7 +96,7 @@ return {analysis,parts,coverage,margin,score,label}}
 /*MODEL*/
 const $=s=>document.querySelector(s),view=$('#view'),sheet=$('#sheet'),fmt=n=>finite(n)?n.toFixed(2):'—',esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const read=k=>{try{return JSON.parse(localStorage.getItem('av:'+k))}catch{return null}},save=(k,o)=>localStorage.setItem('av:'+k,JSON.stringify(['pack','old'].includes(k)?{...o,history:undefined}:o))
-let pack=/*PACK*/null,book=read('book'),j=0,filter='全部',privacy=read('privacy')!==false,prev=read('pack')
+let pack=/*PACK*/null,book=read('book'),j=0,filter='全部',privacy=true,prev=read('pack')
 function newer(x,current){
  if(current&&x.day===current.day&&x.poolVersion!==current.poolVersion)return (x.poolVersion||0)>(current.poolVersion||0)
  if(current&&x.day===current.day&&x.valuationVersion!==current.valuationVersion)return (x.valuationVersion||0)>(current.valuationVersion||0)
@@ -107,7 +107,7 @@ function newer(x,current){
 }
 /*QUOTE_READER*/
 const marketOf=t=>/^\d{5}$/.test(t)?2:/^\d{6}$/.test(t)?0:1
-const aliases={'小米':'01810','小米集团':'01810','XIAOMI':'01810','脸书':'META','FACEBOOK':'META','腾讯':'00700','腾讯控股':'00700','特斯拉':'TSLA','阿里巴巴':'09988','贵州茅台':'600519','茅台':'600519','宁德时代':'300750','京东':'JD','拼多多':'PDD','百度':'BIDU','奈飞':'NFLX','台积电':'TSM','英特尔':'INTC','美团':'03690','小鹏汽车':'09868','理想汽车':'02015','比亚迪股份':'01211','中国平安':'601318','中兴通讯':'000063'}
+const aliases={'谷歌':'GOOG','GOOGLE':'GOOG','ALPHABET':'GOOG','小米':'01810','小米集团':'01810','XIAOMI':'01810','脸书':'META','FACEBOOK':'META','腾讯':'00700','腾讯控股':'00700','特斯拉':'TSLA','阿里巴巴':'09988','贵州茅台':'600519','茅台':'600519','宁德时代':'300750','京东':'JD','拼多多':'PDD','百度':'BIDU','奈飞':'NFLX','台积电':'TSM','英特尔':'INTC','美团':'03690','小鹏汽车':'09868','理想汽车':'02015','比亚迪股份':'01211','中国平安':'601318','中兴通讯':'000063'}
 function symbolFor(input){
  const raw=input.trim().toUpperCase()
  if(Object.hasOwn(aliases,raw))return aliases[raw]
@@ -145,6 +145,7 @@ function rebuild(){
   if(codeFor(t)&&row&&!pack.quotes[t])pack.quotes[t]={...row.quote}
  }
  for(const [t,r] of Object.entries(liveRows)){const q=pack.quotes[t];if(q&&r.date>=q.date&&!(localAV?.quotes[t]?.date>=r.date))Object.assign(q,r,{name:q.name})}
+ if(pack.quotes.GOOG)pack.quotes.GOOG.name='Alphabet（谷歌）'
 }
 function commitWatch(next){
  next.ab=true;save('watch2',next);watch=next;rebuild()
@@ -236,13 +237,14 @@ ETF:'交易所交易基金。IBIT 跟踪比特币价格，不适用企业市盈�
 价格提醒:'安全边际达到 12% 提示接近，20% 进入区间，30% 提示复核。独立跟踪标的不参与评级。'
 })
 /*V2*/
-const titles=['今日','股票池','持仓','复盘']
+const titles=['今日','股票池','持仓','我的']
+let mySection='review'
 const positions=[0,0,0,0],tip=$('#tip')
 let query='',layers=[],restoring=false,leaving=false
 const session=Date.now()
 history.scrollRestoration='manual'
 function remember(replace=false){
- if(!restoring)history[replace?'replaceState':'pushState']({session,tab:j,layers},'')
+ if(!restoring)history[replace?'replaceState':'pushState']({session,tab:j,layers,mySection},'')
 }
 function toolbar(title,back){
 
@@ -279,7 +281,8 @@ window.addEventListener('popstate',e=>{
   while(layers.length && (state.tab!==j || layers.some((v,i)=>v!==state.layers[i]))){
    (tip.open?tip:$('#relatedStock').open?$('#relatedStock'):sheet).close();layers.pop()
   }
-  if(j!==state.tab)page(state.tab)
+  if(state.mySection)mySection=state.mySection
+  if(j!==state.tab||state.tab===3)page(state.tab)
   for(const id of state.layers.slice(layers.length)){
    if(id==='settings')menu()
    else if(id==='fills')tradePanel()
@@ -588,14 +591,12 @@ function dashboard(r){
  }
  const focus=[...new Set([...watch.added,...r])].filter(t=>r.includes(t)).slice(0,6)
  const chosen=signals.size?[...signals.keys()]:focus
- const times=chosen.map(t=>pack.quotes[t]).map(q=>q.stamp||Date.parse(q.date+'T00:00:00+08:00')).filter(finite)
  const expired=windows.flatMap((w,i)=>w.expired?['沪深 美股 港股'.split(' ')[i]]:[]).join('、')
- const stamp=times.length?clockCN(Math.min(...times)).slice(0,chosen.every(t=>pack.quotes[t].stamp)?16:10):''
  const rows=chosen.map(t=>{
    const q=pack.quotes[t]
    return `<button class="signal" onclick="detail('${t}')">${securityBadge(t)}<span><b>${esc(q.name)}</b>${signals.has(t)?'<small>'+esc(signals.get(t))+'</small>':''}</span><span><b>${money(t,q.p)}</b>${move(q.change)}</span></button>`
  }).join('')
- view.innerHTML='<div class="homeHeader">'+(expired?expired+'交易日历到期 · ':'')+(stamp?'行情截至 '+stamp:'')+'</div><div class="todayGrid">'+dailyWall(today())+(rows?'<section class="homeModule"><h2>'+(signals.size?'今日异动':'重点关注')+'</h2>'+rows+'</section>':'')+'</div>'
+ view.innerHTML=(expired?'<p role="status">'+expired+'交易日历到期</p>':'')+'<div class="todayGrid">'+dailyWall(today())+(rows?'<section class="homeModule"><h2>'+(signals.size?'今日异动':'重点关注')+'</h2>'+rows+'</section>':'')+'</div>'+quoteFooter()
 }
 function detail(t){let q=pack.quotes[t],m=pack.models[t],f=pack.factors[t]
 pop(q.name,`<div class="line detailActions"><div>${UI.btn('copy','复制代码',"UI.copy(this,'"+t+"')")}${watch.hidden.includes(t)?'':favorite(t)}</div></div>`+opening(t)+'<details class="fold" data-block="price"><summary>'+icon('calculator')+(t==='IBIT'?' 基金依据':' 估值试算')+'</summary>'+(m&&t!=='IBIT'?line('基准价值',money(t,m.v),'基准')+line('压力价值',money(t,m.b),'压力')+'<details><summary>估值口径 · '+m.date+'</summary><p>'+m.date+" · "+esc(m.note)+' <a href="'+esc(m.source)+'">资料来源</a></p></details><label>模拟价格'+h('价格')+'<input id="price" type="number" step="any" value="'+q.p+'"></label><div class="presets">'+[q.p,m.v*.7,m.v*.8].map((z,i)=>'<button onclick="this.closest(\'dialog\').setPrice('+z+')">'+['重置','七折','八折'][i]+'</button>').join('')+'</div>':'')+'<div id="calc"></div><div class="line subhead"><button class="guide" onclick="manual()">说明手册</button><a target="_blank" rel="noopener" href="'+esc(q.url)+'">行情来源 ↗</a></div> '+(f?'<a href="'+esc(f.source)+'">指标来源</a>':'')+'</details>'+(t==='IBIT'?'':'<section data-block="rating">'+UI.skeleton('short')+'</section><div data-block="fin">'+UI.skeleton('short')+'</div>')+'<div data-block="study">'+studyPanel(t)+'</div><div data-block="stories"><button class="lite" onclick="openJournal()">历史判断与复盘</button></div><div data-block="basis"></div>',t)
@@ -631,15 +632,20 @@ return '<h2>虚拟组合演示</h2>'+riskView({known,positions:{示例:'DE V 000
 }
 
 function holdings(){if(!book)return '<section class="noBook">'+icon('wallet')+'<b>尚未导入持仓</b><small>仅保存在本机浏览器</small><button class="cta" onclick="choose(true)">导入持仓</button></section>'
-let s='<button class="lite" onclick="privacy=!privacy;save(\'privacy\',privacy);page(2)">'+(privacy?'显示持仓明细':'隐藏明细')+'</button>'
-return s+(privacy?'<section class="noBook">持仓明细已隐藏</section>':riskView(book))}
+return riskView(book)}
+function toggleAmounts(){privacy=!privacy;refreshWallet()}
+function concealAmounts(){privacy=true;if(layers.includes('fills')&&sheet.open){sheet.innerHTML=toolbar('本机成交记录',false)+'<section>隐私模式已隐藏成交明细</section>'}if(j===2)refreshWallet();for(const el of document.querySelectorAll('.fills24'))el.remove();if(j===3&&mySection==='review')page(3)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)concealAmounts()})
+window.addEventListener('pagehide',concealAmounts)
+function myTab(section){mySection=section;page(3);remember()}
+function myPage(){return '<div class="myTabs" role="tablist" aria-label="我的分区">'+[['review','投资复盘'],['settings','偏好设置']].map(([k,n])=>'<button role="tab" aria-selected="'+(mySection===k)+'" onclick="myTab(\''+k+'\')">'+n+'</button>').join('')+'</div><div class="myPanel">'+(mySection==='settings'?settingsMarkup():journalList()+'<button class="lite" onclick="tradePanel()">本机成交记录</button>')+'</div>'}
+function menu(){mySection='settings';navigate(3);page(3)}
 function page(i){
  if(!Number.isInteger(i)||!titles[i])i=0
  const changed=i!==j
  positions[j]=window.scrollY
  j=i
 
- $('#title').textContent=titles[i]
  document.title='AlphaValue · '+titles[i]
  document.querySelectorAll('nav button').forEach((b,k)=>{
   b.classList.toggle('sel',k===j)
@@ -649,8 +655,8 @@ if(!pack){view.innerHTML='<section>首次使用请导入每日 JSON 数据包<bu
 
 view.innerHTML=''
 if(!i){const cache={},pool=rank(cache);dashboard(pool,cache);if(!pool.length)view.insertAdjacentHTML('beforeend','<button class="cta" onclick="navigate(1)">添加股票</button>')}
-if(i===1){view.innerHTML='<div class="line"><button class="guide" onclick="manual()">手册</button></div>'+decisionBar()+poolTools();$('#query').value=query;draw()}
-if(i===3)view.innerHTML=journalList()+'<button class="lite" onclick="tradePanel()">本机成交记录</button>'
+if(i===1){view.innerHTML=decisionBar()+poolTools();$('#query').value=query;draw()}
+if(i===3){view.innerHTML=myPage();if(mySection==='settings')polishMenu()}
 if(i===2){
  view.innerHTML='<div id="wallet22">'+holdings()+'</div>'
 }
@@ -664,8 +670,8 @@ else{validate(x);if(!core.every(t=>x.quotes[t])||base&&(x.day<base.day||core.som
 if(base)save('old',base);save('pack',x);base=x;rebuild()}finishAction();UI.notice('导入成功')}catch(e){UI.notice('导入失败，原数据保留。'+e.message,true)}};f.click()}
 function resize(on){document.body.classList.toggle('large',on);try{save('large',on)}catch{}}
 if(read('large'))resize(true)
-function menu(){
- pop('设置',`<div class="settings">
+function settingsMarkup(){
+ return `<div class="settings">
  <h2>${icon('settings')}偏好</h2><section>
  ${prefs()}<button onclick="preference('dark',this)">主题 <small>${root.hasAttribute('data-dark')?'深色':'浅色'}</small></button>
  <button onclick="preference('intl',this)">涨跌颜色 <small>${root.hasAttribute('data-intl')?'绿涨红跌':'红涨绿跌'}</small></button></section>
@@ -687,13 +693,11 @@ function menu(){
  <p>持仓仅存于当前浏览器，清除站点数据前请备份。</p>
  <details><summary>关于 AlphaValue · ${release}</summary>
  <a href="./assets/days/credits.txt" target="_blank" rel="noopener">每日图片与文字来源</a> <a href="./assets/days/LICENSE.txt" target="_blank" rel="noopener">素材许可</a> <a href="./assets/logos/NOTICE.txt" target="_blank" rel="noopener">品牌图标来源与许可</a>
- <p>${navigator.serviceWorker?.controller?'离线服务已启用':'离线服务尚未启用'}。每天北京时间 16:37 计划采集。打开应用或回到前台时检查更新。市场交易日可能不同。评分仅供研究参考。</p></details></div>`,'settings');polishMenu()
+ <p>${navigator.serviceWorker?.controller?'离线服务已启用':'离线服务尚未启用'}。每天北京时间 16:37 计划采集。打开应用或回到前台时检查更新。市场交易日可能不同。评分仅供研究参考。</p></details></div>`
 }
 function rollback(){let x=read('old');if(x&&confirm('恢复上一份行情？')){if(!core.every(t=>x.quotes[t]))return alert('旧版本股票池不兼容');base=validate(x);rebuild();save('pack',x);localStorage.removeItem('av:old');finishAction()}else if(!x)UI.notice('暂无可还原记录',true)}
 function clearBook(){if(confirm('只清除此浏览器中的持仓？')){localStorage.removeItem('av:book');localStorage.removeItem('av:daily22');book=null;rebuild();finishAction()}}
-$('nav').innerHTML=titles.map((n,i)=>'<button onclick="navigate('+i+')">'+icon(['house','star','wallet','history'][i])+n+'</button>').join('')
-$('header button').innerHTML=icon('sliders-horizontal')
-$('header button').title='设置与菜单'
+$('nav').innerHTML=titles.map((n,i)=>'<button onclick="navigate('+i+')">'+icon(['house','star','wallet','sliders-horizontal'][i])+n+'</button>').join('')
 let installer,syncState='等待检查'
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installer=e})
 async function installAV(){
@@ -701,7 +705,7 @@ async function installAV(){
  alert(matchMedia('(display-mode: standalone)').matches?'已在独立窗口运行':'请用 Chrome 打开 HTTPS 正式网址，在浏览器菜单中选择“添加到主屏幕”或“安装应用”。')
 }
 // A small manifest check also covers installed apps resumed from the background.
-const release='3.8.2.1'
+const release='3.8.2.2'
 let pendingVersion='',checkingVersion=false,reloading=false
 function applyRelease(){
  if(!pendingVersion||reloading||document.hidden||layers.length||loading.size||
@@ -740,8 +744,9 @@ function startPage(){
    return
   }
  }catch{}
- page(0)
+ if(['#settings','#menu'].includes(location.hash)){mySection='settings';page(3)}else if(['#review','#journal','#my'].includes(location.hash)){page(3)}else page(0)
 }
+window.addEventListener('hashchange',()=>{if(['#settings','#menu'].includes(location.hash))menu();else if(['#review','#journal','#my'].includes(location.hash)){mySection='review';navigate(3)}})
 for(const event of ['close','focusout'])document.addEventListener(event,()=>setTimeout(applyRelease,350),true)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersion()})
 window.addEventListener('pageshow',checkVersion)
@@ -818,4 +823,4 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncAV()})
 window.addEventListener('online',()=>syncAV())
 setInterval(()=>{if(!document.hidden)syncAV()},3600000)
 if(location.protocol==='https:')syncAV()
-if(location.protocol!=='file:'&&isSecureContext&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);startPage();remember(true);refreshAdded();startWorker()</script></html>
+if(location.protocol!=='file:'&&isSecureContext&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);startPage();remember(true);window.__avOpening?.ready();refreshAdded();startWorker()</script></html>

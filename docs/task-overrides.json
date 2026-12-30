@@ -97,5 +97,129 @@
       "R02"
     ],
     "acceptance": "docs/AlphaValue_Logo_Release_Patch.md R03"
+  },
+  "S01": {
+    "id": "S01",
+    "version": "3.8.2",
+    "title": "基线与来源",
+    "priority": "P0",
+    "depends_on": [],
+    "scope": "自动",
+    "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S01"
+  },
+  "S05": {
+    "id": "S05",
+    "version": "3.8.2",
+    "title": "真实持仓核对",
+    "priority": "P0",
+    "depends_on": [
+      "S01"
+    ],
+    "scope": "自动",
+    "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S05"
+  },
+  "S04": {
+    "id": "S04",
+    "version": "3.8.2",
+    "title": "我的与头部",
+    "priority": "P0",
+    "depends_on": [
+      "S01"
+    ],
+    "scope": "自动",
+    "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S04"
+  },
+  "S06": {
+    "id": "S06",
+    "version": "3.8.2",
+    "title": "默认金额隐私",
+    "priority": "P0",
+    "depends_on": [
+      "S04",
+      "S05"
+    ],
+    "scope": "自动",
+    "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S06"
+  },
+  "S07": {
+    "id": "S07",
+    "version": "3.8.2",
+    "title": "今日底部时效",
+    "priority": "P1",
+    "depends_on": [
+      "S04"
+    ],
+    "scope": "自动",
+    "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S07"
+  },
+  "S02": {
+    "id": "S02",
+    "version": "3.8.2",
+    "title": "四只Logo结论",
+    "priority": "P1",
+    "depends_on": [
+      "S01"
+    ],
+    "scope": "自动",
+    "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S02"
+  },
+  "S03": {
+    "id": "S03",
+    "version": "3.8.2",
+    "title": "开屏三方案预览",
+    "priority": "P1",
+    "depends_on": [
+      "S01"
+    ],
+    "scope": "自动",
+    "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S03"
+  },
+  "S08": {
+    "id": "S08",
+    "version": "3.8.2",
+    "title": "增量集成",
+    "priority": "P0",
+    "depends_on": [
+      "S02",
+      "S04",
+      "S05",
+      "S06",
+      "S07"
+    ],
+    "scope": "自动",
+    "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S08"
+  },
+  "S09": {
+    "id": "S09",
+    "version": "3.8.2",
+    "title": "发布准备",
+    "priority": "P0",
+    "depends_on": [
+      "S08"
+    ],
+    "scope": "自动",
+    "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S09"
+  },
+  "S03-final": {
+    "id": "S03-final",
+    "version": "3.8.2",
+    "title": "开屏最终接入",
+    "priority": "P1",
+    "depends_on": [
+      "S03"
+    ],
+    "scope": "自动",
+    "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S03-final"
+  },
+  "S10": {
+    "id": "S10",
+    "version": "3.8.2",
+    "title": "3.8.2.2正式发布",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [
+      "S09"
+    ],
+    "acceptance": "本轮用户明确授权；发布已验公开构建29/30，核对A开屏、隐私、导航、时间和真实资源，保留本人数据与ALAB自用渠道"
   }
 }

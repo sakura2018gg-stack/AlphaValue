@@ -1855,10 +1855,11 @@
         "qa/v38/REPORT.md",
         "33 个自用缺图，公开包只含 19 项，待可靠来源",
         "3.8.1 补验 P02/P03 见 qa/v381/REPORT.md",
-        "R01–R02 当前Logo范围及暂缓规则"
+        "R01–R02 当前Logo范围及暂缓规则",
+        "S02重新执行，Alphabet/Credo/AbbVie三只新目标构建已验证，未发布"
       ],
       "blocked_by": "",
-      "next_action": "当前池26/30线上通过，余四只后续按需复核",
+      "next_action": "当前池本地29/30，正式站仍26/30；仅Astera图形用途待核",
       "updated_at": "2026-12-30T08:08:27 北京",
       "audit_status": "partial",
       "release": false,
@@ -2829,10 +2830,11 @@
         "2026-12-30T10:02:31 北京 69只三列实图已核，19公开文件200，68自用可见，版本哈希和异常兜底已验证",
         "REV382-02 纠正未approved等同禁止公开的结论",
         "qa/revision382/REPORT.md：30项MIT审核嵌入，49/69显示，20项逐只保留缺口，未发布",
-        "R01–R02：ASML新增上线，余四只按用户补丁DEFERRED，未虚报全覆盖"
+        "R01–R02：ASML新增上线，余四只按用户补丁DEFERRED，未虚报全覆盖",
+        "S02重新执行，Alphabet/Credo/AbbVie三只新目标构建已验证，未发布"
       ],
       "blocked_by": "",
-      "next_action": "当前股票池26/30线上通过，余下四只候选暂缓，不阻塞发布",
+      "next_action": "当前池本地29/30，正式站仍26/30；仅Astera图形用途待核",
       "updated_at": "2026-12-30T10:02:31 北京",
       "delivery": "blocked",
       "branch": "work",
@@ -3083,10 +3085,11 @@
       "evidence": [
         "docs/REV382.md",
         "qa/revision382/REPORT.md：30项MIT审核嵌入，49/69显示，20项逐只保留缺口，未发布",
-        "R01–R02：ASML新增上线，余四只按用户补丁DEFERRED，未虚报全覆盖"
+        "R01–R02：ASML新增上线，余四只按用户补丁DEFERRED，未虚报全覆盖",
+        "S02重新执行，Alphabet/Credo/AbbVie三只新目标构建已验证，未发布"
       ],
       "blocked_by": "",
-      "next_action": "当前股票池26/30线上通过，余下四只候选暂缓，不阻塞发布",
+      "next_action": "当前池本地29/30，正式站仍26/30；仅Astera图形用途待核",
       "updated_at": "2026-12-30T10:12:25 北京"
     },
     {
@@ -3168,12 +3171,304 @@
       "base": "8a2142a1d059d74a2185197d2faf9ae7570d97cc",
       "paths": "M PROGRESS.md\n M app.html\n M assets/logos/NOTICE.txt\n M assets/logos/audit.json\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n M sw.js\n?? docs/AlphaValue_Logo_Release_Patch.md\n?? qa/release-patch/",
       "last_test": "qa/release-patch/REPORT.md R03观察期规划完成；仅按实际反馈修复，不开启新版本或周期任务"
+    },
+    {
+      "id": "S01",
+      "version": "3.8.2",
+      "title": "基线与来源",
+      "priority": "P0",
+      "depends_on": [],
+      "scope": "自动",
+      "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S01",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-30T15:24:45 北京 qa/s3822/before-0..3.png 390视口旧四页；work c6fb425，公开32ab407/3.8.2.1；本人账本键av:book与公共快照分离"
+      ],
+      "blocked_by": "",
+      "next_action": "优先S05本人来源核对",
+      "updated_at": "2026-12-30T15:24:45 北京",
+      "delivery": "local-verified",
+      "branch": "work",
+      "base": "c6fb42512f5f0f1f8e2f11b4a0b0a666a2e601c6",
+      "paths": "M PROGRESS.md\n M docs/task-overrides.json\n M docs/tasks.json\n?? docs/AlphaValue_V3.8.2.2_Patch.md\n?? qa/s3822/",
+      "last_test": "qa/s3822/before-0..3.png 390视口旧四页；work c6fb425，公开32ab407/3.8.2.1；本人账本键av:book与公共快照分离"
+    },
+    {
+      "id": "S05",
+      "version": "3.8.2",
+      "title": "真实持仓核对",
+      "priority": "P0",
+      "depends_on": [
+        "S01"
+      ],
+      "scope": "自动",
+      "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S05",
+      "status": "BLOCKED",
+      "revision": 1,
+      "evidence": [
+        "2026-12-30T15:26:18 北京 private/s3822-reconciliation.json 已按最新确认BYD700核对，原av:book不可访问；无重复成交导入，无法声明本人浏览器生效"
+      ],
+      "blocked_by": "缺本人浏览器当前book、IBIT股数及有效成本/汇率批次；先完成独立UI",
+      "next_action": "缺本人浏览器当前book、IBIT股数及有效成本/汇率批次；先完成独立UI",
+      "updated_at": "2026-12-30T15:26:18 北京",
+      "delivery": "blocked",
+      "branch": "work",
+      "base": "c6fb42512f5f0f1f8e2f11b4a0b0a666a2e601c6",
+      "paths": "M PROGRESS.md\n M app.html\n M components.css\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n M sw.js\n M today.js\n M ui.js\n?? docs/AlphaValue_V3.8.2.2_Patch.md\n?? qa/s3822/",
+      "last_test": "private/s3822-reconciliation.json 已按最新确认BYD700核对，原av:book不可访问；无重复成交导入，无法声明本人浏览器生效",
+      "inputs": [
+        "app.html read(book)",
+        "private/s3822-reconciliation.json",
+        "positions.js",
+        "qa/s3822/REPORT.md"
+      ]
+    },
+    {
+      "id": "S04",
+      "version": "3.8.2",
+      "title": "我的与头部",
+      "priority": "P0",
+      "depends_on": [
+        "S01"
+      ],
+      "scope": "自动",
+      "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S04",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-30T15:26:54 北京 qa/s3822/ui.py 四一级页头部移除，手册到我的偏好，详情关闭保留；旧菜单按钮角色错误已修"
+      ],
+      "blocked_by": "",
+      "next_action": "继续S06隐私验收",
+      "updated_at": "2026-12-30T15:26:54 北京",
+      "delivery": "local-verified",
+      "branch": "work",
+      "base": "c6fb42512f5f0f1f8e2f11b4a0b0a666a2e601c6",
+      "paths": "M PROGRESS.md\n M app.html\n M components.css\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n M sw.js\n M today.js\n M ui.js\n?? docs/AlphaValue_V3.8.2.2_Patch.md\n?? qa/s3822/",
+      "last_test": "qa/s3822/ui.py 四一级页头部移除，手册到我的偏好，详情关闭保留；旧菜单按钮角色错误已修"
+    },
+    {
+      "id": "S06",
+      "version": "3.8.2",
+      "title": "默认金额隐私",
+      "priority": "P0",
+      "depends_on": [
+        "S04",
+        "S05"
+      ],
+      "scope": "自动",
+      "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S06",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-30T15:28:33 北京 qa/s3822/ui.py 新加载默认遮蔽、金额旁44px眼睛、跨页保留、重载遮蔽、展开独立；本人持仓源未接入单独保留"
+      ],
+      "blocked_by": "",
+      "next_action": "继续时间与开屏预览",
+      "updated_at": "2026-12-30T15:28:33 北京",
+      "delivery": "local-verified",
+      "branch": "work",
+      "base": "c6fb42512f5f0f1f8e2f11b4a0b0a666a2e601c6",
+      "paths": "M PROGRESS.md\n M app.html\n M components.css\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n M sw.js\n M today.js\n M ui.js\n?? docs/AlphaValue_V3.8.2.2_Patch.md\n?? preview/\n?? qa/s3822/",
+      "last_test": "qa/s3822/ui.py 新加载默认遮蔽、金额旁44px眼睛、跨页保留、重载遮蔽、展开独立；本人持仓源未接入单独保留"
+    },
+    {
+      "id": "S07",
+      "version": "3.8.2",
+      "title": "今日底部时效",
+      "priority": "P1",
+      "depends_on": [
+        "S04"
+      ],
+      "scope": "自动",
+      "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S07",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-30T15:29:06 北京 今日唯一quoteFooter位于列表之后，时间仅来自报价stamp/date，分市场展开；无新请求/计时器，qa/s3822/ui.py通过"
+      ],
+      "blocked_by": "",
+      "next_action": "继续四只Logo及开屏预览",
+      "updated_at": "2026-12-30T15:29:06 北京",
+      "delivery": "local-verified",
+      "branch": "work",
+      "base": "c6fb42512f5f0f1f8e2f11b4a0b0a666a2e601c6",
+      "paths": "M PROGRESS.md\n M app.html\n M components.css\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n M sw.js\n M today.js\n M ui.js\n?? docs/AlphaValue_V3.8.2.2_Patch.md\n?? preview/\n?? qa/s3822/",
+      "last_test": "今日唯一quoteFooter位于列表之后，时间仅来自报价stamp/date，分市场展开；无新请求/计时器，qa/s3822/ui.py通过"
+    },
+    {
+      "id": "S02",
+      "version": "3.8.2",
+      "title": "四只Logo结论",
+      "priority": "P1",
+      "depends_on": [
+        "S01"
+      ],
+      "scope": "自动",
+      "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S02",
+      "status": "BLOCKED",
+      "revision": 5,
+      "evidence": [
+        "2026-12-30T15:29:29 北京 复用R01四只来源结论与本地原图，暂缓未决；qa/s3822/logos.py真实26/30、四只目标详情兜底截图，不伪改许可",
+        "用户已确认A并要求四只重新实查，旧完成/待选择状态重新打开",
+        "2026-12-30T15:53:31 北京 qa/s3822-followup/chain.json：GOOG/CRDO/ABBV三只真实原图、256标准图、同源HTTP200、实际48px显示；池29/30；ALAB已实际尝试替代源",
+        "qa/s3822-followup/ALAB-CLOSEOUT.md：本轮核对官网完整条款、第三方采集脚本、Wikipedia具体文件、两独立图库及其条款；未改图形许可/构建",
+        "qa/s3822-followup/ALAB-USER-ASSET.md：预览灰蓝三角标识与Astera一致，附件目录本次无图片文件，未改其他29只或虚报原文件入包",
+        "qa/alab-user-confirmed/REPORT.md及render.json/offline.json：原SVG→256PNG→US:ALAB→四页显示及最终自用包通过，其他29字节未变"
+      ],
+      "blocked_by": "自用ALAB已完成四页及最终离线构建30/30；公开渠道仍未核实新增使用条件，公开包29/30",
+      "next_action": "无需再索取图片，用户已确认复用现有SVG；仅公开分发条件独立待核",
+      "updated_at": "2026-12-30T15:53:31 北京",
+      "delivery": "blocked",
+      "branch": "work",
+      "base": "af7393e28728e5c1a3ec0287557c4f71cc0989c0",
+      "paths": "M PROGRESS.md\n M app.html\n M assets/logos/NOTICE.txt\n M assets/logos/audit.json\n M assets/logos/normalized/US-ABBV.png\n M assets/logos/normalized/US-CRDO.png\n M build.cjs\n M components.css\n M docs/tasks.json\n M manifest.webmanifest\n M preview/build.cjs\n?? assets/logos/original/US-ABBV-full.svg\n?? assets/logos/original/US-CRDO-full.svg\n?? preview/selected-A-template.html\n?? qa/s3822-followup/\n?? startup.html",
+      "last_test": "qa/s3822-followup/chain.json：GOOG/CRDO/ABBV三只真实原图、256标准图、同源HTTP200、实际48px显示；池29/30；ALAB已实际尝试替代源",
+      "local_delivery": "build-verified"
+    },
+    {
+      "id": "S03",
+      "version": "3.8.2",
+      "title": "开屏三方案预览",
+      "priority": "P1",
+      "depends_on": [
+        "S01"
+      ],
+      "scope": "自动",
+      "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S03",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-30T15:32:42 北京 preview/index.html独立A/B/C可切换，qa/s3822/preview.py实测806/954/1102ms、少动效和点击屏蔽通过；正式APP未接入",
+        "qa/s3822-followup/REPORT.md，用户确认A，选择等待已解除"
+      ],
+      "blocked_by": "",
+      "next_action": "A已确认并正式接入本地源代码，等待本轮生产发布授权",
+      "updated_at": "2026-12-30T15:32:42 北京",
+      "delivery": "local-verified",
+      "branch": "work",
+      "base": "c6fb42512f5f0f1f8e2f11b4a0b0a666a2e601c6",
+      "paths": "M AGENTS.md\n M DESIGN_SYSTEM.md\n M PROGRESS.md\n M app.html\n M components.css\n M docs/decisions.md\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n M sw.js\n M today.js\n M ui.js\n?? docs/AlphaValue_V3.8.2.2_Patch.md\n?? preview/\n?? qa/s3822/",
+      "last_test": "preview/index.html独立A/B/C可切换，qa/s3822/preview.py实测806/954/1102ms、少动效和点击屏蔽通过；正式APP未接入",
+      "inputs": [
+        "preview/splash-template.html",
+        "preview/build.cjs",
+        "qa/s3822/preview.json"
+      ]
+    },
+    {
+      "id": "S08",
+      "version": "3.8.2",
+      "title": "增量集成",
+      "priority": "P0",
+      "depends_on": [
+        "S02",
+        "S04",
+        "S05",
+        "S06",
+        "S07"
+      ],
+      "scope": "自动",
+      "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S08",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-30T15:31:18 北京 qa/s3822/integration.json 390/430/1366少动效、旧settings/review链接及返回、搜索、默认隐私、时间不虚增和无新行情请求通过；本人数据阻塞独立保留",
+        "qa/s3822-followup/startup.json与chain.json，开屏和3只素材补充本地证据"
+      ],
+      "blocked_by": "",
+      "next_action": "本轮A及三只图形增量已补验，生产未授权",
+      "updated_at": "2026-12-30T15:31:18 北京",
+      "delivery": "build-verified",
+      "branch": "work",
+      "base": "c6fb42512f5f0f1f8e2f11b4a0b0a666a2e601c6",
+      "paths": "M PROGRESS.md\n M app.html\n M components.css\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n M sw.js\n M today.js\n M ui.js\n?? docs/AlphaValue_V3.8.2.2_Patch.md\n?? preview/\n?? qa/s3822/",
+      "last_test": "qa/s3822/integration.json 390/430/1366少动效、旧settings/review链接及返回、搜索、默认隐私、时间不虚增和无新行情请求通过；本人数据阻塞独立保留"
+    },
+    {
+      "id": "S09",
+      "version": "3.8.2",
+      "title": "发布准备",
+      "priority": "P0",
+      "depends_on": [
+        "S08"
+      ],
+      "scope": "自动",
+      "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S09",
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2026-12-30T15:32:28 北京 qa/s3822/REPORT.md及build.json，本地目标构建与预览已准备，S05本人数据未生效独立列出；生产未授权",
+        "qa/s3822-followup/startup.json与chain.json，开屏和3只素材补充本地证据"
+      ],
+      "blocked_by": "",
+      "next_action": "本轮A及三只图形增量已补验，生产未授权",
+      "updated_at": "2026-12-30T15:32:28 北京",
+      "delivery": "build-verified",
+      "branch": "work",
+      "base": "c6fb42512f5f0f1f8e2f11b4a0b0a666a2e601c6",
+      "paths": "M AGENTS.md\n M DESIGN_SYSTEM.md\n M PROGRESS.md\n M app.html\n M components.css\n M docs/decisions.md\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n M sw.js\n M today.js\n M ui.js\n?? docs/AlphaValue_V3.8.2.2_Patch.md\n?? preview/\n?? qa/s3822/",
+      "last_test": "qa/s3822/REPORT.md及build.json，本地目标构建与预览已准备，S05本人数据未生效独立列出；生产未授权"
+    },
+    {
+      "id": "S03-final",
+      "version": "3.8.2",
+      "title": "开屏最终接入",
+      "priority": "P1",
+      "depends_on": [
+        "S03"
+      ],
+      "scope": "自动",
+      "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S03-final",
+      "status": "DONE",
+      "revision": 2,
+      "evidence": [
+        "用户已确认A并要求四只重新实查，旧完成/待选择状态重新打开",
+        "2026-12-30T15:55:49 北京 qa/s3822-followup/startup.json A已接入；提前就绪、reduce、失败/超时、暗色及不重播通过，选择等待解除，正式站未发布",
+        "qa/s3822-followup/REPORT.md，用户确认A，选择等待已解除"
+      ],
+      "blocked_by": "",
+      "next_action": "A已确认并正式接入本地源代码，等待本轮生产发布授权",
+      "updated_at": "2026-12-30T15:55:49 北京",
+      "delivery": "build-verified",
+      "inputs": [
+        "preview/splash-template.html",
+        "qa/s3822/REPORT.md"
+      ],
+      "branch": "work",
+      "base": "af7393e28728e5c1a3ec0287557c4f71cc0989c0",
+      "paths": "M PROGRESS.md\n M app.html\n M assets/logos/NOTICE.txt\n M assets/logos/audit.json\n M assets/logos/normalized/US-ABBV.png\n M assets/logos/normalized/US-CRDO.png\n M build.cjs\n M components.css\n M docs/tasks.json\n M manifest.webmanifest\n M preview/build.cjs\n M qa/revision382/logos.json\n M qa/s3822/build.json\n M sw.js\n?? assets/logos/original/US-ABBV-full.svg\n?? assets/logos/original/US-CRDO-full.svg\n?? preview/selected-A-template.html\n?? qa/s3822-followup/\n?? startup.html",
+      "last_test": "qa/s3822-followup/startup.json A已接入；提前就绪、reduce、失败/超时、暗色及不重播通过，选择等待解除，正式站未发布"
+    },
+    {
+      "id": "S10",
+      "version": "3.8.2",
+      "title": "3.8.2.2正式发布",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [
+        "S09"
+      ],
+      "acceptance": "本轮用户明确授权；发布已验公开构建29/30，核对A开屏、隐私、导航、时间和真实资源，保留本人数据与ALAB自用渠道",
+      "status": "ACTIVE",
+      "revision": 1,
+      "evidence": [],
+      "blocked_by": "",
+      "next_action": "构建烟雾→公开main→线上核验",
+      "delivery": "in-progress",
+      "updated_at": "2026-12-30T21:54:24 北京",
+      "owner": "9eb73f13-edf0-44ee-ba23-805321574837",
+      "branch": "work",
+      "base": "0e9a35fc93aa295ac4cddd012d11d41b5716385f",
+      "paths": "M PROGRESS.md\n M app.html\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n M sw.js\n?? qa/release3822/",
+      "last_test": "待验证"
     }
   ],
   "release": "生产32ab407 · Actions52665477189成功 · 正式站3.8.2.1",
-  "updated": "2026-12-30T15:05:40 北京",
+  "updated": "2026-12-30T21:54:24 北京",
   "branch": "work",
-  "validation": "qa/release-patch/REPORT.md、online.json及site-*实际截图。",
-  "need": "无需发布确认。四只Logo暂缓；模型缺输入保持证据不足，按实际问题继续。",
-  "phase": "R01–R03完成，当前池26/30线上实测通过，观察期。"
+  "validation": "qa/s3822-followup/REPORT.md、startup.json、chain.json，29/30目标构建实测。",
+  "need": "用户已明确授权本次3.8.2.2正式发布，不再请求确认；公开包29/30，自用30/30。",
+  "phase": "用户确认现有同款SVG，ALAB自用四页及最终构建30/30；公开构建29/30，未发布。"
 }

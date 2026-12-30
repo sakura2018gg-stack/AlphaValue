@@ -1,0 +1,20 @@
+<div id="brandOpening" hidden aria-hidden="true"><div class="brandOpeningInner"><svg viewBox="0 0 32 32"><path d="M2 27L15 4l14 23M9 27l7-12 7 12M4 21h22"/></svg><strong>AlphaValue</strong><span>成为投资大师</span></div></div>
+<script>
+// One document boot only. In-place navigation, visibility restoration and BFCache do not replay.
+(()=>{
+ const cover=document.getElementById('brandOpening'),parts=[document.querySelector('main'),document.querySelector('nav')],start=performance.now();let timer,fade,finished=false
+ const unlock=()=>{for(const el of parts)if(el)el.inert=false}
+ const remove=()=>{if(finished)return;finished=true;clearTimeout(timer);clearTimeout(fade);cover?.remove();unlock();window.__avOpening=null}
+ window.__avOpening={ready(){if(finished)return;clearTimeout(timer);timer=setTimeout(()=>{if(!cover?.isConnected)return remove();cover.classList.add('exit');fade=setTimeout(remove,140)},Math.max(0,160-(performance.now()-start)))},fail:remove}
+ try{
+  const dark=JSON.parse(localStorage.getItem('av:dark')||'false');document.documentElement.toggleAttribute('data-dark',!!dark)
+  document.querySelector('meta[name=theme-color]').content=dark?'#0b111b':'#f2f5fa'
+  const nav=performance.getEntriesByType('navigation')[0]
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||['back_forward','prerender'].includes(nav?.type)){remove();return}
+  cover.hidden=false;for(const el of parts)if(el)el.inert=true
+  timer=setTimeout(remove,800)
+  window.addEventListener('error',remove,{once:true});window.addEventListener('pageshow',e=>{if(e.persisted)remove()})
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)remove()},{once:true})
+ }catch{remove()}
+})()
+</script>

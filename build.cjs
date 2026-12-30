@@ -3,6 +3,7 @@ module.exports = () => {
   const read = (f) => fs.readFileSync(__dirname + '/' + f, 'utf8')
   return require('./quotes.cjs')
     .embed(read('app.html').replace('/*INOVANCE*/null',read('assets/300124.json')))
+    .replace('/*STARTUP*/',()=>read('startup.html'))
     .replace('/*DESIGN*/', () => read('design.css')+read('components.css')+read('motion.css'))
     .replace('/*V2*/', () =>
       ['const icons=' + read('icons.json'), read('analytics.js'),read('display.js'), read('terminal.js'),read('positions.js'),read('ui.js'),read('updates.js'),read('trades.js'),read('lab.js'),read('research-ui.js'),'const brandFiles='+JSON.stringify(require('./brands.cjs')()),'const brandVersions='+JSON.stringify(require('./brands.cjs').versions(require('./brands.cjs')())),read('mobile-ui.js'),'const dayQuotes='+read('assets/quotes.json'),read('today.js'),read('outcomes.js'),'const tradeDays='+JSON.stringify(Object.fromEntries(Object.entries(require('./sessions.json')).map(([market,days])=>[market,Object.keys(days).map(day=>Math.floor(Date.parse(day)/86400000))])))].join(';\n'),

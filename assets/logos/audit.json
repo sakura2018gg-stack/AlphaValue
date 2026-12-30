@@ -560,27 +560,48 @@
     "symbol": "ABBV",
     "name": "艾伯维",
     "attempt": "https://www.abbvie.com/",
-    "source": "simple-icons@16.42.0#abbvie",
-    "original": "assets/logos/original/US-ABBV.svg",
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/us/ABBV.svg",
+    "original": "assets/logos/original/US-ABBV-full.svg",
     "normalized": "assets/logos/normalized/US-ABBV.png",
-    "background": "#FFFFFF",
-    "permission": "CC0 图库，商标权归品牌方",
-    "status": "自用识别，未确认公开发布权限",
-    "reference": "https://www.abbvie.com",
-    "personal": true
+    "background": "#00003A",
+    "permission": "官方媒体页用于公司产品/服务识别例外，完整企业字标身份已核；具体Commons完整字标PD-textlogo说明，替代图形仓库MIT识别来源，商标保留",
+    "status": "approved",
+    "reference": "https://news.abbvie.com/media-materials",
+    "personal": true,
+    "previous_s02_review": {
+      "status": "自用识别，未确认公开发布权限",
+      "permission": "CC0 图库，商标权归品牌方",
+      "source": "simple-icons@16.42.0#abbvie",
+      "original": "assets/logos/original/US-ABBV.svg"
+    },
+    "reviewEvidence": "官方原始图片端点403，停止重试；替代源HTTP200 1929字节完整abbvie字标与官方新闻稿企业字标核对，保留原始白字/深蓝背景及比例"
   },
   "US:ALAB": {
     "market": "US",
     "symbol": "ALAB",
     "name": "Astera",
     "attempt": "https://www.asteralabs.com/",
-    "source": "us-stock-logos@1.0.1#ALAB",
-    "original": "assets/logos/original/US-ALAB.png",
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/us/ALAB.svg",
+    "original": "assets/logos/original/US-ALAB-selected.svg",
     "normalized": "assets/logos/normalized/US-ALAB.png",
-    "background": "#FFFFFF",
-    "permission": "工具许可不覆盖商标，仅本机核对",
+    "background": "#F0F3FA",
+    "permission": "图形集合MIT及界面识别声明；用户明确确认使用现有同款SVG，自用构建可用；未新增核实官方授权或公开再分发条件",
     "status": "自用识别，未确认公开发布权限",
-    "personal": true
+    "personal": true,
+    "reviewEvidence": "qa/alab-user-confirmed/REPORT.md；本次同款SVG256px标准化，自用映射与四页验证，公开许可状态未改",
+    "previous_user_selection": {
+      "original": "assets/logos/original/US-ALAB.png",
+      "source": "us-stock-logos@1.0.1#ALAB",
+      "permission": "工具许可不覆盖商标，仅本机核对",
+      "status": "自用识别，未确认公开发布权限"
+    },
+    "userSelection": {
+      "id": "ALAB-USER-01",
+      "decision": "用户明确选择使用项目现有同款SVG继续",
+      "localUseConfirmed": true,
+      "newOfficialPermission": false,
+      "uploadedOriginalBytesReceived": false
+    }
   },
   "US:AMD": {
     "market": "US",
@@ -677,13 +698,21 @@
     "symbol": "CRDO",
     "name": "Credo",
     "attempt": "https://www.credosemi.com/",
-    "source": "us-stock-logos@1.0.1#CRDO",
-    "original": "assets/logos/original/US-CRDO.png",
+    "source": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/us/CRDO.svg",
+    "original": "assets/logos/original/US-CRDO-full.svg",
     "normalized": "assets/logos/normalized/US-CRDO.png",
-    "background": "#FFFFFF",
-    "permission": "工具许可不覆盖商标，仅本机核对",
-    "status": "自用识别，未确认公开发布权限",
-    "personal": true
+    "background": "#F0F3FA",
+    "permission": "图形仓库明确MIT及投研界面识别用途，当前半导体公司蓝色圆点环与官方公司页视觉核对；商标仍归企业，不表示官方背书",
+    "status": "approved",
+    "personal": true,
+    "previous_s02_review": {
+      "status": "自用识别，未确认公开发布权限",
+      "permission": "工具许可不覆盖商标，仅本机核对",
+      "source": "us-stock-logos@1.0.1#CRDO",
+      "original": "assets/logos/original/US-CRDO.png"
+    },
+    "reference": "https://credosemi.com/products/zeroflap-optical-transceivers/",
+    "reviewEvidence": "本轮独立素材源HTTP200 1706字节，不沿用us-stock-logos工具许可。官网IR与产品页蓝色圆点环核对同一Credo Technology"
   },
   "US:CRWV": {
     "market": "US",
@@ -760,16 +789,24 @@
   "US:GOOG": {
     "market": "US",
     "symbol": "GOOG",
-    "name": "Alphabet",
+    "name": "Alphabet（谷歌）",
     "attempt": "https://abc.xyz/",
     "source": "https://github.com/EliasMuscarella/RiskDiff/blob/main/web/public/logos/GOOGL.svg",
     "original": "assets/logos/original/US-GOOG.svg",
     "normalized": "assets/logos/normalized/US-GOOG.png",
     "background": "#FFFFFF",
-    "permission": "仅自用识别。Commons Alphabet Inc Logo 2015.svg，GOOG 与 GOOGL 同发行人",
-    "status": "personal-only",
+    "permission": "具体Alphabet文字标志文件PD-textlogo说明，来源为发行人代理材料；保留商标归属，仅识别发行人，不代表背书",
+    "status": "approved",
     "candidate": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/us/GOOG.svg",
-    "personal": true
+    "personal": true,
+    "previous_s02_review": {
+      "status": "personal-only",
+      "permission": "仅自用识别。Commons Alphabet Inc Logo 2015.svg，GOOG 与 GOOGL 同发行人",
+      "source": "https://github.com/EliasMuscarella/RiskDiff/blob/main/web/public/logos/GOOGL.svg",
+      "original": "assets/logos/original/US-GOOG.svg"
+    },
+    "reference": "https://commons.wikimedia.org/wiki/File:Alphabet_Inc_Logo_2015.svg",
+    "reviewEvidence": "GOOG为Alphabet C类；复用已有完整Alphabet字标，符合本次发行人显示名，不用Google G替代"
   },
   "US:IBIT": {
     "market": "US",
