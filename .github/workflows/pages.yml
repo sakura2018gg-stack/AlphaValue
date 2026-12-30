@@ -38,6 +38,7 @@ jobs:
           AV_SEC_CONTACT: ${{ secrets.AV_SEC_CONTACT }}
           AV_RATINGS_URL: ${{ vars.AV_RATINGS_URL }}
         run: |
+          if [ "${{ github.event_name }}" = push ] && [ -s data/market.json ]; then exit 0; fi
           case "$SCHEDULE" in
             '37 8 * * *') mode=skip ;;
             '30 23 * * *') mode=us ;;
@@ -55,7 +56,7 @@ jobs:
             .cache
           key: av2-${{ github.run_id }}-${{ github.run_attempt }}
       - run: node refresh.cjs
-        if: github.event_name != 'schedule' || github.event.schedule == '37 8 * * *'
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '37 8 * * *'
         id: refresh
         continue-on-error: true
       - run: |
@@ -65,7 +66,7 @@ jobs:
           elif [ "${{ steps.refresh.outcome }}" != success ]; then
             if [ "${{ github.event_name }}" = schedule ]; then exit 1; fi
             curl -fsSL --max-time 12 https://sakura2018gg-stack.github.io/AlphaValue/latest.json -o prior.json || true
-            node fallback.cjs
+            node build.cjs prior.json
           fi
           if [ "${{ steps.refresh.outcome }}" = success ]; then node test.cjs; else node test.cjs --snapshot; fi
           node qa/test.cjs
