@@ -1,7 +1,7 @@
-const key='av-381-'+self.registration.scope
+const key='av-382-'+self.registration.scope
 const paths=['./','./manifest.webmanifest','./192.png','./512.png'].map(p=>new URL(p,self.location).href)
-self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(paths)).then(()=>self.skipWaiting())))
-self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.delete('av-370-release-'+self.registration.scope),caches.delete('av-380-dev-'+self.registration.scope),caches.delete('av-370-r3a-'+self.registration.scope),caches.delete('av-370-dev-'+self.registration.scope),caches.delete('av-230-'+self.registration.scope)])))
+self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(paths.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())))
+self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.delete('av-381-dev-'+self.registration.scope),caches.delete('av-381-'+self.registration.scope),caches.delete('av-370-release-'+self.registration.scope),caches.delete('av-380-dev-'+self.registration.scope),caches.delete('av-370-r3a-'+self.registration.scope),caches.delete('av-370-dev-'+self.registration.scope),caches.delete('av-230-'+self.registration.scope)])))
 self.addEventListener('fetch',e=>{
  const url=e.request.url
  const target=new URL(url)

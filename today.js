@@ -39,12 +39,42 @@ function dailyWall(day){
  const file=String((n*7)%30).padStart(2,'0')
  return `<article class="dayWall" data-day="${day}"><img alt="" src="./assets/days/${file}.webp"><div><time>${greg}</time><small>${moon}</small></div><footer><blockquote>${esc(translation)}</blockquote><a href="${esc(source)}" title="${esc(original)}" rel="noopener" target="_blank">${esc(author)} · ${year} 年致股东信 ↗</a></footer></article>`
 }
-function journalList(){
- const x=journal()
- return '<h2>历史判断</h2>'+core.filter(t=>x.history?.[t]?.length).map(t=>{
-  const r=x.history[t].at(-1)
-  return `<details class="fold"><summary>${securityBadge(t)}${esc(x.quotes[t].name)} · ${esc(r.action)}</summary><button class="guide" onclick="detail('${t}')">查看研究</button>${historyRows(t)}</details>`
+let reviewDays=0,reviewTrades=false
+function reviewData(){
+ const x=journal(),all=Object.entries(x.history||{}).flatMap(([symbol,rows])=>rows.map(r=>({...r,symbol})))
+ const trades=privacy?[]:(read('fills24')||[]).flatMap(x=>x.rows||[])
+ if(!trades.length)reviewTrades=false
+ if(!all.length&&trades.length)reviewTrades=true
+ const start=reviewDays?new Date(Date.now()+28800000-(reviewDays-1)*86400000).toISOString().slice(0,10):''
+ const rows=(reviewTrades?trades:all).filter(r=>r.day>=start).sort((a,b)=>b.day.localeCompare(a.day))
+ return {rows,both:trades.length&&all.length}
+}
+function reviewItems(rows,group){
+ return rows.map(r=>{
+  const t=r.symbol,name=journal().quotes[t]?.name||pack.quotes[t]?.name||'未匹配证券'
+  const result=reviewTrades?r.quantity+' 股':finite(r.score)?fmt(r.score)+' 分':'证据不足'
+  const event=reviewTrades?(r.side==='B'?'买入':'卖出'):r.action
+  const more=reviewTrades?esc(r.currency+' '+r.price+' × '+r.quantity+' 股'):('报价 '+esc(r.quoteDate||'—')+' · '+money(t,r.price)+' · 覆盖 '+esc(r.coverage??'—')+'%')
+  return `<details name="${group}"><summary>${securityBadge(t)}<span>${esc(name)}<small>${esc(r.day)} · ${esc(event)}</small></span><strong>${esc(result)}</strong>${icon('chevron-down')}</summary><p>${more}</p>${pack.quotes[t]&&/^[A-Z0-9.]+$/.test(t)?`<button onclick="detail('${t}')">查看研究</button>`:''}</details>`
  }).join('')
+}
+function archiveRows(offset){
+ const {rows}=reviewData()
+ $('#archiveRows').innerHTML=reviewItems(rows.slice(offset,offset+20),'fullReview')+
+ `<div class="line"><button ${offset?'':'disabled'} onclick="archiveRows(${offset-20})">上一页</button>${1+offset/20} / ${Math.ceil(rows.length/20)}<button ${offset+20>=rows.length?'disabled':''} onclick="archiveRows(${offset+20})">下一页</button></div>`
+ $('#archiveRows').closest('dialog').scrollTop=0
+}
+function showArchive(){
+ pop('全部记录','<div class="reviewRows" id="archiveRows"></div>','archive382')
+ archiveRows(0)
+}
+function journalList(){
+ const {rows,both}=reviewData()
+ return `<div class="reviewBlock"><div class="line">${both?`<button class="guide" onclick="reviewTrades=!reviewTrades;page(3)">${reviewTrades?'交易记录':'历史判断'} ⇄</button>`:reviewTrades?'交易记录':'历史判断'}
+ <select aria-label="复盘期间" onchange="reviewDays=+this.value;page(3)">${[0,7,30,90].map(n=>`<option value="${n}" ${n===reviewDays?'selected':''}>${n?'近 '+n+' 天':'全部期间'}</option>`).join('')}</select></div>
+ <strong class="reviewCount">${rows.length} 条</strong>
+ <div class="reviewRows">${reviewItems(rows.slice(0,3),'recentReview')}</div>
+ ${rows.length>3?`<button class="guide" onclick="showArchive()">查看全部（${rows.length}）</button>`:''}</div>`
 }
 function currencyAmount(unit,v){
  return finite(v)?unit+' '+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—'

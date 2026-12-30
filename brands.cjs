@@ -10,3 +10,7 @@ module.exports = function brandFiles({personal=false}={}) {
   }
   return files
 }
+module.exports.versions=files=>Object.fromEntries(Object.entries(files).map(([key,file])=>{
+ if(!require('fs').existsSync(file))throw Error(key+' 缺少标准图 '+file)
+ return [key,require('crypto').createHash('sha256').update(require('fs').readFileSync(file)).digest('hex').slice(0,12)]
+}))

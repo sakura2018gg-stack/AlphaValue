@@ -348,7 +348,7 @@ async function route(req, res) {
   if (key === 'index.html') {
     const html = await fs.promises.readFile(file,'utf8')
     return res.end(html.replace(/const brandFiles=\{[^;]*\};/, () =>
-      'const brandFiles='+JSON.stringify(personalBrands)+';'))
+      'const brandFiles='+JSON.stringify(personalBrands)+';').replace(/const brandVersions=\{[^;]*\};/,()=> 'const brandVersions='+JSON.stringify(require('./brands.cjs').versions(personalBrands))+';'))
   }
   if (/^data\/[A-Z0-9]+\.json$/.test(key) && file===key && fs.existsSync('public/'+key)) {
     const local=load(key,{}), fallback=load('public/'+key,{})

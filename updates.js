@@ -1,7 +1,7 @@
 function applyFX(d){
     if(fxSnapshot(d.spot?.FX)&&!(read('unitFX')?.stamp>=d.spot.FX.stamp)){
       save('unitFX',d.spot.FX)
-      if(j===2&&$('#wallet22'))$('#wallet22').innerHTML=holdings()
+      if(j===2)refreshWallet()
     }
 }
 const workerMode = location.origin === 'http://127.0.0.1:8832'
@@ -51,13 +51,16 @@ function patchLive(rows) {
     }
   }
   if(changed&&j===0&&!document.querySelector('dialog[open]')){const y=scrollY;dashboard(rank());scrollTo(0,y)}
-  if (changed && j === 2 && !view.contains(document.activeElement)) {
-    const opened = [...view.querySelectorAll('details')].map((x) => x.open),
-      y = scrollY
-    if ($('#wallet22')) $('#wallet22').innerHTML = holdings()
-    view.querySelectorAll('details').forEach((x, i) => (x.open = !!opened[i]))
-    scrollTo(0, y)
-  }
+  if(changed&&j===2)refreshWallet()
+}
+function refreshWallet(){
+ const wallet=$('#wallet22')
+ if(!wallet)return
+ const key=d=>d.closest('[data-symbol]')?.dataset.symbol||d.querySelector('summary')?.textContent
+ const expanded=new Set([...wallet.querySelectorAll('details[open]')].map(key)),y=scrollY
+ wallet.innerHTML=holdings()
+ for(const d of wallet.querySelectorAll('details'))d.open=expanded.has(key(d))
+ scrollTo(0,y)
 }
 async function pollWorker(cmd = 'sync', factor) {
   if (!workerMode || (cmd === 'sync' && (document.hidden || checking))) return

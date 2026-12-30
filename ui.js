@@ -133,25 +133,40 @@ function stockRow(t,q,a,flag,pending,tag){
 function favorite(t){
  return UI.btn('star','移出股票池 · '+pack.quotes[t].name,"removeSymbol('"+t+"')",'data-star aria-pressed="true"')
 }
-function portfolio(groups,total,fx,demo){
- const data=[...groups.values()]
- const yuan=v=>currencyAmount('CNY',v)
- const values=[0,0,0]
- let cost=0,day=0
- for(const g of data){
- values[marketOf(g.t)]+=g.value
- cost+=g.cost*fx[g.cur]
- const q=pack.quotes[g.t]
- day+=q?.previous>0?(q.p-q.previous)*g.qty*fx[g.cur]:NaN
+function portfolio(summary,fx,accounts){
+ const {rows,total,pnl,missing,estimated}=summary
+ if(!rows.length)return '<section class="noBook">当前没有持仓</section>'
+ const amt=(unit,x)=>x==null?'待核':currencyAmount(unit,x)
+ const change=(unit,x)=>x==null?'待核':'<span class="'+(x>0?'up':x<0?'down':'')+'">'+(x>0?'+':'')+amt(unit,x)+'</span>'
+ const pct=x=>x==null?'待核':(x>0?'+':'')+fmt(x)+'%'
+ const list=rows.map(g=>{
+  const open=Object.hasOwn(pack.quotes,g.t)
+  const label=securityBadge(g.t)+'<span>'+esc(g.name)+(g.weight==null?'':'<small>'+fmt(g.weight)+'%</small>')+'</span>'
+  return `<article class="positionRow" data-symbol="${esc(g.t)}">
+   ${open?'<button class="holdingName" onclick="detail(this.parentNode.dataset.symbol)">'+label+'</button>':'<div class="holdingName">'+label+'</div>'}
+   <details><summary aria-label="${esc(g.name)}持仓明细"><span>${amt(g.cur,g.value)}<small>浮盈亏 ${change(g.cur,g.pnl)}</small></span>${icon('chevron-down')}</summary>
+   <div class="holdingFacts">${line('数量',g.qty==null?'待核':g.qty.toLocaleString('zh-CN',{maximumFractionDigits:10})+' 股')}
+   ${line('加权每股成本',amt(g.cur,g.unit))}${line('剩余总成本',amt(g.cur,g.cost))}
+   ${line('浮动盈亏',change(g.cur,g.pnl))}${line('浮动收益率',pct(g.returnPct))}
+   ${line('计价依据',g.price==null?'待核':amt(g.cur,g.price)+' · '+esc(g.quote))}
+   ${g.cur!=='CNY'?line('折算市值',amt('CNY',g.base)):''}</div></details>
+   ${g.issue||g.estimated?'<small class="holdingIssue">'+esc(g.issue||'含估算数据')+'</small>':''}</article>`
+ }).join('')
+ let extra=''
+ if(!missing&&total>0){
+  const industries={'300124':'工业自动化','300207':'电池','002594':'汽车',TSLA:'汽车','300395':'材料','300476':'电子元件','01810':'消费电子',META:'互联网',ONDS:'通信与无人系统',IBIT:'数字资产'}
+  const weights=new Map()
+  for(const g of rows){
+   const label=Object.hasOwn(industries,g.t)?industries[g.t]:'其他'
+   weights.set(label,(weights.get(label)||0)+g.weight)
+  }
+  extra+='<details class="fold"><summary>行业分布</summary>'+[...weights].sort((a,b)=>b[1]-a[1]).map(([label,w])=>line(label,fmt(w)+'%')).join('')+'</details>'
  }
- let end=0
- const slices=values.map((x,i)=>{const start=end;end+=x/total*100;return 'var(--series-'+i+') '+start+'% '+end+'%'}).join(',')
- const pnl=(title,x)=>UI.metric(title,finite(x)?(x>0?'+':'')+yuan(x):'—',x>0?'up':x<0?'down':'')
- return `<section class="assets"><div class="line"><b>${demo?'演示 · ':''}证券市值</b>${h('集中度')}</div>
- <div class="big">${total?UI.change(demo?'example':'assets',total,yuan(total)):'—'}</div>
- ${total?`<div class="pair">${pnl('当日浮动 · 按持股数估算',day)}${pnl('持仓浮盈亏'+(data.some(g=>g.est)?' · 估算':''),total-cost)}</div>
- <div class="allocation"><div class="donut" style="background:conic-gradient(${slices})"><b>${groups.size} 只</b></div><div>${values.map((v,i)=>`<div class="line" style="--series:var(--series-${i})"><small>${['沪深','美股','港股'][i]}</small><b>${fmt(v/total*100)}%</b></div>`).join('')}</div></div>`:''}
- <small>不含现金及费用 · 缺价沿用券商截图<br>按各市场最近报价，未计当日交易与汇率变动</small></section>`
+ if(total!=null&&!missing)extra+='<details class="fold"><summary>压力测试</summary>'+[10,20,30].map(n=>line('同步下跌 '+n+'%','−'+amt('CNY',total*n/100))).join('')+'</details>'
+ if(accounts)extra+='<details class="fold"><summary>现金 · 不计入证券市值</summary>'+line('华泰可用',amt('CNY',accounts['A股']?.available))+line('富途现金',amt('USD',accounts['富途']?.cashUSD))+line('现金购买力',amt('USD',accounts['富途']?.cashBuyingPowerUSD))+'</details>'
+ return `<section class="assets"><small>${missing?'已核市值':'总持仓市值'}${estimated?' · 含估算':''}</small><div class="big">${amt('CNY',total)}</div>
+ <div>合计浮盈亏　${change('CNY',pnl)}</div>${missing?'<small>'+missing+' 只未计入，组合占比待核</small>':''}</section>
+ <section class="holdingsList">${list}</section>${fx.date?'<small>折算汇率 · '+esc(fx.date)+'</small>':''}${extra}`
 }
 function prefs(){
  return `<div class="line"><span>${icon('activity')} 动效</span><div class="seg">${['完整','精简','关闭'].map((n,i)=>{const k=['full','limited','off'][i];return `<button data-level="${k}" onclick="UI.motion('${k}')" aria-pressed="${(read('motion')||'full')===k}">${n}</button>`}).join('')}</div></div>`

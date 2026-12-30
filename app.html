@@ -285,6 +285,7 @@ window.addEventListener('popstate',e=>{
    else if(id==='fills')tradePanel()
    else if(id==='updates')center22()
    else if(id==='journal')openJournal()
+   else if(id==='archive382')showArchive()
    else if(id==='manual')manual()
    else if(id.startsWith('macro:')){return}
    else if(id.startsWith('news:')){return}
@@ -618,41 +619,10 @@ panel.querySelector('#price')?.addEventListener('input',e=>e.target.dataset.edit
 refresh(q.p);arrange(panel,t);condense(panel);compactEvidence(panel);restoreDetail(panel,t)
 if(m&&t!=='IBIT')UI.calculator(panel,t,m,q,refresh)}
 Object.assign(help,{集中度:'按证券市值计算，不含现金。同一证券先跨账户合并。占比越高，单项波动影响越大。行业为手动分类。',回本:'成本除以价格减一，最低显示零。越高表示恢复到平均成本所需涨幅越大，不含税费和历史已实现损益。',情景:'所有证券同步下跌，汇率保持不变。显示估计损失，不代表概率或最大亏损。',汇率:'每单位外币折合人民币。使用标注日期的单位汇率，超过七天停止折算。',现金:'只列券商明确显示的可用金额，缺失不视为零，不计入证券市值。'})
-function positionFor(data,account,t){
- const specific=data.known[account+':'+t]
- if(specific)return specific
- const matches=Object.values(data.positions).filter(row=>row.split(' ').includes(t))
- return matches.length===1?data.known[t]:undefined
-}
 function riskView(data){
-const fx=fxSnapshot(read('unitFX'))||{CNY:1},seen=new Set()
-let groups=new Map(),sectors=new Map(),total=0,missing=0
-const industries={'300124':'工业自动化','300207':'电池','002594':'汽车',TSLA:'汽车','300395':'材料','300476':'电子元件','01810':'消费电子',META:'互联网',ONDS:'通信与无人系统',IBIT:'数字资产'}
-for(const [account,ts] of Object.entries(data.positions)){
-for(const t of ts.split(' ').filter(Boolean)){
-if(seen.has(account+':'+t))continue;seen.add(account+':'+t)
-const a=positionFor(data,account,t),q=pack.quotes[t],p=q?.p??a?.price
-if(q&&a&&a.currency!==['CNY','USD','HKD'][marketOf(t)]){missing++;continue}
-if(!a||!(+a.qty>0&&finite(+a.qty)&&p>0&&finite(+p)&&finite(fx[a.currency]))){missing++;continue}
-const g=groups.get(t)||{t,name:q?.name||a.name||'未命名证券',qty:0,cost:0,value:0,p,date:q?q.date:'券商截图 · 日期未知',cur:a.currency,est:false}
-g.qty+=+a.qty;g.cost+=a.cost>0?a.qty*a.cost:NaN;g.est||=a.estimated
-const v=a.qty*p*fx[a.currency],industry=industries[t]||'其他'
-g.value+=v;total+=v;groups.set(t,g);sectors.set(industry,(sectors.get(industry)||0)+v)
-}}
-const yuan=v=>currencyAmount('CNY',v),pct=v=>fmt(v/total*100)+'%'
-let s=portfolio(groups,total,fx,!book)
-if(fx.date)s+='<small>折算汇率 · '+fx.date+'</small>'
-if(missing)s+='<p>缺少有效汇率、持仓或报价，未计入 '+missing+' 笔。以下仅统计可折算部分。</p>'
-if(!total)return s
-const bar=(name,v,t)=>line((t?securityBadge(t):"")+esc(name),pct(v),'集中度')+UI.track(v/total*100,name+' '+pct(v))
-s+='<h2>持仓集中度</h2><section>'
-for(const g of [...groups.values()].sort((a,b)=>b.value-a.value)){
-const a=pack.models[g.t]&&pack.quotes[g.t]?evaluate(pack,g.t):null
-s+='<details class="positionRow"><summary><span>'+securityBadge(g.t)+esc(g.name)+'</span><b>'+pct(g.value)+'</b><span>'+currencyAmount(g.cur,g.qty*g.p)+'</span><span>'+g.qty+' 股</span>'+UI.track(g.value/total*100,g.name+' '+pct(g.value))+'</summary>'+line('价格',currencyAmount(g.cur,g.p),'现价')+esc(g.date)+line('平均成本',(g.est?'约 ':'')+currencyAmount(g.cur,g.cost/g.qty),'成本')+line('持仓收益率',move(100*(g.p/(g.cost/g.qty)-1)))+line('回本所需涨幅',finite(g.cost)?fmt(Math.max(0,g.cost/g.qty/g.p-1)*100)+'%':'—','回本')+(a?line('估值复核',esc(a.label),'边际')+line('安全边际',fmt(a.margin)+'%','边际'):'仅统计仓位')+(Object.hasOwn(pack.quotes,g.t)?`<button class="guide" onclick="detail('${g.t}')">查看股票详情 ›</button>`:'')+'</details>'
-}
-s+='</section><h2>行业与资产类别</h2><section>'+[...sectors].sort((a,b)=>b[1]-a[1]).map(([n,v])=>bar(n,v)).join('')+'</section><h2>压力测试</h2><section>'+[10,20,30].map(n=>line('同步下跌 '+n+'%','−'+yuan(total*n/100),'情景')).join('')+'</section>'
-if(!data.accounts)return s;const ac=data.accounts
-return s+'<h2>现金 · 券商截图</h2><section>'+line('华泰可用',currencyAmount('CNY',ac['A股']?.available),'现金')+line('富途现金',currencyAmount('USD',ac['富途']?.cashUSD),'现金')+line('富途现金购买力',currencyAmount('USD',ac['富途']?.cashBuyingPowerUSD),'现金')+ '</section><h2>分账户明细</h2>'
+ const fx=fxSnapshot(read('unitFX'))||{CNY:1}
+ const summary=holdingSummary(data,pack.quotes,fx,today())
+ return portfolio(summary,fx,data.accounts)
 }
 function demoRisk(){
 const known={}
@@ -662,7 +632,7 @@ return '<h2>虚拟组合演示</h2>'+riskView({known,positions:{示例:'DE V 000
 
 function holdings(){if(!book)return '<section class="noBook">'+icon('wallet')+'<b>尚未导入持仓</b><small>仅保存在本机浏览器</small><button class="cta" onclick="choose(true)">导入持仓</button></section>'
 let s='<button class="lite" onclick="privacy=!privacy;save(\'privacy\',privacy);page(2)">'+(privacy?'显示持仓明细':'隐藏明细')+'</button>'
-if(!privacy)s+=riskView(book);for(let [account,tickers] of Object.entries(book.positions)){s+='<h2>'+esc(account==='A股'?'华泰证券':account)+'</h2><section>';for(let t of tickers.split(' ')){let q=pack.quotes[t],a=positionFor(book,account,t)||{};s+='<div class="line"><b>'+(q?`<button class="guide" onclick="detail('${t}')">${securityBadge(t)}${esc(q.name)}</button>`:securityBadge(t)+esc(a.name||'未命名证券'))+'</b>'+(q?money(t,q.p)+h('现价'):'仅记账')+'</div>';if(!privacy)s+=line('数量',esc(a.qty||'—'),'数量')+line('每股成本',(a.estimated?'约 ':'')+currencyAmount(a.currency,+a.cost),'成本')+(q&&a.qty&&a.cost?line('浮动盈亏',money(t,a.qty*(q.p-a.cost)),'盈亏'):'');s+='<hr>'}s+='</section>'}return s}
+return s+(privacy?'<section class="noBook">持仓明细已隐藏</section>':riskView(book))}
 function page(i){
  if(!Number.isInteger(i)||!titles[i])i=0
  const changed=i!==j
@@ -682,10 +652,7 @@ if(!i){const cache={},pool=rank(cache);dashboard(pool,cache);if(!pool.length)vie
 if(i===1){view.innerHTML='<div class="line"><button class="guide" onclick="manual()">手册</button></div>'+decisionBar()+poolTools();$('#query').value=query;draw()}
 if(i===3)view.innerHTML=journalList()+'<button class="lite" onclick="tradePanel()">本机成交记录</button>'
 if(i===2){
- const tracked=[]
- if(tracked.length)view.innerHTML+='<h2>'+(book?'持仓关注':'股票池示例')+'</h2><section class="list">'+tracked.map(row).join('')+'</section>'
- const wallet='<div id="wallet22">'+holdings()+'</div>'
- view.innerHTML=book?view.innerHTML+wallet:wallet+view.innerHTML
+ view.innerHTML='<div id="wallet22">'+holdings()+'</div>'
 }
 window.scrollTo(0,positions[j])
  if(changed)UI.animate(view,[{opacity:.6,transform:'translateY(5px)'},{opacity:1,transform:'none'}])
@@ -734,7 +701,7 @@ async function installAV(){
  alert(matchMedia('(display-mode: standalone)').matches?'已在独立窗口运行':'请用 Chrome 打开 HTTPS 正式网址，在浏览器菜单中选择“添加到主屏幕”或“安装应用”。')
 }
 // A small manifest check also covers installed apps resumed from the background.
-const release='3.8.1'
+const release='3.8.2'
 let pendingVersion='',checkingVersion=false,reloading=false
 function applyRelease(){
  if(!pendingVersion||reloading||document.hidden||layers.length||loading.size||
