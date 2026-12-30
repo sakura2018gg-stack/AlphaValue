@@ -1,0 +1,4 @@
+NASA Earth Observatory · Blue Marble Next Generation, Reto Stöckli / NASA GSFC. basemap-data 2.0.0 bmng.jpg (MIT), https://earthobservatory.nasa.gov/features/BlueMarble
+30 regions, centre (longitude, latitude), WebP 540x720, not independent photographs.
+[(90, 32), (15, 64), (-65, -44), (42, 21), (-100, 23), (133, -22), (107, 3), (-80, 53), (19, 39), (72, 40), (-49, -13), (151, 53), (27, -24), (8, 47), (-127, 48), (42, -10), (102, 20), (-70, -20), (138, 36), (161, 65), (56, 30), (-6, 52), (-68, 8), (122, -18), (43, 43), (-150, 60), (17, 20), (121, 28), (-45, 66), (169, -42)]
+Quotations and translations: see assets/quotes.json for original shareholder letters and dates.

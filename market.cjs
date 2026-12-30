@@ -481,50 +481,8 @@ function run() {
   const file = 'data/market.json',
     m = load(file, { version: 2, news: [], vix: [] })
   const mode = process.argv[2] || 'all'
-  if (false) {
-    const source = 'https://raw.githubusercontent.com/datasets/finance-vix/main/data/vix-daily.csv'
-    try {
-      const rows = get(source, 'vix', 20, (s) =>
-        s
-          .split(/\r?\n/)
-          .map((l) => l.split(','))
-          .filter((a) => valid(a[0]) && a[4] > 0 && Number.isFinite(+a[4]))
-          .map((a) => [a[0], +a[4]]),
-      )
-      m.vix = merge(m.vix, rows, 0).slice(-800)
-      m.vixSource = source
-      m.vixAt = new Date(load('.cache/vix.json').checked).toISOString()
-      m.vixFailed = false
-    } catch {
-      m.vixFailed = true
-    }
-  }
-  if (false) {
-    let ok = 0
-    const feeds = [
-      ['美联储', 'https://www.federalreserve.gov/feeds/press_all.xml'],
-      ['CNBC', 'https://www.cnbc.com/id/100003114/device/rss/rss.html'],
-    ]
-    if (process.env.AV_MORE_RSS === '1')
-      feeds.push(
-        ['MarketWatch', 'https://feeds.content.dowjones.io/public/rss/mw_topstories'],
-        ['Yahoo Finance', 'https://finance.yahoo.com/news/rssindex'],
-        ['SEC', 'https://www.sec.gov/news/pressreleases.rss'],
-        ['BLS', 'https://www.bls.gov/feed/news_release/cpi.rss'],
-      )
-    m.feedCount = feeds.length
-    for (const [name, url] of feeds) {
-      try {
-        const data = get(url, name + '-v2', 0.85, (s) => rss(s, name))
-        m.news = mergeEvents(m.news,data,stamp)
-        ok++
-        m.newsAt = new Date(load('.cache/' + name + '-v2.json').checked).toISOString()
-      } catch {}
-    }
-    m.sources = ok
-  }
   const list = [
-    ...new Set([...Object.keys(require('./pool.cjs').groups), '002281', '00700', 'MRVL', 'AAPL', 'IBIT']),
+    ...new Set([...Object.keys(require('./pool.cjs').groups), '300124', '002281', '00700', 'MRVL', 'AAPL', 'IBIT']),
   ]
   if (['us', 'all', 'ratings'].includes(mode) && process.env.AV_RATINGS_URL) {
     try {
@@ -558,31 +516,19 @@ function run() {
       console.warn('机构数据更新失败，沿用上次有效记录')
     }
   }
-  if (mode === 'notices') {
-    const feed = load('data/disclosures.json', {})
-    for (const t of Object.keys(require('./pool.cjs').groups)) {
-      if (!/^\d/.test(t) && !process.env.AV_SEC_CONTACT) continue
-      try {
-        feed[t] = require('./archive.cjs').scan(
-          t,
-          day,
-          feed[t],
-          (u) => get(u, t + '-notice', 0.48, (raw) => [JSON.parse(raw)])[0],
-        )
-        pause(250)
-      } catch {}
-    }
-    save('data/disclosures.json', feed)
-  }
+  // Scheduled close snapshots only. Keep independent financial-report collection.
+  const calendar=require('./sessions.json')
+  const eligible=t=>Object.hasOwn(calendar[/^[A-Z]/.test(t)?'XNYS':t.length===5?'XHKG':'XSHG'],closeCutoff(/^\d/.test(t)?'asia':'us',now))
   const batch = {}
   for (const region of ['us', 'asia']) {
     const tickers = list.filter(
-      (t) => (/^\d/.test(t) ? 'asia' : 'us') === region && (mode === 'all' || mode === region || mode === t),
+      (t) => eligible(t) && (/^\d/.test(t) ? 'asia' : 'us') === region && (mode === 'all' || mode === region || mode === t),
     )
     if (tickers.length) Object.assign(batch, quoteBatch(tickers, region + '-' + tickers.length))
   }
   for (const t of list) {
     const market = /^\d/.test(t) ? 'asia' : 'us'
+    if (mode !== 'reports' && !eligible(t)) continue
     if (mode === 'all' || mode === market || mode === t || mode === 'reports') {
       stock(t, market, batch[t], mode === 'reports')
       pause(250)

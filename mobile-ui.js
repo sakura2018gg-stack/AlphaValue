@@ -1,5 +1,8 @@
 function securityBadge(t){
- const key=['CN','US','HK'][marketOf(t)]+':'+t
+ const id=String(t).trim().toUpperCase()
+ const cn=id.match(/^(?:SZ|SH)?(\d{6})(?:\.(?:SZ|SH|SS))?$/)
+ const hk=id.match(/^(?:HK(\d{1,5})|(\d{1,5})\.HK|(\d{5}))$/)
+ const key=cn?'CN:'+cn[1]:hk?'HK:'+(hk[1]||hk[2]||hk[3]).padStart(5,'0'):'US:'+id.replace(/\.US$/,'')
  const src=brandFiles[key]
  if(!src)return ''
  return '<img class="securityBadge" data-security="'+key+'" src="'+src+'" alt="" width="32" height="32" onerror="this.style.visibility=&quot;hidden&quot;">'

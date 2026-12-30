@@ -79,16 +79,11 @@ async function collect(mode) {
       failures: x.errors && !x.success && !x.hits ? (s.sources[k]?.failures || 0) + 1 : 0,
     }
   }
-  const m = load('data/market.json', {})
-  s.newsAt = m.newsAt
-  s.latest = m.news?.[0]?.[0]?.time
-  s.news = m.news?.filter((g) => day(g[0].time) === s.day).length || 0
   if (!Object.values(stats).some((x) => x.success || x.hits)) {
     const denied = load('.cache/status.json', {}).denied || {}
     if (Object.keys(stats).length && Object.keys(stats).every((k) => denied[k])) throw Error('403 来源已停用')
     throw Error('来源不可用，保留上次快照')
   }
-  if (mode === 'notices') s.noticeAt = Date.now()
 }
 async function spot(key, url) {
   s.requests++
@@ -127,7 +122,7 @@ async function quotesTick(force = false) {
   quoteBusy = true
   const n = Date.now()
   try {
-    const list = force || s.pendingQuote ? [...new Set([...fixed, ...s.watch, ...s.held])] : due(s, n)
+    const list = force || s.pendingQuote ? [...new Set([...fixed, ...s.watch, ...s.held])].filter(t=>!['休市','日历到期','午休'].includes(session(t,n,s.calendar).state)) : due(s, n)
     if (list.length)
       await task(
         '行情',
@@ -206,16 +201,9 @@ async function tick() {
     }
     if (!s.paused || force) {
       // Global news collection retired by J12; directed financial feeds remain.
-      if (!s.paused && process.env.AV_SPOT === '1') {
-        await task('BTC', slot(n, hour / 6, 0), () =>
-          spot('BTC', 'https://api.exchange.coinbase.com/products/BTC-USD/ticker'),
-        )
-        if (new Date(n).getUTCDay() % 6)
-          await task('汇率', slot(n, hour / 2, 0), () =>
-            spot('FX', 'https://api.frankfurter.dev/v1/latest?base=USD&symbols=CNY,HKD'),
-          )
-      }
-      if (!s.paused) await task('公告', slot(n, hour / 2, 0), () => collect('notices'))
+      if (!s.paused && new Date(n).getUTCDay()%6 && new Date(n).getUTCHours()>=17)
+        await task('汇率', new Date(n).toISOString().slice(0,10), () =>
+          spot('FX','https://api.frankfurter.dev/v1/latest?base=USD&symbols=CNY,HKD'))
       if (!s.paused) await task('财报', slot(n, 3 * hour, 0), () => collect('reports'))
       if (!s.paused && process.env.AV_RATINGS_URL)
         await task('评级', slot(n, 6 * hour, 0), () => collect('ratings'))
@@ -226,7 +214,8 @@ async function tick() {
         if (s.paused) break
         let idx = slot(n, 24 * hour, h * hour)
         while (new Date((idx * 24 + h) * hour).getUTCDay() % 6 === 0) idx--
-        await task(mode, idx, () => collect(mode))
+        if ((mode==='us'?['META']:['01810','600036']).some(t=>['收盘','盘后'].includes(session(t,n,s.calendar).state)))
+          await task(mode, idx, () => collect(mode))
       }
       if (!s.paused && new Date(n + 28800000).getUTCHours() >= 17)
         await task('评级档案', s.day, async () => {
@@ -306,7 +295,7 @@ async function route(req, res) {
       raw += b
       if (raw.length > 16000) return send(413, {})
     }
-    const { cmd, watch, held, active, factor, version, noticeAt, historyAt } = JSON.parse(raw)
+    const { cmd, watch, held, active, factor, version, historyAt } = JSON.parse(raw)
     if (cmd === 'sync') {
       const valid = (a) => [...new Set(a.filter((x) => typeof x === 'string' && codeFor(x)))].slice(0, 150)
       const prior = JSON.stringify([s.watch, s.held])
@@ -336,14 +325,13 @@ async function route(req, res) {
     }
     return send(200, {
       ...status(),
-      notices: noticeAt !== s.noticeAt ? load('data/disclosures.json', {}) : undefined,
       history: historyAt !== s.historyAt ? load('private/history.json', {}) : undefined,
       quotes: version === s.version ? undefined : s.quotes,
     })
   }
   const key = p === '/' ? 'index.html' : p.slice(1)
   if (
-    key !== 'assets/logos/NOTICE.txt' && !brandPaths.has(key) && !/^(index\.html|sw\.js|manifest\.webmanifest|latest\.json|192\.png|512\.png|vendor\/[\w.-]+\.js|data\/[\w.-]+\.json)$/.test(
+    !/^assets\/days\/(?:[0-2]\d\.webp|credits\.txt|LICENSE\.txt)$/.test(key) && key !== 'assets/logos/NOTICE.txt' && !brandPaths.has(key) && !/^(index\.html|sw\.js|manifest\.webmanifest|latest\.json|192\.png|512\.png|vendor\/[\w.-]+\.js|data\/[\w.-]+\.json)$/.test(
       key,
     )
   )
@@ -352,7 +340,7 @@ async function route(req, res) {
   if (!fs.existsSync(file)) return send(404, {})
   res.writeHead(200, {
     'Content-Type':
-      { html: 'text/html; charset=utf-8', js: 'text/javascript', txt: 'text/plain; charset=utf-8', png: 'image/png' }[key.split('.').pop()] ||
+      { html: 'text/html; charset=utf-8', js: 'text/javascript', txt: 'text/plain; charset=utf-8', webp:'image/webp',png: 'image/png' }[key.split('.').pop()] ||
       'application/json',
     'Cache-Control': 'no-cache',
     'X-Frame-Options': 'DENY',
@@ -361,6 +349,12 @@ async function route(req, res) {
     const html = await fs.promises.readFile(file,'utf8')
     return res.end(html.replace(/const brandFiles=\{[^;]*\};/, () =>
       'const brandFiles='+JSON.stringify(personalBrands)+';'))
+  }
+  if (/^data\/[A-Z0-9]+\.json$/.test(key) && file===key && fs.existsSync('public/'+key)) {
+    const local=load(key,{}), fallback=load('public/'+key,{})
+    if(local.symbol===fallback.symbol && local.finFailed && !local.reports?.length && fallback.reports?.length){
+      return res.end(JSON.stringify({...local,reports:fallback.reports,finSource:fallback.finSource,secSource:fallback.secSource,offline:true}))
+    }
   }
   fs.createReadStream(file)
     .on('error', () => res.destroy())

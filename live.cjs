@@ -18,7 +18,7 @@ const fixed = [
     'MRVL',
     'AAPL',
     'IBIT',
-    ...Object.keys(indices),
+    '300124',
   ]),
 ]
 const day = (n) => new Date(n + 28800000).toISOString().slice(0, 10)
@@ -37,7 +37,7 @@ function session(t, n, over = {}) {
   const [date, time] = clocks[k].format(n).split(' '),
     m = +time.slice(0, 5).replace(':', '')
   const v = over[k]?.[date] ?? dates[k][date]
-  if (!v) return { date, state: date > Object.keys(dates[k]).at(-1) ? '日历到期' : '休市' }
+  if (!v) return { date, state: over[k]?.[date]===0 ? '休市' : date > Object.keys(dates[k]).at(-1) ? '日历到期' : '休市' }
   const close = v + (hk ? 10 : 0)
   const state =
     m >= close
@@ -155,7 +155,19 @@ if (require.main === module) {
   const state = fs.existsSync(file)
     ? JSON.parse(fs.readFileSync(file))
     : { watch: [], held: [], last: {}, closed: {}, quotes: {}, factor: 1 }
+  const utc = new Date(n)
+  if (utc.getUTCHours()>=17 && utc.getUTCDay()%6 && state.fxAttempt!==utc.toISOString().slice(0,10)) {
+    state.fxAttempt=utc.toISOString().slice(0,10)
+    const url="https://api.frankfurter.dev/v1/latest?base=USD&symbols=CNY,HKD"
+    try {
+      const row=JSON.parse(require("node:child_process").execFileSync("curl",["-fsS","--max-time","9","--max-filesize","65536",url]))
+      const stamp=Date.parse(row.date),values={"USD / CNY":row.rates.CNY,"USD / HKD":row.rates.HKD}
+      if(row.base==="USD" && stamp<=n && stamp>Math.max(n-604800000,state.spot?.FX?.stamp||0) && Object.values(values).every(x=>Number.isFinite(x)&&x>0)) (state.spot??={}).FX={stamp,values,url}
+    }catch{console.warn("汇率不可用，保留原始日期和缓存")}
+    fs.writeFileSync(file,JSON.stringify(state))
+  }
   const list = due(state, n)
+  if(session('600036',n).state==='日历到期') console.warn('沪深日历到期，暂停该市场增量行情')
   if (list.length && !state.denied) {
     state.requests = state.bytes = 0
     batch(list, n, state)

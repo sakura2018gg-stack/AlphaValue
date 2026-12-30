@@ -40,6 +40,11 @@ async function snapshot(k, force = false) {
       if (!r.ok) throw Error()
       const data = await r.json()
       if (k === 'market' ? data.version !== 2 : data.symbol !== k) throw Error()
+      if(data.finFailed && !data.reports?.length && old?.data?.symbol===k && old.data.reports?.length){
+        data.reports=old.data.reports
+        data.finSource=old.data.finSource
+        data.finChecked=old.data.finChecked
+      }
       const value = { at: Date.now(), data }
       cache.set(k, value)
       try {
@@ -77,25 +82,6 @@ let pulse={}
 function diagnostics(){
  return '<details><summary>数据读取诊断</summary><p>本机缓存 '+counts.hits+' 次 · 网络读取 '+counts.network+' 次</p></details>'
 }
-let chartLib
-function loadCharts() {
-  if (!chartLib)
-    chartLib = new Promise((resolve, reject) => {
-      const script = document.createElement('script')
-      script.src = './vendor/charts.js'
-      script.onload = () => resolve(window.LightweightCharts)
-      script.onerror = () => {
-        chartLib = null
-        reject(Error('图表库不可用'))
-      }
-      document.head.append(script)
-    })
-  return chartLib
-}
-function trend(a, n) {
-  const v = a?.['MA' + n]
-  return !v ? '—' : a.close > v ? '偏强' : a.close < v ? '偏弱' : '持平'
-}
 function institution(el, d, t) {
   const q = pack.quotes[t],
     m = pack.models[t],
@@ -115,7 +101,7 @@ function institution(el, d, t) {
       const key=String(r.firmId||r.firm).trim().toLowerCase()
       if(!records.has(key))records.set(key,r)
     }
-    el.innerHTML='<h2>'+icon('landmark')+'机构评级与目标价</h2>'+
+    el.innerHTML=
       ([...records.values()].map(r=>'<details><summary>'+esc(r.firm)+' · '+(r.target>0?cash(r.target):'目标价未披露')+' · '+esc(r.rating||r.category||'评级未披露')+'</summary><p>'+esc(r.date)+' · '+esc(r.action||'')+'</p><p>旧目标价 '+(r.previous>0?cash(r.previous):'未披露')+' '+sourceLink(r.url,'原始报道')+'</p></details>').join('')||'<p>暂无可核验目标价</p>')
     el.querySelectorAll('[data-days]').forEach((b) => (b.onclick = () => show(+b.dataset.days)))
   }
@@ -159,7 +145,7 @@ function financialPanel(el, d, t) {
   ]
   function render(idx) {
     const [kind, n] = tabs[idx],
-      rows = AVMath.periods(data, kind).filter(r=>r.end<=today()).slice(-n)
+      rows = AVMath.periods(data, kind).filter(r=>r.end<=today()&&(!r.filed||r.filed<=today())).slice(-n)
     const unit = rows.at(-1)?.unit
     const metrics = [
       ['营业收入', 'revenue'],
@@ -201,7 +187,7 @@ function financialPanel(el, d, t) {
               let values=points,label=u
               if(!den&&!['eps','shares'].includes(k)){
                 const valid=points.map(x=>x[1]).filter(finite)
-                const useYi=valid.some(v=>Math.abs(v)>=1)
+                const useYi=true
                 const currency={USD:'美元',HKD:'港元',CNY:'元人民币'}[unit]
                 values=points.map(([date,v])=>[date,currency&&finite(v)?v*(useYi?.01:100):null])
                 label=currency?(useYi?'亿':'万')+currency:'币种待核'
@@ -216,6 +202,14 @@ function financialPanel(el, d, t) {
       start = full.find(
         (x) => Math.abs(Date.parse(end.end) - Date.parse(x.end) - 1826 * 86400000) < 12 * 86400000,
       )
+    const table=rows.length&&rows.every(r=>r.unit===unit)&&['CNY','USD','HKD'].includes(unit)?
+      `<details class="ledger"><summary>完整财务表 · ${kind}</summary>
+      ${rows.slice().reverse().map(r=>'<h3>'+esc(r.start)+' 至 '+esc(r.end)+'</h3>'+metrics.map(([label,key,den])=>{
+        const multiple=['interest','currentDebt'].includes(den)
+        const value=den?(r[den]>0&&finite(r[key])?r[key]/r[den]*(multiple?1:100):null):r[key]
+        const formatted=!finite(value)?'—':den?fmt(value)+(multiple?'×':'%'):key==='shares'?fmt(value)+' 百万股':key==='eps'?currencyAmount(unit,value):fmt(value/100)+' '+({CNY:'亿元人民币',USD:'亿美元',HKD:'亿港元'})[unit]
+        return '<div class="line"><span>'+label+'</span><b>'+formatted+'</b></div>'
+      }).join('')).join('')}</details>`:''
     const compound =
       kind === 'FY' &&
       start &&
@@ -225,66 +219,36 @@ function financialPanel(el, d, t) {
       end.revenue > 0
         ? '<p>五年营收复合增长 ' + pct2((end.revenue / start.revenue) ** 0.2 - 1) + '</p>'
         : ''
-    el.innerHTML = `<h2>${icon('chart-column')}财报趋势</h2>
+    el.innerHTML = `
  ${data.length ? `<div class="tools">${tabs.map(([k, n], i) => `<button data-tab="${i}" class="${i === idx ? 'active' : ''}">${k === 'FY' ? n + ' 年' : k === 'Q' ? n + ' 季' : k === 'YTD' ? '累计' : k}</button>`).join('')}</div>` : ''}
  <small>${(sec ? d.secFailed : d.finFailed) || d.offline ? '历史源异常 · ' : ''}${charts ? sourceLink(sec ? d.secSource : d.finSource, sec ? 'SEC · US GAAP' : '东方财富') + ' · ' + kind + ' · ' + rows.length + ' 期' : '缺少可比报表，不填补缺期'}</small>
- ${compound}<div class="fin">${charts}</div>
+ ${compound}<div class="fin">${charts}</div>${table}
  ${kind === 'FY' && g?.margin && g?.dil ? `<p>${sourceLink(g.financial, '财务表')}</p><div class="fin">${mini('营业利润率', g.margin.slice(-n), '%')}${mini('净稀释', g.dil.slice(-n), '%')}</div>` : ''}
  <details><summary>报告日期及口径说明</summary>${rows.map((x) => '<small>' + esc(x.start) + ' – ' + esc(x.end) + ' · 披露 ' + esc(x.filed || '—') + '</small><br>').join('')}<p>自由现金流为经营现金流减购建固定资产支出，流动比率为流动资产除以流动负债。FY 为完整财年，Q 仅取独立季度，TTM 为四个连续单季之和。归母净利率为归母净利润除以营业收入。会计准则以原报表为准。净稀释为正表示股数增加。</p></details>`
     el.querySelectorAll('[data-tab]').forEach((b) => (b.onclick = () => render(+b.dataset.tab)))
   }
   render(1)
 }
-function opening(t) {
-  const q = pack.quotes[t],
-    m = pack.models[t],
-    a = evaluate(pack, t)
-  return `<div class="overview" data-live="${t}"><div><span class="pricehero">${UI.change('hero'+t,q.p,money(t,q.p))}</span> ${move(q.change)} ${q.previous?'<span>'+money(t,q.p-q.previous)+'</span>':''}${!navigator.onLine?"<small>离线</small>":!q.stamp||Date.now()-q.stamp>1200000?"":""}</div>
- ${t === 'IBIT' ? '<b>ETF · 净值跟踪</b>' : `<div><small>${m?.scenario ? '情景基准' : '自主估值'}</small><b>${m ? money(t, m.v) : '—'}</b></div>`}</div>
- <div data-block="brief" role="status"></div>
-
- <div class="jump">${Object.entries({
-   price: t === 'IBIT' ? '行情' : '估值',
-   tech: '行情',
-   ...(t === 'IBIT' ? {} : { rating: '机构', fin: '财报' }),
-   stories: '复盘',
-   ...(t === 'IBIT' ? {} : { basis: '依据' }),
- })
-   .map(([k, v]) => `<button onclick="jumpTo(this,'${k}')">${v}</button>`)
-   .join('')}</div>`
+function opening(t){
+ const q=pack.quotes[t]
+ return `<div class="overview" data-live="${t}"><div><span class="pricehero">${UI.change('hero'+t,q.p,money(t,q.p))}</span> ${move(q.change)}</div></div><div data-block="brief" role="status"></div>`
 }
-function jumpTo(btn, k) {
-  const el = btn.closest('dialog').querySelector('[data-block="' + k + '"]')
-  if (el?.tagName === 'DETAILS') el.open = true
-  selectJump(btn,el)
-}
-function arrange(panel, t) {
-  const take = (k) => panel.querySelector('[data-block="' + k + '"]')
-  const basis = take('basis')
-  const scoring = [...panel.querySelectorAll('details.fold')].find((x) =>
-    x.querySelector('summary').textContent.includes('评分依据'),
-  )
-  if (scoring) basis.append(scoring)
-  const study = take('study')
-  if (study.firstElementChild?.classList.contains('rph')) study.after(...[...study.children].slice(1))
-  const disclosures = [...panel.querySelectorAll('details.fold')].find((x) =>
-    x.querySelector('summary').textContent.includes('管理层与公司公告'),
-  )
-  if (disclosures) take('stories').append(disclosures)
-  if (t !== 'IBIT') study.after(take('stories'), take('fin'))
-  else study.after(take('stories'))
-
-  const price=take('price'),tech=take('tech')
-  price.before(tech)
-  const lab=document.createElement('section');lab.setAttribute('data-lab','');price.after(lab)
-  const history=take('study')
-  if(take('rating'))lab.after(take('rating'))
-  if(take('rating'))take('rating').after(history)
-  if(take('fin'))history.after(take('fin'))
-  panel.append(take('stories'),basis)
-  const brief=take('brief')
-  brief.innerHTML=reviewBrief(t,evaluate(pack,t),{},null,[],null,false)
-  readPanels(panel,t)
+function arrange(panel,t){
+ const take=k=>panel.querySelector('[data-block="'+k+'"]')
+ const lab=document.createElement('section')
+ lab.setAttribute('data-lab','')
+ take('brief').after(lab)
+ for(const [k,title,ic] of [['rating','机构评级与目标价','landmark'],['fin','财务趋势','chart-column']]){
+  const node=take(k)
+  if(!node)continue
+  const wrap=document.createElement('details')
+  wrap.className='fold'
+  wrap.innerHTML='<summary>'+icon(ic)+' '+title+'</summary>'
+  node.replaceWith(wrap);wrap.append(node)
+ }
+ take('brief').innerHTML=reviewBrief(t,evaluate(pack,t))
+ showLab(panel,t)
+ readPanels(panel,t)
 }
 function retryDetail(button,t){
  const panel=button.closest('dialog')
@@ -298,52 +262,14 @@ function readPanels(panel,t,force=false){
     if (!price.isConnected) return
     if (d.imported?.length && (!d.bars?.length || d.imported.at(-1).time >= d.bars.at(-1).time))
       d = { ...d, bars: d.imported, sourceName: '授权导入', source: d.importSource, failed: false }
-    const rows = d.bars?.length ? d.bars : d.daily || [],
-      last = null,
-      zones = []
-    const q = pack.quotes[t],
-      a = evaluate(pack, t),
-      v = null
-    const inst = AVMath.ratings(d.ratings || [], t, ['CNY', 'USD', 'HKD'][marketOf(t)], today(), 180)
-    const conflict =
-      finite(a.margin) && last?.MA20 && last.time === q.date && a.margin * (last.close - last.MA20) < 0
-    brief.innerHTML=reviewBrief(t,a,inst,null,[],null,false)
-    showLab(panel,t,d)
-
+    const q=pack.quotes[t]
+    if(d.ratings?.length||d.reports?.length)showLab(panel,t,d)
+    else panel.querySelector('[data-lab]').data=d
     if(d.offline)brief.insertAdjacentHTML('beforeend',UI.status('研究数据未更新 · 保留可用快照',true,'retryDetail(this,"'+t+'")'))
-    if(force&&d.offline&&take('tech').querySelector('h2'))return
-    const fallback = (key) => {
-      take(key).textContent = '数据格式异常，未展示该模块'
-    }
-    if (t !== 'IBIT') {
-      try {
-        institution(take('rating'), d, t)
-      } catch {
-        fallback('rating')
-      }
-      try {
-        financialPanel(take('fin'), d, t)
-      } catch {
-        fallback('fin')
-      }
+    if(t!=='IBIT'){
+      institution(take('rating'),d,t)
+      financialPanel(take('fin'),d,t)
     }
     restoreDetail(panel,t)
-    priceChart(take('tech'), d, t).catch(() => fallback('tech'))
   })
-}
-
-async function priceChart(el,d,t){
- const rows=d.bars?.length?d.bars:d.daily||[]
- if(!rows.length){el.remove();return}
- el.innerHTML='<h2>行情</h2><div class="basicChart" style="height:220px"></div>'
- try{
- const L=await loadCharts()
- if(!el.isConnected)return
- const graph=L.createChart(el.querySelector('.basicChart'),{autoSize:true,height:220,layout:{background:{color:getComputedStyle(root).getPropertyValue('--panel').trim()},textColor:getComputedStyle(root).getPropertyValue('--ink').trim()}})
- const candles=graph.addCandlestickSeries()
- candles.setData(rows)
- if(!privacy)candles.setMarkers(fillMarkers(t,rows,rows,el))
- graph.timeScale().fitContent()
- el.closest('dialog').addEventListener('close',()=>graph.remove(),{once:true})
- }catch{el.textContent='行情图暂不可用'}
 }

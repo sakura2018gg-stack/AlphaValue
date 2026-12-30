@@ -1,11 +1,16 @@
+function applyFX(d){
+    if(fxSnapshot(d.spot?.FX)&&!(read('unitFX')?.stamp>=d.spot.FX.stamp)){
+      save('unitFX',d.spot.FX)
+      if(j===2&&$('#wallet22'))$('#wallet22').innerHTML=holdings()
+    }
+}
 const workerMode = location.origin === 'http://127.0.0.1:8832'
 let workerState,
   workerVersion,
   checking = false,
-  seenNews = '',
   lastAlert = ''
 function patchLive(rows) {
-  indices22()
+
   let changed = false
   for (const [t, r] of Object.entries(rows)) {
     const q = pack.quotes[t]
@@ -36,8 +41,7 @@ function patchLive(rows) {
       tmp.innerHTML = opening(t)
       hero.innerHTML = tmp.firstElementChild.innerHTML
       showLab(panel,t,panel.querySelector("[data-lab]")?.data)
-      const section = panel.querySelector('.liveFacts')
-      if (section) section.innerHTML = facts(t, q)
+      panel.querySelector('[data-block=brief]').innerHTML=reviewBrief(t,evaluate(pack,t))
       const reset = panel.querySelector('.presets button')
       if (reset) reset.onclick = () => panel.setPrice(q.p)
       const input = panel.querySelector('#price')
@@ -66,7 +70,6 @@ async function pollWorker(cmd = 'sync', factor) {
       body: JSON.stringify({
         cmd,
         factor,
-        noticeAt: workerState?.noticeAt,
         historyAt: workerState?.historyAt,
         version: workerVersion,
         watch: watch.added,
@@ -76,10 +79,9 @@ async function pollWorker(cmd = 'sync', factor) {
     })
     if (!response.ok) throw Error()
     const d = await response.json()
-    if (d.notices) Object.assign((base.notices ??= {}), d.notices)
     if (d.history) Object.assign((base.history ??= {}), d.history)
     workerState = d
-    indices22()
+    applyFX(d)
     if (d.quotes) {
       liveRows = d.quotes
       patchLive(liveRows)
@@ -135,17 +137,16 @@ function paintWorker() {
   if (!workerMode || !d) {
     el.innerHTML = workerMode
       ? '等待本机服务响应 · 检查端口 8832'
-      : '静态版 · 基础包每日 16:37，新闻每小时第 5 分钟计划更新。分钟行情和任务控制请启动本机服务。'
+      : '静态版 · 基础包每日 16:37，行情按交易时段更新。分钟行情和任务控制请启动本机服务。'
     return
   }
   const errors = Object.values({ ...Object.fromEntries(Object.entries(d.jobs).filter(([k])=>k!=='新闻')), ...d.sources }).reduce((a, v) => Math.max(a, v.failures || 0), 0)
-  const important=0
   const expanded = el.querySelector('details')?.open
   el.innerHTML = `<div class="line"><b>${icon('database')} ${d.paused ? '已暂停' : d.activeJob || '运行中'}</b><small>北京 · ${clockCN(d.beat)}</small></div>
  ${d.activeJob ? '<progress aria-label="任务执行中"></progress>' : ''}
  <small>沪深日历至 ${esc(d.expiry || '—')} · 到期后暂停该市场</small>
  <p>沪深 / 香港 / 美国　${d.markets.join(' · ')}</p>
- <small>上次成功 ${clockCN(d.ok)}　下次新闻 ${d.paused ? '暂停' : clockCN(d.next)}</small>
+ <small>上次成功 ${clockCN(d.ok)}</small>
  <h2>今日采集</h2>
  <div class="line">行情批次 ${d.count}　</div>
  <p>请求 ${d.requests} 次 · ${fmt(d.bytes / 1024)} KB · AI 0 次</p>
@@ -199,6 +200,7 @@ async function cloudDelta() {
     const res = await fetch('./data/intraday.json', { cache: 'no-cache', signal: AbortSignal.timeout(9000) })
     if (res.ok) {
       const d = await res.json()
+      applyFX(d)
       if (d.version > 0) {
         liveRows = d.quotes
         patchLive(liveRows)
@@ -207,28 +209,4 @@ async function cloudDelta() {
   } catch {
     console.warn('小时行情不可用，沿用上次数据')
   }
-}
-function indices22() {
-  const el = $('#indices22')
-  if (!el) return
-  el.innerHTML = Object.entries(liveRows)
-    .filter(([t,q]) => t.startsWith('@')&&!t.includes('VIX')&&!t.includes('VHSI')&&q.stamp&&Date.now()-q.stamp<5*86400000)
-    .map(
-      ([t, q]) =>
-        `<div class="line"><span>${esc(q.name)}</span><b>${UI.change(t, q.p, fmt(q.p))}</b>${move(q.change)}</div>`,
-    )
-    .join('')
-  for (const [k, a] of Object.entries(workerState?.spot || {}))
-    for (const [key, value] of Object.entries(a.values))
-      el.insertAdjacentHTML(
-        'beforeend',
-        '<div class="line">' +
-          sourceLink(a.url, key) +
-          '<small>' +
-          clockCN(a.stamp).slice(0, k === 'BTC' ? 16 : 10) +
-          '</small><b>' +
-          fmt(value) +
-          '</b></div>',
-      )
-  el.parentNode.hidden = !el.childElementCount
 }

@@ -125,7 +125,7 @@ function stockList(pool){
 function stockRow(t,q,a,flag,pending,tag){
  const months=pack.research?.[t]?.months
  const extra=a.score===null?(t==='IBIT'?'净值法':pending?'缺'+keys.filter((_,i)=>a.parts[i]===null).join('、'):'覆盖 '+a.coverage+'%'):fmt(a.score)+' 分'
- return `<div class="stock" data-t="${t}"><button class="stockMain" onclick="detail('${t}')"><span class="securityName">${securityBadge(t)}<span class="company"><strong>${esc(q.name)}</strong><small>${['沪深','美股','港股'][marketOf(t)]} ${t}</small></span></span>
+ return `<div class="stock" data-t="${t}"><button class="stockMain" onclick="detail('${t}')"><span class="securityName">${securityBadge(t)}<span class="company"><strong>${esc(q.name)}</strong><small>${['沪深','美股','港股'][marketOf(t)]}</small></span></span>
  <span class="mini" title="历史月末收盘 · 截至 2026-11">${months?.length>1?spark(months.slice(-12),months.at(-1)>=months.at(-12)?'var(--rise)':'var(--fall)'):'—'}</span>
  <b class="last">${UI.change('p'+t,q.p,money(t,q.p))}</b>${move(q.change)}
  <span class="stockInfo"><span class="avtag av${decisions.indexOf(flag)}">${tag}</span><span>${UI.change('s'+t,a.score,extra)}</span><span>边际 ${finite(a.margin)?fmt(a.margin)+'%':'—'}</span></span></button>${favorite(t)}</div>`
@@ -135,7 +135,7 @@ function favorite(t){
 }
 function portfolio(groups,total,fx,demo){
  const data=[...groups.values()]
- const yuan=v=>'¥ '+Math.round(v).toLocaleString('zh-CN')
+ const yuan=v=>currencyAmount('CNY',v)
  const values=[0,0,0]
  let cost=0,day=0
  for(const g of data){
@@ -147,7 +147,7 @@ function portfolio(groups,total,fx,demo){
  let end=0
  const slices=values.map((x,i)=>{const start=end;end+=x/total*100;return 'var(--series-'+i+') '+start+'% '+end+'%'}).join(',')
  const pnl=(title,x)=>UI.metric(title,finite(x)?(x>0?'+':'')+yuan(x):'—',x>0?'up':x<0?'down':'')
- return `<section class="assets"><div class="line"><b>${demo?'演示 · ':''}证券市值 · CNY</b>${h('集中度')}</div>
+ return `<section class="assets"><div class="line"><b>${demo?'演示 · ':''}证券市值</b>${h('集中度')}</div>
  <div class="big">${total?UI.change(demo?'example':'assets',total,yuan(total)):'—'}</div>
  ${total?`<div class="pair">${pnl('当日浮动 · 按持股数估算',day)}${pnl('持仓浮盈亏'+(data.some(g=>g.est)?' · 估算':''),total-cost)}</div>
  <div class="allocation"><div class="donut" style="background:conic-gradient(${slices})"><b>${groups.size} 只</b></div><div>${values.map((v,i)=>`<div class="line" style="--series:var(--series-${i})"><small>${['沪深','美股','港股'][i]}</small><b>${fmt(v/total*100)}%</b></div>`).join('')}</div></div>`:''}
@@ -170,9 +170,17 @@ function polishMenu(){
  }
  })
 }
-function reviewBrief(t,a,inst,last,zones,v,conflict){
- const risk=a.label==='风险'?'需核查':a.label==='过期'?'数据过期':a.score==null?'证据不足':'未触发风险'
- return '<div class="briefGrid">'+UI.metric('质量',t==='IBIT'?'不适用':fmt(a.parts[0]))+UI.metric('估值',finite(a.margin)?'边际 '+fmt(a.margin)+'%':'证据不足')+UI.metric('介入条件',finite(a.margin)?a.margin>=20?'折让达到复核线':'等待折让':'证据不足')+UI.metric('风险',risk)+'</div>'
+function reviewBrief(t,a){
+ const m=pack.models[t],etf=t==='IBIT'
+ const valid=m&&!a.analysis?.unmatched&&!etf&&!['风险','过期'].includes(a.label)&&finite(a.margin)
+ const title=etf?'净值跟踪':a.analysis?.unmatched?'待核验':a.score==null?'暂不评级':actionFor(a)
+ const caution=a.label==='风险'?'存在风险或估值口径冲突，暂停判断':a.label==='过期'?'报价或模型已过期':a.analysis?.unmatched?'估值数据尚未对齐，暂停价格判断':null
+ const reason=etf?'不使用企业估值模型':caution||(!m?'缺少可靠估值依据':a.score==null?'证据覆盖 '+a.coverage+'%，不足以形成完整判断':(a.margin>=20?'已达到价格折让线':a.margin<0?'现价高于估值基准':'折让未达到建仓线')+' · 综合 '+fmt(a.score)+' 分')
+ const quality=finite(a.parts[0])?fmt(a.parts[0])+' 分':'证据不足'
+ return `<section class="conclusion"><strong>${title}</strong><p class="${caution?'riskText':''}">${reason}</p>
+ ${etf?'':'<div class="briefGrid">'+UI.metric('企业质量',quality)+UI.metric('安全边际',valid?fmt(a.margin)+'%':'—')+
+ UI.metric(valid&&m.scenario?'情景基准':'估值基准',valid?money(t,m.v):'—')+
+ UI.metric('建仓价格条件',valid&&!m.scenario&&a.score!=null?'≤ '+money(t,Math.floor(m.v*80)/100):'依据不足')+'</div>'}</section>`
 }
 function selectJump(button,el){
  for(const b of button.parentElement.children)b.toggleAttribute('data-active',b===button)

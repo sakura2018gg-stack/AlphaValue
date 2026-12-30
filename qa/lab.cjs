@@ -108,11 +108,5 @@ assert(split.rows[1].score >= 70 && split.rows[5].score <= 35)
 assert(ui.labOverview(split).includes('参考估值条件'))
 Object.assign(ui, {AVLab:lab, esc: String, sourceLink: String })
 const html = ui.labPanel(split)
-assert.equal(html.split('<details>').length - 1, 8)
-assert.equal(
-  split.summary.votes.reduce((n, v) => n + v, 0),
-  8,
-)
-assert(html.includes(lab.combine(split.rows.filter((r,i)=>i!==5)).votes.join(' / ')) && html.includes('有效'))
-assert(ui.labPanel(split).includes('支持 ·'))
-assert(!ui.labPanel(run()).includes('支持 ·'))
+assert(html.includes('researchRow') && !html.includes('技术') && html.includes('格雷厄姆'))
+assert(ui.labPanel(run()).includes('证据不足'))

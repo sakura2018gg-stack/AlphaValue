@@ -1,5 +1,5 @@
 const AVLab = (() => {
-  const version = '3.0-exp1',
+  const version = '3.8.1-exp2',
     finite = Number.isFinite
   const names = [
     '深度价值',
@@ -37,7 +37,7 @@ const AVLab = (() => {
       score,
       direction,
       coverage,
-      reason: reason || (block ? '价格约束未通过' : score == null ? '覆盖不足' : ''),
+      reason: reason || (score == null ? '覆盖不足' : block ? '价格约束未通过' : ''),
       source: input?.source ?? null,
       published: input?.published ?? null,
       parts: parts.map(([name, weight, value]) => ({
@@ -261,6 +261,9 @@ const AVLab = (() => {
       ),
       count,
     })
+    if(x.unavailable)for(const row of rows.slice(0,5)){
+      if(row.score==null&&!row.reason.includes('不适用'))row.reason=x.unavailable
+    }
     // models
     const summary = combine(rows)
     const decision =
@@ -271,7 +274,7 @@ const AVLab = (() => {
           : summary.weighted <= 35
             ? '偏卖出'
             : '中性'
-    return { version, at, symbol: x.symbol, kind: x.kind, margin, rows, summary, decision }
+    return { version, at, symbol: x.symbol, kind: x.kind, margin, rows, summary, decision, ...(d.stabilityEvidence?{stabilityEvidence:d.stabilityEvidence}:{}) }
   }
   function inputs(p, t, q, at, d = {}) {
     const market = /^[A-Z]/.test(t) ? 'US' : t.length === 5 ? 'HK' : 'CN'
@@ -280,13 +283,16 @@ const AVLab = (() => {
       m = p.models?.[t]
     const kind = t === 'IBIT' ? 'ETF' : t === '600036' ? '金融' : r.group === '周期' ? '周期' : '普通'
     const x = { at, symbol: t, kind, market, currency }
+    if (r.unit && r.unit!==currency) x.unavailable='报告与报价币种不同'
+    else if (r.end && at-Date.parse(r.end)>200*86400000) x.unavailable='财报过期'
+    else if (r.asof && at-Date.parse(r.asof)>180*86400000) x.unavailable='研究数据过期'
     const available = Date.parse(p.generated) <= at
     if (
-      available &&
+      available && !x.unavailable &&
       r.unit === currency &&
       [r.end, r.asof, r.rd, p.researchDate].every((v) => Date.parse(v) + 86400000 <= at)
     ) {
-      const pe = r.metric === 'PE' && r.anchor > 0 ? (r.series[0] * q.p) / r.anchor : null
+      const pe = !r.unverified && r.metric === 'PE' && r.anchor > 0 ? (r.series[0] * q.p) / r.anchor : null
       const series = (r.series || []).filter((z) => z > 0)
       x.data = {
         published: p.generated,
@@ -305,7 +311,7 @@ const AVLab = (() => {
         value: kind !== 'ETF' && m && Date.parse(m.date) + 86400000 <= at ? m.v : null,
       }
     }
-    if (q.stamp || available)
+    if ((q.stamp || available) && Date.parse(q.date)<=at)
       x.quote = {
         price: q.p,
         published: q.stamp ? new Date(q.stamp).toISOString() : p.generated,
@@ -313,10 +319,24 @@ const AVLab = (() => {
       }
     if (!q.stamp && at - Date.parse(q.date) > 5 * 86400000) delete x.quote
     if (!known(x.quote, at, 5) && x.data) {
+      x.unavailable = '价格缺失或过期'
       x.data.pe = null
       x.data.percentile = null
     }
     if (d.symbol === t) {
+      // A complete, point-in-time five-year record only. No imputation for missing years.
+      if(x.data && d.finSource && Array.isArray(d.reports) && kind!=='ETF' && kind!=='金融'){
+        const fy=d.reports.filter(r=>r.kind==='FY'&&Date.parse(r.end)<=at).sort((a,b)=>a.end.localeCompare(b.end)).slice(-5)
+        const day=86400000
+        if(fy.length===5 && at-Date.parse(fy[4].end)<=550*day && fy.every((r,i)=>{
+          const start=Date.parse(r.start),end=Date.parse(r.end),filed=Date.parse(r.filed)
+          return r.unit===currency && finite(r.net) && filed>=end && filed+day<=at &&
+            end-start>=350*day && end-start<=375*day && (!i||start-Date.parse(fy[i-1].end)===day)
+        })){
+          x.data.stability=20*fy.filter(r=>r.net>0).length
+          x.data.stabilityEvidence={source:d.finSource,years:fy.map(({end,net,filed})=>({end,net,filed}))}
+        }
+      }
       if (d.bars?.length)
         x.tech = {
           bars: d.bars.slice(-250),
