@@ -1,0 +1,853 @@
+[
+  {
+    "width": 390,
+    "symbol": "NVDA",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 91.29250294448207
+  },
+  {
+    "width": 390,
+    "symbol": "GOOG",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 89.18774588360446
+  },
+  {
+    "width": 390,
+    "symbol": "MSFT",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 88.55806451612904
+  },
+  {
+    "width": 390,
+    "symbol": "CRDO",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 87.45721390153301
+  },
+  {
+    "width": 390,
+    "symbol": "AMZN",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 81.5436432637571
+  },
+  {
+    "width": 390,
+    "symbol": "ASML",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 390,
+    "symbol": "META",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 81.83870967741936
+  },
+  {
+    "width": 390,
+    "symbol": "MU",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 69.85905711105578
+  },
+  {
+    "width": 390,
+    "symbol": "STX",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 68.70338137309578
+  },
+  {
+    "width": 390,
+    "symbol": "SKHY",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 390,
+    "symbol": "ALAB",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 390,
+    "symbol": "AVGO",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 79.60689922438358
+  },
+  {
+    "width": 390,
+    "symbol": "GLW",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 63.48387096774194
+  },
+  {
+    "width": 390,
+    "symbol": "01810",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 390,
+    "symbol": "300502",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 82.42945692175256
+  },
+  {
+    "width": 390,
+    "symbol": "300308",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 88.92330443727406
+  },
+  {
+    "width": 390,
+    "symbol": "MDT",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 80.26129032258065
+  },
+  {
+    "width": 390,
+    "symbol": "300476",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 84.49103524060143
+  },
+  {
+    "width": 390,
+    "symbol": "DELL",
+    "version": "u-2026.12.31-v1",
+    "decision": "风险较高",
+    "modules": [
+      "growth",
+      "valuation"
+    ],
+    "score": null
+  },
+  {
+    "width": 390,
+    "symbol": "600036",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 68.71564906774933
+  },
+  {
+    "width": 390,
+    "symbol": "300866",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 57.12454105520812
+  },
+  {
+    "width": 390,
+    "symbol": "600183",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 93.68614656289434
+  },
+  {
+    "width": 390,
+    "symbol": "601899",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 60.4741935483871
+  },
+  {
+    "width": 390,
+    "symbol": "000333",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 40.28904970222277
+  },
+  {
+    "width": 390,
+    "symbol": "002594",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 67.52580645161291
+  },
+  {
+    "width": 390,
+    "symbol": "V",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 51.79749817344522
+  },
+  {
+    "width": 390,
+    "symbol": "300408",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 95.73177686686866
+  },
+  {
+    "width": 390,
+    "symbol": "300395",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 73.66388011083313
+  },
+  {
+    "width": 390,
+    "symbol": "ABBV",
+    "version": "u-2026.12.31-v1",
+    "decision": "风险较高",
+    "modules": [
+      "growth",
+      "valuation"
+    ],
+    "score": null
+  },
+  {
+    "width": 390,
+    "symbol": "300124",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 390,
+    "errors": [],
+    "requests": 66,
+    "externalRequests": [
+      "https://sakura2018gg-stack.github.io/AlphaValue/",
+      "https://sakura2018gg-stack.github.io/AlphaValue/latest.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/intraday.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/days/16.webp",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-NVDA.png?v=8c362864ee40",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-GOOG.png?v=d94e1ffc8f31",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-MSFT.png?v=ab68ae54d869",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-CRDO.png?v=d8f597187ee8",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-AMZN.png?v=e7585a084402",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-ASML.png?v=1217981b3bdf",
+      "https://sakura2018gg-stack.github.io/AlphaValue/manifest.webmanifest",
+      "https://sakura2018gg-stack.github.io/AlphaValue/192.png",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-META.png?v=93f3d7cc25da",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-MU.png?v=5db1dc900f1a",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-STX.png?v=fa42452603eb",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-SKHY.png?v=710f8dba9acb",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-AVGO.png?v=f965893022c4",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-GLW.png?v=ac9ccd10e017",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/HK-01810.png?v=c37d22773276",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-300502.png?v=0ff8a004c1bd",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-300308.png?v=78e661d1b7bc",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-MDT.png?v=7ee9b9503317",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-300476.png?v=d0547a25f818",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-DELL.png?v=fe166f593c16",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-600036.png?v=6251b2ec407b",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-300866.png?v=bc18f23cf75b",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-600183.png?v=daf464bfe83d",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-601899.png?v=532c9695f506",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-000333.png?v=ef56ef8ccb1c",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-002594.png?v=f2c2c8bbbef1",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-V.png?v=116a5ff593f3",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-300408.png?v=e4032c3b9c73",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-300395.png?v=870b1bb247fe",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-ABBV.png?v=a64f12dadb36",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-300124.png?v=821996948e94",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/NVDA.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/GOOG.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/MSFT.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/CRDO.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/AMZN.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/ASML.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/META.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/MU.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/STX.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/SKHY.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/ALAB.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/AVGO.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/GLW.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/01810.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/300502.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/300308.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/MDT.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/300476.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/DELL.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/600036.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/300866.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/600183.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/601899.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/000333.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/002594.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/V.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/300408.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/300395.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/ABBV.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/300124.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/days/16.webp"
+    ]
+  },
+  {
+    "width": 1366,
+    "symbol": "NVDA",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 91.29250294448207
+  },
+  {
+    "width": 1366,
+    "symbol": "GOOG",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 89.18774588360446
+  },
+  {
+    "width": 1366,
+    "symbol": "MSFT",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 88.55806451612904
+  },
+  {
+    "width": 1366,
+    "symbol": "CRDO",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 87.45721390153301
+  },
+  {
+    "width": 1366,
+    "symbol": "AMZN",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 81.5436432637571
+  },
+  {
+    "width": 1366,
+    "symbol": "ASML",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 1366,
+    "symbol": "META",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 81.83870967741936
+  },
+  {
+    "width": 1366,
+    "symbol": "MU",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 69.85905711105578
+  },
+  {
+    "width": 1366,
+    "symbol": "STX",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 68.70338137309578
+  },
+  {
+    "width": 1366,
+    "symbol": "SKHY",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 1366,
+    "symbol": "ALAB",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 1366,
+    "symbol": "AVGO",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 79.60689922438358
+  },
+  {
+    "width": 1366,
+    "symbol": "GLW",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 63.48387096774194
+  },
+  {
+    "width": 1366,
+    "symbol": "01810",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 1366,
+    "symbol": "300502",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 82.42945692175256
+  },
+  {
+    "width": 1366,
+    "symbol": "300308",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 88.92330443727406
+  },
+  {
+    "width": 1366,
+    "symbol": "MDT",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 80.26129032258065
+  },
+  {
+    "width": 1366,
+    "symbol": "300476",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 84.49103524060143
+  },
+  {
+    "width": 1366,
+    "symbol": "DELL",
+    "version": "u-2026.12.31-v1",
+    "decision": "风险较高",
+    "modules": [
+      "growth",
+      "valuation"
+    ],
+    "score": null
+  },
+  {
+    "width": 1366,
+    "symbol": "600036",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 68.71564906774933
+  },
+  {
+    "width": 1366,
+    "symbol": "300866",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 57.12454105520812
+  },
+  {
+    "width": 1366,
+    "symbol": "600183",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 93.68614656289434
+  },
+  {
+    "width": 1366,
+    "symbol": "601899",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 60.4741935483871
+  },
+  {
+    "width": 1366,
+    "symbol": "000333",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 40.28904970222277
+  },
+  {
+    "width": 1366,
+    "symbol": "002594",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 67.52580645161291
+  },
+  {
+    "width": 1366,
+    "symbol": "V",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 51.79749817344522
+  },
+  {
+    "width": 1366,
+    "symbol": "300408",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 95.73177686686866
+  },
+  {
+    "width": 1366,
+    "symbol": "300395",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 73.66388011083313
+  },
+  {
+    "width": 1366,
+    "symbol": "ABBV",
+    "version": "u-2026.12.31-v1",
+    "decision": "风险较高",
+    "modules": [
+      "growth",
+      "valuation"
+    ],
+    "score": null
+  },
+  {
+    "width": 1366,
+    "symbol": "300124",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 1366,
+    "errors": [],
+    "requests": 65,
+    "externalRequests": [
+      "https://sakura2018gg-stack.github.io/AlphaValue/",
+      "https://sakura2018gg-stack.github.io/AlphaValue/latest.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/intraday.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/days/16.webp",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-NVDA.png?v=8c362864ee40",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-GOOG.png?v=d94e1ffc8f31",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-MSFT.png?v=ab68ae54d869",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-CRDO.png?v=d8f597187ee8",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-AMZN.png?v=e7585a084402",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-ASML.png?v=1217981b3bdf",
+      "https://sakura2018gg-stack.github.io/AlphaValue/manifest.webmanifest",
+      "https://sakura2018gg-stack.github.io/AlphaValue/192.png",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-META.png?v=93f3d7cc25da",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-MU.png?v=5db1dc900f1a",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-STX.png?v=fa42452603eb",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-SKHY.png?v=710f8dba9acb",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-AVGO.png?v=f965893022c4",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-GLW.png?v=ac9ccd10e017",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/HK-01810.png?v=c37d22773276",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-300502.png?v=0ff8a004c1bd",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-300308.png?v=78e661d1b7bc",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-MDT.png?v=7ee9b9503317",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-300476.png?v=d0547a25f818",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-DELL.png?v=fe166f593c16",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-600036.png?v=6251b2ec407b",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-300866.png?v=bc18f23cf75b",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-600183.png?v=daf464bfe83d",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-601899.png?v=532c9695f506",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-000333.png?v=ef56ef8ccb1c",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-002594.png?v=f2c2c8bbbef1",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-V.png?v=116a5ff593f3",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-300408.png?v=e4032c3b9c73",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-300395.png?v=870b1bb247fe",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/US-ABBV.png?v=a64f12dadb36",
+      "https://sakura2018gg-stack.github.io/AlphaValue/assets/logos/normalized/CN-300124.png?v=821996948e94",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/NVDA.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/GOOG.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/MSFT.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/CRDO.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/AMZN.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/ASML.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/META.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/MU.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/STX.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/SKHY.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/ALAB.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/AVGO.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/GLW.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/01810.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/300502.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/300308.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/MDT.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/300476.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/DELL.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/600036.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/300866.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/600183.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/601899.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/000333.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/002594.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/V.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/300408.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/300395.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/ABBV.json",
+      "https://sakura2018gg-stack.github.io/AlphaValue/data/300124.json"
+    ]
+  }
+]
