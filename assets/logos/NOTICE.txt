@@ -87,3 +87,5 @@ S02 additional identification assets
 Alphabet wordmark: https://commons.wikimedia.org/wiki/File:Alphabet_Inc_Logo_2015.svg (PD-textlogo; trademark retained). GOOG identifies Alphabet Class C, Google is its subsidiary.
 AbbVie complete wordmark: https://news.abbvie.com/media-materials (identification exception); https://commons.wikimedia.org/wiki/File:AbbVie_logo.svg (PD-textlogo). Full wordmark variant from Global Stock Logos MIT, original colors retained.
 Credo: Global Stock Logos MIT graphical collection, identity cross-checked against credosemi.com products and investor relations. No affiliation or endorsement is implied.
+
+T03 Google G: @lobehub/icons-static-svg@1.107.0#google-color, MIT graphical source; https://about.google/brand-resource-center/. Google is a trademark of Google LLC. Brand identification only; GOOG remains Alphabet Class C, no affiliation or endorsement.

@@ -1,0 +1,1510 @@
+{
+  "schema": 1,
+  "asOf": "2026-12-30",
+  "records": {
+    "002594": {
+      "symbol": "002594",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=002594&id=12678401",
+      "published": "2026-10-30",
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "period": "YTD",
+      "currency": "CNY",
+      "sourceLevel": "disclosure-reprint",
+      "documentHash": "56cfe3e3b136db92e2d7c1462c36fa533832b04c0eaf3cfc791609b51b10410c",
+      "hashKind": "extracted-text",
+      "fields": {
+        "net": {
+          "rawValue": 22344978000.0,
+          "value": 22344.978,
+          "unit": "million CNY",
+          "label": "归属于上市公司股东的净利润",
+          "line": 27,
+          "excerpt": "归属于上市公司股东的净利润（元） | 10,019,570,000.00 | 28.08% | 22,344,978,000.00 | -4.24% |\n|",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "ocf": {
+          "rawValue": 54469572000.0,
+          "value": 54469.572,
+          "unit": "million CNY",
+          "label": "经营活动产生的现金流量净额",
+          "line": 29,
+          "excerpt": "经营活动产生的现金流量净额（元） | — | — | 54,469,572,000.00 | 33.36% |\n|",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "equity": {
+          "rawValue": 266053519000.0,
+          "value": 266053.519,
+          "unit": "million CNY",
+          "label": "归属于母公司所有者权益合计",
+          "line": 260,
+          "excerpt": "归属于母公司所有者权益合计 | 266,053,519,000.00 | 246,274,606,000.00 |\n| 少数",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "currentAssets": {
+          "rawValue": 421919100000.0,
+          "value": 421919.1,
+          "unit": "million CNY",
+          "label": "流动资产合计",
+          "line": 208,
+          "excerpt": "流动资产合计 | 421,919,100,000.00 | 371,467,558,000.00 |\n| 非流",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "currentLiabilities": {
+          "rawValue": 504720337000.0,
+          "value": 504720.337,
+          "unit": "million CNY",
+          "label": "流动负债合计",
+          "line": 238,
+          "excerpt": "流动负债合计 | 504,720,337,000.00 | 468,451,357,000.00 |\n| 非流",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "revenue": {
+          "rawValue": 566303672000.0,
+          "value": 566303.672,
+          "unit": "million CNY",
+          "label": "营业收入",
+          "line": 26,
+          "excerpt": "营业收入（元） | 221,488,251,000.00 | 13.59% | 566,303,672,000.00 | 0.01% |\n|",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "salesGrowth": {
+          "rawValue": 0.01,
+          "value": 0.01,
+          "unit": "percent",
+          "label": "营业收入",
+          "line": 26,
+          "excerpt": "营业收入（元） | 221,488,251,000.00 | 13.59% | 566,303,672,000.00 | 0.01% |\n|",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "epsActual": {
+          "rawValue": 2.45,
+          "value": 2.45,
+          "unit": "CNY/share",
+          "label": "基本每股收益",
+          "line": 30,
+          "excerpt": "基本每股收益（元/股） | 1.10 | 29.41% | 2.45 | -4.30% |",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "epsGrowth": {
+          "rawValue": -4.3,
+          "value": -4.3,
+          "unit": "percent",
+          "label": "基本每股收益",
+          "line": 30,
+          "excerpt": "基本每股收益（元/股） | 1.10 | 29.41% | 2.45 | -4.30% |",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "netGrowth": {
+          "rawValue": -4.24,
+          "value": -4.24,
+          "unit": "percent",
+          "label": "归属于上市公司股东的净利润",
+          "line": 27,
+          "excerpt": "归属于上市公司股东的净利润（元） | 10,019,570,000.00 | 28.08% | 22,344,978,000.00 | -4.24% |\n|",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "current": {
+          "value": 0.8359463034674586,
+          "unit": "ratio",
+          "formula": "currentAssets / currentLiabilities",
+          "period": "instant",
+          "end": "2026-09-30"
+        }
+      },
+      "modelInputs": {
+        "net": 22344.978,
+        "ocf": 54469.572,
+        "equity": 266053.519,
+        "current": 0.8359463034674586,
+        "sales": 0.01,
+        "eps": -4.3
+      },
+      "notes": [
+        "年初累计利润与现金流同期间；ROIC和债务口径未从总负债替代推导。",
+        "此处EPS增长是同比百分比，EPS金额不作为TTM估值分母。"
+      ],
+      "risks": [],
+      "collectedAt": "2026-12-30T15:32:35.427961+00:00",
+      "accounting": "中国企业会计准则，未经审计",
+      "valueType": "actual",
+      "displayNotes": [
+        "利润和现金流为前三季度累计值；净资产为9月末值。"
+      ],
+      "name": "比亚迪",
+      "missing": [
+        "公开可核验未来预测与折现假设",
+        "定性竞争优势的可执行评分依据"
+      ]
+    },
+    "300395": {
+      "symbol": "300395",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=300395&id=12658260",
+      "published": "2026-10-24",
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "period": "YTD",
+      "currency": "CNY",
+      "sourceLevel": "disclosure-reprint",
+      "documentHash": "87be00de97c86ebf0f97b828c336c738914495d67a2720c013e472ba77b9aa96",
+      "hashKind": "extracted-text",
+      "fields": {
+        "net": {
+          "rawValue": 476610912.4,
+          "value": 476.61091239999996,
+          "unit": "million CNY",
+          "label": "归属于上市公司股东的净利润",
+          "line": 27,
+          "excerpt": "归属于上市公司股东的净利润（元） | 181,831,199.11 | 62.34% | 476,610,912.40 | 42.82% |\n|",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "ocf": {
+          "rawValue": 229802987.7,
+          "value": 229.8029877,
+          "unit": "million CNY",
+          "label": "经营活动产生的现金流量净额",
+          "line": 29,
+          "excerpt": "经营活动产生的现金流量净额（元） | -- | -- | 229,802,987.70 | 9.89% |\n|",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "equity": {
+          "rawValue": 5357874517.59,
+          "value": 5357.87451759,
+          "unit": "million CNY",
+          "label": "归属于母公司所有者权益合计",
+          "line": 324,
+          "excerpt": "归属于母公司所有者权益合计 | 5,357,874,517.59 | 4,627,522,635.21 |\n| 少数",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "currentAssets": {
+          "rawValue": 4395373984.43,
+          "value": 4395.373984430001,
+          "unit": "million CNY",
+          "label": "流动资产合计",
+          "line": 244,
+          "excerpt": "流动资产合计 | 4,395,373,984.43 | 3,811,644,945.36 |\n| 非流",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "currentLiabilities": {
+          "rawValue": 1522447880.17,
+          "value": 1522.4478801700002,
+          "unit": "million CNY",
+          "label": "流动负债合计",
+          "line": 296,
+          "excerpt": "流动负债合计 | 1,522,447,880.17 | 1,108,433,782.04 |\n| 非流",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "revenue": {
+          "rawValue": 2081689943.74,
+          "value": 2081.68994374,
+          "unit": "million CNY",
+          "label": "营业收入",
+          "line": 26,
+          "excerpt": "营业收入（元） | 773,856,477.41 | 63.37% | 2,081,689,943.74 | 50.68% |\n|",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "salesGrowth": {
+          "rawValue": 50.68,
+          "value": 50.68,
+          "unit": "percent",
+          "label": "营业收入",
+          "line": 26,
+          "excerpt": "营业收入（元） | 773,856,477.41 | 63.37% | 2,081,689,943.74 | 50.68% |\n|",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "epsActual": {
+          "rawValue": 0.9129,
+          "value": 0.9129,
+          "unit": "CNY/share",
+          "label": "基本每股收益",
+          "line": 30,
+          "excerpt": "基本每股收益（元/股） | 0.3470 | 61.25% | 0.9129 | 42.40% |",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "epsGrowth": {
+          "rawValue": 42.4,
+          "value": 42.4,
+          "unit": "percent",
+          "label": "基本每股收益",
+          "line": 30,
+          "excerpt": "基本每股收益（元/股） | 0.3470 | 61.25% | 0.9129 | 42.40% |",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "netGrowth": {
+          "rawValue": 42.82,
+          "value": 42.82,
+          "unit": "percent",
+          "label": "归属于上市公司股东的净利润",
+          "line": 27,
+          "excerpt": "归属于上市公司股东的净利润（元） | 181,831,199.11 | 62.34% | 476,610,912.40 | 42.82% |\n|",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "current": {
+          "value": 2.8870439781092556,
+          "unit": "ratio",
+          "formula": "currentAssets / currentLiabilities",
+          "period": "instant",
+          "end": "2026-09-30"
+        }
+      },
+      "modelInputs": {
+        "net": 476.61091239999996,
+        "ocf": 229.8029877,
+        "equity": 5357.87451759,
+        "current": 2.8870439781092556,
+        "sales": 50.68,
+        "eps": 42.4
+      },
+      "notes": [
+        "年初累计利润与现金流同期间；ROIC和债务口径未从总负债替代推导。",
+        "此处EPS增长是同比百分比，EPS金额不作为TTM估值分母。"
+      ],
+      "risks": [],
+      "collectedAt": "2026-12-30T15:33:30.043366+00:00",
+      "accounting": "中国企业会计准则，未经审计",
+      "valueType": "actual",
+      "displayNotes": [
+        "利润和现金流为前三季度累计值；净资产为9月末值。"
+      ],
+      "name": "菲利华",
+      "missing": [
+        "公开可核验未来预测与折现假设",
+        "定性竞争优势的可执行评分依据"
+      ]
+    },
+    "300476": {
+      "symbol": "300476",
+      "source": "http://static.cninfo.com.cn/finalpage/2026-10-30/1225644765.PDF",
+      "published": "2026-10-30",
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "period": "YTD",
+      "currency": "CNY",
+      "sourceLevel": "exchange",
+      "documentHash": "e2f26c19cffefec176759c7205c9055b49016dafb910dcfab7b307e389a9b8e7",
+      "hashKind": "extracted-text",
+      "fields": {
+        "net": {
+          "rawValue": 3383763767.52,
+          "value": 3383.76376752,
+          "unit": "million CNY",
+          "label": "归属于上市公司股东的净利润",
+          "line": 23,
+          "excerpt": "归属于上市公司股东\n的净利润（元） 526,984,829.28 -52.17% 3,383,763,767.52 4.28%",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "ocf": {
+          "rawValue": 3520617335.05,
+          "value": 3520.6173350500003,
+          "unit": "million CNY",
+          "label": "经营活动产生的现金流量净额",
+          "line": 29,
+          "excerpt": "经营活动产生的现金\n流量净额（元） -- -- 3,520,617,335.05 47.71%",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "equity": {
+          "rawValue": 38312409528.69,
+          "value": 38312.409528690005,
+          "unit": "million CNY",
+          "label": "归属于母公司所有者权益合计",
+          "line": 498,
+          "excerpt": "归属于母公司所有者权益合计 38,312,409,528.69 16,617,608,443.57\n少数股东",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "currentAssets": {
+          "rawValue": 38282036699.01,
+          "value": 38282.03669901,
+          "unit": "million CNY",
+          "label": "流动资产合计",
+          "line": 418,
+          "excerpt": "流动资产合计 38,282,036,699.01 13,513,793,236.60\n非流动资",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "currentLiabilities": {
+          "rawValue": 25152095401.31,
+          "value": 25152.09540131,
+          "unit": "million CNY",
+          "label": "流动负债合计",
+          "line": 470,
+          "excerpt": "流动负债合计 25,152,095,401.31 14,038,908,809.99\n非流动负",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "revenue": {
+          "rawValue": 18460532503.25,
+          "value": 18460.53250325,
+          "unit": "million CNY",
+          "label": "营业收入",
+          "line": 22,
+          "excerpt": "营业收入（元） 6,831,165,212.44 34.30% 18,460,532,503.25 30.77%\n归",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "salesGrowth": {
+          "rawValue": 30.77,
+          "value": 30.77,
+          "unit": "percent",
+          "label": "营业收入",
+          "line": 22,
+          "excerpt": "营业收入（元） 6,831,165,212.44 34.30% 18,460,532,503.25 30.77%\n归",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "epsActual": {
+          "rawValue": 3.63,
+          "value": 3.63,
+          "unit": "CNY/share",
+          "label": "基本每股收益",
+          "line": 31,
+          "excerpt": "基本每股收益（元/\n股） 0.4900 -61.72% 3.63 -3.97%\n稀释每股收益（元/\n股） 0.6100 -51.20% 3.63 -3.20%\n加权平均净资产收益\n率 0.08% -7.50% 11.88% -17.18%\n项目 本报告期末 上年度末 本报告期末比上年度末增减\n总资产（元） 71,296,744,870.30 35,244,486,987.89 102.29%\n归属于上市公司股东\n的所有者权益（元） 38,312,409,528.69 16,617,608,443.",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "epsGrowth": {
+          "rawValue": -3.97,
+          "value": -3.97,
+          "unit": "percent",
+          "label": "基本每股收益",
+          "line": 31,
+          "excerpt": "基本每股收益（元/\n股） 0.4900 -61.72% 3.63 -3.97%\n稀释每股收益（元/\n股） 0.6100 -51.20% 3.63 -3.20%\n加权平均净资产收益\n率 0.08% -7.50% 11.88% -17.18%\n项目 本报告期末 上年度末 本报告期末比上年度末增减\n总资产（元） 71,296,744,870.30 35,244,486,987.89 102.29%\n归属于上市公司股东\n的所有者权益（元） 38,312,409,528.69 16,617,608,443.",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "netGrowth": {
+          "rawValue": 4.28,
+          "value": 4.28,
+          "unit": "percent",
+          "label": "归属于上市公司股东的净利润",
+          "line": 23,
+          "excerpt": "归属于上市公司股东\n的净利润（元） 526,984,829.28 -52.17% 3,383,763,767.52 4.28%",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "current": {
+          "value": 1.5220217674991863,
+          "unit": "ratio",
+          "formula": "currentAssets / currentLiabilities",
+          "period": "instant",
+          "end": "2026-09-30"
+        }
+      },
+      "modelInputs": {
+        "net": 3383.76376752,
+        "ocf": 3520.6173350500003,
+        "equity": 38312.409528690005,
+        "current": 1.5220217674991863,
+        "sales": 30.77,
+        "eps": -3.97
+      },
+      "notes": [
+        "年初累计利润与现金流同期间；ROIC和债务口径未从总负债替代推导。",
+        "此处EPS增长是同比百分比，EPS金额不作为TTM估值分母。"
+      ],
+      "risks": [
+        "单季归母净利润同比下降52.17%，扣非口径与归母口径分开"
+      ],
+      "collectedAt": "2026-12-30T15:31:22.084837+00:00",
+      "accounting": "中国企业会计准则，未经审计",
+      "valueType": "actual",
+      "displayNotes": [
+        "利润和现金流为前三季度累计值；净资产为9月末值。"
+      ],
+      "name": "胜宏科技",
+      "missing": [
+        "公开可核验未来预测与折现假设",
+        "定性竞争优势的可执行评分依据"
+      ]
+    },
+    "300207": {
+      "symbol": "300207",
+      "source": "http://static.cninfo.com.cn/finalpage/2026-10-30/1225643821.PDF",
+      "published": "2026-10-30",
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "period": "YTD",
+      "currency": "CNY",
+      "sourceLevel": "exchange",
+      "documentHash": "d0ea92809441530d72e62e38fa2693fe0d762132d072466906f148684fa776d2",
+      "hashKind": "extracted-text",
+      "fields": {
+        "net": {
+          "rawValue": 613182654.48,
+          "value": 613.18265448,
+          "unit": "million CNY",
+          "label": "归属于上市公司股东的净利润",
+          "line": 23,
+          "excerpt": "归属于上市公司股东\n的净利润（元） 10,567,141.02 -98.08% 613,182,654.48 -56.37%",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "ocf": {
+          "rawValue": -2537950773.27,
+          "value": -2537.95077327,
+          "unit": "million CNY",
+          "label": "经营活动产生的现金流量净额",
+          "line": 29,
+          "excerpt": "经营活动产生的现金\n流量净额（元） -- -- -2,537,950,773.27 -204.80%",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "equity": {
+          "rawValue": 24650259929.69,
+          "value": 24650.259929689997,
+          "unit": "million CNY",
+          "label": "归属于母公司所有者权益合计",
+          "line": 381,
+          "excerpt": "归属于母公司所有者权益合计 24,650,259,929.69 24,467,881,619.85\n少数股东",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "currentAssets": {
+          "rawValue": 79073770235.19,
+          "value": 79073.77023519001,
+          "unit": "million CNY",
+          "label": "流动资产合计",
+          "line": 301,
+          "excerpt": "流动资产合计 79,073,770,235.19 59,365,001,017.09\n非流动资",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "currentLiabilities": {
+          "rawValue": 74254130398.71,
+          "value": 74254.13039871001,
+          "unit": "million CNY",
+          "label": "流动负债合计",
+          "line": 353,
+          "excerpt": "流动负债合计 74,254,130,398.71 58,341,180,896.53\n非流动负",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "revenue": {
+          "rawValue": 63462281287.75,
+          "value": 63462.28128775,
+          "unit": "million CNY",
+          "label": "营业收入",
+          "line": 22,
+          "excerpt": "营业收入（元） 25,283,712,802.20 52.78% 63,462,281,287.75 45.78%\n归",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "salesGrowth": {
+          "rawValue": 45.78,
+          "value": 45.78,
+          "unit": "percent",
+          "label": "营业收入",
+          "line": 22,
+          "excerpt": "营业收入（元） 25,283,712,802.20 52.78% 63,462,281,287.75 45.78%\n归",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "epsActual": {
+          "rawValue": 0.3329,
+          "value": 0.3329,
+          "unit": "CNY/share",
+          "label": "基本每股收益",
+          "line": 31,
+          "excerpt": "基本每股收益（元/\n股） 0.0057 -98.09% 0.3329 -56.58%\n稀释每股收益（元/\n股） 0.0057 -98.09% 0.3316 -56.63%\n加权平均净资产收益\n率 0.04% -2.19% 2.51% -3.26%\n本报告期末 上年度末 本报告期末比上年度末增减\n总资产（元） 138,900,714,827.66 108,072,225,016.49 28.53%\n归属于上市公司股东\n的所有者权益（元） 24,650,259,929.69 24,467,881,61",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "epsGrowth": {
+          "rawValue": -56.58,
+          "value": -56.58,
+          "unit": "percent",
+          "label": "基本每股收益",
+          "line": 31,
+          "excerpt": "基本每股收益（元/\n股） 0.0057 -98.09% 0.3329 -56.58%\n稀释每股收益（元/\n股） 0.0057 -98.09% 0.3316 -56.63%\n加权平均净资产收益\n率 0.04% -2.19% 2.51% -3.26%\n本报告期末 上年度末 本报告期末比上年度末增减\n总资产（元） 138,900,714,827.66 108,072,225,016.49 28.53%\n归属于上市公司股东\n的所有者权益（元） 24,650,259,929.69 24,467,881,61",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "netGrowth": {
+          "rawValue": -56.37,
+          "value": -56.37,
+          "unit": "percent",
+          "label": "归属于上市公司股东的净利润",
+          "line": 23,
+          "excerpt": "归属于上市公司股东\n的净利润（元） 10,567,141.02 -98.08% 613,182,654.48 -56.37%",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "current": {
+          "value": 1.0649073635446376,
+          "unit": "ratio",
+          "formula": "currentAssets / currentLiabilities",
+          "period": "instant",
+          "end": "2026-09-30"
+        }
+      },
+      "modelInputs": {
+        "net": 613.18265448,
+        "ocf": -2537.95077327,
+        "equity": 24650.259929689997,
+        "current": 1.0649073635446376,
+        "sales": 45.78,
+        "eps": -56.58
+      },
+      "notes": [
+        "年初累计利润与现金流同期间；ROIC和债务口径未从总负债替代推导。",
+        "此处EPS增长是同比百分比，EPS金额不作为TTM估值分母。"
+      ],
+      "risks": [
+        "前三季度经营现金流为负"
+      ],
+      "annualProfits": {
+        "source": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225160491.PDF",
+        "sources": [
+          "https://static.cninfo.com.cn/finalpage/2026-04-24/1225160491.PDF",
+          "http://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=9957163&stockid=300207"
+        ],
+        "published": "2026-04-24",
+        "currency": "CNY",
+        "basis": "2025年报三年摘要与2023年报重述后比较数；统一可得时点，非各原始披露日",
+        "years": [
+          {
+            "year": 2021,
+            "net": 915.6540841799999
+          },
+          {
+            "year": 2022,
+            "net": 1068.01440815
+          },
+          {
+            "year": 2023,
+            "net": 1076.19834324
+          },
+          {
+            "year": 2024,
+            "net": 1468.24056281
+          },
+          {
+            "year": 2025,
+            "net": 1057.2345126799999
+          }
+        ],
+        "fields": {
+          "net2021": {
+            "rawValue": 915654084.18,
+            "value": 915.6540841799999,
+            "unit": "million CNY",
+            "label": "归属于上市公司股东的净利润",
+            "line": 303,
+            "excerpt": "归属于上市公司股东的净利润（元） | 1,076,198,343.24 | 1,063,753,672.60 | 1,068,014,408.15 | 0.77% | 915,654,084.18 | 915,654,084.18 |\n|",
+            "source": "http://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=9957163&stockid=300207",
+            "end": "2021-12-31",
+            "period": "FY"
+          },
+          "net2022": {
+            "rawValue": 1068014408.15,
+            "value": 1068.01440815,
+            "unit": "million CNY",
+            "label": "归属于上市公司股东的净利润",
+            "line": 303,
+            "excerpt": "归属于上市公司股东的净利润（元） | 1,076,198,343.24 | 1,063,753,672.60 | 1,068,014,408.15 | 0.77% | 915,654,084.18 | 915,654,084.18 |\n|",
+            "source": "http://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=9957163&stockid=300207",
+            "end": "2022-12-31",
+            "period": "FY"
+          },
+          "net2023": {
+            "rawValue": 1076198343.24,
+            "value": 1076.19834324,
+            "unit": "million CNY",
+            "label": "归属于上市公司股东的净利润",
+            "line": 14,
+            "excerpt": "归属于上市公司股东\n的净利润（元） 1,057,234,512.68 1,468,240,562.81 -27.99% 1,076,198,343.24",
+            "source": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225160491.PDF",
+            "end": "2023-12-31",
+            "period": "FY"
+          },
+          "net2024": {
+            "rawValue": 1468240562.81,
+            "value": 1468.24056281,
+            "unit": "million CNY",
+            "label": "归属于上市公司股东的净利润",
+            "line": 14,
+            "excerpt": "归属于上市公司股东\n的净利润（元） 1,057,234,512.68 1,468,240,562.81 -27.99% 1,076,198,343.24",
+            "source": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225160491.PDF",
+            "end": "2024-12-31",
+            "period": "FY"
+          },
+          "net2025": {
+            "rawValue": 1057234512.68,
+            "value": 1057.2345126799999,
+            "unit": "million CNY",
+            "label": "归属于上市公司股东的净利润",
+            "line": 14,
+            "excerpt": "归属于上市公司股东\n的净利润（元） 1,057,234,512.68 1,468,240,562.81 -27.99% 1,076,198,343.24",
+            "source": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225160491.PDF",
+            "end": "2025-12-31",
+            "period": "FY"
+          }
+        },
+        "documentHash": "47fed154250b44752b6898487147b38a003bc345f42514bf402da44a8ec244d6",
+        "hashKind": "combined-extracted-text-hashes",
+        "componentHashes": {
+          "http://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=9957163&stockid=300207": "92ca19e1c79838ceb482003d6fa1cf2a4c80004fbf453a7d11992f019e38640c",
+          "https://static.cninfo.com.cn/finalpage/2026-04-24/1225160491.PDF": "ab565a1f695c559419d2244af2660be3794e6da457af32edb3357348d81463a5"
+        }
+      },
+      "collectedAt": "2026-12-30T15:31:21.960838+00:00",
+      "accounting": "中国企业会计准则，未经审计",
+      "valueType": "actual",
+      "displayNotes": [
+        "利润和现金流为前三季度累计值；净资产为9月末值。"
+      ],
+      "name": "欣旺达",
+      "missing": [
+        "公开可核验未来预测与折现假设",
+        "定性竞争优势的可执行评分依据",
+        "报告期及口径可核验的ROIC、债务比率"
+      ]
+    },
+    "TSLA": {
+      "symbol": "TSLA",
+      "source": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf",
+      "published": "2026-10-21",
+      "end": "2026-09-30",
+      "start": "2026-07-01",
+      "period": "Q",
+      "currency": "USD",
+      "sourceLevel": "issuer",
+      "documentHash": "b1d916da2fe4e2ee7eeed3b72eaba71872cadf28ebd2498cb0c22a9e5a6f23fa",
+      "hashKind": "extracted-text",
+      "fields": {
+        "net": {
+          "rawValue": 787.0,
+          "value": 787.0,
+          "unit": "million USD",
+          "label": "Net income attributable to common stockholders (GAAP)",
+          "line": 72,
+          "excerpt": "Net income attributable to common stockholders (GAAP) 1,373 840 477 1,114 787 -43%\nNet",
+          "period": "Q",
+          "end": "2026-09-30"
+        },
+        "ocf": {
+          "rawValue": 6263.0,
+          "value": 6263.0,
+          "unit": "million USD",
+          "label": "Net cash provided by operating activities",
+          "line": 76,
+          "excerpt": "Net cash provided by operating activities 6,238 3,813 3,937 4,697 6,263 0%\nCapi",
+          "period": "Q",
+          "end": "2026-09-30"
+        },
+        "equity": {
+          "rawValue": 89289.0,
+          "value": 89289.0,
+          "unit": "million USD",
+          "label": "Total stockholders' equity",
+          "line": 560,
+          "excerpt": "Total stockholders' equity 79,970 82,137 84,116 86,858 89,289\nNonc",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "currentAssets": {
+          "rawValue": 70402.0,
+          "value": 70402.0,
+          "unit": "million USD",
+          "label": "Total current assets",
+          "line": 539,
+          "excerpt": "Total current assets 64,653 68,642 69,748 68,758 70,402\nOper",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "currentLiabilities": {
+          "rawValue": 40492.0,
+          "value": 40492.0,
+          "unit": "million USD",
+          "label": "Total current liabilities",
+          "line": 554,
+          "excerpt": "Total current liabilities 31,290 31,714 34,138 35,425 40,492\nDebt",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "revenue": {
+          "rawValue": 28046.0,
+          "value": 28046.0,
+          "unit": "million USD",
+          "label": "Total revenues",
+          "line": 64,
+          "excerpt": "Total revenues 28,095 24,901 22,387 28,236 28,046 0%\nTota",
+          "period": "Q",
+          "end": "2026-09-30"
+        },
+        "epsActual": {
+          "rawValue": 0.22,
+          "value": 0.22,
+          "unit": "USD/share",
+          "label": "EPS attributable to common stockholders, diluted (GAAP)",
+          "line": 74,
+          "excerpt": "EPS attributable to common stockholders, diluted (GAAP) 0.39 0.24 0.13 0.32 0.22 -44%\nEPS",
+          "period": "Q",
+          "end": "2026-09-30"
+        },
+        "epsGrowth": {
+          "rawValue": -44.0,
+          "value": -44.0,
+          "unit": "percent",
+          "label": "EPS attributable to common stockholders, diluted (GAAP)",
+          "line": 74,
+          "excerpt": "EPS attributable to common stockholders, diluted (GAAP) 0.39 0.24 0.13 0.32 0.22 -44%\nEPS",
+          "period": "Q",
+          "end": "2026-09-30"
+        },
+        "salesGrowth": {
+          "rawValue": 0.0,
+          "value": 0.0,
+          "unit": "percent",
+          "label": "Total revenues",
+          "line": 64,
+          "excerpt": "Total revenues 28,095 24,901 22,387 28,236 28,046 0%\nTota",
+          "period": "Q",
+          "end": "2026-09-30"
+        },
+        "capexOutflow": {
+          "rawValue": -4732.0,
+          "value": -4732.0,
+          "unit": "million USD, outflow negative",
+          "label": "Capital expenditures",
+          "line": 77,
+          "excerpt": "Capital expenditures (2,248) (2,393) (2,493) (5,789) (4,732) 110%\nFree",
+          "period": "Q",
+          "end": "2026-09-30"
+        },
+        "capex": {
+          "value": 4732.0,
+          "unit": "million USD",
+          "formula": "-capexOutflow",
+          "period": "Q",
+          "end": "2026-09-30"
+        },
+        "fcf": {
+          "value": 1531.0,
+          "unit": "million USD",
+          "formula": "ocf + capexOutflow",
+          "period": "Q",
+          "end": "2026-09-30"
+        },
+        "current": {
+          "value": 1.7386644275412426,
+          "unit": "ratio",
+          "formula": "currentAssets / currentLiabilities",
+          "period": "instant",
+          "end": "2026-09-30"
+        }
+      },
+      "modelInputs": {
+        "net": 787.0,
+        "ocf": 6263.0,
+        "equity": 89289.0,
+        "current": 1.7386644275412426,
+        "eps": -44.0,
+        "sales": 0.0
+      },
+      "annualProfits": {
+        "source": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q4-2025-Update.pdf",
+        "published": "2026-01-28",
+        "documentHash": "76c12d0725645badb4a78601990e352e96d62881a2ee683c9e1850da200298c7",
+        "hashKind": "extracted-text",
+        "currency": "USD",
+        "basis": "公司年度更新五年GAAP财务摘要",
+        "years": [
+          {
+            "year": 2021,
+            "net": 5519.0
+          },
+          {
+            "year": 2022,
+            "net": 12556.0
+          },
+          {
+            "year": 2023,
+            "net": 14997.0
+          },
+          {
+            "year": 2024,
+            "net": 7091.0
+          },
+          {
+            "year": 2025,
+            "net": 3794.0
+          }
+        ],
+        "fields": {
+          "net2021": {
+            "rawValue": 5519.0,
+            "value": 5519.0,
+            "unit": "million USD",
+            "label": "Net income attributable to common stockholders (GAAP)",
+            "line": 97,
+            "excerpt": "Net income attributable to common stockholders (GAAP) 5,519 12,556 14,997 7,091 3,794 -46%\nNet"
+          },
+          "net2022": {
+            "rawValue": 12556.0,
+            "value": 12556.0,
+            "unit": "million USD",
+            "label": "Net income attributable to common stockholders (GAAP)",
+            "line": 97,
+            "excerpt": "Net income attributable to common stockholders (GAAP) 5,519 12,556 14,997 7,091 3,794 -46%\nNet"
+          },
+          "net2023": {
+            "rawValue": 14997.0,
+            "value": 14997.0,
+            "unit": "million USD",
+            "label": "Net income attributable to common stockholders (GAAP)",
+            "line": 97,
+            "excerpt": "Net income attributable to common stockholders (GAAP) 5,519 12,556 14,997 7,091 3,794 -46%\nNet"
+          },
+          "net2024": {
+            "rawValue": 7091.0,
+            "value": 7091.0,
+            "unit": "million USD",
+            "label": "Net income attributable to common stockholders (GAAP)",
+            "line": 97,
+            "excerpt": "Net income attributable to common stockholders (GAAP) 5,519 12,556 14,997 7,091 3,794 -46%\nNet"
+          },
+          "net2025": {
+            "rawValue": 3794.0,
+            "value": 3794.0,
+            "unit": "million USD",
+            "label": "Net income attributable to common stockholders (GAAP)",
+            "line": 97,
+            "excerpt": "Net income attributable to common stockholders (GAAP) 5,519 12,556 14,997 7,091 3,794 -46%\nNet"
+          }
+        }
+      },
+      "risks": [
+        "第三季度GAAP归母利润同比下降43%，不得混用非GAAP利润"
+      ],
+      "notes": [
+        "单季口径，与YTD数据分开；未据历史FCF生成DCF预测。"
+      ],
+      "collectedAt": "2026-12-30T15:31:22.480832+00:00",
+      "accounting": "US GAAP，未经审计",
+      "valueType": "actual",
+      "displayNotes": [
+        "利润和现金流均为第三季度单季数据。"
+      ],
+      "name": "特斯拉",
+      "missing": [
+        "公开可核验未来预测与折现假设",
+        "定性竞争优势的可执行评分依据",
+        "报告期及口径可核验的ROIC、债务比率"
+      ]
+    },
+    "01810": {
+      "symbol": "01810",
+      "source": "https://ir.mi.com/static-files/e0d8d0c0-ee3e-40b3-9c2c-b31833e2abc9",
+      "published": "2026-11-24",
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "period": "YTD",
+      "currency": "CNY",
+      "sourceLevel": "issuer",
+      "documentHash": "7064d04a1dafa067626a45f8d6e8e62d2a19984739739c142554a90ad72b378d",
+      "hashKind": "extracted-text",
+      "fields": {
+        "net": {
+          "rawValue": 18061106.0,
+          "value": 18061.106,
+          "unit": "million CNY",
+          "label": "— Owners of the Company",
+          "line": 1294,
+          "excerpt": "— Owners of the Company 3,875,581 12,270,874 18,061,106 35,099,600\n— No",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "ocf": {
+          "rawValue": -20984274.0,
+          "value": -20984.274,
+          "unit": "million CNY",
+          "label": "Net cash (used in)/generated from operating activities",
+          "line": 1446,
+          "excerpt": "Net cash (used in)/generated from operating activities (20,984,274) 33,528,360\nNet",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "equity": {
+          "rawValue": 272394481.0,
+          "value": 272394.481,
+          "unit": "million CNY",
+          "label": "Total equity",
+          "line": 1412,
+          "excerpt": "Total equity 272,394,481 266,323,269\n  \nL",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "revenue": {
+          "rawValue": 315302752.0,
+          "value": 315302.752,
+          "unit": "million CNY",
+          "label": "Revenue",
+          "line": 1270,
+          "excerpt": "Revenue 2 107,239,525 113,120,734 315,302,752 340,370,162\nCost",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "priorRevenue": {
+          "rawValue": 340370162.0,
+          "value": 340370.162,
+          "unit": "million CNY",
+          "label": "Revenue",
+          "line": 1270,
+          "excerpt": "Revenue 2 107,239,525 113,120,734 315,302,752 340,370,162\nCost",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "epsActual": {
+          "rawValue": 0.7,
+          "value": 0.7,
+          "unit": "CNY/share",
+          "label": "Basic",
+          "line": 1301,
+          "excerpt": "Basic 0.15 0.47 0.70 1.37",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "priorEPS": {
+          "rawValue": 1.37,
+          "value": 1.37,
+          "unit": "CNY/share",
+          "label": "Basic",
+          "line": 1301,
+          "excerpt": "Basic 0.15 0.47 0.70 1.37",
+          "period": "YTD",
+          "end": "2026-09-30"
+        }
+      },
+      "modelInputs": {
+        "net": 18061.106,
+        "ocf": -20984.274,
+        "equity": 272394.481,
+        "sales": -7.364749557571393,
+        "eps": -48.9051094890511
+      },
+      "risks": [
+        "前三季度经营现金流为负",
+        "人民币财报与港币股价不能直接计算每股估值或安全边际"
+      ],
+      "notes": [
+        "仅维度无关的财务比率跨报告/报价币种复用；价格相关估值保持隔离。"
+      ],
+      "annualProfits": {
+        "source": "https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2026/04/28/5-29-08/Xiaomi%202025%20AR_EN.pdf",
+        "published": "2026-04-28",
+        "documentHash": "789e7465e4b3756cbf30634b34b892ffb38a45115fb08634f17bdfba4460c3eb",
+        "hashKind": "extracted-text",
+        "currency": "CNY",
+        "basis": "年报五年财务摘要，归母实际利润",
+        "years": [
+          {
+            "year": 2025,
+            "net": 41643.389
+          },
+          {
+            "year": 2024,
+            "net": 23658.126
+          },
+          {
+            "year": 2023,
+            "net": 17475.173
+          },
+          {
+            "year": 2022,
+            "net": 2474.03
+          },
+          {
+            "year": 2021,
+            "net": 19339.321
+          }
+        ],
+        "fields": {
+          "net2025": {
+            "rawValue": 41643389.0,
+            "value": 41643.389,
+            "unit": "million CNY",
+            "label": "Profit attributable to owners of the Company",
+            "line": 167,
+            "excerpt": "Profit attributable to owners of the Company 41,643,389 23,658,126 17,475,173 2,474,030 19,339,321 \nTota"
+          },
+          "net2024": {
+            "rawValue": 23658126.0,
+            "value": 23658.126,
+            "unit": "million CNY",
+            "label": "Profit attributable to owners of the Company",
+            "line": 167,
+            "excerpt": "Profit attributable to owners of the Company 41,643,389 23,658,126 17,475,173 2,474,030 19,339,321 \nTota"
+          },
+          "net2023": {
+            "rawValue": 17475173.0,
+            "value": 17475.173,
+            "unit": "million CNY",
+            "label": "Profit attributable to owners of the Company",
+            "line": 167,
+            "excerpt": "Profit attributable to owners of the Company 41,643,389 23,658,126 17,475,173 2,474,030 19,339,321 \nTota"
+          },
+          "net2022": {
+            "rawValue": 2474030.0,
+            "value": 2474.03,
+            "unit": "million CNY",
+            "label": "Profit attributable to owners of the Company",
+            "line": 167,
+            "excerpt": "Profit attributable to owners of the Company 41,643,389 23,658,126 17,475,173 2,474,030 19,339,321 \nTota"
+          },
+          "net2021": {
+            "rawValue": 19339321.0,
+            "value": 19339.321,
+            "unit": "million CNY",
+            "label": "Profit attributable to owners of the Company",
+            "line": 167,
+            "excerpt": "Profit attributable to owners of the Company 41,643,389 23,658,126 17,475,173 2,474,030 19,339,321 \nTota"
+          }
+        }
+      },
+      "collectedAt": "2026-12-30T15:32:20.700134+00:00",
+      "accounting": "IFRS，未经审计",
+      "valueType": "actual",
+      "displayNotes": [
+        "财报使用人民币；港币报价估值需要可比的每股口径和汇率。"
+      ],
+      "name": "小米集团",
+      "missing": [
+        "公开可核验未来预测与折现假设",
+        "定性竞争优势的可执行评分依据"
+      ]
+    },
+    "ONDS": {
+      "symbol": "ONDS",
+      "source": "https://ir.ondas.com/all-sec-filings/content/0001193125-26-458517/onds-20260930.htm",
+      "published": "2026-11-12",
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "period": "YTD",
+      "currency": "USD",
+      "sourceLevel": "issuer",
+      "documentHash": "4bba77fe7a52708aabf186bd38e5038c623cc5c9b644c708cffda8b5b4b6ee4c",
+      "hashKind": "extracted-text",
+      "fields": {
+        "net": {
+          "rawValue": 210508.0,
+          "value": 210.508,
+          "unit": "million USD",
+          "label": "Net income (loss) attributable to Ondas Inc. stockholders",
+          "line": 203,
+          "excerpt": "| Net income (loss) attributable to Ondas Inc. stockholders |  | $ | (62,567 | ) |  | $ | (8,783 | ) |  | $ | 210,508 |  |  | $ | (36,145 | ) |",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "ocf": {
+          "rawValue": -278027.0,
+          "value": -278.027,
+          "unit": "million USD",
+          "label": "Net cash flows used in operating activities",
+          "line": 397,
+          "excerpt": "| Net cash flows used in operating activities |  |  | (278,027 | ) |  |  | (26,016 | ) |",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "equity": {
+          "rawValue": 2367305.0,
+          "value": 2367.305,
+          "unit": "million USD",
+          "label": "Total Ondas Inc. stockholders’ equity",
+          "line": 155,
+          "excerpt": "| Total Ondas Inc. stockholders’ equity |  |  | 2,367,305 |  |  |  | 437,808 |  |",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "currentAssets": {
+          "rawValue": 1296769.0,
+          "value": 1296.769,
+          "unit": "million USD",
+          "label": "Total current assets",
+          "line": 111,
+          "excerpt": "| Total current assets |  |  | 1,296,769 |  |  |  | 685,901 |  |",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "currentLiabilities": {
+          "rawValue": 382652.0,
+          "value": 382.652,
+          "unit": "million USD",
+          "label": "Total current liabilities",
+          "line": 132,
+          "excerpt": "| Total current liabilities |  |  | 382,652 |  |  |  | 141,821 |  |",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "revenue": {
+          "rawValue": 301383.0,
+          "value": 301.383,
+          "unit": "million USD",
+          "label": "Revenues, net",
+          "line": 177,
+          "excerpt": "| Revenues, net |  | $ | 167,489 |  |  | $ | 10,098 |  |  | $ | 301,383 |  |  | $ | 20,620 |  |",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "priorRevenue": {
+          "rawValue": 20620.0,
+          "value": 20.62,
+          "unit": "million USD",
+          "label": "Revenues, net",
+          "line": 177,
+          "excerpt": "| Revenues, net |  | $ | 167,489 |  |  | $ | 10,098 |  |  | $ | 301,383 |  |  | $ | 20,620 |  |",
+          "period": "YTD",
+          "end": "2026-09-30"
+        },
+        "notesCurrent": {
+          "rawValue": 909.0,
+          "value": 0.909,
+          "unit": "million USD",
+          "label": "Notes payable",
+          "line": 127,
+          "excerpt": "| Notes payable |  |  | 909 |  |  |  | 704 |  |",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "notesLong": {
+          "rawValue": 153.0,
+          "value": 0.153,
+          "unit": "million USD",
+          "label": "Notes payable, net of current portion",
+          "line": 134,
+          "excerpt": "| Notes payable, net of current portion |  |  | 153 |  |  |  | - |  |",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "convertibleCurrent": {
+          "rawValue": 893.0,
+          "value": 0.893,
+          "unit": "million USD",
+          "label": "Convertible notes payable",
+          "line": 129,
+          "excerpt": "| Convertible notes payable |  |  | 893 |  |  |  | 2,950 |  |",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "convertibleLong": {
+          "rawValue": 4153.0,
+          "value": 4.153,
+          "unit": "million USD",
+          "label": "Convertible notes payable, net of current portion",
+          "line": 136,
+          "excerpt": "| Convertible notes payable, net of current portion |  |  | 4,153 |  |  |  | 3,834 |  |",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "leaseCurrent": {
+          "rawValue": 11488.0,
+          "value": 11.488,
+          "unit": "million USD",
+          "label": "Operating lease liabilities, current",
+          "line": 1582,
+          "excerpt": "| Operating lease liabilities, current |  | $ | 11,488 |  |  | $ | 3,076 |  |",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "leaseLong": {
+          "rawValue": 45215.0,
+          "value": 45.215,
+          "unit": "million USD",
+          "label": "Operating lease liabilities, net of current",
+          "line": 1583,
+          "excerpt": "| Operating lease liabilities, net of current |  | $ | 45,215 |  |  | $ | 9,645 |  |",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "relatedNotes": {
+          "rawValue": 0,
+          "value": 0,
+          "reportedSymbol": "-",
+          "nilReported": true,
+          "unit": "million USD",
+          "label": "Notes payable, related party",
+          "excerpt": "| Notes payable, related party |  |  | - |  |  |  | 1,500 |  |",
+          "line": 126,
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "relatedConvertible": {
+          "rawValue": 0,
+          "value": 0,
+          "reportedSymbol": "-",
+          "nilReported": true,
+          "unit": "million USD",
+          "label": "Convertible notes payable, related party",
+          "excerpt": "| Convertible notes payable, related party |  |  | - |  |  |  | 3,500 |  |",
+          "line": 128,
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "groupEquity": {
+          "rawValue": 2370743.0,
+          "value": 2370.743,
+          "unit": "million USD",
+          "label": "Total stockholders’ equity",
+          "line": 157,
+          "excerpt": "| Total stockholders’ equity |  |  | 2,370,743 |  |  |  | 441,819 |  |",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "de": {
+          "value": 0.026494225649933378,
+          "unit": "ratio",
+          "formula": "(notesCurrent + notesLong + convertibleCurrent + convertibleLong + leaseCurrent + leaseLong) / groupEquity",
+          "definition": "票据及可转债、经营租赁负债 / 合并股东权益；不把总负债或认股权证负债当作有息债务",
+          "period": "instant",
+          "end": "2026-09-30"
+        },
+        "current": {
+          "value": 3.3888990518800375,
+          "unit": "ratio",
+          "formula": "currentAssets / currentLiabilities",
+          "period": "instant",
+          "end": "2026-09-30"
+        }
+      },
+      "modelInputs": {
+        "net": 210.508,
+        "ocf": -278.027,
+        "equity": 2367.305,
+        "current": 3.3888990518800375,
+        "sales": 1361.6052376333655,
+        "de": 0.026494225649933378
+      },
+      "risks": [
+        "前三季度经营现金流为负；账面净利润不能替代现金盈利",
+        "第三季度归母亏损，前三季度归母盈利与单季亏损分别保留"
+      ],
+      "notes": [
+        "申报表为千美元，统一除以1000转为百万美元；缺EPS可比口径时不推算PEG。"
+      ],
+      "annualProfits": {
+        "source": "https://ir.ondas.com/annual-reports/content/0001213900-26-045743/0001213900-26-045743.pdf",
+        "sources": [
+          "https://ir.ondas.com/annual-reports/content/0001213900-26-045743/0001213900-26-045743.pdf",
+          "https://ir.ondas.com/annual-reports/content/0001213900-24-088987/0001213900-24-088987.pdf",
+          "https://ir.ondas.com/annual-reports/content/0001013762-23-000645/0001013762-23-000645.pdf"
+        ],
+        "published": "2026-03-30",
+        "currency": "USD",
+        "basis": "发行人年度报告所载10-K损益表，归属普通股股东亏损；最新10-K签署时点，不冒称PDF上传日",
+        "years": [
+          {
+            "year": 2021,
+            "net": -15.023842
+          },
+          {
+            "year": 2022,
+            "net": -73.241805
+          },
+          {
+            "year": 2023,
+            "net": -46.358617
+          },
+          {
+            "year": 2024,
+            "net": -42.419
+          },
+          {
+            "year": 2025,
+            "net": -137.171
+          }
+        ],
+        "fields": {
+          "net2021": {
+            "rawValue": -15023842.0,
+            "value": -15.023842,
+            "unit": "million USD",
+            "label": "Net loss . . . .",
+            "line": 2897,
+            "excerpt": "Net loss . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $ (73,241,805) (15,023,842)\nNet",
+            "source": "https://ir.ondas.com/annual-reports/content/0001013762-23-000645/0001013762-23-000645.pdf",
+            "end": "2021-12-31",
+            "period": "FY"
+          },
+          "net2022": {
+            "rawValue": -73241805.0,
+            "value": -73.241805,
+            "unit": "million USD",
+            "label": "Net loss attributable to common stockholders",
+            "line": 2875,
+            "excerpt": "Net loss attributable to common stockholders  . . . . . . . . . . . . . . . . . . . . . . . . . . . (46,358,617) (73,241,805)\nNet",
+            "source": "https://ir.ondas.com/annual-reports/content/0001213900-24-088987/0001213900-24-088987.pdf",
+            "end": "2022-12-31",
+            "period": "FY"
+          },
+          "net2023": {
+            "rawValue": -46358617.0,
+            "value": -46.358617,
+            "unit": "million USD",
+            "label": "Net loss attributable to common stockholders",
+            "line": 2875,
+            "excerpt": "Net loss attributable to common stockholders  . . . . . . . . . . . . . . . . . . . . . . . . . . . (46,358,617) (73,241,805)\nNet",
+            "source": "https://ir.ondas.com/annual-reports/content/0001213900-24-088987/0001213900-24-088987.pdf",
+            "end": "2023-12-31",
+            "period": "FY"
+          },
+          "net2024": {
+            "rawValue": -42419.0,
+            "value": -42.419,
+            "unit": "million USD",
+            "label": "Net loss attributable to Ondas Inc. stockholders",
+            "line": 2843,
+            "excerpt": "Net loss attributable to Ondas Inc. stockholders . . . . . . . . . . . . . . . . . . . . . . . . . . $ (137,171) $ (42,419)\nNet",
+            "source": "https://ir.ondas.com/annual-reports/content/0001213900-26-045743/0001213900-26-045743.pdf",
+            "end": "2024-12-31",
+            "period": "FY"
+          },
+          "net2025": {
+            "rawValue": -137171.0,
+            "value": -137.171,
+            "unit": "million USD",
+            "label": "Net loss attributable to Ondas Inc. stockholders",
+            "line": 2843,
+            "excerpt": "Net loss attributable to Ondas Inc. stockholders . . . . . . . . . . . . . . . . . . . . . . . . . . $ (137,171) $ (42,419)\nNet",
+            "source": "https://ir.ondas.com/annual-reports/content/0001213900-26-045743/0001213900-26-045743.pdf",
+            "end": "2025-12-31",
+            "period": "FY"
+          }
+        },
+        "documentHash": "619199127abf3417aa800053a88f7e28d5bd6407beaf1c013c9c9d0800602db8",
+        "hashKind": "combined-extracted-text-hashes",
+        "componentHashes": {
+          "https://ir.ondas.com/annual-reports/content/0001013762-23-000645/0001013762-23-000645.pdf": "649b4880a42392c779763115f0beb994db117cc10c4c5263d4e2b06cd065a400",
+          "https://ir.ondas.com/annual-reports/content/0001213900-24-088987/0001213900-24-088987.pdf": "30e117f1566ba71a7af7d8bf0abb4b7ec16dab1971af7e8da517e345826ce457",
+          "https://ir.ondas.com/annual-reports/content/0001213900-26-045743/0001213900-26-045743.pdf": "35203c887d79f4670df280c74ee4913adb2190c139031b0ee82ee68ffe2af02f"
+        }
+      },
+      "collectedAt": "2026-12-30T15:31:55.892392+00:00",
+      "accounting": "US GAAP，未经审计",
+      "valueType": "actual",
+      "displayNotes": [
+        "利润和现金流为前三季度累计值；净资产为9月末值。"
+      ],
+      "name": "Ondas",
+      "missing": [
+        "公开可核验未来预测与折现假设",
+        "定性竞争优势的可执行评分依据",
+        "报告期及口径可核验的ROIC"
+      ]
+    },
+    "IBIT": {
+      "symbol": "IBIT",
+      "source": "https://www.blackrock.com/us/individual/products/333011/ishares-bitcoin-trust-etf",
+      "published": "2026-12-29",
+      "end": "2026-12-29",
+      "start": null,
+      "period": "ETF",
+      "currency": "USD",
+      "sourceLevel": "issuer",
+      "documentHash": "6457632123dd204eb74c25e93b560d659b21224faf332fb8bfafe0cb46725406",
+      "hashKind": "extracted-text",
+      "fields": {
+        "shares": {
+          "rawValue": 1244800000.0,
+          "value": 1244800000.0,
+          "unit": "shares",
+          "label": "Shares Outstanding",
+          "line": 49,
+          "excerpt": "Shares Outstanding\n\n1,244,800,000\n\nas of Dec 29, 2026\n\nBasket Amount\n\n$1,083,489.76\n\nas of Dec 29, 2026\n\nPremium/Discount\n\n0.08%\n\nas of Dec 29, 2026\n\n30 Day Median Bid/Ask Spread\n\n0.04%\n\nas of Dec 29, 2026\n\nFund Launch Date\n\nJan 05, 2024\n\nAsset Class\n\nDigital Ass",
+          "period": "instant",
+          "end": "2026-12-29"
+        },
+        "premiumPct": {
+          "rawValue": 0.08,
+          "value": 0.08,
+          "unit": "percent",
+          "label": "Premium/Discount",
+          "line": 61,
+          "excerpt": "Premium/Discount\n\n0.08%\n\nas of Dec 29, 2026\n\n30 Day Median Bid/Ask Spread\n\n0.04%\n\nas of Dec 29, 2026\n\nFund Launch Date\n\nJan 05, 2024\n\nAsset Class\n\nDigital Assets\n\nBloomberg Index Ticker\n\nBRRNY\n\nIndicative Basket Bitcoin Amount\n\n22.63\n\nas of Dec 29, 2026\n\nBasket",
+          "period": "instant",
+          "end": "2026-12-29"
+        },
+        "basketAmount": {
+          "rawValue": 1083489.76,
+          "value": 1083489.76,
+          "unit": "USD/basket",
+          "label": "Basket Amount",
+          "line": 55,
+          "excerpt": "Basket Amount\n\n$1,083,489.76\n\nas of Dec 29, 2026\n\nPremium/Discount\n\n0.08%\n\nas of Dec 29, 2026\n\n30 Day Median Bid/Ask Spread\n\n0.04%\n\nas of Dec 29, 2026\n\nFund Launch Date\n\nJan 05, 2024\n\nAsset Class\n\nDigital Assets\n\nBloomberg Index Ticker\n\nBRRNY\n\nIndicative Bas",
+          "period": "instant",
+          "end": "2026-12-29"
+        },
+        "basketBTC": {
+          "rawValue": 22.63,
+          "value": 22.63,
+          "unit": "BTC/basket",
+          "label": "Basket Bitcoin Amount",
+          "line": 85,
+          "excerpt": "Basket Bitcoin Amount\n\n22.63\n\nas of Dec 29, 2026\n\nBasket Bitcoin Amount\n\n22.63\n\nas of Dec 29, 2026\n\nDistribution Frequency\n\nNone\n\nCUSIP\n\n46438F101\n\n30 Day Avg. Volume\n\n82,049,034.00\n\nas of Dec 29, 2026\n\nExchange\n\nNASDAQ\n\nAsset Class\n\nDigital Assets\n\nBenchmark Index",
+          "period": "instant",
+          "end": "2026-12-29"
+        },
+        "feePct": {
+          "rawValue": 0.25,
+          "value": 0.25,
+          "unit": "percent",
+          "label": "Sponsor Fee",
+          "line": 13,
+          "excerpt": "Sponsor Fee:Fees as stated in the prospectus**:   0.25%\n\n**N",
+          "period": "ETF",
+          "end": "2026-12-29"
+        }
+      },
+      "modelInputs": {},
+      "fund": {
+        "shares": 1244800000.0,
+        "premiumPct": 0.08,
+        "basketAmount": 1083489.76,
+        "basketBTC": 22.63,
+        "feePct": 0.25,
+        "nav": 27.087244000000002,
+        "btcPerShare": 0.00056575,
+        "navMethod": "篮子金额 / 40000份；40000份篮子定义来自发行人2026-09-30事实表"
+      },
+      "notes": [
+        "产品页抽取把NAV与52周区间文字粘连，不直接解析27.0952为净值。",
+        "BTC/basket不当作BTC/share；不将不同日期基金持有量混算。"
+      ],
+      "risks": [
+        "缺少同日市场报价，未独立重算折溢价。"
+      ],
+      "collectedAt": "2026-12-30T15:32:20.828132+00:00",
+      "accounting": "发行人基金数据",
+      "valueType": "actual",
+      "displayNotes": [
+        "每份金额和BTC由同日篮子数据按每篮40,000份折算。"
+      ],
+      "name": "iShares Bitcoin Trust ETF",
+      "missing": [
+        "同日BTC总持有量原始记录",
+        "独立跟踪偏差序列"
+      ]
+    }
+  }
+}

@@ -1,20 +1,31 @@
 <div id="brandOpening" hidden aria-hidden="true"><div class="brandOpeningInner"><svg viewBox="0 0 32 32"><path d="M2 27L15 4l14 23M9 27l7-12 7 12M4 21h22"/></svg><strong>AlphaValue</strong><span>成为投资大师</span></div></div>
 <script>
-// One document boot only. In-place navigation, visibility restoration and BFCache do not replay.
 (()=>{
- const cover=document.getElementById('brandOpening'),parts=[document.querySelector('main'),document.querySelector('nav')],start=performance.now();let timer,fade,finished=false
- const unlock=()=>{for(const el of parts)if(el)el.inert=false}
- const remove=()=>{if(finished)return;finished=true;clearTimeout(timer);clearTimeout(fade);cover?.remove();unlock();window.__avOpening=null}
- window.__avOpening={ready(){if(finished)return;clearTimeout(timer);timer=setTimeout(()=>{if(!cover?.isConnected)return remove();cover.classList.add('exit');fade=setTimeout(remove,140)},Math.max(0,160-(performance.now()-start)))},fail:remove}
+ const cover=document.getElementById('brandOpening'),parts=[document.querySelector('main'),document.querySelector('nav')]
+ const metrics=window.__avOpeningMetrics={targetMs:1400,readyAt:null,startedAt:null,endedAt:null,reason:null}
+ let watchdog,exitTimer,fadeTimer,frame,finished=false
+ const remove=reason=>{if(finished)return;finished=true;metrics.endedAt=performance.now();metrics.reason=reason;clearTimeout(watchdog);clearTimeout(exitTimer);clearTimeout(fadeTimer);cancelAnimationFrame(frame);document.removeEventListener('keydown',key,true);cover?.remove();for(const el of parts)if(el)el.inert=false;window.__avOpening=null}
+ const key=e=>{if(['Escape','Enter',' ','Tab'].includes(e.key)){if(e.key!=='Tab'){e.preventDefault();e.stopPropagation()}remove('key-skip')}}
+ window.__avOpening={ready(){metrics.readyAt=performance.now()},fail(){remove('init-error')}}
  try{
   const dark=JSON.parse(localStorage.getItem('av:dark')||'false');document.documentElement.toggleAttribute('data-dark',!!dark)
   document.querySelector('meta[name=theme-color]').content=dark?'#0b111b':'#f2f5fa'
-  const nav=performance.getEntriesByType('navigation')[0]
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches||['back_forward','prerender'].includes(nav?.type)){remove();return}
+  if(!cover?.querySelector('svg path')?.getAttribute('d')){remove('logo-missing');return}
+  const navigation=performance.getEntriesByType('navigation')[0]
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){remove('reduced-motion');return}
+  if(['back_forward','prerender'].includes(navigation?.type)){remove('history-restore');return}
   cover.hidden=false;for(const el of parts)if(el)el.inert=true
-  timer=setTimeout(remove,800)
-  window.addEventListener('error',remove,{once:true});window.addEventListener('pageshow',e=>{if(e.persisted)remove()})
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)remove()},{once:true})
- }catch{remove()}
+  cover.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();remove('tap-skip')},{once:true})
+  document.addEventListener('keydown',key,true)
+  watchdog=setTimeout(()=>remove('watchdog'),2000)
+  frame=requestAnimationFrame(()=>{
+   if(finished)return
+   metrics.startedAt=performance.now();cover.classList.add('running')
+   exitTimer=setTimeout(()=>{cover.classList.add('exit');fadeTimer=setTimeout(()=>remove('complete'),250)},1150)
+  })
+  window.addEventListener('error',()=>remove('script-error'),{once:true})
+  window.addEventListener('pageshow',e=>{if(e.persisted)remove('bfcache')})
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)remove('background')},{once:true})
+ }catch{remove('opening-error')}
 })()
 </script>

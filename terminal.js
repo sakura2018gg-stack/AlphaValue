@@ -241,6 +241,7 @@ function arrange(panel,t){
  for(const [k,title,ic] of [['rating','机构评级与目标价','landmark'],['fin','财务趋势','chart-column']]){
   const node=take(k)
   if(!node)continue
+  if(k==='rating'&&typeof uEnabled==='function'&&uEnabled()&&uModelInputs.records[t]){node.remove();continue}
   const wrap=document.createElement('details')
   wrap.className='fold'
   wrap.innerHTML='<summary>'+icon(ic)+' '+title+'</summary>'
@@ -265,10 +266,12 @@ function readPanels(panel,t,force=false){
     const q=pack.quotes[t]
     if(d.ratings?.length||d.reports?.length)showLab(panel,t,d)
     else panel.querySelector('[data-lab]').data=d
-    if(d.offline)brief.insertAdjacentHTML('beforeend',UI.status('研究数据未更新 · 保留可用快照',true,'retryDetail(this,"'+t+'")'))
+    const revised=typeof uEnabled==='function'&&uEnabled()&&uModelInputs.records[t]
+    if(d.offline&&!(revised&&evaluate(pack,t).revision.reportOK))brief.insertAdjacentHTML('beforeend',UI.status('研究数据未更新 · 保留可用快照',true,'retryDetail(this,"'+t+'")'))
+    if(revised&&!d.reports?.length){const fin=take('fin');fin?.closest('details')?.remove()}
     if(t!=='IBIT'){
-      institution(take('rating'),d,t)
-      financialPanel(take('fin'),d,t)
+      if(take('rating'))institution(take('rating'),d,t)
+      if(take('fin'))financialPanel(take('fin'),d,t)
     }
     restoreDetail(panel,t)
   })

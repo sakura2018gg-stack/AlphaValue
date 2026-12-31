@@ -419,12 +419,17 @@ main{padding-top:calc(16px + env(safe-area-inset-top))}
 .quoteFooter .line{flex-wrap:wrap;overflow-wrap:anywhere}
 .myPanel button,.myPanel a{min-height:44px}
 /* Confirmed A brand opening. The application renders behind this short overlay. */
-#brandOpening{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--surface);color:var(--ink);pointer-events:all;opacity:1;transition:opacity 140ms ease}
+#brandOpening{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--surface);color:var(--ink);pointer-events:all;opacity:1;transition:opacity 250ms ease}
 #brandOpening[hidden]{display:none}
 #brandOpening.exit{opacity:0}
-.brandOpeningInner{display:grid;justify-items:center;text-align:center;animation:brandArrive 180ms ease both}
+.brandOpeningInner{display:grid;justify-items:center;text-align:center;opacity:0;transform:scale(.98)}
 .brandOpeningInner svg{width:78px;height:78px;fill:none;stroke:var(--brand);stroke-width:2.5}
 .brandOpeningInner strong{font-size:32px;font-weight:600;letter-spacing:-1px;margin-top:14px}
-.brandOpeningInner span{font-size:18px;letter-spacing:3px;color:var(--muted);margin-top:22px;animation:brandArrive 180ms 50ms ease both}
+.brandOpeningInner span{font-size:18px;letter-spacing:3px;color:var(--muted);margin-top:22px;opacity:0}
 @keyframes brandArrive{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#brandOpening{display:none!important;transition:none}.brandOpeningInner,.brandOpeningInner span{animation:none}}
+
+#brandOpening.running .brandOpeningInner{animation:brandArrive 250ms ease both}
+#brandOpening.running .brandOpeningInner span{animation:brandArrive 250ms 200ms ease both}
+/* U model keeps the accepted visual language and emphasizes the decision. */
+.verdict .coreConclusion{display:block;font-size:clamp(24px,5vw,28px);font-weight:650;line-height:1.25}

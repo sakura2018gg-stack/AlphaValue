@@ -1,0 +1,106 @@
+{
+  "version": "u-2026.12.31-v1",
+  "effectiveFrom": "2026-12-31T05:33:53.400Z",
+  "active": false,
+  "validation": "候选规则，尚未长期验证，不按目标价或涨幅优化",
+  "originalFormalWeights": [
+    15,
+    15,
+    20,
+    12,
+    8,
+    10,
+    5,
+    5,
+    10
+  ],
+  "moduleWeights": {
+    "quality": 27,
+    "growth": 15,
+    "valuation": 20
+  },
+  "rationale": "合并原企业质量15与财务12以避免现金流/杠杆重复；保留实际成长15及价格20；其余缺乏有效输入模块退出。保留相对权重归一后机构预期占0%，成长不超过25%。",
+  "subweights": {
+    "quality": {
+      "cash": 20,
+      "stability": 15,
+      "leverage": 10
+    },
+    "growth": {
+      "sales": 40
+    },
+    "valuation": {
+      "relativeMultiple": 100
+    },
+    "bank": {
+      "npl": 40,
+      "provision": 30,
+      "cet1": 30
+    }
+  },
+  "minimumModelCoverage": 0.7,
+  "minimumAggregateCoverage": 0.7,
+  "minimumAnnualYears": 3,
+  "desiredAnnualYears": 5,
+  "attentionThreshold": 70,
+  "riskThreshold": 35,
+  "maxReportAgeDays": 200,
+  "maxResearchAgeDays": 180,
+  "maxQuoteAgeDays": 5,
+  "bankCET1Minimum": 8.25,
+  "bankCET1Reference": 16,
+  "bankCET1Basis": "招商银行2026三季报集团高级法监管最低8.25%，16为版本化研究参考而非监管要求",
+  "exited": [
+    "高精度ROIC强制项",
+    "AI印象护城河/管理层评分",
+    "预测PEG",
+    "DCF正式评分",
+    "宏观行业代理分",
+    "无可比证据机构预期",
+    "管理与创始人默认中性分",
+    "技术分析"
+  ],
+  "referenceOnly": [
+    "情景估值/DCF试算",
+    "EPS增速口径未明确时的数值",
+    "未核验富途摘要"
+  ],
+  "scoreMeaning": "研究输入的规则化得分，不是收益概率；重点关注不等于买入建议",
+  "scales": {
+    "cash": [
+      0,
+      1.2
+    ],
+    "leverage": [
+      2,
+      0
+    ],
+    "sales": [
+      0,
+      25
+    ],
+    "npl": [
+      3,
+      0.5
+    ],
+    "provision": [
+      100,
+      400
+    ],
+    "bankPB": [
+      3,
+      0.5
+    ]
+  },
+  "leverageMaximum": 10,
+  "minimumEquityFlowRatio": 0.01,
+  "valuationMinimumHistory": 5,
+  "valuationDesiredHistory": 20,
+  "annualGapDays": [
+    300,
+    430
+  ],
+  "maximumAnnualAgeDays": 550,
+  "modelSupportThreshold": 70,
+  "modelCautionThreshold": 35
+}

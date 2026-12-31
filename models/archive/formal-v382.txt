@@ -1,0 +1,94 @@
+const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10)
+const weights=[15,15,20,12,8,10,5,5,10],keys=['质量','成长','价格','财务','行业','宏观','政策','预期','管理与创始人']
+const L=(x,a,b)=>Math.max(0,Math.min(100,100*(x-a)/(b-a)))
+const finite=Number.isFinite
+const fields=[['moat','spread','increment'],['growth','revenue'],[],['cash','debt'],['orders','inventory'],['macro'],['policy'],['revision'],[]]
+const validDate=s=>typeof s=='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&finite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)==s&&s<=today()
+const url=s=>typeof s=='string'&&/^https:\/\/[^\s"'<>]+$/.test(s)
+function validate(x){
+function check(ok){if(!ok)throw Error('格式、日期、来源或数值无效')}
+check(x.schema===2&&validDate(x.day)&&Object.keys(x.quotes).length>0)
+for(let [t,q] of Object.entries({...x.catalog,...x.quotes}))check(/^[A-Z0-9]{1,8}$/.test(t)&&/^[ABCＰP]$/.test(q.tier)&&typeof q.name=='string'&&typeof q.date==='string'&&validDate(q.date)&&q.date<=x.day&&finite(q.p)&&q.p>0&&[q.change,q.pb,q.pe].every(z=>z===null||finite(z))&&url(q.url)&&[q.previous,q.open,q.high,q.low,q.shares,q.turnover].every(v=>v==null||finite(v)&&v>=0))
+for(let e of x.events)check(validDate(e.date)&&e.date<=x.day&&url(e.url)&&typeof e.title=='string'&&typeof e.summary=='string'&&(e.body==null||typeof e.body==='string')&&Array.isArray(e.tickers)&&e.tickers.every(t=>Object.hasOwn(x.quotes,t)))
+for(let [t,f] of Object.entries(x.factors)){check(Object.hasOwn(x.quotes,t)&&url(f.source)&&validDate(f.date)&&f.date<=x.day);for(let k of fields.flat())if(k in f)check(finite(f[k]))}
+for(let [t,m] of Object.entries(x.models))check(Object.hasOwn(x.quotes,t)&&url(m.source)&&validDate(m.date)&&m.date<=x.day&&m.v>0&&m.b>0&&m.b<=m.v&&finite(m.v)&&finite(m.b)&&typeof m.note=='string')
+return x}
+function impact(events,t){
+let hits=new Map()
+for(let e of events)if(e.tickers.includes(t)&&e.policyId&&finite(e.exposure)&&Math.abs(e.exposure)<=1&&[.25,.5,1].includes(e.intensity)&&[0,.6,1].includes(e.evidence)&&['提案','公告','生效','撤销'].includes(e.stage)){
+if(!hits.has(e.policyId)||hits.get(e.policyId).date<=e.date)hits.set(e.policyId,e)}
+let sum=0,w=0
+for(let e of hits.values())if(!e.absorbed&&e.evidence){sum+=e.exposure*e.intensity*e.evidence*({'提案':.25,'公告':.6,'生效':1,'撤销':0}[e.stage]);w+=Math.abs(e.exposure)}
+return w?sum/w:null}
+function climate(x){
+ const age=d=>(Date.parse(today())-Date.parse(d))/86400000
+ const fed=x.events.filter(e=>e.url.startsWith('https://www.federalreserve.gov/newsevents/pressreleases/monetary')&&e.title.includes('议息声明')&&age(e.date)>=0&&age(e.date)<=45).sort((a,b)=>b.date.localeCompare(a.date))[0]
+ const us=/上调|加息/.test(fed?.summary)?25:/下调|降息/.test(fed?.summary)?75:50
+ const control=x.research?.NVDA?.control
+ return {us,fed,chip:control&&age(control[0])>=0&&age(control[0])<=90?25:50}
+}
+function environmentWord(n){return n>50?'好':n<50?'坏':'中性'}
+function leadershipScore(g,day){
+ if(!g||!validDate(g.checked)||day<g.checked||Date.parse(day)-Date.parse(g.checked)>180*86400000)return null
+ const m=g.margin,d=g.dil
+ const trend=m?.length===3?m[0][1]-m[2][1]:null
+ const dilution=d?.length===3?d.filter(pair=>pair[1]<-2).length:null
+ const execution=trend===null?50:trend>=2?75:trend<=-2?25:50
+ const capital=dilution===null?50:dilution>=2?25:dilution===0?75:50
+ const founder=g.role==='C'?25:g.role==='S'?75:50
+ return {execution,capital,founder,trend,dilution,total:(4*execution+2*capital+4*founder)/10}
+}
+function evaluate(x,t,p=x.quotes[t].p){
+let q=x.quotes[t],m=t==='IBIT'?null:x.models[t],f={...x.factors[t]},bank=t==='600036',margin=m?100*(1-p/m.v):null
+let metrics=[()=>f.moat*.5+.25*(L(f.spread,0,12)+L(f.increment,0,12)),()=>.6*L(f.growth,0,25)+.4*L(f.revenue,0,20),()=>L(margin,-15,35),()=>bank?(100-L(f.debt,.5,3)+L(f.cash,100,350))/2:(L(f.cash,.5,1.2)+100-L(f.debt,0,4))/2,()=>.5*(L(f.orders,bank?-30:-15,bank?20:25)+100-f.inventory),()=>50+50*f.macro,()=>50+50*f.policy,()=>L(f.revision,-15,15)]
+let y=impact(x.events,t);if(y!==null)f.policy=y
+if(Array.isArray(f.shocks)){let sum=0,w=0;for(let a of f.shocks)if(finite(a.z)&&finite(a.beta)&&Math.abs(a.beta)<=1&&!a.absorbed){sum+=Math.min(2,Math.max(-2,a.z))*a.beta/2;w+=Math.abs(a.beta)}if(w)f.macro=sum/w}
+let age=s=>(Date.parse(today())-Date.parse(s))/86400000
+let parts=metrics.map((fn,i)=>i===2&&!m||!fields[i].every(k=>finite(f[k]))?null:L(fn(),0,100))
+const r=x.research?.[t],analysis={peerCount:0,lead:t==='IBIT'?null:leadershipScore(x.leadership?.[t],today())}
+parts.push(analysis.lead?.total??null)
+if(r&&t!=='IBIT'&&x.researchDate&&age(x.researchDate)<=90){
+ const recent=age(r.end)<=200
+ const strength=bank?r.roe:r.roic
+ if(finite(strength)&&age(r.rd)<=90){
+  analysis.strength=L(strength,5,25)
+  parts[0]??=analysis.strength
+ }
+ if(recent){
+  if(finite(r.eps)&&finite(r.sales))parts[1]??=.6*L(r.eps,0,25)+.4*L(r.sales,0,20)
+  if(bank)parts[3]??=(100-L(.94,.5,3)+L(389.39,100,350))/2
+  else if(finite(r.ocf)&&r.net>0&&finite(r.de)&&r.de>=0)parts[3]??=(L(r.ocf/r.net,.5,1.2)+100-L(r.de,0,4))/2
+ }
+ const update=x.reports?.[t]
+ if(update?.rolling&&update.end>r.end&&update.end<=x.day&&age(update.end)<=200&&finite(update.rolling.sales)&&finite(update.rolling.eps)){
+  parts[1]=.6*L(update.rolling.eps,0,25)+.4*L(update.rolling.sales,0,20)
+  analysis.rolling=update.rolling
+ }
+ const group=Object.values(x.research).filter(o=>r.cohort!=null&&r.cohort===o.cohort&&finite(o.sales)&&age(o.end)<=200).map(o=>o.sales).sort((a,b)=>a-b)
+ const n=group.length
+ if(n>=3){
+  analysis.peerCount=n
+  analysis.median=(group[Math.floor((n-1)/2)]+group[Math.floor(n/2)])/2
+  parts[4]??=L(analysis.median,-10,30)
+ }
+ if(t==='MSFT'&&r.order&&age(r.order[0])<=90&&!finite(f.orders))parts[4]=parts[4]===null?100:(parts[4]+100)/2
+
+ if(finite(r.rev)&&age(x.researchDate)<=30)parts[7]??=L(r.rev,-15,15)
+ const env=climate(x)
+ parts[5]??=/^[A-Z]+$/.test(t)?env.us:50
+ parts[6]??=t==='NVDA'?env.chip:50
+ analysis.primary=r.series[0]*p/r.anchor
+ // Only a labelled rolling PE from the same session is a comparable external check.
+ analysis.conflict=r.metric==='PE'&&q.date===(r.cn?.date||r.rd)&&finite(q.peTTM)&&Math.abs(q.peTTM/(r.series[0]*q.p/r.anchor)-1)>.2
+ analysis.unmatched=!!r.unverified||!!r.cn&&r.cn.date!==q.date
+ analysis.invalid=analysis.unmatched||!(r.anchor>0&&r.series[0]>0&&m?.v>0)||!finite(analysis.primary)
+
+}
+analysis.earned=parts.reduce((s,v,i)=>s+(v??0)*weights[i]/100,0)
+if(t==='IBIT')parts.fill(null)
+let coverage=parts.reduce((a,z,i)=>a+(z===null?0:weights[i]),0)
+let risk=!!analysis.invalid||!!analysis.conflict||f.risk===true||x.events.some(e=>e.risk===true&&e.tickers.includes(t)&&!e.resolved)
+let stale=age(q.date)>4||m&&age(m.date)>90||f.date&&age(f.date)>90
+let score=coverage===100&&!risk&&!stale&&t!=='IBIT'?parts.reduce((a,z,i)=>a+z*weights[i]/100,0):null
+let label=risk?'风险':stale?'过期':!m?'待估值':margin>=30?'复核':margin>=20?'区间':margin>=12?'接近':'等待'
+return {analysis,parts,coverage,margin,score,label}}

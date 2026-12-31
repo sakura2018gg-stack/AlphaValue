@@ -51,7 +51,7 @@ const UI=(()=>{
  return `<span class="ring" style="--score:${finite(score)?score:0}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" pathLength="100"/><circle cx="20" cy="20" r="17" pathLength="100"/></svg><b>${fmt(score)}</b></span>`
  }
  function scorePanel(t,a,p,wrap){
- const rows=journal().history?.[t]||[],history=rows.filter(x=>finite(x.score))
+ const rows=journal().history?.[t]||[],history=rows.filter(x=>finite(x.score)&&(x.modelVersion||x.version)===(a.modelVersion||'1.2.1'))
  const prev=rows.at(-1)?.day===today()?rows.at(-2):rows.at(-1)
  const delta=finite(prev?.score)&&finite(a.score)?a.score-prev.score:null
  const current=p===pack.quotes[t].p
@@ -140,7 +140,7 @@ function portfolio(summary,fx,accounts){
  const change=(unit,x)=>privacy?'••••••':x==null?'待核':'<span class="'+(x>0?'up':x<0?'down':'')+'">'+(x>0?'+':'')+amt(unit,x)+'</span>'
  const pct=x=>privacy?'••••••':x==null?'待核':(x>0?'+':'')+fmt(x)+'%'
  const list=rows.map(g=>{
-  const open=Object.hasOwn(pack.quotes,g.t)
+  const open=Object.hasOwn(pack.quotes,g.t)||(typeof researchFacts!=='undefined'&&!!researchFacts.records?.[g.t])
   const label=securityBadge(g.t)+'<span>'+esc(g.name)+(g.weight==null?'':'<small>'+fmt(g.weight)+'%</small>')+'</span>'
   return `<article class="positionRow" data-symbol="${esc(g.t)}">
    ${open?'<button class="holdingName" onclick="detail(this.parentNode.dataset.symbol)">'+label+'</button>':'<div class="holdingName">'+label+'</div>'}

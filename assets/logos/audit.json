@@ -791,11 +791,11 @@
     "symbol": "GOOG",
     "name": "Alphabet（谷歌）",
     "attempt": "https://abc.xyz/",
-    "source": "https://github.com/EliasMuscarella/RiskDiff/blob/main/web/public/logos/GOOGL.svg",
-    "original": "assets/logos/original/US-GOOG.svg",
+    "source": "@lobehub/icons-static-svg@1.107.0#google-color",
+    "original": "assets/logos/original/US-GOOG-G.svg",
     "normalized": "assets/logos/normalized/US-GOOG.png",
     "background": "#FFFFFF",
-    "permission": "具体Alphabet文字标志文件PD-textlogo说明，来源为发行人代理材料；保留商标归属，仅识别发行人，不代表背书",
+    "permission": "复用已缓存MIT图形集合中的真实多色G，保留商标及非背书说明；用户明确选择G作为品牌识别，发行人仍Alphabet C类",
     "status": "approved",
     "candidate": "https://github.com/wenjinliuu/global-stock-logos/blob/main/logos/us/GOOG.svg",
     "personal": true,
@@ -805,8 +805,15 @@
       "source": "https://github.com/EliasMuscarella/RiskDiff/blob/main/web/public/logos/GOOGL.svg",
       "original": "assets/logos/original/US-GOOG.svg"
     },
-    "reference": "https://commons.wikimedia.org/wiki/File:Alphabet_Inc_Logo_2015.svg",
-    "reviewEvidence": "GOOG为Alphabet C类；复用已有完整Alphabet字标，符合本次发行人显示名，不用Google G替代"
+    "reference": "https://about.google/brand-resource-center/",
+    "reviewEvidence": "qa/tpatch/google-source.json 官方静态图GET403已停，复用本地google-color.svg；不以单色字体或AI生成替代",
+    "prior_T03": {
+      "source": "https://github.com/EliasMuscarella/RiskDiff/blob/main/web/public/logos/GOOGL.svg",
+      "original": "assets/logos/original/US-GOOG.svg",
+      "permission": "具体Alphabet文字标志文件PD-textlogo说明，来源为发行人代理材料；保留商标归属，仅识别发行人，不代表背书",
+      "reference": "https://commons.wikimedia.org/wiki/File:Alphabet_Inc_Logo_2015.svg",
+      "background": "#FFFFFF"
+    }
   },
   "US:IBIT": {
     "market": "US",

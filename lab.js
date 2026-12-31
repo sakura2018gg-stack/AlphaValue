@@ -274,9 +274,10 @@ const AVLab = (() => {
           : summary.weighted <= 35
             ? '偏卖出'
             : '中性'
-    return { version, at, symbol: x.symbol, kind: x.kind, margin, rows, summary, decision, ...(d.stabilityEvidence?{stabilityEvidence:d.stabilityEvidence}:{}) }
+    return { version, at, symbol: x.symbol, kind: x.kind, margin, rows, summary, decision, ...(d.stabilityEvidence?{stabilityEvidence:d.stabilityEvidence}:{}), ...(d.inputSources?{inputSources:d.inputSources}:{}), ...(x.evidence?{evidence:x.evidence}:{}) }
   }
-  function inputs(p, t, q, at, d = {}) {
+  function inputs(p, t, q = {}, at, d = {}, verified = null) {
+    q = q || {}
     const market = /^[A-Z]/.test(t) ? 'US' : t.length === 5 ? 'HK' : 'CN'
     const currency = { US: 'USD', HK: 'HKD', CN: 'CNY' }[market]
     const r = p.research?.[t] || {},
@@ -346,6 +347,48 @@ const AVLab = (() => {
           closed: !d.failed && d.bars.at(-1).time === q.date,
         }
       if (d.ratings?.length) x.inst = { rows: d.ratings, source: d.ratings[0].url, published: d.ratingAt }
+    }
+    // Verified disclosures supplement independent experiments only. Formal MODEL is untouched.
+    const e=verified, day=86400000
+    if(e?.symbol===t && /^https?:\/\//.test(e.source||'') && /^[a-f0-9]{64}$/.test(e.documentHash||'') &&
+       Date.parse(e.published)<=at && Date.parse(e.published)>=Date.parse(e.end) &&
+       at-Date.parse(e.published)<=180*day && at-Date.parse(e.end)<=200*day){
+      x.evidence={source:e.source,sourceLevel:e.sourceLevel,published:e.published,end:e.end,period:e.period,currency:e.currency,
+        fields:e.fields,notes:e.displayNotes||[],risks:e.risks||[],missing:e.missing||[],fund:e.fund||null}
+      if(kind!=='ETF' && e.period!=='ETF' && ['USD','CNY','HKD'].includes(e.currency)){
+        if(!x.data){
+          x.data={published:e.published,source:e.source}
+          // Same period dimensionless ratios remain usable across quote currencies.
+          if(r.end===e.end && r.unit===e.currency && Date.parse(r.asof)<=at && at-Date.parse(r.asof)<=180*day)
+            for(const k of ['roic','de'])if(finite(r[k]))x.data[k]=r[k]
+        }
+        x.data.inputSources={}
+        for(const k of ['roic','de']){
+          if(r.end!==e.end)delete x.data[k]
+          else if(finite(x.data[k]))x.data.inputSources[k]=r.src
+        }
+        for(const k of ['net','ocf','equity','current','eps','sales','de']){
+          if(k==='de' && !Object.hasOwn(e.modelInputs||{},k))continue
+          if(finite(e.modelInputs?.[k])){x.data[k]=e.modelInputs[k];x.data.inputSources[k]=e.source}
+          else delete x.data[k]
+        }
+        x.data.published=e.published;x.data.source=e.source;x.data.asof=e.end
+        x.data.flowPeriod=e.period;x.data.reportCurrency=e.currency
+        if(e.currency!==currency){
+          delete x.data.pe;delete x.data.percentile;delete x.data.value
+          x.valuationUnavailable='报告与报价币种不同，未计算价格相关估值'
+        }
+        const h=e.annualProfits, ys=h?.years?.slice().sort((a,b)=>a.year-b.year)
+        if(h?.currency===e.currency && /^https?:\/\//.test(h.source||'') && Date.parse(h.published)<=at && ys?.length===5 &&
+           ys.every((v,i)=>finite(v.net)&&Number.isInteger(v.year)&&(!i||v.year===ys[i-1].year+1)) &&
+           Date.parse(ys[4].year+'-12-31')<=Date.parse(h.published) &&
+           at-Date.parse(ys[4].year+'-12-31')<=550*day && /^[a-f0-9]{64}$/.test(h.documentHash||'')){
+          x.data.stability=20*ys.filter(y=>y.net>0).length
+          x.data.stabilityEvidence={source:h.source,sources:h.sources||[h.source],published:h.published,basis:h.basis,
+            years:ys.map(y=>({end:y.year+'-12-31',net:y.net}))}
+        }
+        if(['报告与报价币种不同','财报过期','研究数据过期'].includes(x.unavailable))delete x.unavailable
+      }
     }
     return JSON.parse(JSON.stringify(x))
   }

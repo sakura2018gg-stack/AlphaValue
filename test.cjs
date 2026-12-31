@@ -152,12 +152,16 @@ for(const t of Object.keys(daily.quotes)){
  assert.ok(daily.notices[t].checked<=today())
  const records=daily.history[t]
  assert.ok(records.length&&records.at(-1).day===archiveDay)
- assert.equal(new Set(records.map(a=>a.day)).size,records.length)
+ assert.equal(new Set(records.map(a=>a.day+":"+(a.modelVersion||a.version))).size,records.length)
 }
 const original=JSON.stringify(daily.history)
 daily.quotes.NVDA.p=1
 require('./archive.cjs').archive(daily,daily,archiveDay)
-assert.equal(JSON.stringify(daily.history),original)
+const before=JSON.parse(original)
+for(const [t,rows] of Object.entries(before)) assert.deepEqual(daily.history[t].slice(0,rows.length),rows,'旧版本历史不可覆盖')
+const once=JSON.stringify(daily.history)
+require('./archive.cjs').archive(daily,daily,archiveDay)
+assert.equal(JSON.stringify(daily.history),once,'同版本重复归档必须幂等')
 assert.throws(()=>require('./filings.cjs').filings('NVDA',today(),()=>({result:{data:[{SECURITY_CODE:'V'}]}})))
 console.log('Reports, A/B groups and daily archive passed')
 const cnSeed=require('./cn.json'),{matches}=require('./cn.cjs')

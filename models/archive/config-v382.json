@@ -1,0 +1,35 @@
+{
+  "formal": {
+    "version": "formal-v382",
+    "weights": [
+      15,
+      15,
+      20,
+      12,
+      8,
+      10,
+      5,
+      5,
+      10
+    ],
+    "thresholds": {
+      "buy": 85,
+      "build": 75,
+      "sell": 40
+    },
+    "sourceHash": "665d37eeb372185f4b7ad8358a5f5a6f7b448b3bd0286b66ed304603b1ee3641"
+  },
+  "independent": {
+    "version": "3.8.1-exp2",
+    "weights": [
+      10,
+      20,
+      20,
+      15,
+      15,
+      10,
+      5,
+      5
+    ]
+  }
+}

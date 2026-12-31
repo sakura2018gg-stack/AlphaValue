@@ -11,6 +11,12 @@ function published(){
  }
  throw error
 }
+function mergeHistory(previous,incoming){
+ const key=row=>row.day+'|'+(row.modelVersion||row.version)
+ const kept=new Map(previous.map(row=>[key(row),row]))
+ for(const row of incoming)if(!kept.has(key(row)))kept.set(key(row),row)
+ return [...kept.values()].sort((a,b)=>a.day.localeCompare(b.day))
+}
 function localJournal(x,day){
  const folder=__dirname+'/imports'
  if(!fs.existsSync(folder))return x
@@ -20,8 +26,7 @@ function localJournal(x,day){
  if(!Object.keys(groups).every(t=>Array.isArray(last.history?.[t])))continue
  const history={}
  for(const t of Object.keys(groups)){
- const byDay=new Map([...last.history[t],...x.history?.[t]||[]].map(row=>[row.day,row]))
- history[t]=[...byDay.values()].sort((a,b)=>a.day.localeCompare(b.day))
+ history[t]=mergeHistory(last.history[t],x.history?.[t]||[])
  }
  return {...x,history}
  }
@@ -58,4 +63,4 @@ function finish(x){
  archive(x,prior,day)
  return x
 }
-module.exports={finish,localJournal}
+module.exports={finish,localJournal,mergeHistory}

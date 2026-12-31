@@ -1,0 +1,4186 @@
+{
+  "schema": 1,
+  "availableFrom": "2026-12-31",
+  "records": {
+    "300124": {
+      "inputFingerprint": "701bc560d2f82f22a16217464608ca2b27a37d09dc848be538ad8dd730f7bf0c",
+      "originalCoverage": {
+        "quality": 0,
+        "growth": 0,
+        "valuation": 0
+      },
+      "symbol": "300124",
+      "name": "汇川技术",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-10-27",
+        "currency": "CNY",
+        "source": "http://static.cninfo.com.cn/finalpage/2026-10-27/1225623209.PDF",
+        "published": "2026-10-27",
+        "availabilityType": "verified-disclosure",
+        "period": "YTD",
+        "net": 4398.49194789,
+        "ocf": 895.48150032,
+        "de": 0.07864783423292736,
+        "sales": 19.88
+      },
+      "annual": {
+        "source": "https://stockanalysis.com/quote/she/300124/financials/",
+        "published": "2026-12-31",
+        "years": [
+          {
+            "end": "2025-12-31",
+            "net": 5050
+          },
+          {
+            "end": "2024-12-31",
+            "net": 4285
+          },
+          {
+            "end": "2023-12-31",
+            "net": 4742
+          }
+        ],
+        "desiredYears": 5,
+        "skipped": [
+          "FY2022/2021标签与日期相差一天，未自动纠正日期入模"
+        ]
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 0,
+        "historyInterval": "unlabelled",
+        "series": [],
+        "verified": false,
+        "source": null,
+        "asOf": null
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "本地无结构化记录"
+        },
+        {
+          "category": "primary-disclosure",
+          "result": "本轮已读官方季度披露"
+        }
+      ]
+    },
+    "300308": {
+      "inputFingerprint": "dd6af95905e7ab6e8d356fe0532021f99edffc82c44fba41bc5a601083f17279",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 0.8,
+        "valuation": 0.55
+      },
+      "symbol": "300308",
+      "name": "中际旭创",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-12-25",
+        "currency": "CNY",
+        "source": "https://stockanalysis.com/quote/she/300308/financials/",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 25903,
+        "ocf": 13450,
+        "de": 0.02,
+        "sales": 162.35,
+        "eps": 201.41
+      },
+      "annual": {
+        "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300308%22)",
+        "years": [
+          {
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "filed": "2022-04-25",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 7695.404805689999,
+            "net": 876.97712632,
+            "eps": 1.21,
+            "period": "2021-12-31FY"
+          },
+          {
+            "start": "2022-01-01",
+            "end": "2022-12-31",
+            "filed": "2023-04-24",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 9641.79476608,
+            "net": 1223.99086618,
+            "eps": 1.54,
+            "period": "2022-12-31FY"
+          },
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "filed": "2024-04-22",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 10717.98447103,
+            "net": 2173.52774777,
+            "eps": 2,
+            "period": "2023-12-31FY"
+          },
+          {
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "filed": "2025-04-21",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 23862.15973837,
+            "net": 5171.485967850001,
+            "eps": 4.72,
+            "period": "2024-12-31FY"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-03-31",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 38239.935640669995,
+            "net": 10797.25430045,
+            "eps": 9.8,
+            "period": "2025-12-31FY"
+          }
+        ],
+        "published": "2026-03-31",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 15.7,
+        "series": [
+          37,
+          69.25,
+          42.32,
+          62.77,
+          52.46,
+          23.81,
+          18.97,
+          26.38,
+          36.95,
+          38.64,
+          41.98,
+          40.85,
+          54.61,
+          86.19,
+          36.74,
+          17.31,
+          17.73,
+          24.14,
+          26.23,
+          38.68
+        ],
+        "anchor": 361.74,
+        "verified": false,
+        "source": "https://stockanalysis.com/quote/she/300308/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "300395": {
+      "inputFingerprint": "5a0c5e58c61f4b9c15d985bbdf41a5e6b5a0649996d7b95394cd92b8ebcc84fc",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 0.7,
+        "valuation": 0.65
+      },
+      "symbol": "300395",
+      "name": "菲利华",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-10-24",
+        "currency": "CNY",
+        "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=300395&id=12658260",
+        "published": "2026-10-24",
+        "availabilityType": "verified-disclosure",
+        "period": "YTD",
+        "net": 476.61091239999996,
+        "ocf": 229.8029877,
+        "de": 0.05,
+        "sales": 50.68,
+        "eps": 42.4,
+        "equity": 5357.87451759,
+        "current": 2.8870439781092556
+      },
+      "annual": {
+        "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300395%22)",
+        "years": [
+          {
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "filed": "2022-04-27",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 1223.54835892,
+            "net": 370.12031795,
+            "eps": 0.7301,
+            "period": "2021-12-31FY"
+          },
+          {
+            "start": "2022-01-01",
+            "end": "2022-12-31",
+            "filed": "2023-04-20",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 1719.3651744400001,
+            "net": 488.86737819999996,
+            "eps": 0.9641,
+            "period": "2022-12-31FY"
+          },
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "filed": "2024-04-24",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 2090.54255695,
+            "net": 537.6477201900001,
+            "eps": 1.0527,
+            "period": "2023-12-31FY"
+          },
+          {
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "filed": "2025-04-22",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 1741.81142038,
+            "net": 314.21386103,
+            "eps": 0.605,
+            "period": "2024-12-31FY"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-04-24",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 2016.34888302,
+            "net": 443.18196944,
+            "eps": 0.8513,
+            "period": "2025-12-31FY"
+          }
+        ],
+        "published": "2026-04-24",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PB",
+        "base": 5.78,
+        "series": [
+          7.54,
+          10.85,
+          7.94,
+          9.05,
+          6.96,
+          5.15,
+          4.55,
+          3.96,
+          4.8,
+          3.51,
+          3.36,
+          4.22,
+          5.52,
+          6.22,
+          5.69,
+          8.02,
+          9.07,
+          7.23,
+          6.84,
+          8.35
+        ],
+        "anchor": 58.89,
+        "verified": false,
+        "source": "https://stockanalysis.com/quote/she/300395/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "300408": {
+      "inputFingerprint": "a1894a57fe4b75f6fe8510ecb0a207e372cc78bf36175b3d602766a44b02c6b6",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 0.7,
+        "valuation": 0.55
+      },
+      "symbol": "300408",
+      "name": "三环集团",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-12-25",
+        "currency": "CNY",
+        "source": "https://stockanalysis.com/quote/she/300408/financials/",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 4525,
+        "ocf": 4314,
+        "de": 0.06,
+        "sales": 64.68,
+        "eps": 73.76
+      },
+      "annual": {
+        "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300408%22)",
+        "years": [
+          {
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "filed": "2022-04-25",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 6218.04200678,
+            "net": 2010.81142149,
+            "eps": 1.1,
+            "period": "2021-12-31FY"
+          },
+          {
+            "start": "2022-01-01",
+            "end": "2022-12-31",
+            "filed": "2023-04-24",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 5149.38693628,
+            "net": 1504.7059509,
+            "eps": 0.79,
+            "period": "2022-12-31FY"
+          },
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "filed": "2024-04-27",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 5726.6885469,
+            "net": 1580.98598513,
+            "eps": 0.82,
+            "period": "2023-12-31FY"
+          },
+          {
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "filed": "2025-04-24",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 7374.9908212,
+            "net": 2190.4493762399998,
+            "eps": 1.14,
+            "period": "2024-12-31FY"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-03-28",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 9007.15389411,
+            "net": 2618.38430384,
+            "eps": 1.37,
+            "period": "2025-12-31FY"
+          }
+        ],
+        "published": "2026-03-28",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 25.31,
+        "series": [
+          51.05,
+          96.54,
+          35.21,
+          33.49,
+          34.88,
+          26.65,
+          33.17,
+          33.69,
+          34.82,
+          29.83,
+          27.93,
+          35.7,
+          42.31,
+          43.38,
+          43.47,
+          39.11,
+          32.27,
+          30.83,
+          26.57,
+          42.51
+        ],
+        "anchor": 58.01,
+        "verified": false,
+        "source": "https://stockanalysis.com/quote/she/300408/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "300476": {
+      "inputFingerprint": "5a161b4dd5fbaa5e9330838bb44fe620619f62cdce6aad14173203aa29bc8136",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 0.7,
+        "valuation": 0.65
+      },
+      "symbol": "300476",
+      "name": "胜宏科技",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-10-30",
+        "currency": "CNY",
+        "source": "http://static.cninfo.com.cn/finalpage/2026-10-30/1225644765.PDF",
+        "published": "2026-10-30",
+        "availabilityType": "verified-disclosure",
+        "period": "YTD",
+        "net": 3383.76376752,
+        "ocf": 3520.6173350500003,
+        "de": 0.34,
+        "sales": 30.77,
+        "eps": -3.97,
+        "equity": 38312.409528690005,
+        "current": 1.5220217674991863
+      },
+      "annual": {
+        "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300476%22)",
+        "years": [
+          {
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "filed": "2022-04-28",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 7432.01458488,
+            "net": 670.4246947400001,
+            "eps": 0.86,
+            "period": "2021-12-31FY"
+          },
+          {
+            "start": "2022-01-01",
+            "end": "2022-12-31",
+            "filed": "2023-04-20",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 7885.1545978,
+            "net": 790.64575025,
+            "eps": 0.92,
+            "period": "2022-12-31FY"
+          },
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "filed": "2024-04-19",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 7931.24760702,
+            "net": 671.34637008,
+            "eps": 0.78,
+            "period": "2023-12-31FY"
+          },
+          {
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "filed": "2025-03-29",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 10731.469489879999,
+            "net": 1154.43109785,
+            "eps": 1.34,
+            "period": "2024-12-31FY"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-03-13",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 19292.31345736,
+            "net": 4311.9882744,
+            "eps": 5.01,
+            "period": "2025-12-31FY"
+          }
+        ],
+        "published": "2026-03-13",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PB",
+        "base": 2.73,
+        "series": [
+          5.27,
+          8.85,
+          12.58,
+          15.06,
+          16.06,
+          10.47,
+          6.96,
+          4.02,
+          4.08,
+          3.47,
+          2.66,
+          2.07,
+          2.57,
+          2.88,
+          2.19,
+          1.61,
+          1.75,
+          2.39,
+          3.09,
+          4.17
+        ],
+        "anchor": 109.48,
+        "verified": false,
+        "source": "https://stockanalysis.com/quote/she/300476/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [
+        "单季归母净利润同比下降52.17%，扣非口径与归母口径分开"
+      ],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "300502": {
+      "inputFingerprint": "92f30b9b38740c9ce0174bb383e78a03e26dd5e3ca6a83b2322009973b388f4f",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 0.8,
+        "valuation": 0.55
+      },
+      "symbol": "300502",
+      "name": "新易盛",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-12-25",
+        "currency": "CNY",
+        "source": "https://stockanalysis.com/quote/she/300502/financials/",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 14577,
+        "ocf": 4528,
+        "de": 0,
+        "sales": 100.72,
+        "eps": 93.97
+      },
+      "annual": {
+        "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300502%22)",
+        "years": [
+          {
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "filed": "2022-04-22",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 2908.3760637600003,
+            "net": 661.92613905,
+            "eps": 1.31,
+            "period": "2021-12-31FY"
+          },
+          {
+            "start": "2022-01-01",
+            "end": "2022-12-31",
+            "filed": "2023-04-27",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 3310.57379053,
+            "net": 903.58109081,
+            "eps": 1.27,
+            "period": "2022-12-31FY"
+          },
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "filed": "2024-04-23",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 3097.60575052,
+            "net": 688.36109512,
+            "eps": 0.97,
+            "period": "2023-12-31FY"
+          },
+          {
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "filed": "2025-04-23",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 8646.83113432,
+            "net": 2837.81362437,
+            "eps": 2.86,
+            "period": "2024-12-31FY"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-04-24",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 24841.85484022,
+            "net": 9531.92273017,
+            "eps": 9.61,
+            "period": "2025-12-31FY"
+          }
+        ],
+        "published": "2026-04-24",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 14.96,
+        "series": [
+          37.21,
+          64.51,
+          40.99,
+          44.93,
+          48.35,
+          21.31,
+          17.02,
+          28.87,
+          48.36,
+          59.14,
+          52.55,
+          50.86,
+          57.22,
+          66.02,
+          27.89,
+          13.29,
+          11.14,
+          16.56,
+          23.19,
+          30
+        ],
+        "anchor": 156.36,
+        "verified": false,
+        "source": "https://stockanalysis.com/quote/she/300502/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "300866": {
+      "inputFingerprint": "fa6aa311395d6c50b60362f264ab7161455753fd33b8ecb90ae59c30352cd89d",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 0.8,
+        "valuation": 0.55
+      },
+      "symbol": "300866",
+      "name": "安克创新",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-12-25",
+        "currency": "CNY",
+        "source": "https://stockanalysis.com/quote/she/300866/financials/",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 2873,
+        "ocf": 1723,
+        "de": 0.2,
+        "sales": 21.7,
+        "eps": 7.32
+      },
+      "annual": {
+        "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300866%22)",
+        "years": [
+          {
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "filed": "2022-04-12",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 12574.203308959999,
+            "net": 981.72723706,
+            "eps": 2.42,
+            "period": "2021-12-31FY"
+          },
+          {
+            "start": "2022-01-01",
+            "end": "2022-12-31",
+            "filed": "2023-04-19",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 14250.51979829,
+            "net": 1143.4862171900002,
+            "eps": 2.8135,
+            "period": "2022-12-31FY"
+          },
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "filed": "2024-04-25",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 17507.20314425,
+            "net": 1614.87196181,
+            "eps": 3.0562,
+            "period": "2023-12-31FY"
+          },
+          {
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "filed": "2025-04-29",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 24710.08032934,
+            "net": 2114.42952695,
+            "eps": 3.9939,
+            "period": "2024-12-31FY"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-04-10",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 30514.40337692,
+            "net": 2545.1318804000002,
+            "eps": 4.7715,
+            "period": "2025-12-31FY"
+          }
+        ],
+        "published": "2026-04-10",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 25.24,
+        "series": [
+          25.15,
+          19.78,
+          23.01,
+          24.1,
+          25.34,
+          25.06,
+          23.83,
+          24.54,
+          23.79,
+          22.58,
+          19.39,
+          22.3,
+          24.97,
+          25.63,
+          21.59,
+          21.07,
+          19.32,
+          23.45,
+          28.18,
+          42.43
+        ],
+        "anchor": 130.01,
+        "verified": false,
+        "source": "https://stockanalysis.com/quote/she/300866/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "600036": {
+      "inputFingerprint": "85c93926758e127e365d668f591ae9ffcd1985fac5d1eb9c83ef1e053a0ccd2c",
+      "originalCoverage": {
+        "quality": 0.3,
+        "growth": 0.65,
+        "valuation": 0.4
+      },
+      "symbol": "600036",
+      "name": "招商银行",
+      "kind": "bank",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-10-31",
+        "currency": "CNY",
+        "source": "http://static.cninfo.com.cn/finalpage/2026-10-31/1225649239.PDF",
+        "published": "2026-10-31",
+        "availabilityType": "verified-disclosure",
+        "period": "YTD",
+        "net": 116476,
+        "ocf": 146188,
+        "sales": 5.34,
+        "eps": 2.83
+      },
+      "annual": {
+        "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22600036%22)",
+        "years": [
+          {
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "filed": "2022-03-19",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 331253,
+            "net": 119922,
+            "eps": 4.61,
+            "period": "2021-12-31FY"
+          },
+          {
+            "start": "2022-01-01",
+            "end": "2022-12-31",
+            "filed": "2023-03-25",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 344783,
+            "net": 138012,
+            "eps": 5.26,
+            "period": "2022-12-31FY"
+          },
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "filed": "2024-03-26",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 339123,
+            "net": 146602,
+            "eps": 5.63,
+            "period": "2023-12-31FY"
+          },
+          {
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "filed": "2025-03-26",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 337488,
+            "net": 148391,
+            "eps": 5.66,
+            "period": "2024-12-31FY"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-03-28",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 337532,
+            "net": 150181,
+            "eps": 5.7,
+            "period": "2025-12-31FY"
+          }
+        ],
+        "published": "2026-03-28",
+        "desiredYears": 5
+      },
+      "bank": {
+        "source": "http://static.cninfo.com.cn/finalpage/2026-10-31/1225649239.PDF",
+        "published": "2026-10-31",
+        "end": "2026-09-30",
+        "currency": "CNY",
+        "fields": {
+          "npl": {
+            "value": 0.94,
+            "label": "不良贷款率",
+            "line": 186,
+            "excerpt": "不良贷款率0.94%，与上年\n末"
+          },
+          "provision": {
+            "value": 389.39,
+            "label": "拨备覆盖率",
+            "line": 187,
+            "excerpt": "拨备覆盖率389.39%，较上年末下降2.40个百分点；贷款拨备率3.66%，较上年末下降0.02个\n百"
+          },
+          "cet1": {
+            "value": 14.39,
+            "label": "本集团高级法下核心一级资本充足率",
+            "line": 481,
+            "excerpt": "本集团高级法下核心一级资本充足率14.39%，一级资本充足率16.89%，资本充足率\n1"
+          },
+          "bookValuePerShare": {
+            "value": 46.87,
+            "label": "归属于本行普通股股东的每股净资产",
+            "line": 42,
+            "excerpt": "归属于本行普通股股东的每股净资产（人民币元） 46.87 43.43 "
+          },
+          "sales": {
+            "value": 5.34,
+            "label": "营业收入",
+            "line": 57,
+            "excerpt": "营业收入 86,671 6.41 264,852 5.34\n利"
+          },
+          "net": {
+            "value": 116476,
+            "label": "归属于本行股东的净利润",
+            "line": 59,
+            "excerpt": "归属于本行股东的净利润 40,031 3.06 116,476 2.38\n扣"
+          },
+          "ocf": {
+            "value": 146188,
+            "label": "经营活动产生的现金流量净额",
+            "line": 44,
+            "excerpt": "经营活动产生的现金流量净额 146,188 176,134 -17.00\n（"
+          }
+        },
+        "documentHash": "20c864d0ced7495093b0978a9a63081b084a45e1fc8d0bdd968b0c2f6009a628",
+        "hashKind": "extracted-text",
+        "npl": 0.94,
+        "provision": 389.39,
+        "cet1": 14.39,
+        "bookValuePerShare": 46.87,
+        "sales": 5.34,
+        "net": 116476,
+        "ocf": 146188,
+        "period": "YTD",
+        "groupBasis": "集团高级法，不混用母公司391.73%拨备率"
+      },
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PB",
+        "base": 0.81,
+        "series": [
+          0.76,
+          0.67,
+          0.78,
+          0.85,
+          0.81,
+          0.91,
+          0.87,
+          0.8,
+          0.81,
+          0.77,
+          0.71,
+          0.63,
+          0.8,
+          0.84,
+          0.88,
+          0.99,
+          0.91,
+          1.2,
+          1.33,
+          1.42
+        ],
+        "anchor": 44.09,
+        "verified": false,
+        "source": "https://stockanalysis.com/quote/sha/600036/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "primary-disclosure",
+          "result": "本轮已读官方季度披露"
+        }
+      ]
+    },
+    "600183": {
+      "inputFingerprint": "32e6d553b53dabb38cf04bb721a693ae7e51184573b921c4f55bfa4238b42d3b",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 0.7,
+        "valuation": 0.55
+      },
+      "symbol": "600183",
+      "name": "生益科技",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-12-25",
+        "currency": "CNY",
+        "source": "https://stockanalysis.com/quote/sha/600183/financials/",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 7618,
+        "ocf": 8163,
+        "de": 0.21,
+        "sales": 56.24,
+        "eps": 170.96
+      },
+      "annual": {
+        "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22600183%22)",
+        "years": [
+          {
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "filed": "2022-03-29",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 20274.26297787,
+            "net": 2829.68354757,
+            "eps": 1.23,
+            "period": "2021-12-31FY"
+          },
+          {
+            "start": "2022-01-01",
+            "end": "2022-12-31",
+            "filed": "2023-03-29",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 18014.44222242,
+            "net": 1530.78970401,
+            "eps": 0.66,
+            "period": "2022-12-31FY"
+          },
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "filed": "2024-03-29",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 16586.0728088,
+            "net": 1163.9953004400002,
+            "eps": 0.5,
+            "period": "2023-12-31FY"
+          },
+          {
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "filed": "2025-03-29",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 20388.330213560002,
+            "net": 1738.6695170599999,
+            "eps": 0.74,
+            "period": "2024-12-31FY"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-04-25",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 28431.138459439997,
+            "net": 3333.9543779200003,
+            "eps": 1.39,
+            "period": "2025-12-31FY"
+          }
+        ],
+        "published": "2026-04-25",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 17.27,
+        "series": [
+          41.44,
+          81.09,
+          33.5,
+          52.03,
+          46.71,
+          32.8,
+          34.6,
+          33.6,
+          30.92,
+          32.3,
+          31.01,
+          36.99,
+          29.27,
+          28.9,
+          33.15,
+          21.9,
+          18.04,
+          16.74,
+          13.46,
+          19.23
+        ],
+        "anchor": 54.28,
+        "verified": false,
+        "source": "https://stockanalysis.com/quote/sha/600183/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "601899": {
+      "inputFingerprint": "bd1026f2a700992ef148740aa0ea6de223bcda58ab3fbe625cb7731045deb769",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 0.7,
+        "valuation": 0.55
+      },
+      "symbol": "601899",
+      "name": "紫金矿业",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-12-25",
+        "currency": "CNY",
+        "source": "https://stockanalysis.com/quote/sha/601899/financials/",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 71439,
+        "ocf": 107598,
+        "de": 0.61,
+        "sales": 15.54,
+        "eps": 55.16
+      },
+      "annual": {
+        "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22601899%22)",
+        "years": [
+          {
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "filed": "2022-03-19",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 225102.488592,
+            "net": 15672.870591,
+            "eps": 0.6,
+            "period": "2021-12-31FY"
+          },
+          {
+            "start": "2022-01-01",
+            "end": "2022-12-31",
+            "filed": "2023-03-25",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 270328.998459,
+            "net": 20042.045977,
+            "eps": 0.76,
+            "period": "2022-12-31FY"
+          },
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "filed": "2024-03-23",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 293403.242878,
+            "net": 21119.419571,
+            "eps": 0.8,
+            "period": "2023-12-31FY"
+          },
+          {
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "filed": "2025-03-22",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 303639.957153,
+            "net": 32050.602437,
+            "eps": 1.21,
+            "period": "2024-12-31FY"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-03-21",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 349079.082852,
+            "net": 51777.327785,
+            "eps": 1.95,
+            "period": "2025-12-31FY"
+          }
+        ],
+        "published": "2026-03-21",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PB",
+        "base": 3,
+        "series": [
+          2.77,
+          2.4,
+          3.18,
+          3.62,
+          3.44,
+          2.65,
+          2.54,
+          2.2,
+          2.78,
+          2.83,
+          2.89,
+          2.33,
+          2.32,
+          2.2,
+          2.45,
+          2.09,
+          1.68,
+          2.15,
+          2.85,
+          2.62
+        ],
+        "anchor": 24.86,
+        "verified": false,
+        "source": "https://stockanalysis.com/quote/sha/601899/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "GOOG": {
+      "inputFingerprint": "e876a1a77e060d5d1e93ddbe00139c56f2fb3d059aadd84db2179b2931b84f1a",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 1,
+        "valuation": 0.75
+      },
+      "symbol": "GOOG",
+      "name": "谷歌",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-12-24",
+        "currency": "USD",
+        "source": "https://stockanalysis.com/stocks/goog/financials/",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 235310,
+        "ocf": 179551,
+        "de": 0.22,
+        "sales": 22.21,
+        "eps": 88.79
+      },
+      "annual": {
+        "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22GOOG.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+        "years": [
+          {
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "filed": "2024-01-31",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 257637,
+            "net": 76033,
+            "eps": 5.61,
+            "period": "2021-12-31FY"
+          },
+          {
+            "start": "2022-01-01",
+            "end": "2022-12-31",
+            "filed": "2025-02-05",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 282836,
+            "net": 59972,
+            "eps": 4.56,
+            "period": "2022-12-31FY"
+          },
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "filed": "2026-02-05",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 307394,
+            "net": 73795,
+            "eps": 5.8,
+            "period": "2023-12-31FY"
+          },
+          {
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "filed": "2026-02-05",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 350018,
+            "net": 100118,
+            "eps": 8.04,
+            "period": "2024-12-31FY"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-02-05",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 402836,
+            "net": 132170,
+            "eps": 10.81,
+            "period": "2025-12-31FY"
+          }
+        ],
+        "published": "2026-02-05",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 15.12,
+        "series": [
+          17.81,
+          17.77,
+          21.69,
+          28.61,
+          23.68,
+          18.56,
+          17.06,
+          23.21,
+          21.74,
+          25.76,
+          22.86,
+          23.79,
+          24.81,
+          25.06,
+          22.7,
+          19.09,
+          18.67,
+          19.96,
+          24.71,
+          25.28
+        ],
+        "anchor": 289.2,
+        "verified": true,
+        "source": "https://stockanalysis.com/stocks/goog/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "NVDA": {
+      "inputFingerprint": "1dc95b0e6b61cc1bade03afa6c88e4de09d2c1d1be1a6433984eb68e8ad6aa75",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 1,
+        "valuation": 0.75
+      },
+      "symbol": "NVDA",
+      "name": "英伟达",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-10-25",
+        "asOf": "2026-12-24",
+        "currency": "USD",
+        "source": "https://stockanalysis.com/stocks/nvda/financials/",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 226257,
+        "ocf": 158863,
+        "de": 0.14,
+        "sales": 93.33,
+        "eps": 130.41
+      },
+      "annual": {
+        "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22NVDA.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+        "years": [
+          {
+            "start": "2021-02-01",
+            "end": "2022-01-30",
+            "filed": "2024-02-21",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 26914,
+            "net": 9752,
+            "eps": 3.85,
+            "period": "2022-01-30FY"
+          },
+          {
+            "start": "2022-01-31",
+            "end": "2023-01-29",
+            "filed": "2025-02-26",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 26974,
+            "net": 4368,
+            "eps": 0.17,
+            "period": "2023-01-29FY"
+          },
+          {
+            "start": "2023-01-30",
+            "end": "2024-01-28",
+            "filed": "2026-02-25",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 60922,
+            "net": 29760,
+            "eps": 1.19,
+            "period": "2024-01-28FY"
+          },
+          {
+            "start": "2024-01-29",
+            "end": "2025-01-26",
+            "filed": "2026-02-25",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 130497,
+            "net": 72880,
+            "eps": 2.94,
+            "period": "2025-01-26FY"
+          },
+          {
+            "start": "2025-01-27",
+            "end": "2026-01-25",
+            "filed": "2026-02-25",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 215938,
+            "net": 120067,
+            "eps": 4.9,
+            "period": "2026-01-25FY"
+          }
+        ],
+        "published": "2026-02-25",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 15.24,
+        "series": [
+          22.52,
+          25.97,
+          31.7,
+          37.98,
+          45.63,
+          48.89,
+          35.28,
+          47.93,
+          55.05,
+          52.42,
+          50.69,
+          50.66,
+          52.96,
+          111.98,
+          142.78,
+          114.74,
+          57.8,
+          58.75,
+          49.1,
+          58.55
+        ],
+        "anchor": 141.83,
+        "verified": true,
+        "source": "https://stockanalysis.com/stocks/nvda/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "MSFT": {
+      "inputFingerprint": "6c944106475f7120cc26dca7c0f5d578a9fd8cff0d30381f2c577aa2a3ad3cc6",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 1,
+        "valuation": 0.75
+      },
+      "symbol": "MSFT",
+      "name": "微软",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-12-24",
+        "currency": "USD",
+        "source": "https://stockanalysis.com/stocks/msft/financials/",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 142631,
+        "ocf": 195878,
+        "de": 0.28,
+        "sales": 17.91,
+        "eps": 36.21
+      },
+      "annual": {
+        "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MSFT.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+        "years": [
+          {
+            "start": "2021-07-01",
+            "end": "2022-06-30",
+            "filed": "2024-07-30",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 198270,
+            "net": 72738,
+            "eps": 9.65,
+            "period": "2022-06-30FY"
+          },
+          {
+            "start": "2022-07-01",
+            "end": "2023-06-30",
+            "filed": "2025-07-30",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 211915,
+            "net": 72361,
+            "eps": 9.68,
+            "period": "2023-06-30FY"
+          },
+          {
+            "start": "2023-07-01",
+            "end": "2024-06-30",
+            "filed": "2026-07-29",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 245122,
+            "net": 88136,
+            "eps": 11.8,
+            "period": "2024-06-30FY"
+          },
+          {
+            "start": "2024-07-01",
+            "end": "2025-06-30",
+            "filed": "2026-07-29",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 281724,
+            "net": 101832,
+            "eps": 13.64,
+            "period": "2025-06-30FY"
+          },
+          {
+            "start": "2025-07-01",
+            "end": "2026-06-30",
+            "filed": "2026-07-29",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 331839,
+            "net": 133749,
+            "eps": 17.95,
+            "period": "2026-06-30FY"
+          }
+        ],
+        "published": "2026-07-29",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 24.36,
+        "series": [
+          26.7,
+          20.72,
+          21.95,
+          30.14,
+          36.7,
+          36.31,
+          28.88,
+          33.79,
+          35.34,
+          37.69,
+          36.27,
+          33.86,
+          30.43,
+          34.99,
+          31.09,
+          26.51,
+          24.89,
+          26.41,
+          31.9,
+          35.47
+        ],
+        "anchor": 466.63,
+        "verified": true,
+        "source": "https://stockanalysis.com/stocks/msft/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "000333": {
+      "inputFingerprint": "c1ac8f57279d43293738aa639d29379d52762cc37e1766c59039e749a14ad7ab",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 0.8,
+        "valuation": 0.55
+      },
+      "symbol": "000333",
+      "name": "美的集团",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-12-25",
+        "currency": "CNY",
+        "source": "https://stockanalysis.com/quote/she/000333/financials/",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 47340,
+        "ocf": 36467,
+        "de": 0.33,
+        "sales": 2.11,
+        "eps": 6.85
+      },
+      "annual": {
+        "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22000333%22)",
+        "years": [
+          {
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "filed": "2022-04-30",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 343360.825,
+            "net": 28573.65,
+            "eps": 4.17,
+            "period": "2021-12-31FY"
+          },
+          {
+            "start": "2022-01-01",
+            "end": "2022-12-31",
+            "filed": "2023-04-29",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 345708.706,
+            "net": 29553.507,
+            "eps": 4.34,
+            "period": "2022-12-31FY"
+          },
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "filed": "2024-03-28",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 373709.804,
+            "net": 33719.935,
+            "eps": 4.93,
+            "period": "2023-12-31FY"
+          },
+          {
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "filed": "2025-03-29",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 409084.266,
+            "net": 38537.237,
+            "eps": 5.44,
+            "period": "2024-12-31FY"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-03-31",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 458502.407,
+            "net": 43945.411,
+            "eps": 5.8,
+            "period": "2025-12-31FY"
+          }
+        ],
+        "published": "2026-03-31",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 15.28,
+        "series": [
+          12.58,
+          12.83,
+          13.01,
+          13.35,
+          12.4,
+          12.61,
+          14.23,
+          14.69,
+          15.09,
+          12.19,
+          12.71,
+          11.21,
+          11.65,
+          12.76,
+          12.16,
+          12.04,
+          11.46,
+          14.07,
+          13.43,
+          17.79
+        ],
+        "anchor": 95.7,
+        "verified": false,
+        "source": "https://stockanalysis.com/quote/she/000333/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "AVGO": {
+      "inputFingerprint": "ae141615145def69d6cb03b30f24ad609596c9cd52158006e4cf4ff64c2dd031",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 1,
+        "valuation": 0.75
+      },
+      "symbol": "AVGO",
+      "name": "博通",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-11-01",
+        "asOf": "2026-12-24",
+        "currency": "USD",
+        "source": "https://stockanalysis.com/stocks/avgo/financials/?p=trailing",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 45466,
+        "ocf": 47239,
+        "de": 0.52,
+        "sales": 66.75,
+        "eps": 95.18
+      },
+      "annual": {
+        "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22AVGO.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+        "years": [
+          {
+            "start": "2021-11-01",
+            "end": "2022-10-30",
+            "filed": "2024-12-20",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 33203,
+            "net": 11495,
+            "eps": 2.65,
+            "period": "2022-10-30FY"
+          },
+          {
+            "start": "2022-10-31",
+            "end": "2023-10-29",
+            "filed": "2025-12-18",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 35819,
+            "net": 14082,
+            "eps": 3.3,
+            "period": "2023-10-29FY"
+          },
+          {
+            "start": "2023-10-30",
+            "end": "2024-11-03",
+            "filed": "2026-12-16",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 51574,
+            "net": 5895,
+            "eps": 1.23,
+            "period": "2024-11-03FY"
+          },
+          {
+            "start": "2024-11-04",
+            "end": "2025-11-02",
+            "filed": "2026-12-16",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 63887,
+            "net": 23126,
+            "eps": 4.77,
+            "period": "2025-11-02FY"
+          },
+          {
+            "start": "2025-11-03",
+            "end": "2026-11-01",
+            "filed": "2026-12-16",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 106531,
+            "net": 45466,
+            "eps": 9.31,
+            "period": "2026-11-01FY"
+          }
+        ],
+        "published": "2026-12-16",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 42.79,
+        "series": [
+          34.24,
+          48.4,
+          68.04,
+          62.9,
+          75.48,
+          71.71,
+          74.13,
+          102.97,
+          133.83,
+          null,
+          57.66,
+          49.27,
+          24.57,
+          26.77,
+          19.26,
+          19.6,
+          17.07,
+          22.01,
+          26.23,
+          30.71
+        ],
+        "anchor": 398.38,
+        "verified": true,
+        "source": "https://stockanalysis.com/stocks/avgo/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "ASML": {
+      "inputFingerprint": "71f0c518939ed68032c2babce9fbfadae6de1dab488a4442a7e2ac18563350d3",
+      "originalCoverage": {
+        "quality": 0,
+        "growth": 0,
+        "valuation": 0
+      },
+      "symbol": "ASML",
+      "name": "阿斯麦",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-27",
+        "asOf": "2026-12-24",
+        "currency": "EUR",
+        "source": "https://stockanalysis.com/stocks/asml/financials/",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 13474,
+        "ocf": 22725,
+        "de": 0.09,
+        "sales": 22.54,
+        "eps": 44.29
+      },
+      "annual": {
+        "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22ASML.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+        "years": [
+          {
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "filed": "2024-02-14",
+            "unit": "EUR",
+            "kind": "FY",
+            "revenue": 18611,
+            "net": 5883.2,
+            "eps": 14.34,
+            "period": "2021-12-31FY"
+          },
+          {
+            "start": "2022-01-01",
+            "end": "2022-12-31",
+            "filed": "2025-03-05",
+            "unit": "EUR",
+            "kind": "FY",
+            "revenue": 21173.4,
+            "net": 5624.2,
+            "eps": 14.13,
+            "period": "2022-12-31FY"
+          },
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "filed": "2026-02-25",
+            "unit": "EUR",
+            "kind": "FY",
+            "revenue": 27558.5,
+            "net": 7839,
+            "eps": 19.89,
+            "period": "2023-12-31FY"
+          },
+          {
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "filed": "2026-02-25",
+            "unit": "EUR",
+            "kind": "FY",
+            "revenue": 28262.9,
+            "net": 7571.6,
+            "eps": 19.24,
+            "period": "2024-12-31FY"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-02-25",
+            "unit": "EUR",
+            "kind": "FY",
+            "revenue": 32667.3,
+            "net": 9609.4,
+            "eps": 24.71,
+            "period": "2025-12-31FY"
+          }
+        ],
+        "published": "2026-02-25",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 35.86,
+        "series": [
+          43.27,
+          57.03,
+          44.1,
+          37.03,
+          33.26,
+          28.22,
+          28.12,
+          35.23,
+          42.97,
+          56.2,
+          49.35,
+          34.32,
+          29,
+          35.28,
+          35.83,
+          35.74,
+          31,
+          30.62,
+          46.55,
+          48.83
+        ],
+        "anchor": 1344.54,
+        "verified": false,
+        "source": "https://stockanalysis.com/stocks/asml/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "AMZN": {
+      "inputFingerprint": "35c827bed282bfa3bd408207d36311848f8f95f75c826b67fb7e924ea19f546d",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 1,
+        "valuation": 0.75
+      },
+      "symbol": "AMZN",
+      "name": "亚马逊",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-12-24",
+        "currency": "USD",
+        "source": "https://stockanalysis.com/stocks/amzn/financials/",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 134779,
+        "ocf": 168300,
+        "de": 0.5,
+        "sales": 15.35,
+        "eps": 74.85
+      },
+      "annual": {
+        "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22AMZN.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+        "years": [
+          {
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "filed": "2024-02-02",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 469822,
+            "net": 33364,
+            "eps": 3.24,
+            "period": "2021-12-31FY"
+          },
+          {
+            "start": "2022-01-01",
+            "end": "2022-12-31",
+            "filed": "2024-02-02",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 513983,
+            "net": -2722,
+            "eps": -0.27,
+            "period": "2022-12-31FY"
+          },
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "filed": "2026-02-06",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 574785,
+            "net": 30425,
+            "eps": 2.9,
+            "period": "2023-12-31FY"
+          },
+          {
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "filed": "2026-02-06",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 637959,
+            "net": 59248,
+            "eps": 5.53,
+            "period": "2024-12-31FY"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-02-06",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 716924,
+            "net": 77670,
+            "eps": 7.17,
+            "period": "2025-12-31FY"
+          }
+        ],
+        "published": "2026-02-06",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 22.16,
+        "series": [
+          19.94,
+          18.95,
+          24.62,
+          31.77,
+          30.62,
+          32.98,
+          30.58,
+          38.94,
+          39.22,
+          45.28,
+          49.72,
+          51.61,
+          65.32,
+          102.32,
+          246.49,
+          -314.82,
+          101.67,
+          null,
+          null,
+          50.68
+        ],
+        "anchor": 274.21,
+        "verified": true,
+        "source": "https://stockanalysis.com/stocks/amzn/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "002594": {
+      "inputFingerprint": "3267f52ef4c33138f5588e47170f13c32b4ca484cb3be70068c14561ff4a502d",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 0.7,
+        "valuation": 0.65
+      },
+      "symbol": "002594",
+      "name": "比亚迪",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-10-30",
+        "currency": "CNY",
+        "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=002594&id=12678401",
+        "published": "2026-10-30",
+        "availabilityType": "verified-disclosure",
+        "period": "YTD",
+        "net": 22344.978,
+        "ocf": 54469.572,
+        "de": 0.38,
+        "sales": 0.01,
+        "eps": -4.3,
+        "equity": 266053.519,
+        "current": 0.8359463034674586
+      },
+      "annual": {
+        "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22002594%22)",
+        "years": [
+          {
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "filed": "2022-03-30",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 216142.395,
+            "net": 3045.188,
+            "eps": 1.06,
+            "period": "2021-12-31FY"
+          },
+          {
+            "start": "2022-01-01",
+            "end": "2022-12-31",
+            "filed": "2023-03-29",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 424060.635,
+            "net": 16622.448,
+            "eps": 5.71,
+            "period": "2022-12-31FY"
+          },
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "filed": "2024-03-27",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 602315.354,
+            "net": 30040.811,
+            "eps": 10.32,
+            "period": "2023-12-31FY"
+          },
+          {
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "filed": "2025-03-25",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 777102.455,
+            "net": 40254.346,
+            "eps": 4.61,
+            "period": "2024-12-31FY"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-03-28",
+            "unit": "CNY",
+            "kind": "FY",
+            "revenue": 803964.958,
+            "net": 32619.022,
+            "eps": 3.58,
+            "period": "2025-12-31FY"
+          }
+        ],
+        "published": "2026-03-28",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 21.53,
+        "series": [
+          24.01,
+          24.75,
+          35.2,
+          27.3,
+          25.7,
+          23.34,
+          24.41,
+          20.44,
+          26.4,
+          22.3,
+          19.39,
+          19.19,
+          23.98,
+          31.31,
+          37.43,
+          45.08,
+          73.69,
+          176.45,
+          182.38,
+          255.35
+        ],
+        "anchor": 74.7,
+        "verified": false,
+        "source": "https://stockanalysis.com/quote/hkg/1211/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-25"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "DELL": {
+      "inputFingerprint": "0c9648565c7578233dbed9a0bc7908cbcc15e6f55442c2cebca1ccf4cf65237b",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 0.7,
+        "valuation": 0.75
+      },
+      "symbol": "DELL",
+      "name": "戴尔",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-10-30",
+        "asOf": "2026-12-24",
+        "currency": "USD",
+        "source": "https://stockanalysis.com/stocks/dell/financials/?p=trailing",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 15503,
+        "ocf": 15439,
+        "de": -84.55,
+        "sales": 72.09,
+        "eps": 215.91
+      },
+      "annual": {
+        "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22DELL.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+        "years": [
+          {
+            "start": "2021-01-30",
+            "end": "2022-01-28",
+            "filed": "2024-03-25",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 101197,
+            "net": 5563,
+            "eps": 7.02,
+            "period": "2022-01-28FY"
+          },
+          {
+            "start": "2022-01-29",
+            "end": "2023-02-03",
+            "filed": "2025-03-25",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 102301,
+            "net": 2442,
+            "eps": 3.24,
+            "period": "2023-02-03FY"
+          },
+          {
+            "start": "2023-02-04",
+            "end": "2024-02-02",
+            "filed": "2026-03-16",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 88425,
+            "net": 3388,
+            "eps": 4.6,
+            "period": "2024-02-02FY"
+          },
+          {
+            "start": "2024-02-03",
+            "end": "2025-01-31",
+            "filed": "2026-03-16",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 95567,
+            "net": 4592,
+            "eps": 6.38,
+            "period": "2025-01-31FY"
+          },
+          {
+            "start": "2025-02-01",
+            "end": "2026-01-30",
+            "filed": "2026-03-16",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 113538,
+            "net": 5936,
+            "eps": 8.68,
+            "period": "2026-01-30FY"
+          }
+        ],
+        "published": "2026-03-16",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 15.61,
+        "series": [
+          17.4,
+          23.02,
+          16.25,
+          12.78,
+          20.84,
+          17.8,
+          14.48,
+          15.74,
+          20.9,
+          17.12,
+          23.49,
+          18,
+          18.87,
+          20.34,
+          16.99,
+          12.39,
+          15.69,
+          6.14,
+          6.22,
+          7.72
+        ],
+        "anchor": 369.71,
+        "verified": true,
+        "source": "https://stockanalysis.com/stocks/dell/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "CRDO": {
+      "inputFingerprint": "a9ea8315cf832e42c148a6db2b6fbc6baf420c6d7639d5d352024baf72cd0273",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 1,
+        "valuation": 0.75
+      },
+      "symbol": "CRDO",
+      "name": "Credo",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-10-31",
+        "asOf": "2026-12-24",
+        "currency": "USD",
+        "source": "https://stockanalysis.com/stocks/crdo/financials/?p=trailing",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 612.65,
+        "ocf": 591.42,
+        "de": 0.01,
+        "sales": 134.03,
+        "eps": 185.52
+      },
+      "annual": {
+        "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22CRDO.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+        "years": [
+          {
+            "start": "2021-05-01",
+            "end": "2022-04-30",
+            "filed": "2024-06-24",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 106.477,
+            "net": -22.176,
+            "eps": -0.25,
+            "period": "2022-04-30FY"
+          },
+          {
+            "start": "2022-05-01",
+            "end": "2023-04-29",
+            "filed": "2025-07-02",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 184.194,
+            "net": -16.547,
+            "eps": -0.11,
+            "period": "2023-04-29FY"
+          },
+          {
+            "start": "2023-04-30",
+            "end": "2024-04-27",
+            "filed": "2026-06-15",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 192.97,
+            "net": -28.369,
+            "eps": -0.18,
+            "period": "2024-04-27FY"
+          },
+          {
+            "start": "2024-04-28",
+            "end": "2025-05-03",
+            "filed": "2026-06-15",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 436.775,
+            "net": 52.183,
+            "eps": 0.29,
+            "period": "2025-05-03FY"
+          },
+          {
+            "start": "2025-05-04",
+            "end": "2026-05-02",
+            "filed": "2026-06-15",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 1335.116,
+            "net": 472.279,
+            "eps": 2.51,
+            "period": "2026-05-02FY"
+          }
+        ],
+        "published": "2026-06-15",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 59,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 29.66,
+        "series": [
+          46.32,
+          71.71,
+          72.01,
+          66.6,
+          153.11,
+          147.55,
+          157.04,
+          2288.02,
+          null,
+          null,
+          null,
+          -98.32,
+          null,
+          null,
+          null,
+          -425.89,
+          null,
+          null,
+          null,
+          null
+        ],
+        "anchor": 94.15,
+        "verified": true,
+        "source": "https://stockanalysis.com/stocks/crdo/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "MU": {
+      "inputFingerprint": "24b42a0df4266b8ac3d61ac0d3f34d09cfd63765d39b9ca487413477f061adf7",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 0.7,
+        "valuation": 0.55
+      },
+      "symbol": "MU",
+      "name": "美光",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-12-03",
+        "asOf": "2026-12-24",
+        "currency": "USD",
+        "source": "https://stockanalysis.com/stocks/mu/financials/",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 126940,
+        "ocf": 129512,
+        "de": 0.03,
+        "sales": 332.88,
+        "eps": 951.74
+      },
+      "annual": {
+        "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MU.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+        "years": [
+          {
+            "start": "2021-09-03",
+            "end": "2022-09-01",
+            "filed": "2024-10-04",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 30758,
+            "net": 8687,
+            "eps": 7.75,
+            "period": "2022-09-01FY"
+          },
+          {
+            "start": "2022-09-02",
+            "end": "2023-08-31",
+            "filed": "2025-10-03",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 15540,
+            "net": -5833,
+            "eps": -5.34,
+            "period": "2023-08-31FY"
+          },
+          {
+            "start": "2023-09-01",
+            "end": "2024-08-29",
+            "filed": "2026-10-09",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 25111,
+            "net": 778,
+            "eps": 0.7,
+            "period": "2024-08-29FY"
+          },
+          {
+            "start": "2024-08-30",
+            "end": "2025-08-28",
+            "filed": "2026-10-09",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 37378,
+            "net": 8539,
+            "eps": 7.59,
+            "period": "2025-08-28FY"
+          },
+          {
+            "start": "2025-08-29",
+            "end": "2026-09-03",
+            "filed": "2026-10-09",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 133188,
+            "net": 84969,
+            "eps": 74.33,
+            "period": "2026-09-03FY"
+          }
+        ],
+        "published": "2026-10-09",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PB",
+        "base": 4.68,
+        "series": [
+          4.69,
+          7.82,
+          10.34,
+          6.46,
+          4.41,
+          2.52,
+          2.13,
+          2.1,
+          2.34,
+          2.35,
+          3.16,
+          2.28,
+          1.96,
+          1.74,
+          1.67,
+          1.3,
+          1.22,
+          1.27,
+          1.71,
+          2.09
+        ],
+        "anchor": 760.19,
+        "verified": true,
+        "source": "https://stockanalysis.com/stocks/mu/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "V": {
+      "inputFingerprint": "0933253a60ac1e6b97483ab70cfdfc0037f467d272e4d14a5e5b822d422db302",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 1,
+        "valuation": 0.75
+      },
+      "symbol": "V",
+      "name": "Visa",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-12-24",
+        "currency": "USD",
+        "source": "https://stockanalysis.com/stocks/v/financials/?p=trailing",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 23312,
+        "ocf": 23728,
+        "de": 0.64,
+        "sales": 14.76,
+        "eps": 21.06
+      },
+      "annual": {
+        "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22V.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+        "years": [
+          {
+            "start": "2021-10-01",
+            "end": "2022-09-30",
+            "filed": "2024-11-13",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 29310,
+            "net": 14957,
+            "eps": 7,
+            "period": "2022-09-30FY"
+          },
+          {
+            "start": "2022-10-01",
+            "end": "2023-09-30",
+            "filed": "2025-11-06",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 32653,
+            "net": 17273,
+            "eps": 8.28,
+            "period": "2023-09-30FY"
+          },
+          {
+            "start": "2023-10-01",
+            "end": "2024-09-30",
+            "filed": "2026-11-05",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 35926,
+            "net": 19743,
+            "eps": 9.73,
+            "period": "2024-09-30FY"
+          },
+          {
+            "start": "2024-10-01",
+            "end": "2025-09-30",
+            "filed": "2026-11-05",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 40000,
+            "net": 20058,
+            "eps": 10.2,
+            "period": "2025-09-30FY"
+          },
+          {
+            "start": "2025-10-01",
+            "end": "2026-09-30",
+            "filed": "2026-11-05",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 45903,
+            "net": 23504,
+            "eps": 12.32,
+            "period": "2026-09-30FY"
+          }
+        ],
+        "published": "2026-11-05",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 36.6,
+        "series": [
+          28.76,
+          28.83,
+          26.11,
+          32.5,
+          33.04,
+          34.23,
+          34.75,
+          31.35,
+          27.76,
+          31.22,
+          30.78,
+          29.39,
+          27.39,
+          29.75,
+          29.73,
+          28.59,
+          24.93,
+          28.47,
+          34.25,
+          35.24
+        ],
+        "anchor": 447.41,
+        "verified": true,
+        "source": "https://stockanalysis.com/stocks/v/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "SKHY": {
+      "inputFingerprint": "29df78daf1ccfbde1f75a29d3ca1b4903689cadb17a37f8b2fd3548b20e8d533",
+      "originalCoverage": {
+        "quality": 0,
+        "growth": 0,
+        "valuation": 0
+      },
+      "symbol": "SKHY",
+      "name": "SK海力士",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-12-24",
+        "currency": "KRW",
+        "source": "https://stockanalysis.com/stocks/skhy/financials/",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 188904587,
+        "ocf": 166496050,
+        "de": 0.06,
+        "sales": 220.31,
+        "eps": 425.73
+      },
+      "annual": {
+        "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22SKHY.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+        "years": [
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "filed": "2026-07-10",
+            "unit": "KRW",
+            "kind": "FY",
+            "revenue": 32765719,
+            "net": -9112428,
+            "eps": -13244,
+            "period": "2023-12-31FY"
+          },
+          {
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "filed": "2026-07-10",
+            "unit": "KRW",
+            "kind": "FY",
+            "revenue": 66192960,
+            "net": 19788681,
+            "eps": 28419,
+            "period": "2024-12-31FY"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-07-10",
+            "unit": "KRW",
+            "kind": "FY",
+            "revenue": 97146675,
+            "net": 42919287,
+            "eps": 60378,
+            "period": "2025-12-31FY"
+          }
+        ],
+        "published": "2026-07-10",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 5,
+        "historyInterval": "quarterly",
+        "metric": "PB",
+        "base": 2.78,
+        "series": [
+          4.19,
+          7.15,
+          3.45,
+          3.73,
+          2.4,
+          2.31,
+          1.61,
+          1.62,
+          1.84,
+          2.72,
+          2.27,
+          1.82,
+          1.43,
+          1.38,
+          1,
+          0.82,
+          0.83,
+          0.94,
+          1.28,
+          1.45
+        ],
+        "anchor": 124.43,
+        "verified": false,
+        "source": "https://stockanalysis.com/stocks/skhy/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "STX": {
+      "inputFingerprint": "1b854cf346bdb78323e07cd5463b2c6d5f40626a954a10761ba5070bb713e750",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 0.7,
+        "valuation": 0.75
+      },
+      "symbol": "STX",
+      "name": "希捷",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-10-02",
+        "asOf": "2026-12-24",
+        "currency": "USD",
+        "source": "https://stockanalysis.com/stocks/stx/financials/",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 4396,
+        "ocf": 4832,
+        "de": 0.77,
+        "sales": 44.37,
+        "eps": 144.21
+      },
+      "annual": {
+        "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22STX.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+        "years": [
+          {
+            "start": "2021-07-02",
+            "end": "2022-07-01",
+            "filed": "2024-08-02",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 11661,
+            "net": 1649,
+            "eps": 7.36,
+            "period": "2022-07-01FY"
+          },
+          {
+            "start": "2022-07-02",
+            "end": "2023-06-30",
+            "filed": "2025-08-01",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 7384,
+            "net": -529,
+            "eps": -2.56,
+            "period": "2023-06-30FY"
+          },
+          {
+            "start": "2023-07-01",
+            "end": "2024-06-28",
+            "filed": "2026-08-04",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 6551,
+            "net": 335,
+            "eps": 1.58,
+            "period": "2024-06-28FY"
+          },
+          {
+            "start": "2024-06-29",
+            "end": "2025-06-27",
+            "filed": "2026-08-04",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 9097,
+            "net": 1469,
+            "eps": 6.77,
+            "period": "2025-06-27FY"
+          },
+          {
+            "start": "2025-06-28",
+            "end": "2026-07-03",
+            "filed": "2026-08-04",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 12195,
+            "net": 3184,
+            "eps": 13.9,
+            "period": "2026-07-03FY"
+          }
+        ],
+        "published": "2026-08-04",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 31.52,
+        "series": [
+          43.92,
+          58.28,
+          40.45,
+          31.8,
+          31.39,
+          20.43,
+          12.03,
+          15.68,
+          27.78,
+          64.73,
+          -72.2,
+          null,
+          null,
+          null,
+          null,
+          null,
+          9.61,
+          9,
+          10.55,
+          13.69
+        ],
+        "anchor": 601.03,
+        "verified": true,
+        "source": "https://stockanalysis.com/stocks/stx/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "MDT": {
+      "inputFingerprint": "6340592959c3db1f35e6702f35f70f680eece0533eca6c4d9fe6145d1be6fd41",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 1,
+        "valuation": 0.75
+      },
+      "symbol": "MDT",
+      "name": "美敦力",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-10-30",
+        "asOf": "2026-12-24",
+        "currency": "USD",
+        "source": "https://stockanalysis.com/stocks/mdt/financials/?p=trailing",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 6659,
+        "ocf": 8832,
+        "de": 0.58,
+        "sales": 9.17,
+        "eps": 40.74
+      },
+      "annual": {
+        "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MDT.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+        "years": [
+          {
+            "start": "2021-05-01",
+            "end": "2022-04-29",
+            "filed": "2024-06-20",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 31686,
+            "net": 5039,
+            "eps": 3.73,
+            "period": "2022-04-29FY"
+          },
+          {
+            "start": "2022-04-30",
+            "end": "2023-04-28",
+            "filed": "2025-06-20",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 31227,
+            "net": 3758,
+            "eps": 2.82,
+            "period": "2023-04-28FY"
+          },
+          {
+            "start": "2023-04-29",
+            "end": "2024-04-26",
+            "filed": "2026-06-18",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 32364,
+            "net": 3676,
+            "eps": 2.76,
+            "period": "2024-04-26FY"
+          },
+          {
+            "start": "2024-04-27",
+            "end": "2025-04-25",
+            "filed": "2026-06-18",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 33537,
+            "net": 4662,
+            "eps": 3.61,
+            "period": "2025-04-25FY"
+          },
+          {
+            "start": "2025-04-26",
+            "end": "2026-04-24",
+            "filed": "2026-06-18",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 36364,
+            "net": 4801,
+            "eps": 3.73,
+            "period": "2026-04-24FY"
+          }
+        ],
+        "published": "2026-06-18",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 18.15,
+        "series": [
+          17.75,
+          20.9,
+          22.28,
+          28.04,
+          25.22,
+          25.55,
+          23.15,
+          27.15,
+          27.09,
+          25.7,
+          28.8,
+          27.39,
+          22.53,
+          32.44,
+          32.21,
+          27.04,
+          26.71,
+          23.62,
+          27.78,
+          28.22
+        ],
+        "anchor": 94.26,
+        "verified": true,
+        "source": "https://stockanalysis.com/stocks/mdt/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "GLW": {
+      "inputFingerprint": "64c278962b86d402952582d526acaf47841698eba5e22d9e482a78649da4d0b6",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 0.7,
+        "valuation": 0.55
+      },
+      "symbol": "GLW",
+      "name": "康宁",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-12-24",
+        "currency": "USD",
+        "source": "https://stockanalysis.com/stocks/glw/financials/?p=trailing",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 2150,
+        "ocf": 4192,
+        "de": 0.64,
+        "sales": 18.8,
+        "eps": 58.39
+      },
+      "annual": {
+        "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22GLW.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+        "years": [
+          {
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "filed": "2024-02-12",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 14082,
+            "net": 1906,
+            "eps": 1.28,
+            "period": "2021-12-31FY"
+          },
+          {
+            "start": "2022-01-01",
+            "end": "2022-12-31",
+            "filed": "2025-02-13",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 14189,
+            "net": 1316,
+            "eps": 1.54,
+            "period": "2022-12-31FY"
+          },
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "filed": "2026-02-12",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 12588,
+            "net": 581,
+            "eps": 0.68,
+            "period": "2023-12-31FY"
+          },
+          {
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "filed": "2026-02-12",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 13118,
+            "net": 506,
+            "eps": 0.58,
+            "period": "2024-12-31FY"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-02-12",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 15629,
+            "net": 1596,
+            "eps": 1.83,
+            "period": "2025-12-31FY"
+          }
+        ],
+        "published": "2026-02-12",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PB",
+        "base": 7.1,
+        "series": [
+          9.27,
+          16.75,
+          9.46,
+          6.1,
+          5.85,
+          3.9,
+          3.53,
+          3.68,
+          3.37,
+          3.05,
+          2.44,
+          2.19,
+          2.21,
+          2.54,
+          2.45,
+          2.2,
+          2.12,
+          2.22,
+          2.47,
+          2.53
+        ],
+        "anchor": 107.11,
+        "verified": true,
+        "source": "https://stockanalysis.com/stocks/glw/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "ABBV": {
+      "inputFingerprint": "2480f715fe81a96ba7d5a3d461351610ed9185acff2f67bb3c8e59b4e9663a9b",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 1,
+        "valuation": 0.75
+      },
+      "symbol": "ABBV",
+      "name": "艾伯维",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-12-24",
+        "currency": "USD",
+        "source": "https://stockanalysis.com/stocks/abbv/financials/?p=trailing",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 10303,
+        "ocf": 20089,
+        "de": -17.92,
+        "sales": 10.68,
+        "eps": 339.8
+      },
+      "annual": {
+        "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22ABBV.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+        "years": [
+          {
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "filed": "2024-02-20",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 56197,
+            "net": 11542,
+            "eps": 6.45,
+            "period": "2021-12-31FY"
+          },
+          {
+            "start": "2022-01-01",
+            "end": "2022-12-31",
+            "filed": "2025-02-14",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 58054,
+            "net": 11836,
+            "eps": 6.63,
+            "period": "2022-12-31FY"
+          },
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "filed": "2026-02-20",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 54318,
+            "net": 4863,
+            "eps": 2.72,
+            "period": "2023-12-31FY"
+          },
+          {
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "filed": "2026-02-20",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 56334,
+            "net": 4278,
+            "eps": 2.39,
+            "period": "2024-12-31FY"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-02-20",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 61160,
+            "net": 4226,
+            "eps": 2.36,
+            "period": "2025-12-31FY"
+          }
+        ],
+        "published": "2026-02-20",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 50.38,
+        "series": [
+          44.87,
+          70.86,
+          106.95,
+          96.47,
+          174.2,
+          88.07,
+          89.2,
+          null,
+          68.65,
+          57.18,
+          54.19,
+          56.78,
+          40.66,
+          27.53,
+          37.32,
+          24.25,
+          17.79,
+          21.53,
+          23.08,
+          20.87
+        ],
+        "anchor": 292.62,
+        "verified": true,
+        "source": "https://stockanalysis.com/stocks/abbv/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "ALAB": {
+      "inputFingerprint": "9b4607ad8fdf6efbba18e2c19cb04a1e11647b5f05e20d35bfa06567a54acd4f",
+      "originalCoverage": {
+        "quality": 0.5,
+        "growth": 0.85,
+        "valuation": 0.6
+      },
+      "symbol": "ALAB",
+      "name": "Astera",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-12-24",
+        "currency": "USD",
+        "source": "https://stockanalysis.com/stocks/alab/financials/?p=trailing",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 461.32,
+        "ocf": 436.74,
+        "de": 0.02,
+        "sales": 115.24,
+        "eps": 123.16
+      },
+      "annual": {
+        "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22ALAB.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+        "years": [
+          {
+            "start": "2022-01-01",
+            "end": "2022-12-31",
+            "filed": "2025-02-14",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 79.872,
+            "net": -58.345,
+            "eps": -1.71,
+            "period": "2022-12-31FY"
+          },
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "filed": "2026-02-20",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 115.794,
+            "net": -26.257,
+            "eps": -0.71,
+            "period": "2023-12-31FY"
+          },
+          {
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "filed": "2026-02-20",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 396.29,
+            "net": -83.421,
+            "eps": -0.64,
+            "period": "2024-12-31FY"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-02-20",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 852.525,
+            "net": 219.134,
+            "eps": 1.22,
+            "period": "2025-12-31FY"
+          }
+        ],
+        "published": "2026-02-20",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 33,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 81.71,
+        "series": [
+          133.87,
+          224.07,
+          70.13,
+          128.23,
+          163.66,
+          148.88,
+          233.75,
+          -251.83,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "anchor": 207.05,
+        "verified": true,
+        "source": "https://stockanalysis.com/stocks/alab/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "01810": {
+      "inputFingerprint": "9909c6196c532a1c0575b55b080da8122cfea525061a5e292be745b0426d40db",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 0.6,
+        "valuation": 0.3
+      },
+      "symbol": "01810",
+      "name": "小米集团",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-11-24",
+        "currency": "CNY",
+        "source": "https://ir.mi.com/static-files/e0d8d0c0-ee3e-40b3-9c2c-b31833e2abc9",
+        "published": "2026-11-24",
+        "availabilityType": "verified-disclosure",
+        "period": "YTD",
+        "net": 18061.106,
+        "ocf": -20984.274,
+        "de": 0.17,
+        "sales": -7.364749557571393,
+        "eps": -48.9051094890511,
+        "equity": 272394.481
+      },
+      "annual": {
+        "source": "https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2026/04/28/5-29-08/Xiaomi%202025%20AR_EN.pdf",
+        "published": "2026-04-28",
+        "documentHash": "789e7465e4b3756cbf30634b34b892ffb38a45115fb08634f17bdfba4460c3eb",
+        "hashKind": "extracted-text",
+        "currency": "CNY",
+        "basis": "年报五年财务摘要，归母实际利润",
+        "years": [
+          {
+            "end": "2025-12-31",
+            "net": 41643.389
+          },
+          {
+            "end": "2024-12-31",
+            "net": 23658.126
+          },
+          {
+            "end": "2023-12-31",
+            "net": 17475.173
+          },
+          {
+            "end": "2022-12-31",
+            "net": 2474.03
+          },
+          {
+            "end": "2021-12-31",
+            "net": 19339.321
+          }
+        ],
+        "fields": {
+          "net2025": {
+            "rawValue": 41643389,
+            "value": 41643.389,
+            "unit": "million CNY",
+            "label": "Profit attributable to owners of the Company",
+            "line": 167,
+            "excerpt": "Profit attributable to owners of the Company 41,643,389 23,658,126 17,475,173 2,474,030 19,339,321 \nTota"
+          },
+          "net2024": {
+            "rawValue": 23658126,
+            "value": 23658.126,
+            "unit": "million CNY",
+            "label": "Profit attributable to owners of the Company",
+            "line": 167,
+            "excerpt": "Profit attributable to owners of the Company 41,643,389 23,658,126 17,475,173 2,474,030 19,339,321 \nTota"
+          },
+          "net2023": {
+            "rawValue": 17475173,
+            "value": 17475.173,
+            "unit": "million CNY",
+            "label": "Profit attributable to owners of the Company",
+            "line": 167,
+            "excerpt": "Profit attributable to owners of the Company 41,643,389 23,658,126 17,475,173 2,474,030 19,339,321 \nTota"
+          },
+          "net2022": {
+            "rawValue": 2474030,
+            "value": 2474.03,
+            "unit": "million CNY",
+            "label": "Profit attributable to owners of the Company",
+            "line": 167,
+            "excerpt": "Profit attributable to owners of the Company 41,643,389 23,658,126 17,475,173 2,474,030 19,339,321 \nTota"
+          },
+          "net2021": {
+            "rawValue": 19339321,
+            "value": 19339.321,
+            "unit": "million CNY",
+            "label": "Profit attributable to owners of the Company",
+            "line": 167,
+            "excerpt": "Profit attributable to owners of the Company 41,643,389 23,658,126 17,475,173 2,474,030 19,339,321 \nTota"
+          }
+        }
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 23.51,
+        "series": [
+          22.57,
+          14.6,
+          20.39,
+          21.98,
+          29.14,
+          38.16,
+          39.11,
+          34.39,
+          26.18,
+          20.26,
+          19.7,
+          20.3,
+          18.1,
+          25.97,
+          36.42,
+          97.55,
+          null,
+          71.27,
+          null,
+          19.88
+        ],
+        "anchor": 25.28,
+        "verified": false,
+        "source": "https://stockanalysis.com/quote/hkg/1810/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-23"
+      },
+      "qualitativeRisks": [
+        "前三季度经营现金流为负",
+        "人民币财报与港币股价不能直接计算每股估值或安全边际"
+      ],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    },
+    "META": {
+      "inputFingerprint": "4efafae340ed033a3e26b1bab57d81c3593d78fde01a7a58676f47a59785fe13",
+      "originalCoverage": {
+        "quality": 0.65,
+        "growth": 1,
+        "valuation": 0.75
+      },
+      "symbol": "META",
+      "name": "Meta",
+      "kind": "corporate",
+      "availableFrom": "2026-12-31",
+      "financial": {
+        "end": "2026-09-30",
+        "asOf": "2026-12-24",
+        "currency": "USD",
+        "source": "https://stockanalysis.com/stocks/meta/financials/",
+        "published": null,
+        "availabilityType": "dated-existing-research-not-new-primary-audit",
+        "period": "TTM",
+        "net": 75249,
+        "ocf": 133087,
+        "de": 0.42,
+        "sales": 27.52,
+        "eps": 29.57
+      },
+      "annual": {
+        "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22META.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+        "years": [
+          {
+            "start": "2021-01-01",
+            "end": "2021-12-31",
+            "filed": "2024-02-02",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 117929,
+            "net": 39370,
+            "eps": 13.77,
+            "period": "2021-12-31FY"
+          },
+          {
+            "start": "2022-01-01",
+            "end": "2022-12-31",
+            "filed": "2025-01-30",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 116609,
+            "net": 23200,
+            "eps": 8.59,
+            "period": "2022-12-31FY"
+          },
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "filed": "2026-01-29",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 134902,
+            "net": 39098,
+            "eps": 14.87,
+            "period": "2023-12-31FY"
+          },
+          {
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "filed": "2026-01-29",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 164501,
+            "net": 62360,
+            "eps": 23.86,
+            "period": "2024-12-31FY"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-01-29",
+            "unit": "USD",
+            "kind": "FY",
+            "revenue": 200966,
+            "net": 60458,
+            "eps": 23.49,
+            "period": "2025-12-31FY"
+          }
+        ],
+        "published": "2026-01-29",
+        "desiredYears": 5
+      },
+      "bank": null,
+      "valuation": {
+        "observedPriceMonths": 60,
+        "historyInterval": "quarterly",
+        "metric": "PE",
+        "base": 25.13,
+        "series": [
+          24.55,
+          21,
+          20.5,
+          27.52,
+          31.52,
+          25.95,
+          21.92,
+          23.7,
+          26.08,
+          24.87,
+          27.06,
+          23.28,
+          25.98,
+          32.62,
+          25.62,
+          13.6,
+          12.65,
+          12.98,
+          16.21,
+          23.77
+        ],
+        "anchor": 736.89,
+        "verified": true,
+        "source": "https://stockanalysis.com/stocks/meta/financials/ratios/?p=quarterly",
+        "asOf": "2026-12-24"
+      },
+      "qualitativeRisks": [],
+      "dispositions": {
+        "ROIC": "退出评分，保留参考；缺可比经营利润/有效税率/平均投入资本时不硬算",
+        "moat": "退出定量，缺可追溯证据不凭AI赋分",
+        "DCF": "退出综合，仅保留假设试算",
+        "macro": "缺发行人暴露，退出综合",
+        "institution": "无可比可追溯机构样本，退出综合；富途未核验不放行",
+        "EPSGrowth": "基础口径普遍不完整，统一移为参考，不用于简化成长分"
+      },
+      "attempts": [
+        {
+          "category": "local",
+          "result": "复用已有日期化财务记录和年度缓存"
+        },
+        {
+          "category": "local-derived",
+          "result": "历史盈利正负比例、现金转换比按同期间推导；结构性缺项统一退出，不重复联网"
+        }
+      ]
+    }
+  }
+}
