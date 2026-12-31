@@ -1,0 +1,30 @@
+[
+  {
+    "name": "philosophy",
+    "exitCode": 0
+  },
+  {
+    "name": "model",
+    "exitCode": 0
+  },
+  {
+    "name": "archive",
+    "exitCode": 0
+  },
+  {
+    "name": "supplement",
+    "exitCode": 0
+  },
+  {
+    "name": "accounting",
+    "exitCode": 0
+  },
+  {
+    "name": "snapshot",
+    "exitCode": 0
+  },
+  {
+    "name": "analytics",
+    "exitCode": 0
+  }
+]

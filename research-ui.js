@@ -16,7 +16,7 @@ function showLab(panel,t,d={}){
  const box=panel.querySelector('[data-lab]')
  if(!box)return
  box.data=d
- if(typeof uEnabled==='function'&&uEnabled()&&uModelInputs.records[t]){box.innerHTML=uCards(evaluate(pack,t));return}
+ if(typeof uEnabled==='function'&&uEnabled()&&uModelInputs.records[t]){box.innerHTML=uCards(evaluate(pack,t),t,d);return}
  const facts=typeof researchFacts==='undefined'?null:researchFacts.records?.[t]
  const r=AVLab.run(AVLab.inputs(pack,t,pack.quotes[t],Date.now(),d,facts))
  box.innerHTML=labPanel(r)

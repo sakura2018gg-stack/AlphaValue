@@ -422,5 +422,41 @@
     ],
     "strictDependencies": true,
     "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U17"
+  },
+  "U18": {
+    "id": "U18",
+    "version": "3.8.2",
+    "priority": "P0",
+    "scope": "自动",
+    "title": "投资理念板块现状与证据审计",
+    "depends_on": [
+      "U17"
+    ],
+    "strictDependencies": true,
+    "acceptance": "确认删除/隐藏/前端连接原因、保留方法及最低证据；qa/philosophy/REPORT.md"
+  },
+  "U19": {
+    "id": "U19",
+    "version": "3.8.2",
+    "priority": "P0",
+    "scope": "自动",
+    "title": "最小恢复投资理念独立判断",
+    "depends_on": [
+      "U18"
+    ],
+    "strictDependencies": true,
+    "acceptance": "仅详情内板块，独立理由/展开指标支持反证，缺证据不赋分不重复计权；qa/philosophy/REPORT.md"
+  },
+  "U20": {
+    "id": "U20",
+    "version": "3.8.2",
+    "priority": "P0",
+    "scope": "自动",
+    "title": "理念板块真实页面与回归验收",
+    "depends_on": [
+      "U19"
+    ],
+    "strictDependencies": true,
+    "acceptance": "全池数据/缺项/移动桌面交互截图，其他UI不变，不自动发布；qa/philosophy/REPORT.md"
   }
 }

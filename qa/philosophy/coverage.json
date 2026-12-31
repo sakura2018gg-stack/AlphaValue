@@ -1,0 +1,1415 @@
+{
+  "at": "2026-12-31T15:24:38.331Z",
+  "rows": [
+    {
+      "symbol": "300124",
+      "aggregateScore": null,
+      "decision": "数据不足",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 62.221998155712434,
+          "judgement": "质量表现一般",
+          "reason": "经营现金流覆盖利润 0.2 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 79.52,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 19.88%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "当前倍数口径未核验",
+          "participates": false
+        },
+        {
+          "key": "fisher",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺至少三个可比完整财年的营收记录",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "300308",
+      "aggregateScore": null,
+      "decision": "数据不足",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 74.5646250041108,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 0.52 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 100,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 162.35%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "当前倍数口径未核验",
+          "participates": false
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹向上",
+          "reason": "5个财年营收年复合 49.3%，期间 0 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "300395",
+      "aggregateScore": 73.66388011083313,
+      "decision": "观察",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 72.85779877302421,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 0.48 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 100,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 50.68%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": true,
+          "score": 55,
+          "judgement": "历史倍数居中",
+          "reason": "当前PB位于可比历史约 45% 分位。",
+          "participates": true
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹有波动",
+          "reason": "5个财年营收年复合 13.3%，期间 1 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "300408",
+      "aggregateScore": null,
+      "decision": "数据不足",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 90.19889502762432,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 0.95 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 100,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 64.68%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "当前倍数口径未核验",
+          "participates": false
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹有波动",
+          "reason": "5个财年营收年复合 9.71%，期间 1 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "300476",
+      "aggregateScore": 84.49103524060143,
+      "decision": "重点关注",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 90.31274758952921,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 1.04 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 100,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 30.77%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": true,
+          "score": 65,
+          "judgement": "历史倍数居中",
+          "reason": "当前PB位于可比历史约 35% 分位。",
+          "participates": true
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹向上",
+          "reason": "5个财年营收年复合 26.93%，期间 0 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "300502",
+      "aggregateScore": null,
+      "decision": "数据不足",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 67.06023441291329,
+          "judgement": "质量表现一般",
+          "reason": "经营现金流覆盖利润 0.31 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 100,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 100.72%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "当前倍数口径未核验",
+          "participates": false
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹有波动",
+          "reason": "5个财年营收年复合 70.96%，期间 1 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "300866",
+      "aggregateScore": null,
+      "decision": "数据不足",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 75.54524242307049,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 0.6 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 86.8,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 21.7%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "当前倍数口径未核验",
+          "participates": false
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹向上",
+          "reason": "5个财年营收年复合 24.81%，期间 0 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "600036",
+      "aggregateScore": 68.86431008621496,
+      "decision": "观察",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 85.66674193548387,
+          "judgement": "质量较强",
+          "reason": "从资产质量、拨备和资本缓冲判断银行稳健性。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 21.36,
+          "judgement": "实际增长偏弱",
+          "reason": "实际营收同比 5.34%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": true,
+          "score": 81.80925965436312,
+          "judgement": "账面倍数较低",
+          "reason": "当前PB 0.95 倍，参照普通股账面价值。",
+          "participates": true
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹有波动",
+          "reason": "5个财年营收年复合 0.47%，期间 2 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "600183",
+      "aggregateScore": null,
+      "decision": "数据不足",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 92.90892914442402,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 1.07 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 100,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 56.24%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "当前倍数口径未核验",
+          "participates": false
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹有波动",
+          "reason": "5个财年营收年复合 8.82%，期间 2 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "601899",
+      "aggregateScore": 60.4741935483871,
+      "decision": "观察",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 93.22222222222223,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 1.51 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 62.16,
+          "judgement": "实际增长温和",
+          "reason": "实际营收同比 15.54%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": true,
+          "score": 15,
+          "judgement": "历史倍数位置偏高",
+          "reason": "当前PB位于可比历史约 85% 分位。",
+          "participates": true
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹向上",
+          "reason": "5个财年营收年复合 11.59%，期间 0 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "GOOG",
+      "aggregateScore": 89.18774588360446,
+      "decision": "重点关注",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 81.37186091790656,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 0.76 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 88.84,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 22.21%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": true,
+          "score": 100,
+          "judgement": "历史倍数位置偏低",
+          "reason": "当前PE位于可比历史约 0% 分位。",
+          "participates": true
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹向上",
+          "reason": "5个财年营收年复合 11.82%，期间 0 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "NVDA",
+      "aggregateScore": 91.29250294448207,
+      "decision": "重点关注",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 80.00500676140327,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 0.7 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 100,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 93.33%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": true,
+          "score": 100,
+          "judgement": "历史倍数位置偏低",
+          "reason": "当前PE位于可比历史约 0% 分位。",
+          "participates": true
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹向上",
+          "reason": "5个财年营收年复合 68.6%，期间 0 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "MSFT",
+      "aggregateScore": 88.55806451612904,
+      "decision": "重点关注",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 96.8888888888889,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 1.37 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 71.64,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 17.91%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": true,
+          "score": 90,
+          "judgement": "历史倍数位置偏低",
+          "reason": "当前PE位于可比历史约 10% 分位。",
+          "participates": true
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹向上",
+          "reason": "5个财年营收年复合 13.74%，期间 0 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "000333",
+      "aggregateScore": null,
+      "decision": "数据不足",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 80.41929931621526,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 0.77 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 8.44,
+          "judgement": "实际增长偏弱",
+          "reason": "实际营收同比 2.11%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "当前倍数口径未核验",
+          "participates": false
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹向上",
+          "reason": "5个财年营收年复合 7.5%，期间 0 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "AVGO",
+      "aggregateScore": 79.60689922438358,
+      "decision": "观察",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 88.2591175172005,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 1.04 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 100,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 66.75%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": true,
+          "score": 52.63157894736842,
+          "judgement": "历史倍数居中",
+          "reason": "当前PE位于可比历史约 47.37% 分位。",
+          "participates": true
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹向上",
+          "reason": "5个财年营收年复合 33.78%，期间 0 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "ASML",
+      "aggregateScore": null,
+      "decision": "数据不足",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 99.00000000000001,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 1.69 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 90.16,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 22.54%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "报表币种/ADR股份口径未统一",
+          "participates": false
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹向上",
+          "reason": "5个财年营收年复合 15.1%，期间 0 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "AMZN",
+      "aggregateScore": 81.5436432637571,
+      "decision": "重点关注",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 87.77777777777779,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 1.25 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 61.4,
+          "judgement": "实际增长温和",
+          "reason": "实际营收同比 15.35%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": true,
+          "score": 88.23529411764706,
+          "judgement": "历史倍数位置偏低",
+          "reason": "当前PE位于可比历史约 11.76% 分位。",
+          "participates": true
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹向上",
+          "reason": "5个财年营收年复合 11.14%，期间 0 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "002594",
+      "aggregateScore": null,
+      "decision": "数据不足",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 95.77777777777779,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 2.44 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 0.04,
+          "judgement": "实际增长偏弱",
+          "reason": "实际营收同比 0.01%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "当前倍数口径未核验",
+          "participates": false
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹向上",
+          "reason": "5个财年营收年复合 38.88%，期间 0 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "DELL",
+      "aggregateScore": null,
+      "decision": "风险较高",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": null,
+          "judgement": "财务质量有风险",
+          "reason": "净资产非正或杠杆口径异常，不按普通负债权益比评分",
+          "participates": false
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 100,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 72.09%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": true,
+          "score": 70,
+          "judgement": "历史倍数位置偏低",
+          "reason": "当前PE位于可比历史约 30% 分位。",
+          "participates": true
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹有波动",
+          "reason": "5个财年营收年复合 2.91%，期间 1 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "CRDO",
+      "aggregateScore": 87.45721390153301,
+      "decision": "重点关注",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 71.19804673685357,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 0.97 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 100,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 134.03%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": true,
+          "score": 100,
+          "judgement": "历史倍数位置偏低",
+          "reason": "当前PE位于可比历史约 0% 分位。",
+          "participates": true
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹向上",
+          "reason": "5个财年营收年复合 88.01%，期间 0 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "MU",
+      "aggregateScore": 68.24615388524933,
+      "decision": "观察",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 86.34302003279474,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 1.02 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 100,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 332.88%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": true,
+          "score": 20,
+          "judgement": "历史倍数位置偏高",
+          "reason": "当前PB位于可比历史约 80% 分位。",
+          "participates": true
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹有波动",
+          "reason": "5个财年营收年复合 44.18%，期间 1 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "V",
+      "aggregateScore": 51.79749817344522,
+      "decision": "观察",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 86.14240321309643,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 1.02 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 59.04,
+          "judgement": "实际增长温和",
+          "reason": "实际营收同比 14.76%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": true,
+          "score": 0,
+          "judgement": "历史倍数位置偏高",
+          "reason": "当前PE位于可比历史约 100% 分位。",
+          "participates": true
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹向上",
+          "reason": "5个财年营收年复合 11.87%，期间 0 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "SKHY",
+      "aggregateScore": null,
+      "decision": "数据不足",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 76.42134916109401,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 0.88 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 100,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 220.31%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "季度倍数超过已收录市场历史窗口，待核验可比区间",
+          "participates": false
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹向上",
+          "reason": "3个财年营收年复合 72.12%，期间 0 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "STX",
+      "aggregateScore": 68.70338137309578,
+      "decision": "观察",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 81.04374347049507,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 1.1 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 100,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 44.37%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": true,
+          "score": 28.57142857142857,
+          "judgement": "历史倍数位置偏高",
+          "reason": "当前PE位于可比历史约 71.43% 分位。",
+          "participates": true
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹有波动",
+          "reason": "5个财年营收年复合 1.12%，期间 2 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "MDT",
+      "aggregateScore": 80.26129032258065,
+      "decision": "重点关注",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 93.55555555555556,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 1.33 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 36.68,
+          "judgement": "实际增长温和",
+          "reason": "实际营收同比 9.17%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": true,
+          "score": 95,
+          "judgement": "历史倍数位置偏低",
+          "reason": "当前PE位于可比历史约 5% 分位。",
+          "participates": true
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹有波动",
+          "reason": "5个财年营收年复合 3.51%，期间 1 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "GLW",
+      "aggregateScore": 63.48387096774194,
+      "decision": "观察",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 92.8888888888889,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 1.95 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 75.2,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 18.8%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": true,
+          "score": 15,
+          "judgement": "历史倍数位置偏高",
+          "reason": "当前PB位于可比历史约 85% 分位。",
+          "participates": true
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹有波动",
+          "reason": "5个财年营收年复合 2.64%，期间 1 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "ABBV",
+      "aggregateScore": null,
+      "decision": "风险较高",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": null,
+          "judgement": "财务质量有风险",
+          "reason": "净资产非正或杠杆口径异常，不按普通负债权益比评分",
+          "participates": false
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 42.72,
+          "judgement": "实际增长温和",
+          "reason": "实际营收同比 10.68%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": true,
+          "score": 52.63157894736842,
+          "judgement": "历史倍数居中",
+          "reason": "当前PE位于可比历史约 47.37% 分位。",
+          "participates": true
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹有波动",
+          "reason": "5个财年营收年复合 2.14%，期间 1 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "ALAB",
+      "aggregateScore": null,
+      "decision": "数据不足",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 65.39696715704694,
+          "judgement": "质量表现一般",
+          "reason": "经营现金流覆盖利润 0.95 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 100,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 115.24%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "季度倍数超过已收录市场历史窗口，待核验可比区间",
+          "participates": false
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹向上",
+          "reason": "4个财年营收年复合 120.14%，期间 0 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "01810",
+      "aggregateScore": null,
+      "decision": "数据不足",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 53.666666666666664,
+          "judgement": "质量表现一般",
+          "reason": "经营现金流覆盖利润 -1.16 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 0,
+          "judgement": "实际增长偏弱",
+          "reason": "实际营收同比 -7.36%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "报表币种/ADR股份口径未统一",
+          "participates": false
+        },
+        {
+          "key": "fisher",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺至少三个可比完整财年的营收记录",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    },
+    {
+      "symbol": "META",
+      "aggregateScore": 80.22580645161291,
+      "decision": "观察",
+      "methods": [
+        {
+          "key": "buffett",
+          "enabled": true,
+          "score": 95.33333333333334,
+          "judgement": "质量较强",
+          "reason": "经营现金流覆盖利润 1.77 倍，结合盈利持续性判断质量。",
+          "participates": true
+        },
+        {
+          "key": "lynch",
+          "enabled": true,
+          "score": 100,
+          "judgement": "实际增长较快",
+          "reason": "实际营收同比 27.52%，增长强弱与估值便宜分别判断。",
+          "participates": true
+        },
+        {
+          "key": "graham",
+          "enabled": true,
+          "score": 45,
+          "judgement": "历史倍数居中",
+          "reason": "当前PE位于可比历史约 55% 分位。",
+          "participates": true
+        },
+        {
+          "key": "fisher",
+          "enabled": true,
+          "score": null,
+          "judgement": "增长轨迹有波动",
+          "reason": "5个财年营收年复合 14.26%，期间 1 次同比下降。",
+          "participates": false
+        },
+        {
+          "key": "dcf",
+          "enabled": false,
+          "score": null,
+          "judgement": "未启用",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。",
+          "participates": false
+        }
+      ]
+    }
+  ]
+}

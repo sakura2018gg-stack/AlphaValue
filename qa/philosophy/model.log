@@ -1,0 +1,4 @@
+{"securities":26,"forecastYearRows":14,"eventRows":16,"ratingDetails":0,"excelRead":false}
+{"securities":26,"forecastYearRows":14,"eventRows":16,"ratingDetails":0,"excelRead":false}
+26 isolated identities; 14 forecast year rows; 16 events; 0 unverified inputs admitted
+30 pool + empty/missing/negative-equity/loss/short-history/FX/future/ETF/bank/weight normalization/version boundary/idempotent quarantine/holdings-history preservation passed

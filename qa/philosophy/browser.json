@@ -1,0 +1,870 @@
+[
+  {
+    "mode": "before",
+    "width": 390,
+    "errors": [],
+    "requests": 36,
+    "externalRequests": []
+  },
+  {
+    "width": 390,
+    "symbol": "NVDA",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "GOOG",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "MSFT",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "CRDO",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "AMZN",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "ASML",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "META",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "MU",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "STX",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "SKHY",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "ALAB",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "AVGO",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "GLW",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "01810",
+    "enabled": [
+      "buffett",
+      "lynch"
+    ],
+    "disabled": [
+      "graham",
+      "fisher",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "300502",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "300308",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "MDT",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "300476",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "DELL",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "600036",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "300866",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "600183",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "601899",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "000333",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "002594",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "V",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "300408",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "300395",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "ABBV",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "300124",
+    "enabled": [
+      "buffett",
+      "lynch"
+    ],
+    "disabled": [
+      "graham",
+      "fisher",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "mode": "after",
+    "width": 390,
+    "errors": [],
+    "requests": 62,
+    "externalRequests": []
+  },
+  {
+    "mode": "before",
+    "width": 1366,
+    "errors": [],
+    "requests": 36,
+    "externalRequests": []
+  },
+  {
+    "width": 1366,
+    "symbol": "NVDA",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "GOOG",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "MSFT",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "CRDO",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "AMZN",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "ASML",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "META",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "MU",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "STX",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "SKHY",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "ALAB",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "AVGO",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "GLW",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "01810",
+    "enabled": [
+      "buffett",
+      "lynch"
+    ],
+    "disabled": [
+      "graham",
+      "fisher",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "300502",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "300308",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "MDT",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "300476",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "DELL",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "600036",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "300866",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "600183",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "601899",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "000333",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "002594",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "V",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "300408",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "300395",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "ABBV",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "300124",
+    "enabled": [
+      "buffett",
+      "lynch"
+    ],
+    "disabled": [
+      "graham",
+      "fisher",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "mode": "after",
+    "width": 1366,
+    "errors": [],
+    "requests": 62,
+    "externalRequests": []
+  }
+]

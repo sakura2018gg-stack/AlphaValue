@@ -3842,12 +3842,75 @@
       ],
       "blocked_by": "",
       "next_action": "使用观察期；07 TXT空内容及未核验候选留档，不自动新版本或再次发布"
+    },
+    {
+      "id": "U18",
+      "version": "3.8.2",
+      "title": "投资理念板块现状与证据审计",
+      "scope": "自动",
+      "priority": "P0",
+      "depends_on": [
+        "U17"
+      ],
+      "acceptance": "确认删除/隐藏/前端连接原因、保留方法及最低证据；qa/philosophy/REPORT.md",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "local-verified",
+      "updated_at": "2026-12-31T23:17:12 北京",
+      "evidence": [
+        "2026-12-31T23:17:12 北京 qa/philosophy/audit.md：旧逻辑保留，U前端提前返回简版导致理念未连接；已有年度营收未接入理念，DCF核心证据仍缺；不重复计权、不恢复其他模块"
+      ],
+      "blocked_by": "",
+      "next_action": "U19最小适配与展示"
+    },
+    {
+      "id": "U19",
+      "version": "3.8.2",
+      "title": "最小恢复投资理念独立判断",
+      "scope": "自动",
+      "priority": "P0",
+      "depends_on": [
+        "U18"
+      ],
+      "acceptance": "仅详情内板块，独立理由/展开指标支持反证，缺证据不赋分不重复计权；qa/philosophy/REPORT.md",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "local-verified",
+      "updated_at": "2026-12-31T23:21:00 北京",
+      "evidence": [
+        "2026-12-31T23:21:00 北京 philosophy.js/uCards已接入详情原研究区；四理念独立判断，缺关键证据简述未启用；复用原DCF函数，正式评分不变。全池30×390/1366运行通过，4类样本板块外DOM完全相同"
+      ],
+      "blocked_by": "",
+      "next_action": "U20证据整理及最终回归"
+    },
+    {
+      "id": "U20",
+      "version": "3.8.2",
+      "title": "理念板块真实页面与回归验收",
+      "scope": "自动",
+      "priority": "P0",
+      "depends_on": [
+        "U19"
+      ],
+      "acceptance": "全池数据/缺项/移动桌面交互截图，其他UI不变，不自动发布；qa/philosophy/REPORT.md",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "build-verified",
+      "updated_at": "2026-12-31T23:25:34 北京",
+      "evidence": [
+        "2026-12-31T23:25:34 北京 qa/philosophy/REPORT.md：全池30×390/1366通过，4类详情板块外DOM与正式版相同；独立判断、局部证据、DCF严格校验、正式模型/归档/持仓等7组回归通过，提供真实前后截图。未发布"
+      ],
+      "blocked_by": "",
+      "next_action": "观察本地恢复结果；仅获得对应授权后再发布，不扩大范围"
     }
   ],
   "release": "生产5b0ed37 · Actions52984476968成功 · 正式站3.8.2.5",
   "updated": "2026-12-30T21:58:04 北京",
   "branch": "work",
-  "validation": "qa/release3825/REPORT.md、deploy.json、online.json、online-financial.json、assets.json；390/1366正式站通过",
-  "need": "07.txt已收到但0字节，01.txt/07.docx为已有重复；其余候选保留待原始证据，不阻塞已验版本。当前无新增可执行任务。",
-  "phase": "U16补充文件复核、U17授权上线并正式站验收完成；观察期"
+  "validation": "qa/philosophy/REPORT.md、summary.json、coverage.json、browser.json、browser-targeted.json、regression.json；正式站仍qa/release3825/REPORT.md",
+  "need": "无须重复提供持仓或真机验证；DCF缺每股FCFE与明确假设而未启用，其他有效判断已本地恢复。当前无后续已批准开发任务，本轮未授权发布。",
+  "phase": "U18–U20投资理念分析局部恢复：本地及构建验收完成，未上线本次改动"
 }

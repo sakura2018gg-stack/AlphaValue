@@ -1,0 +1,221 @@
+{
+  "scope": 30,
+  "modelVersion": "u-2026.12.31-v1",
+  "methodStats": {
+    "buffett": {
+      "enabled": 30,
+      "scored": 28,
+      "missing": []
+    },
+    "lynch": {
+      "enabled": 30,
+      "scored": 30,
+      "missing": []
+    },
+    "graham": {
+      "enabled": 18,
+      "scored": 18,
+      "missing": [
+        {
+          "symbol": "300124",
+          "reason": "当前倍数口径未核验"
+        },
+        {
+          "symbol": "300308",
+          "reason": "当前倍数口径未核验"
+        },
+        {
+          "symbol": "300408",
+          "reason": "当前倍数口径未核验"
+        },
+        {
+          "symbol": "300502",
+          "reason": "当前倍数口径未核验"
+        },
+        {
+          "symbol": "300866",
+          "reason": "当前倍数口径未核验"
+        },
+        {
+          "symbol": "600183",
+          "reason": "当前倍数口径未核验"
+        },
+        {
+          "symbol": "000333",
+          "reason": "当前倍数口径未核验"
+        },
+        {
+          "symbol": "ASML",
+          "reason": "报表币种/ADR股份口径未统一"
+        },
+        {
+          "symbol": "002594",
+          "reason": "当前倍数口径未核验"
+        },
+        {
+          "symbol": "SKHY",
+          "reason": "季度倍数超过已收录市场历史窗口，待核验可比区间"
+        },
+        {
+          "symbol": "ALAB",
+          "reason": "季度倍数超过已收录市场历史窗口，待核验可比区间"
+        },
+        {
+          "symbol": "01810",
+          "reason": "报表币种/ADR股份口径未统一"
+        }
+      ]
+    },
+    "fisher": {
+      "enabled": 28,
+      "scored": 0,
+      "missing": [
+        {
+          "symbol": "300124",
+          "reason": "缺至少三个可比完整财年的营收记录"
+        },
+        {
+          "symbol": "01810",
+          "reason": "缺至少三个可比完整财年的营收记录"
+        }
+      ]
+    },
+    "dcf": {
+      "enabled": 0,
+      "scored": 0,
+      "missing": [
+        {
+          "symbol": "300124",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "300308",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "300395",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "300408",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "300476",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "300502",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "300866",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "600036",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "600183",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "601899",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "GOOG",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "NVDA",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "MSFT",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "000333",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "AVGO",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "ASML",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "AMZN",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "002594",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "DELL",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "CRDO",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "MU",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "V",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "SKHY",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "STX",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "MDT",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "GLW",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "ABBV",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "ALAB",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "01810",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        },
+        {
+          "symbol": "META",
+          "reason": "缺经核验的每股股权现金流或明确折现假设。"
+        }
+      ]
+    }
+  },
+  "formalWeightsChanged": false,
+  "formalFormulaChanged": false,
+  "aggregateChanged": false,
+  "requestsAdded": 0,
+  "recurringJobsAdded": 0,
+  "buildBytes": 598191,
+  "buildGzipBytes": 160714,
+  "beforeBytes": 565029,
+  "beforeGzipBytes": 154301,
+  "buildHash": "f0222585d96052c62911b2ad9e45cd2ac4130d527341abedb95b8cb0cb5a4fc8",
+  "productionPublished": false
+}

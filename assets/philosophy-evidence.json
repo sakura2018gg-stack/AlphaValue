@@ -1,0 +1,1188 @@
+{
+  "schema": 1,
+  "records": {
+    "300308": {
+      "symbol": "300308",
+      "currency": "CNY",
+      "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300308%22)",
+      "years": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2022-04-25",
+          "revenue": 7695.404805689999,
+          "unit": "CNY"
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2023-04-24",
+          "revenue": 9641.79476608,
+          "unit": "CNY"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-04-22",
+          "revenue": 10717.98447103,
+          "unit": "CNY"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2025-04-21",
+          "revenue": 23862.15973837,
+          "unit": "CNY"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-03-31",
+          "revenue": 38239.935640669995,
+          "unit": "CNY"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "300395": {
+      "symbol": "300395",
+      "currency": "CNY",
+      "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300395%22)",
+      "years": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2022-04-27",
+          "revenue": 1223.54835892,
+          "unit": "CNY"
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2023-04-20",
+          "revenue": 1719.3651744400001,
+          "unit": "CNY"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-04-24",
+          "revenue": 2090.54255695,
+          "unit": "CNY"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2025-04-22",
+          "revenue": 1741.81142038,
+          "unit": "CNY"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-04-24",
+          "revenue": 2016.34888302,
+          "unit": "CNY"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "300408": {
+      "symbol": "300408",
+      "currency": "CNY",
+      "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300408%22)",
+      "years": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2022-04-25",
+          "revenue": 6218.04200678,
+          "unit": "CNY"
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2023-04-24",
+          "revenue": 5149.38693628,
+          "unit": "CNY"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-04-27",
+          "revenue": 5726.6885469,
+          "unit": "CNY"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2025-04-24",
+          "revenue": 7374.9908212,
+          "unit": "CNY"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-03-28",
+          "revenue": 9007.15389411,
+          "unit": "CNY"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "300476": {
+      "symbol": "300476",
+      "currency": "CNY",
+      "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300476%22)",
+      "years": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2022-04-28",
+          "revenue": 7432.01458488,
+          "unit": "CNY"
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2023-04-20",
+          "revenue": 7885.1545978,
+          "unit": "CNY"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-04-19",
+          "revenue": 7931.24760702,
+          "unit": "CNY"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2025-03-29",
+          "revenue": 10731.469489879999,
+          "unit": "CNY"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-03-13",
+          "revenue": 19292.31345736,
+          "unit": "CNY"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "300502": {
+      "symbol": "300502",
+      "currency": "CNY",
+      "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300502%22)",
+      "years": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2022-04-22",
+          "revenue": 2908.3760637600003,
+          "unit": "CNY"
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2023-04-27",
+          "revenue": 3310.57379053,
+          "unit": "CNY"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-04-23",
+          "revenue": 3097.60575052,
+          "unit": "CNY"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2025-04-23",
+          "revenue": 8646.83113432,
+          "unit": "CNY"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-04-24",
+          "revenue": 24841.85484022,
+          "unit": "CNY"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "300866": {
+      "symbol": "300866",
+      "currency": "CNY",
+      "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300866%22)",
+      "years": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2022-04-12",
+          "revenue": 12574.203308959999,
+          "unit": "CNY"
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2023-04-19",
+          "revenue": 14250.51979829,
+          "unit": "CNY"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-04-25",
+          "revenue": 17507.20314425,
+          "unit": "CNY"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2025-04-29",
+          "revenue": 24710.08032934,
+          "unit": "CNY"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-04-10",
+          "revenue": 30514.40337692,
+          "unit": "CNY"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "600036": {
+      "symbol": "600036",
+      "currency": "CNY",
+      "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22600036%22)",
+      "years": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2022-03-19",
+          "revenue": 331253,
+          "unit": "CNY"
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2023-03-25",
+          "revenue": 344783,
+          "unit": "CNY"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-03-26",
+          "revenue": 339123,
+          "unit": "CNY"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2025-03-26",
+          "revenue": 337488,
+          "unit": "CNY"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-03-28",
+          "revenue": 337532,
+          "unit": "CNY"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "600183": {
+      "symbol": "600183",
+      "currency": "CNY",
+      "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22600183%22)",
+      "years": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2022-03-29",
+          "revenue": 20274.26297787,
+          "unit": "CNY"
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2023-03-29",
+          "revenue": 18014.44222242,
+          "unit": "CNY"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-03-29",
+          "revenue": 16586.0728088,
+          "unit": "CNY"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2025-03-29",
+          "revenue": 20388.330213560002,
+          "unit": "CNY"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-04-25",
+          "revenue": 28431.138459439997,
+          "unit": "CNY"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "601899": {
+      "symbol": "601899",
+      "currency": "CNY",
+      "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22601899%22)",
+      "years": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2022-03-19",
+          "revenue": 225102.488592,
+          "unit": "CNY"
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2023-03-25",
+          "revenue": 270328.998459,
+          "unit": "CNY"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-03-23",
+          "revenue": 293403.242878,
+          "unit": "CNY"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2025-03-22",
+          "revenue": 303639.957153,
+          "unit": "CNY"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-03-21",
+          "revenue": 349079.082852,
+          "unit": "CNY"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "GOOG": {
+      "symbol": "GOOG",
+      "currency": "USD",
+      "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22GOOG.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+      "years": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2024-01-31",
+          "revenue": 257637,
+          "unit": "USD"
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2025-02-05",
+          "revenue": 282836,
+          "unit": "USD"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2026-02-05",
+          "revenue": 307394,
+          "unit": "USD"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2026-02-05",
+          "revenue": 350018,
+          "unit": "USD"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-02-05",
+          "revenue": 402836,
+          "unit": "USD"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "NVDA": {
+      "symbol": "NVDA",
+      "currency": "USD",
+      "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22NVDA.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+      "years": [
+        {
+          "start": "2021-02-01",
+          "end": "2022-01-30",
+          "filed": "2024-02-21",
+          "revenue": 26914,
+          "unit": "USD"
+        },
+        {
+          "start": "2022-01-31",
+          "end": "2023-01-29",
+          "filed": "2025-02-26",
+          "revenue": 26974,
+          "unit": "USD"
+        },
+        {
+          "start": "2023-01-30",
+          "end": "2024-01-28",
+          "filed": "2026-02-25",
+          "revenue": 60922,
+          "unit": "USD"
+        },
+        {
+          "start": "2024-01-29",
+          "end": "2025-01-26",
+          "filed": "2026-02-25",
+          "revenue": 130497,
+          "unit": "USD"
+        },
+        {
+          "start": "2025-01-27",
+          "end": "2026-01-25",
+          "filed": "2026-02-25",
+          "revenue": 215938,
+          "unit": "USD"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "MSFT": {
+      "symbol": "MSFT",
+      "currency": "USD",
+      "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MSFT.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+      "years": [
+        {
+          "start": "2021-07-01",
+          "end": "2022-06-30",
+          "filed": "2024-07-30",
+          "revenue": 198270,
+          "unit": "USD"
+        },
+        {
+          "start": "2022-07-01",
+          "end": "2023-06-30",
+          "filed": "2025-07-30",
+          "revenue": 211915,
+          "unit": "USD"
+        },
+        {
+          "start": "2023-07-01",
+          "end": "2024-06-30",
+          "filed": "2026-07-29",
+          "revenue": 245122,
+          "unit": "USD"
+        },
+        {
+          "start": "2024-07-01",
+          "end": "2025-06-30",
+          "filed": "2026-07-29",
+          "revenue": 281724,
+          "unit": "USD"
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2026-06-30",
+          "filed": "2026-07-29",
+          "revenue": 331839,
+          "unit": "USD"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "000333": {
+      "symbol": "000333",
+      "currency": "CNY",
+      "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22000333%22)",
+      "years": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2022-04-30",
+          "revenue": 343360.825,
+          "unit": "CNY"
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2023-04-29",
+          "revenue": 345708.706,
+          "unit": "CNY"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-03-28",
+          "revenue": 373709.804,
+          "unit": "CNY"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2025-03-29",
+          "revenue": 409084.266,
+          "unit": "CNY"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-03-31",
+          "revenue": 458502.407,
+          "unit": "CNY"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "AVGO": {
+      "symbol": "AVGO",
+      "currency": "USD",
+      "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22AVGO.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+      "years": [
+        {
+          "start": "2021-11-01",
+          "end": "2022-10-30",
+          "filed": "2024-12-20",
+          "revenue": 33203,
+          "unit": "USD"
+        },
+        {
+          "start": "2022-10-31",
+          "end": "2023-10-29",
+          "filed": "2025-12-18",
+          "revenue": 35819,
+          "unit": "USD"
+        },
+        {
+          "start": "2023-10-30",
+          "end": "2024-11-03",
+          "filed": "2026-12-16",
+          "revenue": 51574,
+          "unit": "USD"
+        },
+        {
+          "start": "2024-11-04",
+          "end": "2025-11-02",
+          "filed": "2026-12-16",
+          "revenue": 63887,
+          "unit": "USD"
+        },
+        {
+          "start": "2025-11-03",
+          "end": "2026-11-01",
+          "filed": "2026-12-16",
+          "revenue": 106531,
+          "unit": "USD"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "ASML": {
+      "symbol": "ASML",
+      "currency": "EUR",
+      "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22ASML.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+      "years": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2024-02-14",
+          "revenue": 18611,
+          "unit": "EUR"
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2025-03-05",
+          "revenue": 21173.4,
+          "unit": "EUR"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2026-02-25",
+          "revenue": 27558.5,
+          "unit": "EUR"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2026-02-25",
+          "revenue": 28262.9,
+          "unit": "EUR"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-02-25",
+          "revenue": 32667.3,
+          "unit": "EUR"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "AMZN": {
+      "symbol": "AMZN",
+      "currency": "USD",
+      "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22AMZN.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+      "years": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2024-02-02",
+          "revenue": 469822,
+          "unit": "USD"
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2024-02-02",
+          "revenue": 513983,
+          "unit": "USD"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2026-02-06",
+          "revenue": 574785,
+          "unit": "USD"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2026-02-06",
+          "revenue": 637959,
+          "unit": "USD"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-02-06",
+          "revenue": 716924,
+          "unit": "USD"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "002594": {
+      "symbol": "002594",
+      "currency": "CNY",
+      "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22002594%22)",
+      "years": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2022-03-30",
+          "revenue": 216142.395,
+          "unit": "CNY"
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2023-03-29",
+          "revenue": 424060.635,
+          "unit": "CNY"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-03-27",
+          "revenue": 602315.354,
+          "unit": "CNY"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2025-03-25",
+          "revenue": 777102.455,
+          "unit": "CNY"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-03-28",
+          "revenue": 803964.958,
+          "unit": "CNY"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "DELL": {
+      "symbol": "DELL",
+      "currency": "USD",
+      "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22DELL.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+      "years": [
+        {
+          "start": "2021-01-30",
+          "end": "2022-01-28",
+          "filed": "2024-03-25",
+          "revenue": 101197,
+          "unit": "USD"
+        },
+        {
+          "start": "2022-01-29",
+          "end": "2023-02-03",
+          "filed": "2025-03-25",
+          "revenue": 102301,
+          "unit": "USD"
+        },
+        {
+          "start": "2023-02-04",
+          "end": "2024-02-02",
+          "filed": "2026-03-16",
+          "revenue": 88425,
+          "unit": "USD"
+        },
+        {
+          "start": "2024-02-03",
+          "end": "2025-01-31",
+          "filed": "2026-03-16",
+          "revenue": 95567,
+          "unit": "USD"
+        },
+        {
+          "start": "2025-02-01",
+          "end": "2026-01-30",
+          "filed": "2026-03-16",
+          "revenue": 113538,
+          "unit": "USD"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "CRDO": {
+      "symbol": "CRDO",
+      "currency": "USD",
+      "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22CRDO.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+      "years": [
+        {
+          "start": "2021-05-01",
+          "end": "2022-04-30",
+          "filed": "2024-06-24",
+          "revenue": 106.477,
+          "unit": "USD"
+        },
+        {
+          "start": "2022-05-01",
+          "end": "2023-04-29",
+          "filed": "2025-07-02",
+          "revenue": 184.194,
+          "unit": "USD"
+        },
+        {
+          "start": "2023-04-30",
+          "end": "2024-04-27",
+          "filed": "2026-06-15",
+          "revenue": 192.97,
+          "unit": "USD"
+        },
+        {
+          "start": "2024-04-28",
+          "end": "2025-05-03",
+          "filed": "2026-06-15",
+          "revenue": 436.775,
+          "unit": "USD"
+        },
+        {
+          "start": "2025-05-04",
+          "end": "2026-05-02",
+          "filed": "2026-06-15",
+          "revenue": 1335.116,
+          "unit": "USD"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "MU": {
+      "symbol": "MU",
+      "currency": "USD",
+      "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MU.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+      "years": [
+        {
+          "start": "2021-09-03",
+          "end": "2022-09-01",
+          "filed": "2024-10-04",
+          "revenue": 30758,
+          "unit": "USD"
+        },
+        {
+          "start": "2022-09-02",
+          "end": "2023-08-31",
+          "filed": "2025-10-03",
+          "revenue": 15540,
+          "unit": "USD"
+        },
+        {
+          "start": "2023-09-01",
+          "end": "2024-08-29",
+          "filed": "2026-10-09",
+          "revenue": 25111,
+          "unit": "USD"
+        },
+        {
+          "start": "2024-08-30",
+          "end": "2025-08-28",
+          "filed": "2026-10-09",
+          "revenue": 37378,
+          "unit": "USD"
+        },
+        {
+          "start": "2025-08-29",
+          "end": "2026-09-03",
+          "filed": "2026-10-09",
+          "revenue": 133188,
+          "unit": "USD"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "V": {
+      "symbol": "V",
+      "currency": "USD",
+      "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22V.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+      "years": [
+        {
+          "start": "2021-10-01",
+          "end": "2022-09-30",
+          "filed": "2024-11-13",
+          "revenue": 29310,
+          "unit": "USD"
+        },
+        {
+          "start": "2022-10-01",
+          "end": "2023-09-30",
+          "filed": "2025-11-06",
+          "revenue": 32653,
+          "unit": "USD"
+        },
+        {
+          "start": "2023-10-01",
+          "end": "2024-09-30",
+          "filed": "2026-11-05",
+          "revenue": 35926,
+          "unit": "USD"
+        },
+        {
+          "start": "2024-10-01",
+          "end": "2025-09-30",
+          "filed": "2026-11-05",
+          "revenue": 40000,
+          "unit": "USD"
+        },
+        {
+          "start": "2025-10-01",
+          "end": "2026-09-30",
+          "filed": "2026-11-05",
+          "revenue": 45903,
+          "unit": "USD"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "SKHY": {
+      "symbol": "SKHY",
+      "currency": "KRW",
+      "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22SKHY.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+      "years": [
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2026-07-10",
+          "revenue": 32765719,
+          "unit": "KRW"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2026-07-10",
+          "revenue": 66192960,
+          "unit": "KRW"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-07-10",
+          "revenue": 97146675,
+          "unit": "KRW"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "STX": {
+      "symbol": "STX",
+      "currency": "USD",
+      "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22STX.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+      "years": [
+        {
+          "start": "2021-07-02",
+          "end": "2022-07-01",
+          "filed": "2024-08-02",
+          "revenue": 11661,
+          "unit": "USD"
+        },
+        {
+          "start": "2022-07-02",
+          "end": "2023-06-30",
+          "filed": "2025-08-01",
+          "revenue": 7384,
+          "unit": "USD"
+        },
+        {
+          "start": "2023-07-01",
+          "end": "2024-06-28",
+          "filed": "2026-08-04",
+          "revenue": 6551,
+          "unit": "USD"
+        },
+        {
+          "start": "2024-06-29",
+          "end": "2025-06-27",
+          "filed": "2026-08-04",
+          "revenue": 9097,
+          "unit": "USD"
+        },
+        {
+          "start": "2025-06-28",
+          "end": "2026-07-03",
+          "filed": "2026-08-04",
+          "revenue": 12195,
+          "unit": "USD"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "MDT": {
+      "symbol": "MDT",
+      "currency": "USD",
+      "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MDT.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+      "years": [
+        {
+          "start": "2021-05-01",
+          "end": "2022-04-29",
+          "filed": "2024-06-20",
+          "revenue": 31686,
+          "unit": "USD"
+        },
+        {
+          "start": "2022-04-30",
+          "end": "2023-04-28",
+          "filed": "2025-06-20",
+          "revenue": 31227,
+          "unit": "USD"
+        },
+        {
+          "start": "2023-04-29",
+          "end": "2024-04-26",
+          "filed": "2026-06-18",
+          "revenue": 32364,
+          "unit": "USD"
+        },
+        {
+          "start": "2024-04-27",
+          "end": "2025-04-25",
+          "filed": "2026-06-18",
+          "revenue": 33537,
+          "unit": "USD"
+        },
+        {
+          "start": "2025-04-26",
+          "end": "2026-04-24",
+          "filed": "2026-06-18",
+          "revenue": 36364,
+          "unit": "USD"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "GLW": {
+      "symbol": "GLW",
+      "currency": "USD",
+      "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22GLW.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+      "years": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2024-02-12",
+          "revenue": 14082,
+          "unit": "USD"
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2025-02-13",
+          "revenue": 14189,
+          "unit": "USD"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2026-02-12",
+          "revenue": 12588,
+          "unit": "USD"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2026-02-12",
+          "revenue": 13118,
+          "unit": "USD"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-02-12",
+          "revenue": 15629,
+          "unit": "USD"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "ABBV": {
+      "symbol": "ABBV",
+      "currency": "USD",
+      "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22ABBV.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+      "years": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2024-02-20",
+          "revenue": 56197,
+          "unit": "USD"
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2025-02-14",
+          "revenue": 58054,
+          "unit": "USD"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2026-02-20",
+          "revenue": 54318,
+          "unit": "USD"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2026-02-20",
+          "revenue": 56334,
+          "unit": "USD"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-02-20",
+          "revenue": 61160,
+          "unit": "USD"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "ALAB": {
+      "symbol": "ALAB",
+      "currency": "USD",
+      "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22ALAB.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+      "years": [
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2025-02-14",
+          "revenue": 79.872,
+          "unit": "USD"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2026-02-20",
+          "revenue": 115.794,
+          "unit": "USD"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2026-02-20",
+          "revenue": 396.29,
+          "unit": "USD"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-02-20",
+          "revenue": 852.525,
+          "unit": "USD"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    },
+    "META": {
+      "symbol": "META",
+      "currency": "USD",
+      "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22META.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+      "years": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2024-02-02",
+          "revenue": 117929,
+          "unit": "USD"
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2025-01-30",
+          "revenue": 116609,
+          "unit": "USD"
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2026-01-29",
+          "revenue": 134902,
+          "unit": "USD"
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2026-01-29",
+          "revenue": 164501,
+          "unit": "USD"
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "revenue": 200966,
+          "unit": "USD"
+        }
+      ],
+      "basis": "复用已存在日期化财务记录，不把富途汇总视为独立来源"
+    }
+  }
+}

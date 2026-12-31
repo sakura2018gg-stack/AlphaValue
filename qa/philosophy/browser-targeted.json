@@ -1,0 +1,142 @@
+[
+  {
+    "mode": "before",
+    "width": 390,
+    "errors": [],
+    "requests": 36,
+    "externalRequests": []
+  },
+  {
+    "width": 390,
+    "symbol": "META",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "600036",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "DELL",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 390,
+    "symbol": "ALAB",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "mode": "after",
+    "width": 390,
+    "errors": [],
+    "requests": 36,
+    "externalRequests": []
+  },
+  {
+    "mode": "before",
+    "width": 1366,
+    "errors": [],
+    "requests": 36,
+    "externalRequests": []
+  },
+  {
+    "width": 1366,
+    "symbol": "META",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "600036",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "DELL",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "graham",
+      "fisher"
+    ],
+    "disabled": [
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "width": 1366,
+    "symbol": "ALAB",
+    "enabled": [
+      "buffett",
+      "lynch",
+      "fisher"
+    ],
+    "disabled": [
+      "graham",
+      "dcf"
+    ],
+    "requestsOnExpand": 0
+  },
+  {
+    "mode": "after",
+    "width": 1366,
+    "errors": [],
+    "requests": 36,
+    "externalRequests": []
+  }
+]

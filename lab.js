@@ -392,6 +392,6 @@ const AVLab = (() => {
     }
     return JSON.parse(JSON.stringify(x))
   }
-  return { inputs, run, combine, known, model, weights }
+  return { inputs, run, combine, known, model, weights, dcf, scale }
 })()
 if (typeof module !== 'undefined') module.exports = AVLab
