@@ -93,7 +93,7 @@ function check(db) {
 }
 function pick(db) {
   const ready = (t) =>
-    t.scope === '自动' && t.depends_on.every((id) => db.tasks.some((x) => x.id === id && (x.status === 'DONE'||(['3.8.1','3.8.2'].includes(t.version)&&x.status==='BLOCKED'&&x.blocked_by&&x.evidence.length))))
+    t.scope === '自动' && t.depends_on.every((id) => db.tasks.some((x) => x.id === id && (x.status === 'DONE'||(!t.strictDependencies&&['3.8.1','3.8.2'].includes(t.version)&&x.status==='BLOCKED'&&x.blocked_by&&x.evidence.length))))
   return (
     db.tasks.find((t) => t.status === 'ACTIVE') ||
     ['P0','P1'].map(p=>db.tasks.find(t=>t.version==='3.8.2' && t.priority===p && ready(t) && t.status==='TODO')).find(Boolean) ||

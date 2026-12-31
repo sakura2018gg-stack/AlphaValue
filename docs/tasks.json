@@ -3484,12 +3484,370 @@
       "last_test": "77c7171 · Actions52764391009成功；真实站390/1366 3.8.2.2、A开屏、隐私、我的、时间和29图通过，见qa/release3822/online.json",
       "production_commit": "77c71711c6cd450e1dd2daa0fb07b0933ab6dd68",
       "online_evidence": "qa/release3822/online.json"
+    },
+    {
+      "id": "U01",
+      "version": "3.8.2",
+      "title": "完整股票池矩阵",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [],
+      "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U01",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "local-verified",
+      "updated_at": "2026-12-31T09:33:48 北京",
+      "evidence": [
+        "2026-12-31T09:33:48 北京 qa/u-revision/matrix.json 覆盖30只，逐字段来源/重要性/时点/缺失类别及私有逐股任务卡已建立，池外材料不扩池"
+      ],
+      "blocked_by": "",
+      "next_action": "U02 富途隔离导入"
+    },
+    {
+      "id": "U02",
+      "version": "3.8.2",
+      "title": "富途附录隔离导入",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [
+        "U01"
+      ],
+      "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U02",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "local-verified",
+      "updated_at": "2026-12-31T09:36:13 北京",
+      "evidence": [
+        "2026-12-31T09:36:13 北京 private/u-research/futu-batch.json 完整26只、14个实际预测年度样例、16事件；未伪造Excel/66/723明细，重复导入同批次覆盖而非叠加"
+      ],
+      "blocked_by": "",
+      "next_action": "U03 身份时点口径核验"
+    },
+    {
+      "id": "U03",
+      "version": "3.8.2",
+      "title": "身份时点与来源核验",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [
+        "U02"
+      ],
+      "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U03",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "local-verified",
+      "updated_at": "2026-12-31T09:37:31 北京",
+      "evidence": [
+        "2026-12-31T09:37:31 北京 qa/u-revision/futu-validation.json 26只身份与池内/池外分类，14预测均因口径时点来源缺失待核；IBIT异步折溢价拒用，未知机构不计数，正式输入采用0条"
+      ],
+      "blocked_by": "",
+      "next_action": "U04 全池有限补齐"
+    },
+    {
+      "id": "U04",
+      "version": "3.8.2",
+      "title": "全池有限补数与推导",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [
+        "U01"
+      ],
+      "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U04",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "local-verified",
+      "updated_at": "2026-12-31T09:42:20 北京",
+      "evidence": [
+        "2026-12-31T09:42:20 北京 30张逐股卡均已处理；assets/u-model-inputs.json复用所有有效本地资料并推导现金转换/盈利持续；汇川及招行原始披露新增，SKHY存托行比例1:10核验；结构性缺项有限尝试后统一退出"
+      ],
+      "blocked_by": "",
+      "next_action": "U05 指标模块处置"
+    },
+    {
+      "id": "U05",
+      "version": "3.8.2",
+      "title": "指标模型精简",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [
+        "U03",
+        "U04"
+      ],
+      "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U05",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "local-verified",
+      "updated_at": "2026-12-31T09:44:56 北京",
+      "evidence": [
+        "2026-12-31T09:44:56 北京 assets/u-model-inputs.json逐股处置，统一退出强制ROIC、定性印象、预测PEG、DCF/宏观/机构等正式项；银行独立适用指标，保留原计划与简版/信息覆盖分列"
+      ],
+      "blocked_by": "",
+      "next_action": "U06 候选权重与回归"
+    },
+    {
+      "id": "U06",
+      "version": "3.8.2",
+      "title": "候选配置与权重回归",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [
+        "U05"
+      ],
+      "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U06",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "local-verified",
+      "updated_at": "2026-12-31T09:46:08 北京",
+      "evidence": [
+        "2026-12-31T09:46:08 北京 models/u-candidate.json与qa/u-revision/comparison.json 原模型归档、30只候选回归；等权对照方向无变化，3%扰动最大约0.51分、排名2位，名义/有效/覆盖分列，不作长期有效性承诺"
+      ],
+      "blocked_by": "",
+      "next_action": "U07 候选切换与全池接入"
+    },
+    {
+      "id": "U07",
+      "version": "3.8.2",
+      "title": "全池重算与前端接入",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [
+        "U06"
+      ],
+      "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U07",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "build-verified",
+      "updated_at": "2026-12-31T13:26:17 北京",
+      "evidence": [
+        "U08补充纠错：ALAB历史窗口不一致退出估值，最终16综合/28质量；原17为阶段结果。qa/u-revision/comparison.json"
+      ],
+      "blocked_by": "",
+      "next_action": "U08 全池回归与历史保护"
+    },
+    {
+      "id": "U08",
+      "version": "3.8.2",
+      "title": "回归与历史保护",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [
+        "U07"
+      ],
+      "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U08",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "build-verified",
+      "updated_at": "2026-12-31T13:50:29 北京",
+      "evidence": [
+        "2026-12-31T13:50:29 北京 qa/u-revision: 30只×390/1366浏览器通过；模型/归档/旧快照/analytics/三币种持仓通过，ALAB历史窗口纠错后16综合/28质量；历史与持仓不变"
+      ],
+      "blocked_by": "",
+      "next_action": "U09交付文档及维护"
+    },
+    {
+      "id": "U09",
+      "version": "3.8.2",
+      "title": "全池交付与维护",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [
+        "U08"
+      ],
+      "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U09",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "build-verified",
+      "updated_at": "2026-12-31T13:50:42 北京",
+      "evidence": [
+        "2026-12-31T13:50:42 北京 qa/u-revision/REPORT.md、POOL-REPORT.md、matrix.json逐股交付；版本、成本、实际缺口、维护及回退已记录；AGENTS/ROADMAP/设计规范/决定已更新。未发布"
+      ],
+      "blocked_by": "",
+      "next_action": "观察期；仅新披露或真实使用问题触发局部复核，不自动新版本"
+    },
+    {
+      "id": "U10",
+      "version": "3.8.2",
+      "title": "用户授权3.8.2.4生产发布",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [
+        "U09"
+      ],
+      "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U10",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "online-verified",
+      "updated_at": "2026-12-31T20:36:04 北京",
+      "production_commit": "632463b96de8168bad368ce453d8107299d0baa2",
+      "online_evidence": "qa/release3824/online.json及assets.json",
+      "evidence": [
+        "2026-12-31T20:36:04 北京 632463b；Actions52925197529成功；正式站3.8.2.4/U模型，30×390/1366、29/30Logo及缓存保护实测通过，见qa/release3824/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "已上线，进入观察期；新上传资料另行隔离核验"
+    },
+    {
+      "id": "U11",
+      "version": "3.8.2",
+      "title": "资料索引与当前模块核对",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [],
+      "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U11",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "local-verified",
+      "updated_at": "2026-12-31T20:41:52 北京",
+      "evidence": [
+        "2026-12-31T20:41:52 北京 qa/research-batch-2/index.json及modules.json；19份原件哈希保留，缺07.txt，01.docx误对应02且正文重复；TXT优先与正式3.8.2.4实际模型字段已核对"
+      ],
+      "blocked_by": "",
+      "next_action": "U12逐股提取映射"
+    },
+    {
+      "id": "U12",
+      "version": "3.8.2",
+      "title": "全池资料提取与字段映射",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [
+        "U11"
+      ],
+      "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U12",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "local-verified",
+      "updated_at": "2026-12-31T20:45:43 北京",
+      "evidence": [
+        "2026-12-31T20:45:43 北京 scripts/research-import.py及research-map.py：19份原件、全池30只定位；逐项源哈希/行号/证券/指标/当前目标，数字候选和正文索引隔离，不重复计入Word"
+      ],
+      "blocked_by": "",
+      "next_action": "U13核验和冲突处置"
+    },
+    {
+      "id": "U13",
+      "version": "3.8.2",
+      "title": "定向核验与冲突处置",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [
+        "U12"
+      ],
+      "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U13",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "local-verified",
+      "updated_at": "2026-12-31T20:46:43 北京",
+      "evidence": [
+        "2026-12-31T20:46:43 北京 qa/research-batch-2/validation.json：1682候选，139去重字段/28证券复用；71缓存冲突及59算术不一致隔离，预测0入模；无独立来源新增、无权重调整"
+      ],
+      "blocked_by": "",
+      "next_action": "U14接入既有财务数据与页面"
+    },
+    {
+      "id": "U14",
+      "version": "3.8.2",
+      "title": "有效资料接入现有计算页面",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [
+        "U13"
+      ],
+      "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U14",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "build-verified",
+      "updated_at": "2026-12-31T20:50:51 北京",
+      "evidence": [
+        "2026-12-31T20:50:51 北京 139相符字段/28证券接入已有财务趋势静态兜底；EUR/KRW原币显示修复；28×390/1366缺文件实景通过，表默认收起、切换0请求；全池同包重算无评分/结论变化"
+      ],
+      "blocked_by": "",
+      "next_action": "U15全池结果和回归交付，未经本轮发布授权不发布"
+    },
+    {
+      "id": "U15",
+      "version": "3.8.2",
+      "title": "全池补充结果与回归交付",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [
+        "U14"
+      ],
+      "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U15",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "build-verified",
+      "updated_at": "2026-12-31T20:53:34 北京",
+      "evidence": [
+        "2026-12-31T20:53:34 北京 qa/research-batch-2/REPORT.md提供30只结果；19原件哈希、1682候选幂等、139匹配字段/28只接入、30同包重算不变、28×390/1366缺文件页面验证及既有回归通过；线上仍632463b，本批未发布"
+      ],
+      "blocked_by": "",
+      "next_action": "本批进入观察；07.txt缺失及未核验候选保留，不自动采集或发布"
+    },
+    {
+      "id": "U16",
+      "version": "3.8.2",
+      "title": "补充资料哈希与内容复核",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [
+        "U15"
+      ],
+      "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U16",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "local-verified",
+      "updated_at": "2026-12-31T22:43:29 北京",
+      "evidence": [
+        "2026-12-31T22:43:29 北京 qa/release3825/attachment-check.json：07.docx/01.txt哈希相同；07.txt为0字节，已保留原件；当前20文件但9有效TXT，1682候选/139相符字段均未增，Word仍私人参考"
+      ],
+      "blocked_by": "",
+      "next_action": "U17执行本次明确授权上线"
+    },
+    {
+      "id": "U17",
+      "version": "3.8.2",
+      "title": "用户授权研究补充版本上线",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [
+        "U16"
+      ],
+      "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U17",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "online-verified",
+      "updated_at": "2026-12-31T22:48:36 北京",
+      "production_commit": "5b0ed3719742bdc17cdb9c1982869b1506f0c3ef",
+      "online_evidence": "qa/release3825/online.json、online-financial.json及assets.json",
+      "evidence": [
+        "2026-12-31T22:48:36 北京 5b0ed37/Actions52984476968成功；真实站3.8.2.5、U模型，30×390/1366及原币财务兜底实测通过；139字段/28证券入包，原始私料不公开；qa/release3825/REPORT.md"
+      ],
+      "blocked_by": "",
+      "next_action": "使用观察期；07 TXT空内容及未核验候选留档，不自动新版本或再次发布"
     }
   ],
-  "release": "生产77c7171 · Actions52764391009成功 · 正式站3.8.2.2",
+  "release": "生产5b0ed37 · Actions52984476968成功 · 正式站3.8.2.5",
   "updated": "2026-12-30T21:58:04 北京",
   "branch": "work",
-  "validation": "qa/release3822/REPORT.md及online.json，390/1366浏览器实测通过。",
-  "need": "无需重复上线确认。ALAB公开使用条件及本人浏览器数据接入仍独立记录，不阻塞本次发布。",
-  "phase": "3.8.2.2已上线并真实站核验，公开29/30，自用30/30，进入观察期。"
+  "validation": "qa/release3825/REPORT.md、deploy.json、online.json、online-financial.json、assets.json；390/1366正式站通过",
+  "need": "07.txt已收到但0字节，01.txt/07.docx为已有重复；其余候选保留待原始证据，不阻塞已验版本。当前无新增可执行任务。",
+  "phase": "U16补充文件复核、U17授权上线并正式站验收完成；观察期"
 }

@@ -221,5 +221,206 @@
       "S09"
     ],
     "acceptance": "本轮用户明确授权；发布已验公开构建29/30，核对A开屏、隐私、导航、时间和真实资源，保留本人数据与ALAB自用渠道"
+  },
+  "U01": {
+    "id": "U01",
+    "version": "3.8.2",
+    "title": "完整股票池矩阵",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [],
+    "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U01",
+    "strictDependencies": true
+  },
+  "U02": {
+    "id": "U02",
+    "version": "3.8.2",
+    "title": "富途附录隔离导入",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [
+      "U01"
+    ],
+    "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U02",
+    "strictDependencies": true
+  },
+  "U03": {
+    "id": "U03",
+    "version": "3.8.2",
+    "title": "身份时点与来源核验",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [
+      "U02"
+    ],
+    "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U03",
+    "strictDependencies": true
+  },
+  "U04": {
+    "id": "U04",
+    "version": "3.8.2",
+    "title": "全池有限补数与推导",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [
+      "U01"
+    ],
+    "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U04",
+    "strictDependencies": true
+  },
+  "U05": {
+    "id": "U05",
+    "version": "3.8.2",
+    "title": "指标模型精简",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [
+      "U03",
+      "U04"
+    ],
+    "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U05",
+    "strictDependencies": true
+  },
+  "U06": {
+    "id": "U06",
+    "version": "3.8.2",
+    "title": "候选配置与权重回归",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [
+      "U05"
+    ],
+    "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U06",
+    "strictDependencies": true
+  },
+  "U07": {
+    "id": "U07",
+    "version": "3.8.2",
+    "title": "全池重算与前端接入",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [
+      "U06"
+    ],
+    "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U07",
+    "strictDependencies": true
+  },
+  "U08": {
+    "id": "U08",
+    "version": "3.8.2",
+    "title": "回归与历史保护",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [
+      "U07"
+    ],
+    "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U08",
+    "strictDependencies": true
+  },
+  "U09": {
+    "id": "U09",
+    "version": "3.8.2",
+    "title": "全池交付与维护",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [
+      "U08"
+    ],
+    "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U09",
+    "strictDependencies": true
+  },
+  "U10": {
+    "id": "U10",
+    "version": "3.8.2",
+    "title": "用户授权3.8.2.4生产发布",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [
+      "U09"
+    ],
+    "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U10",
+    "strictDependencies": true
+  },
+  "U11": {
+    "id": "U11",
+    "version": "3.8.2",
+    "title": "资料索引与当前模块核对",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [],
+    "strictDependencies": true,
+    "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U11"
+  },
+  "U12": {
+    "id": "U12",
+    "version": "3.8.2",
+    "title": "全池资料提取与字段映射",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [
+      "U11"
+    ],
+    "strictDependencies": true,
+    "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U12"
+  },
+  "U13": {
+    "id": "U13",
+    "version": "3.8.2",
+    "title": "定向核验与冲突处置",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [
+      "U12"
+    ],
+    "strictDependencies": true,
+    "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U13"
+  },
+  "U14": {
+    "id": "U14",
+    "version": "3.8.2",
+    "title": "有效资料接入现有计算页面",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [
+      "U13"
+    ],
+    "strictDependencies": true,
+    "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U14"
+  },
+  "U15": {
+    "id": "U15",
+    "version": "3.8.2",
+    "title": "全池补充结果与回归交付",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [
+      "U14"
+    ],
+    "strictDependencies": true,
+    "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U15"
+  },
+  "U16": {
+    "id": "U16",
+    "version": "3.8.2",
+    "title": "补充资料哈希与内容复核",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [
+      "U15"
+    ],
+    "strictDependencies": true,
+    "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U16"
+  },
+  "U17": {
+    "id": "U17",
+    "version": "3.8.2",
+    "title": "用户授权研究补充版本上线",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [
+      "U16"
+    ],
+    "strictDependencies": true,
+    "acceptance": "docs/U_RESEARCH_MAINTENANCE.md #U17"
   }
 }

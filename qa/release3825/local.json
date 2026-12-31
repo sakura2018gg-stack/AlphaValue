@@ -1,0 +1,720 @@
+[
+  {
+    "width": 390,
+    "symbol": "NVDA",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 91.29250294448207
+  },
+  {
+    "width": 390,
+    "symbol": "GOOG",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 89.18774588360446
+  },
+  {
+    "width": 390,
+    "symbol": "MSFT",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 88.55806451612904
+  },
+  {
+    "width": 390,
+    "symbol": "CRDO",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 87.45721390153301
+  },
+  {
+    "width": 390,
+    "symbol": "AMZN",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 81.5436432637571
+  },
+  {
+    "width": 390,
+    "symbol": "ASML",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 390,
+    "symbol": "META",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 81.83870967741936
+  },
+  {
+    "width": 390,
+    "symbol": "MU",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 69.85905711105578
+  },
+  {
+    "width": 390,
+    "symbol": "STX",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 71.00752883853356
+  },
+  {
+    "width": 390,
+    "symbol": "SKHY",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 390,
+    "symbol": "ALAB",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 390,
+    "symbol": "AVGO",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 79.60689922438358
+  },
+  {
+    "width": 390,
+    "symbol": "GLW",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 63.48387096774194
+  },
+  {
+    "width": 390,
+    "symbol": "01810",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 390,
+    "symbol": "300502",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 82.42945692175256
+  },
+  {
+    "width": 390,
+    "symbol": "300308",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 88.92330443727406
+  },
+  {
+    "width": 390,
+    "symbol": "MDT",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 80.26129032258065
+  },
+  {
+    "width": 390,
+    "symbol": "300476",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 84.49103524060143
+  },
+  {
+    "width": 390,
+    "symbol": "DELL",
+    "version": "u-2026.12.31-v1",
+    "decision": "风险较高",
+    "modules": [
+      "growth",
+      "valuation"
+    ],
+    "score": null
+  },
+  {
+    "width": 390,
+    "symbol": "600036",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 68.71564906774933
+  },
+  {
+    "width": 390,
+    "symbol": "300866",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 57.12454105520812
+  },
+  {
+    "width": 390,
+    "symbol": "600183",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 93.68614656289434
+  },
+  {
+    "width": 390,
+    "symbol": "601899",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 60.4741935483871
+  },
+  {
+    "width": 390,
+    "symbol": "000333",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 40.28904970222277
+  },
+  {
+    "width": 390,
+    "symbol": "002594",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 67.52580645161291
+  },
+  {
+    "width": 390,
+    "symbol": "V",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 51.79749817344522
+  },
+  {
+    "width": 390,
+    "symbol": "300408",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 95.73177686686866
+  },
+  {
+    "width": 390,
+    "symbol": "300395",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 73.66388011083313
+  },
+  {
+    "width": 390,
+    "symbol": "ABBV",
+    "version": "u-2026.12.31-v1",
+    "decision": "风险较高",
+    "modules": [
+      "growth",
+      "valuation"
+    ],
+    "score": null
+  },
+  {
+    "width": 390,
+    "symbol": "300124",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 390,
+    "errors": [],
+    "requests": 63,
+    "externalRequests": []
+  },
+  {
+    "width": 1366,
+    "symbol": "NVDA",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 91.29250294448207
+  },
+  {
+    "width": 1366,
+    "symbol": "GOOG",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 89.18774588360446
+  },
+  {
+    "width": 1366,
+    "symbol": "MSFT",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 88.55806451612904
+  },
+  {
+    "width": 1366,
+    "symbol": "CRDO",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 87.45721390153301
+  },
+  {
+    "width": 1366,
+    "symbol": "AMZN",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 81.5436432637571
+  },
+  {
+    "width": 1366,
+    "symbol": "ASML",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 1366,
+    "symbol": "META",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 81.83870967741936
+  },
+  {
+    "width": 1366,
+    "symbol": "MU",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 69.85905711105578
+  },
+  {
+    "width": 1366,
+    "symbol": "STX",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 71.00752883853356
+  },
+  {
+    "width": 1366,
+    "symbol": "SKHY",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 1366,
+    "symbol": "ALAB",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 1366,
+    "symbol": "AVGO",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 79.60689922438358
+  },
+  {
+    "width": 1366,
+    "symbol": "GLW",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 63.48387096774194
+  },
+  {
+    "width": 1366,
+    "symbol": "01810",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 1366,
+    "symbol": "300502",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 82.42945692175256
+  },
+  {
+    "width": 1366,
+    "symbol": "300308",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 88.92330443727406
+  },
+  {
+    "width": 1366,
+    "symbol": "MDT",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 80.26129032258065
+  },
+  {
+    "width": 1366,
+    "symbol": "300476",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 84.49103524060143
+  },
+  {
+    "width": 1366,
+    "symbol": "DELL",
+    "version": "u-2026.12.31-v1",
+    "decision": "风险较高",
+    "modules": [
+      "growth",
+      "valuation"
+    ],
+    "score": null
+  },
+  {
+    "width": 1366,
+    "symbol": "600036",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 68.71564906774933
+  },
+  {
+    "width": 1366,
+    "symbol": "300866",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 57.12454105520812
+  },
+  {
+    "width": 1366,
+    "symbol": "600183",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 93.68614656289434
+  },
+  {
+    "width": 1366,
+    "symbol": "601899",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 60.4741935483871
+  },
+  {
+    "width": 1366,
+    "symbol": "000333",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 40.28904970222277
+  },
+  {
+    "width": 1366,
+    "symbol": "002594",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 67.52580645161291
+  },
+  {
+    "width": 1366,
+    "symbol": "V",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 51.79749817344522
+  },
+  {
+    "width": 1366,
+    "symbol": "300408",
+    "version": "u-2026.12.31-v1",
+    "decision": "重点关注",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 95.73177686686866
+  },
+  {
+    "width": 1366,
+    "symbol": "300395",
+    "version": "u-2026.12.31-v1",
+    "decision": "观察",
+    "modules": [
+      "quality",
+      "growth",
+      "valuation"
+    ],
+    "score": 73.66388011083313
+  },
+  {
+    "width": 1366,
+    "symbol": "ABBV",
+    "version": "u-2026.12.31-v1",
+    "decision": "风险较高",
+    "modules": [
+      "growth",
+      "valuation"
+    ],
+    "score": null
+  },
+  {
+    "width": 1366,
+    "symbol": "300124",
+    "version": "u-2026.12.31-v1",
+    "decision": "数据不足",
+    "modules": [
+      "quality",
+      "growth"
+    ],
+    "score": null
+  },
+  {
+    "width": 1366,
+    "errors": [],
+    "requests": 63,
+    "externalRequests": []
+  }
+]

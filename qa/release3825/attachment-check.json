@@ -1,0 +1,32 @@
+{
+  "files": [
+    {
+      "file": "07.docx",
+      "sha256": "364e0f018e59e8491c71ffd3de79bab5cac33bfa2cc2acde463a23a3bcc3a72c",
+      "bytes": 113868,
+      "sameExistingHash": true,
+      "result": "与既有文件相同，不重复导入"
+    },
+    {
+      "file": "07.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "sameExistingHash": true,
+      "result": "已收到空文件，无可核验正文"
+    },
+    {
+      "file": "01.txt",
+      "sha256": "abd97e5192a8566e93c66409842e9d330cbe83e05bddbf900d7daaf22acb9f48",
+      "bytes": 62926,
+      "sameExistingHash": true,
+      "result": "与既有文件相同，不重复导入"
+    }
+  ],
+  "currentFileCount": 20,
+  "usableTXTCount": 9,
+  "numericCandidates": 1682,
+  "fieldsReused": 139,
+  "affectedSecurities": 28,
+  "weightsChanged": false,
+  "independentSourcesAdded": 0
+}

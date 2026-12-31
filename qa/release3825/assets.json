@@ -1,0 +1,278 @@
+{
+  "appVersion": "3.8.2.5",
+  "modelVersion": "u-2026.12.31-v1",
+  "logoActual": 29,
+  "pool": 30,
+  "coverage": 0.9666666666666667,
+  "missing": [
+    "ALAB"
+  ],
+  "rows": [
+    {
+      "symbol": "NVDA",
+      "images": [
+        {
+          "src": "assets/logos/normalized/US-NVDA.png?v=8c362864ee40",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "GOOG",
+      "images": [
+        {
+          "src": "assets/logos/normalized/US-GOOG.png?v=d94e1ffc8f31",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "MSFT",
+      "images": [
+        {
+          "src": "assets/logos/normalized/US-MSFT.png?v=ab68ae54d869",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "CRDO",
+      "images": [
+        {
+          "src": "assets/logos/normalized/US-CRDO.png?v=d8f597187ee8",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "AMZN",
+      "images": [
+        {
+          "src": "assets/logos/normalized/US-AMZN.png?v=e7585a084402",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "ASML",
+      "images": [
+        {
+          "src": "assets/logos/normalized/US-ASML.png?v=1217981b3bdf",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "META",
+      "images": [
+        {
+          "src": "assets/logos/normalized/US-META.png?v=93f3d7cc25da",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "MU",
+      "images": [
+        {
+          "src": "assets/logos/normalized/US-MU.png?v=5db1dc900f1a",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "STX",
+      "images": [
+        {
+          "src": "assets/logos/normalized/US-STX.png?v=fa42452603eb",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "SKHY",
+      "images": [
+        {
+          "src": "assets/logos/normalized/US-SKHY.png?v=710f8dba9acb",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "ALAB",
+      "images": []
+    },
+    {
+      "symbol": "AVGO",
+      "images": [
+        {
+          "src": "assets/logos/normalized/US-AVGO.png?v=f965893022c4",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "GLW",
+      "images": [
+        {
+          "src": "assets/logos/normalized/US-GLW.png?v=ac9ccd10e017",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "01810",
+      "images": [
+        {
+          "src": "assets/logos/normalized/HK-01810.png?v=c37d22773276",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "300502",
+      "images": [
+        {
+          "src": "assets/logos/normalized/CN-300502.png?v=0ff8a004c1bd",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "300308",
+      "images": [
+        {
+          "src": "assets/logos/normalized/CN-300308.png?v=78e661d1b7bc",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "MDT",
+      "images": [
+        {
+          "src": "assets/logos/normalized/US-MDT.png?v=7ee9b9503317",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "300476",
+      "images": [
+        {
+          "src": "assets/logos/normalized/CN-300476.png?v=d0547a25f818",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "DELL",
+      "images": [
+        {
+          "src": "assets/logos/normalized/US-DELL.png?v=fe166f593c16",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "600036",
+      "images": [
+        {
+          "src": "assets/logos/normalized/CN-600036.png?v=6251b2ec407b",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "300866",
+      "images": [
+        {
+          "src": "assets/logos/normalized/CN-300866.png?v=bc18f23cf75b",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "600183",
+      "images": [
+        {
+          "src": "assets/logos/normalized/CN-600183.png?v=daf464bfe83d",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "601899",
+      "images": [
+        {
+          "src": "assets/logos/normalized/CN-601899.png?v=532c9695f506",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "000333",
+      "images": [
+        {
+          "src": "assets/logos/normalized/CN-000333.png?v=ef56ef8ccb1c",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "002594",
+      "images": [
+        {
+          "src": "assets/logos/normalized/CN-002594.png?v=f2c2c8bbbef1",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "V",
+      "images": [
+        {
+          "src": "assets/logos/normalized/US-V.png?v=116a5ff593f3",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "300408",
+      "images": [
+        {
+          "src": "assets/logos/normalized/CN-300408.png?v=e4032c3b9c73",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "300395",
+      "images": [
+        {
+          "src": "assets/logos/normalized/CN-300395.png?v=870b1bb247fe",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "ABBV",
+      "images": [
+        {
+          "src": "assets/logos/normalized/US-ABBV.png?v=a64f12dadb36",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "symbol": "300124",
+      "images": [
+        {
+          "src": "assets/logos/normalized/CN-300124.png?v=821996948e94",
+          "width": 256
+        }
+      ]
+    }
+  ],
+  "swCache": "av-3825-release"
+}

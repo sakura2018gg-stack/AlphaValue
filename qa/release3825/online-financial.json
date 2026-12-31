@@ -1,0 +1,50 @@
+[
+  {
+    "width": 390,
+    "symbol": "GOOG",
+    "unit": "亿美元",
+    "financialFallback": true,
+    "tabRequests": 0,
+    "tableCollapsed": true
+  },
+  {
+    "width": 390,
+    "symbol": "ASML",
+    "unit": "亿欧元",
+    "financialFallback": true,
+    "tabRequests": 0,
+    "tableCollapsed": true
+  },
+  {
+    "width": 390,
+    "symbol": "SKHY",
+    "unit": "亿韩元",
+    "financialFallback": true,
+    "tabRequests": 0,
+    "tableCollapsed": true
+  },
+  {
+    "width": 1366,
+    "symbol": "GOOG",
+    "unit": "亿美元",
+    "financialFallback": true,
+    "tabRequests": 0,
+    "tableCollapsed": true
+  },
+  {
+    "width": 1366,
+    "symbol": "ASML",
+    "unit": "亿欧元",
+    "financialFallback": true,
+    "tabRequests": 0,
+    "tableCollapsed": true
+  },
+  {
+    "width": 1366,
+    "symbol": "SKHY",
+    "unit": "亿韩元",
+    "financialFallback": true,
+    "tabRequests": 0,
+    "tableCollapsed": true
+  }
+]
