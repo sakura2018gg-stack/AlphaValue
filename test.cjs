@@ -181,3 +181,5 @@ for(const [t,z] of Object.entries(cnSeed)){
 assert.equal(cnSeed['600036'].PB_MRQ.toFixed(2),'0.94')
 assert.equal(cnSeed['000333'].PE_TTM.toFixed(2),'15.09')
 console.log('A-share price, date and multiple checks passed')
+
+require('./qa/supplement.cjs')

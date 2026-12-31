@@ -1,0 +1,1302 @@
+{
+  "schema": 1,
+  "modelVersion": "u-2026.12.31-v1",
+  "records": {
+    "GOOG": {
+      "symbol": "GOOG",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2024-01-31",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22GOOG.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 257637
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2025-02-05",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22GOOG.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 282836
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2026-02-05",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22GOOG.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 307394
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2026-02-05",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22GOOG.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 350018
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-02-05",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22GOOG.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 402836,
+          "net": 132170
+        }
+      ],
+      "admittedFields": 6
+    },
+    "NVDA": {
+      "symbol": "NVDA",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-02-01",
+          "end": "2022-01-30",
+          "filed": "2024-02-21",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22NVDA.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 26914
+        },
+        {
+          "start": "2022-01-31",
+          "end": "2023-01-29",
+          "filed": "2025-02-26",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22NVDA.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 26974
+        },
+        {
+          "start": "2023-01-30",
+          "end": "2024-01-28",
+          "filed": "2026-02-25",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22NVDA.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 60922
+        },
+        {
+          "start": "2024-01-29",
+          "end": "2025-01-26",
+          "filed": "2026-02-25",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22NVDA.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 130497
+        },
+        {
+          "start": "2025-01-27",
+          "end": "2026-01-25",
+          "filed": "2026-02-25",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22NVDA.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 215938,
+          "net": 120067
+        }
+      ],
+      "admittedFields": 6
+    },
+    "MSFT": {
+      "symbol": "MSFT",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-07-01",
+          "end": "2022-06-30",
+          "filed": "2024-07-30",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MSFT.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 198270
+        },
+        {
+          "start": "2022-07-01",
+          "end": "2023-06-30",
+          "filed": "2025-07-30",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MSFT.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 211915
+        },
+        {
+          "start": "2023-07-01",
+          "end": "2024-06-30",
+          "filed": "2026-07-29",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MSFT.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 245122
+        },
+        {
+          "start": "2024-07-01",
+          "end": "2025-06-30",
+          "filed": "2026-07-29",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MSFT.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 281724
+        },
+        {
+          "start": "2025-07-01",
+          "end": "2026-06-30",
+          "filed": "2026-07-29",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MSFT.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 331839,
+          "net": 133749
+        }
+      ],
+      "admittedFields": 6
+    },
+    "AVGO": {
+      "symbol": "AVGO",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-11-01",
+          "end": "2022-10-30",
+          "filed": "2024-12-20",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22AVGO.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 33203
+        },
+        {
+          "start": "2022-10-31",
+          "end": "2023-10-29",
+          "filed": "2025-12-18",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22AVGO.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 35819
+        },
+        {
+          "start": "2023-10-30",
+          "end": "2024-11-03",
+          "filed": "2026-12-16",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22AVGO.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 51574
+        },
+        {
+          "start": "2024-11-04",
+          "end": "2025-11-02",
+          "filed": "2026-12-16",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22AVGO.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 63887
+        },
+        {
+          "start": "2025-11-03",
+          "end": "2026-11-01",
+          "filed": "2026-12-16",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22AVGO.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 106531,
+          "net": 45466
+        }
+      ],
+      "admittedFields": 6
+    },
+    "ASML": {
+      "symbol": "ASML",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2024-02-14",
+          "unit": "EUR",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22ASML.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 18611
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2025-03-05",
+          "unit": "EUR",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22ASML.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 21173.4
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2026-02-25",
+          "unit": "EUR",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22ASML.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 27558.5
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2026-02-25",
+          "unit": "EUR",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22ASML.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 28262.9
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-02-25",
+          "unit": "EUR",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22ASML.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 32667.3,
+          "net": 9609.4
+        }
+      ],
+      "admittedFields": 6
+    },
+    "AMZN": {
+      "symbol": "AMZN",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2024-02-02",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22AMZN.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 469822
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2024-02-02",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22AMZN.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 513983
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2026-02-06",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22AMZN.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 574785
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2026-02-06",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22AMZN.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 637959
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-02-06",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22AMZN.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 716924,
+          "net": 77670
+        }
+      ],
+      "admittedFields": 6
+    },
+    "DELL": {
+      "symbol": "DELL",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2022-01-29",
+          "end": "2023-02-03",
+          "filed": "2025-03-25",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22DELL.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 102301
+        },
+        {
+          "start": "2023-02-04",
+          "end": "2024-02-02",
+          "filed": "2026-03-16",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22DELL.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 88425
+        },
+        {
+          "start": "2024-02-03",
+          "end": "2025-01-31",
+          "filed": "2026-03-16",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22DELL.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 95567
+        },
+        {
+          "start": "2025-02-01",
+          "end": "2026-01-30",
+          "filed": "2026-03-16",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22DELL.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 113538,
+          "net": 5936
+        }
+      ],
+      "admittedFields": 5
+    },
+    "CRDO": {
+      "symbol": "CRDO",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-05-01",
+          "end": "2022-04-30",
+          "filed": "2024-06-24",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22CRDO.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 106.477
+        },
+        {
+          "start": "2022-05-01",
+          "end": "2023-04-29",
+          "filed": "2025-07-02",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22CRDO.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 184.194
+        },
+        {
+          "start": "2023-04-30",
+          "end": "2024-04-27",
+          "filed": "2026-06-15",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22CRDO.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 192.97
+        },
+        {
+          "start": "2024-04-28",
+          "end": "2025-05-03",
+          "filed": "2026-06-15",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22CRDO.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 436.775
+        },
+        {
+          "start": "2025-05-04",
+          "end": "2026-05-02",
+          "filed": "2026-06-15",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22CRDO.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 1335.116,
+          "net": 472.279
+        }
+      ],
+      "admittedFields": 6
+    },
+    "MU": {
+      "symbol": "MU",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-09-03",
+          "end": "2022-09-01",
+          "filed": "2024-10-04",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MU.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 30758
+        },
+        {
+          "start": "2022-09-02",
+          "end": "2023-08-31",
+          "filed": "2025-10-03",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MU.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 15540
+        },
+        {
+          "start": "2023-09-01",
+          "end": "2024-08-29",
+          "filed": "2026-10-09",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MU.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 25111
+        },
+        {
+          "start": "2024-08-30",
+          "end": "2025-08-28",
+          "filed": "2026-10-09",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MU.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 37378
+        },
+        {
+          "start": "2025-08-29",
+          "end": "2026-09-03",
+          "filed": "2026-10-09",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MU.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 133188,
+          "net": 84969
+        }
+      ],
+      "admittedFields": 6
+    },
+    "V": {
+      "symbol": "V",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-10-01",
+          "end": "2022-09-30",
+          "filed": "2024-11-13",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22V.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 29310
+        },
+        {
+          "start": "2022-10-01",
+          "end": "2023-09-30",
+          "filed": "2025-11-06",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22V.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 32653
+        },
+        {
+          "start": "2023-10-01",
+          "end": "2024-09-30",
+          "filed": "2026-11-05",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22V.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 35926
+        },
+        {
+          "start": "2024-10-01",
+          "end": "2025-09-30",
+          "filed": "2026-11-05",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22V.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 40000
+        },
+        {
+          "start": "2025-10-01",
+          "end": "2026-09-30",
+          "filed": "2026-11-05",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22V.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 45903,
+          "net": 23504
+        }
+      ],
+      "admittedFields": 6
+    },
+    "SKHY": {
+      "symbol": "SKHY",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-07-10",
+          "unit": "KRW",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22SKHY.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 97146675,
+          "net": 42919287
+        }
+      ],
+      "admittedFields": 2
+    },
+    "STX": {
+      "symbol": "STX",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-07-02",
+          "end": "2022-07-01",
+          "filed": "2024-08-02",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22STX.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 11661
+        },
+        {
+          "start": "2022-07-02",
+          "end": "2023-06-30",
+          "filed": "2025-08-01",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22STX.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 7384
+        },
+        {
+          "start": "2023-07-01",
+          "end": "2024-06-28",
+          "filed": "2026-08-04",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22STX.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 6551
+        },
+        {
+          "start": "2024-06-29",
+          "end": "2025-06-27",
+          "filed": "2026-08-04",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22STX.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 9097
+        },
+        {
+          "start": "2025-06-28",
+          "end": "2026-07-03",
+          "filed": "2026-08-04",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22STX.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 12195,
+          "net": 3184
+        }
+      ],
+      "admittedFields": 6
+    },
+    "MDT": {
+      "symbol": "MDT",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-05-01",
+          "end": "2022-04-29",
+          "filed": "2024-06-20",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MDT.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 31686
+        },
+        {
+          "start": "2022-04-30",
+          "end": "2023-04-28",
+          "filed": "2025-06-20",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MDT.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 31227
+        },
+        {
+          "start": "2023-04-29",
+          "end": "2024-04-26",
+          "filed": "2026-06-18",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MDT.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 32364
+        },
+        {
+          "start": "2024-04-27",
+          "end": "2025-04-25",
+          "filed": "2026-06-18",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MDT.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 33537
+        },
+        {
+          "start": "2025-04-26",
+          "end": "2026-04-24",
+          "filed": "2026-06-18",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22MDT.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 36364,
+          "net": 4801
+        }
+      ],
+      "admittedFields": 6
+    },
+    "GLW": {
+      "symbol": "GLW",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2024-02-12",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22GLW.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 14082
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2025-02-13",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22GLW.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 14189
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2026-02-12",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22GLW.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 12588
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2026-02-12",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22GLW.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 13118
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-02-12",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22GLW.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 15629,
+          "net": 1596
+        }
+      ],
+      "admittedFields": 6
+    },
+    "ABBV": {
+      "symbol": "ABBV",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2024-02-20",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22ABBV.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 56197
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2025-02-14",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22ABBV.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 58054
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2026-02-20",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22ABBV.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 54318
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2026-02-20",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22ABBV.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 56334
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-02-20",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22ABBV.N%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 61160
+        }
+      ],
+      "admittedFields": 5
+    },
+    "ALAB": {
+      "symbol": "ALAB",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2026-02-20",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22ALAB.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 396.29
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-02-20",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22ALAB.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 852.525,
+          "net": 219.134
+        }
+      ],
+      "admittedFields": 3
+    },
+    "META": {
+      "symbol": "META",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2024-02-02",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22META.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 117929
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2025-01-30",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22META.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 116609
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2026-01-29",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22META.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 134902
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2026-01-29",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22META.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 164501
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "unit": "USD",
+          "kind": "FY",
+          "source": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_USF10_FN_GMAININDICATOR&columns=ALL&filter=(SECUCODE%3D%22META.O%22)&pageSize=48&sortColumns=REPORT_DATE&sortTypes=-1",
+          "revenue": 200966,
+          "net": 60458
+        }
+      ],
+      "admittedFields": 6
+    },
+    "300308": {
+      "symbol": "300308",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2022-04-25",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300308%22)",
+          "revenue": 7695.404805689999
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2023-04-24",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300308%22)",
+          "revenue": 9641.79476608
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-04-22",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300308%22)",
+          "revenue": 10717.98447103
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2025-04-21",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300308%22)",
+          "revenue": 23862.15973837
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-03-31",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300308%22)",
+          "revenue": 38239.935640669995
+        }
+      ],
+      "admittedFields": 5
+    },
+    "300395": {
+      "symbol": "300395",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2022-04-27",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300395%22)",
+          "net": 370.12031795
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2023-04-20",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300395%22)",
+          "net": 488.86737819999996
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-04-24",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300395%22)",
+          "net": 537.6477201900001
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2025-04-22",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300395%22)",
+          "net": 314.21386103
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-04-24",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300395%22)",
+          "net": 443.18196944
+        }
+      ],
+      "admittedFields": 5
+    },
+    "300408": {
+      "symbol": "300408",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2023-04-24",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300408%22)",
+          "net": 1504.7059509
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-04-27",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300408%22)",
+          "net": 1580.98598513
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-03-28",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300408%22)",
+          "net": 2618.38430384
+        }
+      ],
+      "admittedFields": 3
+    },
+    "300476": {
+      "symbol": "300476",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2022-04-28",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300476%22)",
+          "net": 670.4246947400001
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2023-04-20",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300476%22)",
+          "net": 790.64575025
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-04-19",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300476%22)",
+          "net": 671.34637008
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2025-03-29",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300476%22)",
+          "net": 1154.43109785
+        }
+      ],
+      "admittedFields": 4
+    },
+    "300502": {
+      "symbol": "300502",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2022-04-22",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300502%22)",
+          "net": 661.92613905
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2023-04-27",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300502%22)",
+          "net": 903.58109081
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-04-23",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300502%22)",
+          "net": 688.36109512
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-04-24",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300502%22)",
+          "revenue": 24841.85484022
+        }
+      ],
+      "admittedFields": 4
+    },
+    "300866": {
+      "symbol": "300866",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2022-04-12",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300866%22)",
+          "net": 981.72723706
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2025-04-29",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300866%22)",
+          "revenue": 24710.08032934
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-04-10",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22300866%22)",
+          "revenue": 30514.40337692
+        }
+      ],
+      "admittedFields": 3
+    },
+    "600036": {
+      "symbol": "600036",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-03-26",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22600036%22)",
+          "revenue": 339123
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2025-03-26",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22600036%22)",
+          "revenue": 337488
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-03-28",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22600036%22)",
+          "revenue": 337532
+        }
+      ],
+      "admittedFields": 3
+    },
+    "600183": {
+      "symbol": "600183",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2022-03-29",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22600183%22)",
+          "revenue": 20274.26297787
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2023-03-29",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22600183%22)",
+          "revenue": 18014.44222242
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-03-29",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22600183%22)",
+          "revenue": 16586.0728088
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2025-03-29",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22600183%22)",
+          "revenue": 20388.330213560002
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-04-25",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22600183%22)",
+          "revenue": 28431.138459439997
+        }
+      ],
+      "admittedFields": 5
+    },
+    "601899": {
+      "symbol": "601899",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2022-03-19",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22601899%22)",
+          "revenue": 225102.488592
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2023-03-25",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22601899%22)",
+          "revenue": 270328.998459
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-03-23",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22601899%22)",
+          "revenue": 293403.242878
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2025-03-22",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22601899%22)",
+          "revenue": 303639.957153
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-03-21",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22601899%22)",
+          "revenue": 349079.082852
+        }
+      ],
+      "admittedFields": 5
+    },
+    "000333": {
+      "symbol": "000333",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-03-28",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22000333%22)",
+          "net": 33719.935
+        }
+      ],
+      "admittedFields": 1
+    },
+    "002594": {
+      "symbol": "002594",
+      "sourceChain": "existing-dated-cache-crosschecked-with-TXT-not-independent",
+      "reports": [
+        {
+          "start": "2021-01-01",
+          "end": "2021-12-31",
+          "filed": "2022-03-30",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22002594%22)",
+          "revenue": 216142.395,
+          "net": 3045.188
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-12-31",
+          "filed": "2023-03-29",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22002594%22)",
+          "revenue": 424060.635
+        },
+        {
+          "start": "2023-01-01",
+          "end": "2023-12-31",
+          "filed": "2024-03-27",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22002594%22)",
+          "revenue": 602315.354,
+          "net": 30040.811
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "filed": "2025-03-25",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22002594%22)",
+          "revenue": 777102.455,
+          "net": 40254.346
+        },
+        {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "filed": "2026-03-28",
+          "unit": "CNY",
+          "kind": "FY",
+          "source": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=ALL&sortColumns=REPORTDATE&sortTypes=-1&pageSize=48&filter=(SECURITY_CODE%3D%22002594%22)",
+          "revenue": 803964.958
+        }
+      ],
+      "admittedFields": 8
+    }
+  },
+  "note": "仅复用已存在的同财年、同币种、同单位、数值相符的日期化来源；没有将AI回答视作独立核验"
+}

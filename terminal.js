@@ -131,6 +131,7 @@ function mini(name, arr, unit) {
  <details><summary>明细</summary>${arr.map((x) => `<div class="line"><small>${x[0]}</small>${fmt(x[1])}</div>`).join('')}</details></section>`
 }
 function financialPanel(el, d, t) {
+  if(typeof AVSupplement!=='undefined')d=AVSupplement.merge(d,t,researchSupplement)
   const g = pack.leadership?.[t],
     sec = d.sec?.length > 0,
     data = sec ? d.sec : d.reports || []
@@ -188,7 +189,7 @@ function financialPanel(el, d, t) {
               if(!den&&!['eps','shares'].includes(k)){
                 const valid=points.map(x=>x[1]).filter(finite)
                 const useYi=true
-                const currency={USD:'美元',HKD:'港元',CNY:'元人民币'}[unit]
+                const currency={USD:'美元',HKD:'港元',CNY:'元人民币',EUR:'欧元',KRW:'韩元'}[unit]
                 values=points.map(([date,v])=>[date,currency&&finite(v)?v*(useYi?.01:100):null])
                 label=currency?(useYi?'亿':'万')+currency:'币种待核'
               }
@@ -202,7 +203,7 @@ function financialPanel(el, d, t) {
       start = full.find(
         (x) => Math.abs(Date.parse(end.end) - Date.parse(x.end) - 1826 * 86400000) < 12 * 86400000,
       )
-    const table=rows.length&&rows.every(r=>r.unit===unit)&&['CNY','USD','HKD'].includes(unit)?
+    const table=rows.length&&rows.every(r=>r.unit===unit)&&['CNY','USD','HKD','EUR','KRW'].includes(unit)?
       `<details class="ledger"><summary>完整财务表 · ${kind}</summary>
       ${rows.slice().reverse().map(r=>'<h3>'+esc(r.start)+' 至 '+esc(r.end)+'</h3>'+metrics.map(([label,key,den])=>{
         const multiple=['interest','currentDebt'].includes(den)
@@ -223,8 +224,8 @@ function financialPanel(el, d, t) {
  ${data.length ? `<div class="tools">${tabs.map(([k, n], i) => `<button data-tab="${i}" class="${i === idx ? 'active' : ''}">${k === 'FY' ? n + ' 年' : k === 'Q' ? n + ' 季' : k === 'YTD' ? '累计' : k}</button>`).join('')}</div>` : ''}
  <small>${(sec ? d.secFailed : d.finFailed) || d.offline ? '历史源异常 · ' : ''}${charts ? sourceLink(sec ? d.secSource : d.finSource, sec ? 'SEC · US GAAP' : '东方财富') + ' · ' + kind + ' · ' + rows.length + ' 期' : '缺少可比报表，不填补缺期'}</small>
  ${compound}<div class="fin">${charts}</div>${table}
- ${kind === 'FY' && g?.margin && g?.dil ? `<p>${sourceLink(g.financial, '财务表')}</p><div class="fin">${mini('营业利润率', g.margin.slice(-n), '%')}${mini('净稀释', g.dil.slice(-n), '%')}</div>` : ''}
- <details><summary>报告日期及口径说明</summary>${rows.map((x) => '<small>' + esc(x.start) + ' – ' + esc(x.end) + ' · 披露 ' + esc(x.filed || '—') + '</small><br>').join('')}<p>自由现金流为经营现金流减购建固定资产支出，流动比率为流动资产除以流动负债。FY 为完整财年，Q 仅取独立季度，TTM 为四个连续单季之和。归母净利率为归母净利润除以营业收入。会计准则以原报表为准。净稀释为正表示股数增加。</p></details>`
+ ${kind === 'FY' && !d.supplementFields && g?.margin && g?.dil ? `<p>${sourceLink(g.financial, '财务表')}</p><div class="fin">${mini('营业利润率', g.margin.slice(-n), '%')}${mini('净稀释', g.dil.slice(-n), '%')}</div>` : ''}
+ <details><summary>报告日期及口径说明</summary>${d.supplementFields?'<p>'+esc(d.supplementBasis)+'</p>':''}${rows.map((x) => '<small>' + esc(x.start) + ' – ' + esc(x.end) + ' · 披露 ' + esc(x.filed || '—') + '</small><br>').join('')}<p>自由现金流为经营现金流减购建固定资产支出，流动比率为流动资产除以流动负债。FY 为完整财年，Q 仅取独立季度，TTM 为四个连续单季之和。归母净利率为归母净利润除以营业收入。会计准则以原报表为准。净稀释为正表示股数增加。</p></details>`
     el.querySelectorAll('[data-tab]').forEach((b) => (b.onclick = () => render(+b.dataset.tab)))
   }
   render(1)
@@ -263,6 +264,7 @@ function readPanels(panel,t,force=false){
     if (!price.isConnected) return
     if (d.imported?.length && (!d.bars?.length || d.imported.at(-1).time >= d.bars.at(-1).time))
       d = { ...d, bars: d.imported, sourceName: '授权导入', source: d.importSource, failed: false }
+    if(typeof AVSupplement!=='undefined')d=AVSupplement.merge(d,t,researchSupplement)
     const q=pack.quotes[t]
     if(d.ratings?.length||d.reports?.length)showLab(panel,t,d)
     else panel.querySelector('[data-lab]').data=d
