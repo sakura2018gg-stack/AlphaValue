@@ -4036,11 +4036,36 @@
       "base": "6c1bf72c05ee1eef913049a65f3f1b4e12eeb0e5",
       "paths": "M 192.png\n M 512.png\n M AGENTS.md\n M DESIGN_SYSTEM.md\n M PROGRESS.md\n M ROADMAP.md\n M app.html\n M archive.cjs\n M assets/logos/NOTICE.txt\n M assets/logos/audit.json\n M assets/logos/normalized/US-GOOG.png\n M build.cjs\n M components.css\n M docs/LEAN.md\n M docs/decisions.md\n M docs/task-overrides.json\n M docs/tasks.json\n M lab.js\n M manifest.webmanifest\n M pipeline.cjs\n M progress.cjs\n M research-ui.js\n M startup.html\n M sw.js\n M terminal.js\n M test.cjs\n M ui.js\n?? assets/brand/\n?? assets/logos/original/US-GOOG-G.svg\n?? assets/philosophy-evidence.json\n?? assets/research-facts.json\n?? assets/research-supplement.json\n?? assets/u-extra-facts.json\n?? assets/u-model-inputs.json\n?? assets/u-pool-order.json\n?? docs/AlphaValue_Data_Model_Revision.md\n?? docs/AlphaValue_Launch_G_Research_Patch.md\n?? docs/design-references/\n?? model-revision.cjs\n?? models/\n?? philosophy.js\n?? qa/launch-02-r1/\n?? qa/opening-lift/\n?? qa/philosophy/\n?? qa/release3824/\n?? qa/release3825/\n?? qa/research-batch-2/\n?? qa/supplement.cjs\n?? qa/tpatch/\n?? qa/u-revision/\n?? research-model.js\n?? research-supplement.js\n?? scripts/\n?? u-model-ui.js",
       "last_test": "qa/launch-02-r1/REPORT.md：真实2199.772ms、清晰566.5ms、先品牌后背景退场、十类降级与缓存/账本保护通过；初段178ms长任务记录；snapshot与任务回归通过，仅本地"
+    },
+    {
+      "id": "LAUNCH-02-RELEASE",
+      "version": "3.8.2",
+      "title": "已验收开屏版本授权上线",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [
+        "LAUNCH-02"
+      ],
+      "strictDependencies": true,
+      "acceptance": "3.8.2.6独立公开构建、CI成功、真实站点开屏/理念/缓存及账本保护；qa/release3826/REPORT.md",
+      "status": "VERIFY",
+      "revision": 1,
+      "evidence": [
+        "2027-01-02T21:07:03 北京 qa/release3826：snapshot/qa/test、30只理念板块390/1366、2200ms开屏、旧生产缓存升级及账本/数据缓存保护通过；公开原始资料扫描通过"
+      ],
+      "blocked_by": "",
+      "next_action": "推送已授权3.8.2.6，核验CI与真实站点",
+      "updated_at": "2027-01-02T21:07:03 北京",
+      "delivery": "build-verified",
+      "branch": "release-3826",
+      "base": "86ae20f1349e1c330929c04dbdcfde68433488a5",
+      "paths": "M AGENTS.md\n M PROGRESS.md\n M app.html\n M docs/decisions.md\n M docs/task-overrides.json\n M docs/tasks.json\n M manifest.webmanifest\n?? qa/release3826/",
+      "last_test": "qa/release3826：snapshot/qa/test、30只理念板块390/1366、2200ms开屏、旧生产缓存升级及账本/数据缓存保护通过；公开原始资料扫描通过"
     }
   ],
   "release": "生产5b0ed37 · Actions52984476968成功 · 正式站3.8.2.5",
-  "updated": "2027-01-02T16:05:58 北京",
-  "branch": "launch-02-r1",
+  "updated": "2027-01-02T21:07:03 北京",
+  "branch": "release-3826",
   "validation": "qa/launch-02-r1/REPORT.md：2199.772ms/48px，清晰566.5ms，退场无重影及布局偏移；异常/缓存/账本保护通过；初段长任务178ms保留报告。",
   "need": "本轮无生产发布授权；U21A仅待可读取分镜原件归档，不阻塞动画。",
   "phase": "LAUNCH-02修订1本地构建与真实运行验收通过，未发布"

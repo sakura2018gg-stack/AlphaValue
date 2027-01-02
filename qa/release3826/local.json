@@ -1,0 +1,114 @@
+[
+  {
+    "width": 390,
+    "release": "3.8.2.6",
+    "opening": {
+      "version": "launch-02-r1",
+      "documentHandled": true,
+      "targetMs": 2200,
+      "liftPx": 48,
+      "setupAt": 301,
+      "readyAt": 625.1999999955297,
+      "startedAt": 441.5309999967576,
+      "endedAt": 2641.7999999970198,
+      "reason": "complete",
+      "timeline": {
+        "logoReveal": [
+          0,
+          280
+        ],
+        "logoLift": [
+          180,
+          900
+        ],
+        "name": [
+          650,
+          1100
+        ],
+        "slogan": [
+          900,
+          1350
+        ],
+        "hold": [
+          1350,
+          1850
+        ],
+        "brandExit": [
+          1850,
+          2000
+        ],
+        "backgroundExit": [
+          2000,
+          2200
+        ]
+      },
+      "animationStartTimes": [
+        441.5309999967576,
+        441.5309999967576,
+        441.5309999967576,
+        441.5309999967576,
+        441.5309999967576,
+        441.5309999967576
+      ]
+    },
+    "poolCount": 30,
+    "philosophyAll30": true,
+    "errors": []
+  },
+  {
+    "width": 1366,
+    "release": "3.8.2.6",
+    "opening": {
+      "version": "launch-02-r1",
+      "documentHandled": true,
+      "targetMs": 2200,
+      "liftPx": 48,
+      "setupAt": 51.70000000298023,
+      "readyAt": 610.3999999985099,
+      "startedAt": 183.61000000004424,
+      "endedAt": 2384.39999999851,
+      "reason": "complete",
+      "timeline": {
+        "logoReveal": [
+          0,
+          280
+        ],
+        "logoLift": [
+          180,
+          900
+        ],
+        "name": [
+          650,
+          1100
+        ],
+        "slogan": [
+          900,
+          1350
+        ],
+        "hold": [
+          1350,
+          1850
+        ],
+        "brandExit": [
+          1850,
+          2000
+        ],
+        "backgroundExit": [
+          2000,
+          2200
+        ]
+      },
+      "animationStartTimes": [
+        183.61000000004424,
+        183.61000000004424,
+        183.61000000004424,
+        183.61000000004424,
+        183.61000000004424,
+        183.61000000004424
+      ]
+    },
+    "poolCount": 30,
+    "philosophyAll30": true,
+    "errors": []
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "fileCount": 95,
+  "rawOrPrivateFiles": [],
+  "allowedLicenseFiles": [
+    "public/vendor/lucide-static.txt",
+    "public/vendor/lightweight-charts.txt",
+    "public/assets/logos/NOTICE.txt",
+    "public/assets/days/LICENSE.txt",
+    "public/assets/days/credits.txt"
+  ]
+}

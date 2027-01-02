@@ -517,5 +517,17 @@
     "strictDependencies": true,
     "acceptance": "qa/launch-02-r1/REPORT.md：同一2200ms时间线，交叠运动、品牌先退背景后退，实际录屏/性能与异常清理，待发布状态",
     "requirementRevision": 1
+  },
+  "LAUNCH-02-RELEASE": {
+    "id": "LAUNCH-02-RELEASE",
+    "version": "3.8.2",
+    "title": "已验收开屏版本授权上线",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [
+      "LAUNCH-02"
+    ],
+    "strictDependencies": true,
+    "acceptance": "3.8.2.6独立公开构建、CI成功、真实站点开屏/理念/缓存及账本保护；qa/release3826/REPORT.md"
   }
 }
