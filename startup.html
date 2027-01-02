@@ -1,15 +1,15 @@
-<div id="brandOpening" hidden aria-hidden="true"><div class="brandOpeningInner"><img class="brandOpeningLogo" src="/*BRAND_LOGO*/" width="80" height="80" alt=""><strong class="brandOpeningName">AlphaValue</strong><span class="brandOpeningSlogan">成为投资大师</span></div></div>
+<div id="brandOpening" hidden aria-hidden="true"><div class="brandOpeningInner"><img decoding="sync" class="brandOpeningLogo" src="/*BRAND_LOGO*/" width="80" height="80" alt=""><strong class="brandOpeningName">AlphaValue</strong><span class="brandOpeningSlogan">成为投资大师</span></div></div>
 <script>
 (()=>{
  if(window.__avOpeningMetrics?.documentHandled){window.__avOpening?.dismiss?.('duplicate-init');document.querySelectorAll('#brandOpening').forEach(e=>e.remove());return}
  const cover=document.getElementById('brandOpening'),logo=cover?.querySelector('.brandOpeningLogo')
  const parts=[document.querySelector('main'),document.querySelector('nav')].filter(Boolean).map(el=>({el,inert:el.inert})),previousFocus=document.activeElement
- const metrics=window.__avOpeningMetrics={version:'logo-lift-v2',documentHandled:true,targetMs:1600,liftPx:48,readyAt:null,startedAt:null,endedAt:null,reason:null}
- let watchdog,exitTimer,fadeTimer,frame,finished=false,motion
+ const metrics=window.__avOpeningMetrics={version:'launch-02-r1',documentHandled:true,targetMs:2200,liftPx:48,setupAt:performance.now(),readyAt:null,startedAt:null,endedAt:null,reason:null}
+ let watchdog,exitTimer,finished=false,motion;const animations=[]
  const remove=(reason,focus=true)=>{
   if(finished)return
   finished=true;metrics.endedAt=performance.now();metrics.reason=reason
-  clearTimeout(watchdog);clearTimeout(exitTimer);clearTimeout(fadeTimer);cancelAnimationFrame(frame)
+  clearTimeout(watchdog);clearTimeout(exitTimer);for(const a of animations)a.cancel()
   document.removeEventListener('keydown',key,true);document.removeEventListener('visibilitychange',visibility)
   window.removeEventListener('pageshow',pageshow);window.removeEventListener('pagehide',leave);document.removeEventListener('freeze',leave);window.removeEventListener('error',error);window.removeEventListener('unhandledrejection',rejection)
   motion?.removeEventListener('change',reduced)
@@ -26,7 +26,7 @@
  const reduced=()=>{if(motion.matches)remove('reduced-motion')}
  window.__avOpening={ready(){metrics.readyAt=performance.now()},fail(){remove('init-error')},dismiss:remove}
  // This watchdog does not depend on animation frames, app readiness or network completion.
- watchdog=setTimeout(()=>remove('watchdog'),2300)
+ watchdog=setTimeout(()=>remove('watchdog'),3300)
  window.addEventListener('error',error);window.addEventListener('unhandledrejection',rejection)
  try{
   const dark=JSON.parse(localStorage.getItem('av:dark')||'false');document.documentElement.toggleAttribute('data-dark',!!dark)
@@ -43,11 +43,29 @@
   cover.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();remove('tap-skip')},{once:true})
   document.addEventListener('keydown',key,true);document.addEventListener('visibilitychange',visibility);window.addEventListener('pageshow',pageshow);window.addEventListener('pagehide',leave);document.addEventListener('freeze',leave)
   cover.hidden=false;for(const {el} of parts)el.inert=true
-  frame=requestAnimationFrame(()=>{if(finished)return;frame=requestAnimationFrame(()=>{
+  // All visual phases share a compositor timeline. No per-phase timers or layout writes.
+  if(typeof logo.animate!=='function'){remove('animation-unavailable');return}
+  const duration=2200,ease='cubic-bezier(.22,.61,.36,1)',offset=ms=>ms/duration
+  metrics.timeline={logoReveal:[0,280],logoLift:[180,900],name:[650,1100],slogan:[900,1350],hold:[1350,1850],brandExit:[1850,2000],backgroundExit:[2000,2200]}
+  const animate=(el,keyframes)=>{const a=el.animate(keyframes,{duration,fill:'both',easing:'linear'});a.id='av-launch-02-'+animations.length;animations.push(a);a.ready.catch(()=>{});a.finished.catch(()=>{});return a}
+  animate(logo,[{offset:0,opacity:0,easing:ease},{offset:offset(280),opacity:1},{offset:1,opacity:1}])
+  animate(logo,[{offset:0,transform:'translateY(48px)'},{offset:offset(180),transform:'translateY(48px)',easing:ease},{offset:offset(900),transform:'translateY(0)'},{offset:1,transform:'translateY(0)'}])
+  const reveal=(el,start,end,pixels)=>animate(el,[{offset:0,opacity:0,transform:'translateY('+pixels+'px)'},{offset:offset(start),opacity:0,transform:'translateY('+pixels+'px)',easing:ease},{offset:offset(end),opacity:1,transform:'translateY(0)'},{offset:1,opacity:1,transform:'translateY(0)'}])
+  reveal(cover.querySelector('.brandOpeningName'),650,1100,6)
+  reveal(cover.querySelector('.brandOpeningSlogan'),900,1350,3)
+  animate(cover.querySelector('.brandOpeningInner'),[{offset:0,opacity:1},{offset:offset(1850),opacity:1,easing:ease},{offset:offset(2000),opacity:0},{offset:1,opacity:0}])
+  // Keep the background opaque until brand opacity is zero: no logo over the homepage.
+  const background=animate(cover,[{offset:0,opacity:1},{offset:offset(2000),opacity:1,easing:ease},{offset:1,opacity:0}])
+  cover.classList.add('running')
+  Promise.all(animations.map(a=>a.ready)).then(()=>{
    if(finished)return
-   metrics.startedAt=performance.now();cover.classList.add('running')
-   exitTimer=setTimeout(()=>{if(finished)return;cover.classList.add('exit');fadeTimer=setTimeout(()=>remove('complete'),250)},1350)
-  })})
+   const start=animations[0].startTime
+   if(typeof start!=='number'){remove('animation-error');return}
+   for(const a of animations)a.startTime=start
+   metrics.startedAt=start;metrics.animationStartTimes=animations.map(a=>a.startTime)
+   exitTimer=setTimeout(()=>remove('complete'),Math.max(0,duration-(performance.now()-start)))
+  }).catch(()=>remove('animation-error'))
+  background.finished.then(()=>remove('complete')).catch(()=>{if(!finished)remove('animation-error')})
  }catch{remove('opening-error')}
 })()
 </script>

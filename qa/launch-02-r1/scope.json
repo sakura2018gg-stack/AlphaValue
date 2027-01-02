@@ -1,0 +1,15 @@
+{
+  "unchangedHashes": {
+    "app.html": "f51a3d2ed3cdda91c0a3cf68ed74c2185d246737fb81b06c25d2118df4742e77",
+    "192.png": "2d38f8a2e5d2a226564a8a4c5c733113d18d81e84498013fafeec92ea40cb8bb",
+    "512.png": "1be63b05bd0f2cc154d78d378b922e4e56e7d11737d7cac6e6521fed0516066a",
+    "manifest.webmanifest": "9f339b4e8fc99a49211755f36fe2c082b0bf254b8e1d6e985af67ccb5e783c82",
+    "models/u-active.json": "b012e0ac2e7696c7e19fa76f579c662844b331e8079b3dc63e792e141fd71650",
+    "research-model.js": "26b7aa5117cccff23ce411a8c83a2c9b93194ae2f91758b9240b72617465be6e",
+    "philosophy.js": "0143485cd3d91df54ba65abe977206d1c15390ad298c2527cf59de8cf8214d73",
+    "public/latest.json": "3035b3d159521dca687ab6af2d626c5248e0255d67a7116ddc2fc4f16f578f75",
+    "assets/logos/audit.json": "767aad8e62788d66175616c21fc352c2dbb2fb556650da098b8fbca829427d89",
+    "assets/u-model-inputs.json": "d58bbded953c6e8f6a7bd27070f958b12df1185a13c8a05d705a368b7c98342f"
+  },
+  "passed": true
+}

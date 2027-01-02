@@ -1,0 +1,39 @@
+{
+  "task": "LAUNCH-02",
+  "revision": 1,
+  "delivery": "build-verified",
+  "deployed": false,
+  "durationMs": 2199.7719999950787,
+  "readableHoldMs": 566.5,
+  "liftPx": 48,
+  "firstVisibleLogoFrameMs": 100.065185546875,
+  "ghostOverlap": 0.0,
+  "longTasksDuringAnimation": [
+    {
+      "start": 140.90000000223517,
+      "duration": 71,
+      "name": "self"
+    },
+    {
+      "start": 221.69999999925494,
+      "duration": 178,
+      "name": "self"
+    },
+    {
+      "start": 400.1000000014901,
+      "duration": 61,
+      "name": "self"
+    }
+  ],
+  "exitLongTasks": [],
+  "exitLayoutShifts": [],
+  "maximumObservedRafGapMs": 83.4,
+  "runtime": "runtime.json",
+  "performance": "performance.json",
+  "fallback": "fallback.json",
+  "cache": "cache-focus.json",
+  "scope": "scope.json",
+  "video": "launch-02-live.mp4",
+  "production": "3.8.2.5 unchanged",
+  "note": "Main-thread startup long tasks remain; RAF gaps are not compositor dropped-frame counts. No production release authorized."
+}

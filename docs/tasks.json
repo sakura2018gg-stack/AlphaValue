@@ -3968,17 +3968,25 @@
       "depends_on": [
         "U21"
       ],
-      "acceptance": "约1600ms分段，48px上移，点击键盘跳过/减少动效/独立失败兜底，无其他页面变更；qa/opening-lift/REPORT.md",
       "strictDependencies": true,
+      "acceptance": "约1600ms分段，48px上移，点击键盘跳过/减少动效/独立失败兜底，无其他页面变更；qa/opening-lift/REPORT.md",
       "status": "DONE",
       "revision": 1,
-      "delivery": "local-verified",
-      "updated_at": "2027-01-02T14:55:27 北京",
       "evidence": [
-        "2027-01-02T14:55:27 北京 方案二实际实现：原图80px、48px上移、名称450ms/口号700ms、1350ms淡出，双rAF对齐可绘制帧，独立2300ms兜底；runtime.json正常1612ms和16故障/生命周期场景通过，未改主页/模型/企业Logo"
+        "2027-01-02T14:55:27 北京 方案二实际实现：原图80px、48px上移、名称450ms/口号700ms、1350ms淡出，双rAF对齐可绘制帧，独立2300ms兜底；runtime.json正常1612ms和16故障/生命周期场景通过，未改主页/模型/企业Logo",
+        "LAUNCH-02修订1：旧1600ms与退场参数被取代，历史证据不删除。"
       ],
       "blocked_by": "",
-      "next_action": "U23录屏、缓存/焦点及交付证据整理"
+      "next_action": "U23录屏、缓存/焦点及交付证据整理",
+      "updated_at": "2027-01-02T14:55:27 北京",
+      "delivery": "local-verified",
+      "branch": "work",
+      "base": "6c1bf72c05ee1eef913049a65f3f1b4e12eeb0e5",
+      "paths": "M 192.png\n M 512.png\n M AGENTS.md\n M DESIGN_SYSTEM.md\n M PROGRESS.md\n M ROADMAP.md\n M app.html\n M archive.cjs\n M assets/logos/NOTICE.txt\n M assets/logos/audit.json\n M assets/logos/normalized/US-GOOG.png\n M build.cjs\n M components.css\n M docs/LEAN.md\n M docs/decisions.md\n M docs/task-overrides.json\n M docs/tasks.json\n M lab.js\n M manifest.webmanifest\n M pipeline.cjs\n M progress.cjs\n M research-ui.js\n M startup.html\n M sw.js\n M terminal.js\n M test.cjs\n M ui.js\n?? assets/brand/\n?? assets/logos/original/US-GOOG-G.svg\n?? assets/philosophy-evidence.json\n?? assets/research-facts.json\n?? assets/research-supplement.json\n?? assets/u-extra-facts.json\n?? assets/u-model-inputs.json\n?? assets/u-pool-order.json\n?? docs/AlphaValue_Data_Model_Revision.md\n?? docs/AlphaValue_Launch_G_Research_Patch.md\n?? docs/design-references/\n?? model-revision.cjs\n?? models/\n?? philosophy.js\n?? qa/opening-lift/\n?? qa/philosophy/\n?? qa/release3824/\n?? qa/release3825/\n?? qa/research-batch-2/\n?? qa/supplement.cjs\n?? qa/tpatch/\n?? qa/u-revision/\n?? research-model.js\n?? research-supplement.js\n?? scripts/\n?? u-model-ui.js",
+      "last_test": "方案二实际实现：原图80px、48px上移、名称450ms/口号700ms、1350ms淡出，双rAF对齐可绘制帧，独立2300ms兜底；runtime.json正常1612ms和16故障/生命周期场景通过，未改主页/模型/企业Logo",
+      "supersededAspects": {
+        "timingAndExit": "LAUNCH-02 修订1；旧1600ms仅历史证据"
+      }
     },
     {
       "id": "U23",
@@ -3989,23 +3997,51 @@
       "depends_on": [
         "U22"
       ],
-      "acceptance": "浏览器多视口真实时间录屏/关键帧、离线故障、生命周期不重播、本地数据保留、待发布状态；qa/opening-lift/REPORT.md",
       "strictDependencies": true,
+      "acceptance": "浏览器多视口真实时间录屏/关键帧、离线故障、生命周期不重播、本地数据保留、待发布状态；qa/opening-lift/REPORT.md；原1600ms时长/退场验收仅历史，当前参数补验见LAUNCH-02",
       "status": "DONE",
       "revision": 1,
-      "delivery": "build-verified",
-      "updated_at": "2027-01-02T14:59:58 北京",
       "evidence": [
         "2027-01-02T14:59:58 北京 qa/opening-lift/REPORT.md、opening-live.mp4、runtime.json/KEYFRAMES：实际1612ms/48px，5布局与16故障/生命周期场景；真实SW升级/完全离线新文档、焦点与book/data canary保持通过。原图归档U21A单列受阻，未发布"
       ],
       "blocked_by": "",
-      "next_action": "本地待发布；原分镜文件可用后仅补归档U21A，不重做已验动画"
+      "next_action": "本地待发布；原分镜文件可用后仅补归档U21A，不重做已验动画",
+      "updated_at": "2027-01-02T14:59:58 北京",
+      "delivery": "build-verified",
+      "branch": "work",
+      "base": "6c1bf72c05ee1eef913049a65f3f1b4e12eeb0e5",
+      "paths": "M 192.png\n M 512.png\n M AGENTS.md\n M DESIGN_SYSTEM.md\n M PROGRESS.md\n M ROADMAP.md\n M app.html\n M archive.cjs\n M assets/logos/NOTICE.txt\n M assets/logos/audit.json\n M assets/logos/normalized/US-GOOG.png\n M build.cjs\n M components.css\n M docs/LEAN.md\n M docs/decisions.md\n M docs/task-overrides.json\n M docs/tasks.json\n M lab.js\n M manifest.webmanifest\n M pipeline.cjs\n M progress.cjs\n M research-ui.js\n M startup.html\n M sw.js\n M terminal.js\n M test.cjs\n M ui.js\n?? assets/brand/\n?? assets/logos/original/US-GOOG-G.svg\n?? assets/philosophy-evidence.json\n?? assets/research-facts.json\n?? assets/research-supplement.json\n?? assets/u-extra-facts.json\n?? assets/u-model-inputs.json\n?? assets/u-pool-order.json\n?? docs/AlphaValue_Data_Model_Revision.md\n?? docs/AlphaValue_Launch_G_Research_Patch.md\n?? docs/design-references/\n?? model-revision.cjs\n?? models/\n?? philosophy.js\n?? qa/opening-lift/\n?? qa/philosophy/\n?? qa/release3824/\n?? qa/release3825/\n?? qa/research-batch-2/\n?? qa/supplement.cjs\n?? qa/tpatch/\n?? qa/u-revision/\n?? research-model.js\n?? research-supplement.js\n?? scripts/\n?? u-model-ui.js",
+      "last_test": "qa/opening-lift/REPORT.md、opening-live.mp4、runtime.json/KEYFRAMES：实际1612ms/48px，5布局与16故障/生命周期场景；真实SW升级/完全离线新文档、焦点与book/data canary保持通过。原图归档U21A单列受阻，未发布"
+    },
+    {
+      "id": "LAUNCH-02",
+      "version": "3.8.2",
+      "title": "启动动画节奏与退场 · 修订1",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [],
+      "strictDependencies": true,
+      "acceptance": "qa/launch-02-r1/REPORT.md：同一2200ms时间线，交叠运动、品牌先退背景后退，实际录屏/性能与异常清理，待发布状态",
+      "requirementRevision": 1,
+      "status": "DONE",
+      "revision": 1,
+      "evidence": [
+        "2027-01-02T16:05:58 北京 qa/launch-02-r1/REPORT.md：真实2199.772ms、清晰566.5ms、先品牌后背景退场、十类降级与缓存/账本保护通过；初段178ms长任务记录；snapshot与任务回归通过，仅本地"
+      ],
+      "blocked_by": "",
+      "next_action": "本轮开发已完成；待有效发布授权，U21A仅缺源图片归档",
+      "updated_at": "2027-01-02T16:05:58 北京",
+      "delivery": "build-verified",
+      "branch": "work",
+      "base": "6c1bf72c05ee1eef913049a65f3f1b4e12eeb0e5",
+      "paths": "M 192.png\n M 512.png\n M AGENTS.md\n M DESIGN_SYSTEM.md\n M PROGRESS.md\n M ROADMAP.md\n M app.html\n M archive.cjs\n M assets/logos/NOTICE.txt\n M assets/logos/audit.json\n M assets/logos/normalized/US-GOOG.png\n M build.cjs\n M components.css\n M docs/LEAN.md\n M docs/decisions.md\n M docs/task-overrides.json\n M docs/tasks.json\n M lab.js\n M manifest.webmanifest\n M pipeline.cjs\n M progress.cjs\n M research-ui.js\n M startup.html\n M sw.js\n M terminal.js\n M test.cjs\n M ui.js\n?? assets/brand/\n?? assets/logos/original/US-GOOG-G.svg\n?? assets/philosophy-evidence.json\n?? assets/research-facts.json\n?? assets/research-supplement.json\n?? assets/u-extra-facts.json\n?? assets/u-model-inputs.json\n?? assets/u-pool-order.json\n?? docs/AlphaValue_Data_Model_Revision.md\n?? docs/AlphaValue_Launch_G_Research_Patch.md\n?? docs/design-references/\n?? model-revision.cjs\n?? models/\n?? philosophy.js\n?? qa/launch-02-r1/\n?? qa/opening-lift/\n?? qa/philosophy/\n?? qa/release3824/\n?? qa/release3825/\n?? qa/research-batch-2/\n?? qa/supplement.cjs\n?? qa/tpatch/\n?? qa/u-revision/\n?? research-model.js\n?? research-supplement.js\n?? scripts/\n?? u-model-ui.js",
+      "last_test": "qa/launch-02-r1/REPORT.md：真实2199.772ms、清晰566.5ms、先品牌后背景退场、十类降级与缓存/账本保护通过；初段178ms长任务记录；snapshot与任务回归通过，仅本地"
     }
   ],
   "release": "生产5b0ed37 · Actions52984476968成功 · 正式站3.8.2.5",
-  "updated": "2026-12-30T21:58:04 北京",
-  "branch": "work",
-  "validation": "qa/opening-lift/REPORT.md、opening-live.mp4、runtime.json、cache-focus.json、icons.json及scope-check.json；正式站仍3.8.2.5/5b0ed37",
-  "need": "已真实看过方案二消息内分镜；源图片未作为文件/ID挂载，U21A仅待可读取原件归档。动画已完成可执行工作，无需再选方案或真机验收，本轮待发布。",
-  "phase": "U21–U23开屏方案二本地/构建验收完成，未发布；U21A原分镜文件归档单列受阻"
+  "updated": "2027-01-02T16:05:58 北京",
+  "branch": "launch-02-r1",
+  "validation": "qa/launch-02-r1/REPORT.md：2199.772ms/48px，清晰566.5ms，退场无重影及布局偏移；异常/缓存/账本保护通过；初段长任务178ms保留报告。",
+  "need": "本轮无生产发布授权；U21A仅待可读取分镜原件归档，不阻塞动画。",
+  "phase": "LAUNCH-02修订1本地构建与真实运行验收通过，未发布"
 }

@@ -490,7 +490,10 @@
       "U21"
     ],
     "strictDependencies": true,
-    "acceptance": "约1600ms分段，48px上移，点击键盘跳过/减少动效/独立失败兜底，无其他页面变更；qa/opening-lift/REPORT.md"
+    "acceptance": "约1600ms分段，48px上移，点击键盘跳过/减少动效/独立失败兜底，无其他页面变更；qa/opening-lift/REPORT.md",
+    "supersededAspects": {
+      "timingAndExit": "LAUNCH-02 修订1；旧1600ms仅历史证据"
+    }
   },
   "U23": {
     "id": "U23",
@@ -502,6 +505,17 @@
       "U22"
     ],
     "strictDependencies": true,
-    "acceptance": "浏览器多视口真实时间录屏/关键帧、离线故障、生命周期不重播、本地数据保留、待发布状态；qa/opening-lift/REPORT.md"
+    "acceptance": "浏览器多视口真实时间录屏/关键帧、离线故障、生命周期不重播、本地数据保留、待发布状态；qa/opening-lift/REPORT.md；原1600ms时长/退场验收仅历史，当前参数补验见LAUNCH-02"
+  },
+  "LAUNCH-02": {
+    "id": "LAUNCH-02",
+    "version": "3.8.2",
+    "title": "启动动画节奏与退场 · 修订1",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [],
+    "strictDependencies": true,
+    "acceptance": "qa/launch-02-r1/REPORT.md：同一2200ms时间线，交叠运动、品牌先退背景后退，实际录屏/性能与异常清理，待发布状态",
+    "requirementRevision": 1
   }
 }

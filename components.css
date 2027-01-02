@@ -418,21 +418,15 @@ main{padding-top:calc(16px + env(safe-area-inset-top))}
 .quoteFooter summary{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}
 .quoteFooter .line{flex-wrap:wrap;overflow-wrap:anywhere}
 .myPanel button,.myPanel a{min-height:44px}
-/* Opening scheme 2: original mark, 48 CSS px lift, 1600 ms. */
-#brandOpening{position:fixed;inset:0;z-index:9999;background:var(--surface);color:var(--ink);pointer-events:all;opacity:1;transition:opacity 250ms cubic-bezier(.2,.8,.2,1);animation:brandOpeningRescue 2400ms step-end forwards}
+/* LAUNCH-02 revision 1: one 2200ms timeline; compositor transforms/opacity only. */
+#brandOpening{position:fixed;inset:0;z-index:9999;background:var(--surface);color:var(--ink);pointer-events:all;opacity:1;will-change:opacity;animation:brandOpeningRescue 3600ms step-end forwards}
 #brandOpening[hidden]{display:none}
-#brandOpening.exit{opacity:0}
-.brandOpeningInner{position:absolute;left:50%;top:calc(100svh / 3 - 40px);width:calc(100% - 40px);max-width:440px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
-.brandOpeningLogo{display:block;width:80px;height:80px;flex:none;object-fit:contain;border-radius:16px;opacity:0;transform:translateY(48px)}
-.brandOpeningName{font-size:1.5rem;font-weight:600;line-height:1.25;max-width:100%;overflow-wrap:anywhere;margin-top:22px;opacity:0}
-.brandOpeningSlogan{font-size:1.0625rem;font-weight:400;line-height:1.5;max-width:100%;overflow-wrap:anywhere;color:var(--muted);margin-top:12px;opacity:0}
-#brandOpening.running .brandOpeningLogo{animation:brandOpeningLift 600ms cubic-bezier(.2,.8,.2,1) both}
-#brandOpening.running .brandOpeningName{animation:brandOpeningReveal 300ms 450ms cubic-bezier(.2,.8,.2,1) both}
-#brandOpening.running .brandOpeningSlogan{animation:brandOpeningReveal 300ms 700ms cubic-bezier(.2,.8,.2,1) both}
-@keyframes brandOpeningLift{0%{opacity:0;transform:translateY(48px)}33.333%{opacity:1;transform:translateY(48px)}100%{opacity:1;transform:translateY(0)}}
-@keyframes brandOpeningReveal{from{opacity:0}to{opacity:1}}
+.brandOpeningInner{position:absolute;left:50%;top:calc(100svh / 3 - 40px);width:calc(100% - 40px);max-width:440px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;will-change:opacity}
+.brandOpeningLogo{display:block;width:80px;height:80px;flex:none;object-fit:contain;border-radius:16px;opacity:0;transform:translateY(48px);will-change:transform,opacity}
+.brandOpeningName{font-size:1.5rem;font-weight:600;line-height:1.25;max-width:100%;overflow-wrap:anywhere;margin-top:22px;opacity:0;transform:translateY(6px);will-change:transform,opacity}
+.brandOpeningSlogan{font-size:1.0625rem;font-weight:400;line-height:1.5;max-width:100%;overflow-wrap:anywhere;color:var(--muted);margin-top:12px;opacity:0;transform:translateY(3px);will-change:transform,opacity}
 @keyframes brandOpeningRescue{to{visibility:hidden;pointer-events:none}}
-@media(prefers-reduced-motion:reduce){#brandOpening{display:none!important;animation:none;transition:none}.brandOpeningLogo,.brandOpeningName,.brandOpeningSlogan{animation:none!important}}
-/* End opening scheme 2. */
+@media(prefers-reduced-motion:reduce){#brandOpening{display:none!important;animation:none}}
+/* End LAUNCH-02 revision 1. */
 /* U model keeps the accepted visual language and emphasizes the decision. */
 .verdict .coreConclusion{display:block;font-size:clamp(24px,5vw,28px);font-weight:650;line-height:1.25}

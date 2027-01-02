@@ -1,0 +1,961 @@
+{
+  "metrics": {
+    "version": "launch-02-r1",
+    "documentHandled": true,
+    "targetMs": 2200,
+    "liftPx": 48,
+    "setupAt": 213.59999999776483,
+    "readyAt": 756.5999999977648,
+    "startedAt": 361.32800000268617,
+    "endedAt": 2561.099999997765,
+    "reason": "complete",
+    "timeline": {
+      "logoReveal": [
+        0,
+        280
+      ],
+      "logoLift": [
+        180,
+        900
+      ],
+      "name": [
+        650,
+        1100
+      ],
+      "slogan": [
+        900,
+        1350
+      ],
+      "hold": [
+        1350,
+        1850
+      ],
+      "brandExit": [
+        1850,
+        2000
+      ],
+      "backgroundExit": [
+        2000,
+        2200
+      ]
+    },
+    "animationStartTimes": [
+      361.32800000268617,
+      361.32800000268617,
+      361.32800000268617,
+      361.32800000268617,
+      361.32800000268617,
+      361.32800000268617
+    ],
+    "timeOrigin": 1798876951340.5
+  },
+  "durationMs": 2199.7719999950787,
+  "fullyReadableObservedSpanMs": 566.5,
+  "maxBrandOverHomePotential": 0.0,
+  "firstVisibleLogoFrameMs": 100.065185546875,
+  "samples": [
+    {
+      "ms": 400.4719999943336,
+      "logoY": 289.328125,
+      "logoOpacity": 0.669355,
+      "nameOpacity": 0,
+      "sloganOpacity": 0,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 622.9719999943336,
+      "logoY": 245.17547607421875,
+      "logoOpacity": 1,
+      "nameOpacity": 0,
+      "sloganOpacity": 0,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 849.9719999943336,
+      "logoY": 241.55133056640625,
+      "logoOpacity": 1,
+      "nameOpacity": 0.761012,
+      "sloganOpacity": 0,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 854.9719999943336,
+      "logoY": 241.40565490722656,
+      "logoOpacity": 1,
+      "nameOpacity": 0.831664,
+      "sloganOpacity": 0,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 878.4719999943336,
+      "logoY": 241.3621368408203,
+      "logoOpacity": 1,
+      "nameOpacity": 0.860001,
+      "sloganOpacity": 0,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 885.5719999958237,
+      "logoY": 241.33639526367188,
+      "logoOpacity": 1,
+      "nameOpacity": 0.884786,
+      "sloganOpacity": 0,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 900.5719999958237,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 0.905903,
+      "sloganOpacity": 0,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 917.0719999958237,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 0.924169,
+      "sloganOpacity": 0.102412,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 933.8719999965688,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 0.93971,
+      "sloganOpacity": 0.20234,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 950.4719999943336,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 0.953011,
+      "sloganOpacity": 0.298599,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 967.1719999973138,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 0.964227,
+      "sloganOpacity": 0.388578,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 983.7719999950787,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 0.973525,
+      "sloganOpacity": 0.470389,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1000.3719999965688,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 0.981167,
+      "sloganOpacity": 0.543912,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1017.1719999973138,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 0.98738,
+      "sloganOpacity": 0.609846,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1033.7719999950787,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 0.992158,
+      "sloganOpacity": 0.667047,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1050.4719999943336,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 0.995725,
+      "sloganOpacity": 0.717299,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1067.3719999965688,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 0.998147,
+      "sloganOpacity": 0.760768,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1083.9719999943336,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 0.999549,
+      "sloganOpacity": 0.798745,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1100.4719999943336,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 0.831664,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1117.0719999958237,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 0.860159,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1133.6719999973138,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 0.884649,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1150.3719999965688,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 0.905903,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1167.0719999958237,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 0.924169,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1183.7719999950787,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 0.93971,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1200.3719999965688,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 0.953011,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1217.1719999973138,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 0.964227,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1233.6719999973138,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 0.973576,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1250.6719999973138,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 0.981167,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1267.0719999958237,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 0.98738,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1283.7719999950787,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 0.992158,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1300.3719999965688,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 0.995725,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1321.2719999950787,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 0.998147,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1341.9719999943336,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 0.999549,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1357.3719999965688,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1369.4719999943336,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1383.7719999950787,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1400.4719999943336,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1417.1719999973138,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1433.8719999965688,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1450.2719999950787,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1467.0719999958237,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1483.6719999973138,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1500.6719999973138,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1517.3719999965688,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1533.7719999950787,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1550.2719999950787,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1566.9719999943336,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1584.0719999958237,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1600.2719999950787,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1616.9719999943336,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1633.6719999973138,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1650.3719999965688,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1667.1719999973138,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1683.6719999973138,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1700.3719999965688,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1717.4719999943336,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1737.1719999973138,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1750.3719999965688,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1767.0719999958237,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1783.8719999965688,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1800.3719999965688,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1817.9719999943336,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1833.8719999965688,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1850.2719999950787,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1866.9719999943336,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 0.702834,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1883.6719999973138,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 0.456322,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1900.3719999965688,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 0.282858,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1917.5719999958237,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 0.168806,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1933.7719999950787,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 0.0942815,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1950.2719999950787,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 0.0472497,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1966.9719999943336,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 0.0188972,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 1983.6719999973138,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 0.00435682,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 2000.2719999950787,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 1.10605e-08,
+      "backgroundOpacity": 1,
+      "homeY": 0
+    },
+    {
+      "ms": 2016.9719999943336,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 0,
+      "backgroundOpacity": 0.774044,
+      "homeY": 0
+    },
+    {
+      "ms": 2033.5719999958237,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 0,
+      "backgroundOpacity": 0.571159,
+      "homeY": 0
+    },
+    {
+      "ms": 2050.2719999950787,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 0,
+      "backgroundOpacity": 0.406845,
+      "homeY": 0
+    },
+    {
+      "ms": 2066.9719999943336,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 0,
+      "backgroundOpacity": 0.28322,
+      "homeY": 0
+    },
+    {
+      "ms": 2083.5719999958237,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 0,
+      "backgroundOpacity": 0.192751,
+      "homeY": 0
+    },
+    {
+      "ms": 2110.171999997314,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 0,
+      "backgroundOpacity": 0.1272,
+      "homeY": 0
+    },
+    {
+      "ms": 2116.9719999943336,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 0,
+      "backgroundOpacity": 0.0803588,
+      "homeY": 0
+    },
+    {
+      "ms": 2133.5719999958237,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 0,
+      "backgroundOpacity": 0.0472343,
+      "homeY": 0
+    },
+    {
+      "ms": 2150.2719999950787,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 0,
+      "backgroundOpacity": 0.0244083,
+      "homeY": 0
+    },
+    {
+      "ms": 2166.9719999943336,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 0,
+      "backgroundOpacity": 0.0101231,
+      "homeY": 0
+    },
+    {
+      "ms": 2184.5719999958237,
+      "logoY": 241.328125,
+      "logoOpacity": 1,
+      "nameOpacity": 1,
+      "sloganOpacity": 1,
+      "contentOpacity": 0,
+      "backgroundOpacity": 0.00236687,
+      "homeY": 0
+    }
+  ],
+  "keyFrames": [
+    {
+      "targetMs": 0,
+      "actualMs": 16.74,
+      "file": "frame-0000-actual-0017ms.jpg"
+    },
+    {
+      "targetMs": 180,
+      "actualMs": 200.06,
+      "file": "frame-0180-actual-0200ms.jpg"
+    },
+    {
+      "targetMs": 280,
+      "actualMs": 300.06,
+      "file": "frame-0280-actual-0300ms.jpg"
+    },
+    {
+      "targetMs": 650,
+      "actualMs": 650.04,
+      "file": "frame-0650-actual-0650ms.jpg"
+    },
+    {
+      "targetMs": 900,
+      "actualMs": 900.03,
+      "file": "frame-0900-actual-0900ms.jpg"
+    },
+    {
+      "targetMs": 1100,
+      "actualMs": 1100.03,
+      "file": "frame-1100-actual-1100ms.jpg"
+    },
+    {
+      "targetMs": 1350,
+      "actualMs": 1350.02,
+      "file": "frame-1350-actual-1350ms.jpg"
+    },
+    {
+      "targetMs": 1850,
+      "actualMs": 1883.33,
+      "file": "frame-1850-actual-1883ms.jpg"
+    },
+    {
+      "targetMs": 1950,
+      "actualMs": 1949.99,
+      "file": "frame-1950-actual-1950ms.jpg"
+    },
+    {
+      "targetMs": 2000,
+      "actualMs": 1999.99,
+      "file": "frame-2000-actual-2000ms.jpg"
+    },
+    {
+      "targetMs": 2100,
+      "actualMs": 2099.99,
+      "file": "frame-2100-actual-2100ms.jpg"
+    },
+    {
+      "targetMs": 2250,
+      "actualMs": 2216.65,
+      "file": "frame-2250-actual-2217ms.jpg"
+    }
+  ],
+  "actualScreencastFrames": 76
+}

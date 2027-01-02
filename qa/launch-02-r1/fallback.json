@@ -1,0 +1,396 @@
+{
+  "reduced": {
+    "version": "launch-02-r1",
+    "documentHandled": true,
+    "targetMs": 2200,
+    "liftPx": 48,
+    "setupAt": 294.70000000298023,
+    "readyAt": null,
+    "startedAt": null,
+    "endedAt": 296.1000000014901,
+    "reason": "reduced-motion"
+  },
+  "no-api": {
+    "version": "launch-02-r1",
+    "documentHandled": true,
+    "targetMs": 2200,
+    "liftPx": 48,
+    "setupAt": 335.8999999985099,
+    "readyAt": null,
+    "startedAt": null,
+    "endedAt": 338.29999999701977,
+    "reason": "animation-unavailable"
+  },
+  "throw-api": {
+    "version": "launch-02-r1",
+    "documentHandled": true,
+    "targetMs": 2200,
+    "liftPx": 48,
+    "setupAt": 168.5,
+    "readyAt": null,
+    "startedAt": null,
+    "endedAt": 173.69999999925494,
+    "reason": "opening-error",
+    "timeline": {
+      "logoReveal": [
+        0,
+        280
+      ],
+      "logoLift": [
+        180,
+        900
+      ],
+      "name": [
+        650,
+        1100
+      ],
+      "slogan": [
+        900,
+        1350
+      ],
+      "hold": [
+        1350,
+        1850
+      ],
+      "brandExit": [
+        1850,
+        2000
+      ],
+      "backgroundExit": [
+        2000,
+        2200
+      ]
+    }
+  },
+  "reject-ready": {
+    "version": "launch-02-r1",
+    "documentHandled": true,
+    "targetMs": 2200,
+    "liftPx": 48,
+    "setupAt": 184,
+    "readyAt": null,
+    "startedAt": null,
+    "endedAt": 186.39999999850988,
+    "reason": "animation-error",
+    "timeline": {
+      "logoReveal": [
+        0,
+        280
+      ],
+      "logoLift": [
+        180,
+        900
+      ],
+      "name": [
+        650,
+        1100
+      ],
+      "slogan": [
+        900,
+        1350
+      ],
+      "hold": [
+        1350,
+        1850
+      ],
+      "brandExit": [
+        1850,
+        2000
+      ],
+      "backgroundExit": [
+        2000,
+        2200
+      ]
+    }
+  },
+  "stalled-ready": {
+    "version": "launch-02-r1",
+    "documentHandled": true,
+    "targetMs": 2200,
+    "liftPx": 48,
+    "setupAt": 196.39999999850988,
+    "readyAt": 366.5,
+    "startedAt": null,
+    "endedAt": 3497.199999999255,
+    "reason": "watchdog",
+    "timeline": {
+      "logoReveal": [
+        0,
+        280
+      ],
+      "logoLift": [
+        180,
+        900
+      ],
+      "name": [
+        650,
+        1100
+      ],
+      "slogan": [
+        900,
+        1350
+      ],
+      "hold": [
+        1350,
+        1850
+      ],
+      "brandExit": [
+        1850,
+        2000
+      ],
+      "backgroundExit": [
+        2000,
+        2200
+      ]
+    }
+  },
+  "no-raf": {
+    "version": "launch-02-r1",
+    "documentHandled": true,
+    "targetMs": 2200,
+    "liftPx": 48,
+    "setupAt": 130.80000000074506,
+    "readyAt": 253.10000000149012,
+    "startedAt": 350.35900000002584,
+    "endedAt": 2549.800000000745,
+    "reason": "complete",
+    "timeline": {
+      "logoReveal": [
+        0,
+        280
+      ],
+      "logoLift": [
+        180,
+        900
+      ],
+      "name": [
+        650,
+        1100
+      ],
+      "slogan": [
+        900,
+        1350
+      ],
+      "hold": [
+        1350,
+        1850
+      ],
+      "brandExit": [
+        1850,
+        2000
+      ],
+      "backgroundExit": [
+        2000,
+        2200
+      ]
+    },
+    "animationStartTimes": [
+      350.35900000002584,
+      350.35900000002584,
+      350.35900000002584,
+      350.35900000002584,
+      350.35900000002584,
+      350.35900000002584
+    ]
+  },
+  "init-error": {
+    "version": "launch-02-r1",
+    "documentHandled": true,
+    "targetMs": 2200,
+    "liftPx": 48,
+    "setupAt": 155.39999999850988,
+    "readyAt": 293.8999999985099,
+    "startedAt": null,
+    "endedAt": 294.69999999925494,
+    "reason": "script-error",
+    "timeline": {
+      "logoReveal": [
+        0,
+        280
+      ],
+      "logoLift": [
+        180,
+        900
+      ],
+      "name": [
+        650,
+        1100
+      ],
+      "slogan": [
+        900,
+        1350
+      ],
+      "hold": [
+        1350,
+        1850
+      ],
+      "brandExit": [
+        1850,
+        2000
+      ],
+      "backgroundExit": [
+        2000,
+        2200
+      ]
+    }
+  },
+  "explicit-fail": {
+    "version": "launch-02-r1",
+    "documentHandled": true,
+    "targetMs": 2200,
+    "liftPx": 48,
+    "setupAt": 183.80000000074506,
+    "readyAt": 406.6000000014901,
+    "startedAt": 226.00200000306359,
+    "endedAt": 513.6000000014901,
+    "reason": "init-error",
+    "timeline": {
+      "logoReveal": [
+        0,
+        280
+      ],
+      "logoLift": [
+        180,
+        900
+      ],
+      "name": [
+        650,
+        1100
+      ],
+      "slogan": [
+        900,
+        1350
+      ],
+      "hold": [
+        1350,
+        1850
+      ],
+      "brandExit": [
+        1850,
+        2000
+      ],
+      "backgroundExit": [
+        2000,
+        2200
+      ]
+    },
+    "animationStartTimes": [
+      226.00200000306359,
+      226.00200000306359,
+      226.00200000306359,
+      226.00200000306359,
+      226.00200000306359,
+      226.00200000306359
+    ]
+  },
+  "background": {
+    "version": "launch-02-r1",
+    "documentHandled": true,
+    "targetMs": 2200,
+    "liftPx": 48,
+    "setupAt": 285.69999999925494,
+    "readyAt": 470.8999999985099,
+    "startedAt": 353.9660000024014,
+    "endedAt": 596.3999999985099,
+    "reason": "background",
+    "timeline": {
+      "logoReveal": [
+        0,
+        280
+      ],
+      "logoLift": [
+        180,
+        900
+      ],
+      "name": [
+        650,
+        1100
+      ],
+      "slogan": [
+        900,
+        1350
+      ],
+      "hold": [
+        1350,
+        1850
+      ],
+      "brandExit": [
+        1850,
+        2000
+      ],
+      "backgroundExit": [
+        2000,
+        2200
+      ]
+    },
+    "animationStartTimes": [
+      353.9660000024014,
+      353.9660000024014,
+      353.9660000024014,
+      353.9660000024014,
+      353.9660000024014,
+      353.9660000024014
+    ]
+  },
+  "freeze": {
+    "version": "launch-02-r1",
+    "documentHandled": true,
+    "targetMs": 2200,
+    "liftPx": 48,
+    "setupAt": 257.29999999701977,
+    "readyAt": 378.29999999701977,
+    "startedAt": 278.2679999982065,
+    "endedAt": 493.3999999985099,
+    "reason": "background",
+    "timeline": {
+      "logoReveal": [
+        0,
+        280
+      ],
+      "logoLift": [
+        180,
+        900
+      ],
+      "name": [
+        650,
+        1100
+      ],
+      "slogan": [
+        900,
+        1350
+      ],
+      "hold": [
+        1350,
+        1850
+      ],
+      "brandExit": [
+        1850,
+        2000
+      ],
+      "backgroundExit": [
+        2000,
+        2200
+      ]
+    },
+    "animationStartTimes": [
+      278.2679999982065,
+      278.2679999982065,
+      278.2679999982065,
+      278.2679999982065,
+      278.2679999982065,
+      278.2679999982065
+    ]
+  },
+  "layout-320-16False": {
+    "passed": true
+  },
+  "layout-390-32False": {
+    "passed": true
+  },
+  "layout-1366-16False": {
+    "passed": true
+  },
+  "layout-390-16True": {
+    "passed": true
+  }
+}
