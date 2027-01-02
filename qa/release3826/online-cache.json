@@ -1,0 +1,56 @@
+{
+  "version": "3.8.2.6",
+  "oldProductionCacheRemoved": true,
+  "bookBytesPreserved": true,
+  "historyCachePreserved": true,
+  "offlineOpening": {
+    "version": "launch-02-r1",
+    "documentHandled": true,
+    "targetMs": 2200,
+    "liftPx": 48,
+    "setupAt": 81.39999999850988,
+    "readyAt": 171.89999999850988,
+    "startedAt": 215.3360000011162,
+    "endedAt": 2415.2000000029802,
+    "reason": "complete",
+    "timeline": {
+      "logoReveal": [
+        0,
+        280
+      ],
+      "logoLift": [
+        180,
+        900
+      ],
+      "name": [
+        650,
+        1100
+      ],
+      "slogan": [
+        900,
+        1350
+      ],
+      "hold": [
+        1350,
+        1850
+      ],
+      "brandExit": [
+        1850,
+        2000
+      ],
+      "backgroundExit": [
+        2000,
+        2200
+      ]
+    },
+    "animationStartTimes": [
+      215.3360000011162,
+      215.3360000011162,
+      215.3360000011162,
+      215.3360000011162,
+      215.3360000011162,
+      215.3360000011162
+    ]
+  },
+  "reloadNoReplay": true
+}

@@ -1,0 +1,26 @@
+{
+  "manifest.webmanifest": {
+    "status": 200,
+    "bytes": 379,
+    "sha256": "612187b1b1fb67f707e7b3517cf683089095a66fc9dde65b5a35e67c72b08457",
+    "matchesLocal": true
+  },
+  "sw.js": {
+    "status": 200,
+    "bytes": 2542,
+    "sha256": "afe1638a96b38ec4ca993a54ba58f5e9f6d712d7a0d3b914b33b17ec73d7aa5e",
+    "matchesLocal": true
+  },
+  "192.png": {
+    "status": 200,
+    "bytes": 6599,
+    "sha256": "2d38f8a2e5d2a226564a8a4c5c733113d18d81e84498013fafeec92ea40cb8bb",
+    "matchesLocal": true
+  },
+  "512.png": {
+    "status": 200,
+    "bytes": 19741,
+    "sha256": "1be63b05bd0f2cc154d78d378b922e4e56e7d11737d7cac6e6521fed0516066a",
+    "matchesLocal": true
+  }
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "width": 390,
+    "release": "3.8.2.6",
+    "opening": {
+      "version": "launch-02-r1",
+      "documentHandled": true,
+      "targetMs": 2200,
+      "liftPx": 48,
+      "setupAt": 453,
+      "readyAt": 660.9000000059605,
+      "startedAt": 507.27500000357395,
+      "endedAt": 2708,
+      "reason": "complete",
+      "timeline": {
+        "logoReveal": [
+          0,
+          280
+        ],
+        "logoLift": [
+          180,
+          900
+        ],
+        "name": [
+          650,
+          1100
+        ],
+        "slogan": [
+          900,
+          1350
+        ],
+        "hold": [
+          1350,
+          1850
+        ],
+        "brandExit": [
+          1850,
+          2000
+        ],
+        "backgroundExit": [
+          2000,
+          2200
+        ]
+      },
+      "animationStartTimes": [
+        507.27500000357395,
+        507.27500000357395,
+        507.27500000357395,
+        507.27500000357395,
+        507.27500000357395,
+        507.27500000357395
+      ]
+    },
+    "poolCount": 30,
+    "philosophyAll30": true,
+    "errors": []
+  },
+  {
+    "width": 1366,
+    "release": "3.8.2.6",
+    "opening": {
+      "version": "launch-02-r1",
+      "documentHandled": true,
+      "targetMs": 2200,
+      "liftPx": 48,
+      "setupAt": 198.10000000149012,
+      "readyAt": 692.8000000044703,
+      "startedAt": 1065.8429999966756,
+      "endedAt": 3265.7000000029802,
+      "reason": "complete",
+      "timeline": {
+        "logoReveal": [
+          0,
+          280
+        ],
+        "logoLift": [
+          180,
+          900
+        ],
+        "name": [
+          650,
+          1100
+        ],
+        "slogan": [
+          900,
+          1350
+        ],
+        "hold": [
+          1350,
+          1850
+        ],
+        "brandExit": [
+          1850,
+          2000
+        ],
+        "backgroundExit": [
+          2000,
+          2200
+        ]
+      },
+      "animationStartTimes": [
+        1065.8429999966756,
+        1065.8429999966756,
+        1065.8429999966756,
+        1065.8429999966756,
+        1065.8429999966756,
+        1065.8429999966756
+      ]
+    },
+    "poolCount": 30,
+    "philosophyAll30": true,
+    "errors": []
+  }
+]
