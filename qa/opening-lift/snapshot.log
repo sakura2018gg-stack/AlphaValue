@@ -1,0 +1,10 @@
+AlphaValue-2026-12-29.json passed
+Quote checks passed
+29 reports checked
+Markets, action thresholds and news filters passed
+Article ingestion checks passed
+Research panels, evidence and model safeguards passed
+Reports, A/B groups and daily archive passed
+A-share price, date and multiple checks passed
+Public supplement: 139 exact-source fields, 28 identities, zero preservation, idempotency and future guards passed
+Partial annual source preservation and currency/date precedence passed

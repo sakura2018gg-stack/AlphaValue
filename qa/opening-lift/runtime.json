@@ -1,0 +1,1144 @@
+{
+  "normal": {
+    "metrics": {
+      "version": "logo-lift-v2",
+      "documentHandled": true,
+      "targetMs": 1600,
+      "liftPx": 48,
+      "readyAt": 435.70000000298023,
+      "startedAt": 308.5,
+      "endedAt": 1920.4000000022352,
+      "reason": "complete",
+      "timeOrigin": 1798872641199.3
+    },
+    "durationMs": 1611.9000000022352,
+    "samples": [
+      {
+        "ms": 130.90000000223517,
+        "logoY": 289.328125,
+        "logoH": 80,
+        "logoOpacity": 0,
+        "nameOpacity": 0,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 48)"
+      },
+      {
+        "ms": 234.70000000298023,
+        "logoY": 281.27984619140625,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 39.9517)"
+      },
+      {
+        "ms": 275.70000000298023,
+        "logoY": 273.3097229003906,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 31.9816)"
+      },
+      {
+        "ms": 300.5,
+        "logoY": 255.80087280273438,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 14.4727)"
+      },
+      {
+        "ms": 311.80000000074506,
+        "logoY": 252.50112915039062,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 11.173)"
+      },
+      {
+        "ms": 330,
+        "logoY": 250.0175018310547,
+        "logoH": 80.00001525878906,
+        "logoOpacity": 1,
+        "nameOpacity": 0,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 8.68938)"
+      },
+      {
+        "ms": 382,
+        "logoY": 248.1417999267578,
+        "logoH": 80.00001525878906,
+        "logoOpacity": 1,
+        "nameOpacity": 0,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 6.81368)"
+      },
+      {
+        "ms": 394.9000000022352,
+        "logoY": 244.641357421875,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 3.31324)"
+      },
+      {
+        "ms": 403.70000000298023,
+        "logoY": 243.91693115234375,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 2.58881)"
+      },
+      {
+        "ms": 425.70000000298023,
+        "logoY": 243.33474731445312,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 2.00663)"
+      },
+      {
+        "ms": 437.80000000074506,
+        "logoY": 242.86819458007812,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 1.54008)"
+      },
+      {
+        "ms": 452.1000000014901,
+        "logoY": 242.4899139404297,
+        "logoH": 80.00001525878906,
+        "logoOpacity": 1,
+        "nameOpacity": 0,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 1.16179)"
+      },
+      {
+        "ms": 478,
+        "logoY": 242.1863250732422,
+        "logoH": 79.99998474121094,
+        "logoOpacity": 1,
+        "nameOpacity": 0.224854,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0.858194)"
+      },
+      {
+        "ms": 485.5,
+        "logoY": 241.94573974609375,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0.43586,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0.617613)"
+      },
+      {
+        "ms": 501,
+        "logoY": 241.75509643554688,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0.605294,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0.426973)"
+      },
+      {
+        "ms": 518.1000000014901,
+        "logoY": 241.60784912109375,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0.723658,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0.27972)"
+      },
+      {
+        "ms": 535.4000000022352,
+        "logoY": 241.49737548828125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0.803497,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0.169243)"
+      },
+      {
+        "ms": 550.7000000029802,
+        "logoY": 241.4186553955078,
+        "logoH": 79.99998474121094,
+        "logoOpacity": 1,
+        "nameOpacity": 0.858103,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0.0905257)"
+      },
+      {
+        "ms": 567.2000000029802,
+        "logoY": 241.36630249023438,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0.897031,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0.0381781)"
+      },
+      {
+        "ms": 583.7000000029802,
+        "logoY": 241.3372802734375,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0.925143,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0.00915551)"
+      },
+      {
+        "ms": 600.2000000029802,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0.946061,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 9.03158e-09)"
+      },
+      {
+        "ms": 616.8000000007451,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0.961685,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 633.5,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0.973339,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 650.2000000029802,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0.982062,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 667,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0.988582,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 683.4000000022352,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0.993228,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 703.3000000007451,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0.996466,
+        "sloganOpacity": 0,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 717,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0.998528,
+        "sloganOpacity": 0.223513,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 733.5,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 0.99966,
+        "sloganOpacity": 0.437027,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 751.2000000029802,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 0.605294,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 766.9000000022352,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 0.723658,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 783.5,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 0.803105,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 801.5,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 0.858103,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 816.9000000022352,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 0.897031,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 833.5,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 0.925143,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 850.6000000014901,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 0.945953,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 866.8000000007451,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 0.961685,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 883.5,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 0.973339,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 900.3000000007451,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 0.982108,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 916.9000000022352,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 0.988549,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 933.4000000022352,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 0.993228,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 955.6000000014901,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 0.996466,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 969.6000000014901,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 0.998538,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 983.5,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 0.999655,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1000.1000000014901,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1016.8000000007451,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1033.5,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1050.1000000014901,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1066.800000000745,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1083.4000000022352,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1100.2000000029802,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1116.800000000745,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1133.4000000022352,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1150.1000000014901,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1166.7000000029802,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1183.300000000745,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1200.2000000029802,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1216.7000000029802,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1233.4000000022352,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1250.1000000014901,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1266.9000000022352,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1283.4000000022352,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1301.800000000745,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1316.7000000029802,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1333.5,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1361.6000000014901,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 1,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1372.300000000745,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 0.731429,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1392.9000000022352,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 0.489605,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1400.5,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 0.317907,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1416.9000000022352,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 0.210439,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1433.4000000022352,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 0.141839,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1450.1000000014901,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 0.0965532,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1466.800000000745,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 0.065585,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1483.300000000745,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 0.0440283,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1500.1000000014901,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 0.0286797,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1516.800000000745,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 0.0179008,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1533.4000000022352,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 0.0103585,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1550.1000000014901,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 0.00532853,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1567.7000000029802,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 0.00215672,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1584.6000000014901,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 0.000499381,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "ms": 1600.1000000014901,
+        "logoY": 241.328125,
+        "logoH": 80,
+        "logoOpacity": 1,
+        "nameOpacity": 1,
+        "sloganOpacity": 1,
+        "coverOpacity": 6.61684e-09,
+        "background": "rgb(242, 245, 250)",
+        "scale": "matrix(1, 0, 0, 1, 0, 0)"
+      }
+    ],
+    "keyFrames": [
+      {
+        "targetMs": 0,
+        "actualMs": -0.16,
+        "path": "qa/opening-lift/frame-0000-actual-0000ms.jpg"
+      },
+      {
+        "targetMs": 200,
+        "actualMs": 199.84,
+        "path": "qa/opening-lift/frame-0200-actual-0200ms.jpg"
+      },
+      {
+        "targetMs": 450,
+        "actualMs": 449.83,
+        "path": "qa/opening-lift/frame-0450-actual-0450ms.jpg"
+      },
+      {
+        "targetMs": 750,
+        "actualMs": 749.81,
+        "path": "qa/opening-lift/frame-0750-actual-0750ms.jpg"
+      },
+      {
+        "targetMs": 1000,
+        "actualMs": 999.8,
+        "path": "qa/opening-lift/frame-1000-actual-1000ms.jpg"
+      },
+      {
+        "targetMs": 1350,
+        "actualMs": 1366.46,
+        "path": "qa/opening-lift/frame-1350-actual-1366ms.jpg"
+      },
+      {
+        "targetMs": 1600,
+        "actualMs": 1599.78,
+        "path": "qa/opening-lift/frame-1600-actual-1600ms.jpg"
+      }
+    ],
+    "screenCaptureFrames": 75
+  },
+  "layouts": [
+    {
+      "width": 320,
+      "height": 568,
+      "font": 16,
+      "dark": false,
+      "passed": true
+    },
+    {
+      "width": 412,
+      "height": 915,
+      "font": 16,
+      "dark": false,
+      "passed": true
+    },
+    {
+      "width": 390,
+      "height": 600,
+      "font": 32,
+      "dark": false,
+      "passed": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "font": 16,
+      "dark": false,
+      "passed": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "font": 16,
+      "dark": true,
+      "passed": true
+    }
+  ],
+  "reduced": {
+    "version": "logo-lift-v2",
+    "documentHandled": true,
+    "targetMs": 1600,
+    "liftPx": 48,
+    "readyAt": null,
+    "startedAt": null,
+    "endedAt": 210.60000000149012,
+    "reason": "reduced-motion"
+  },
+  "keyboard": {
+    "version": "logo-lift-v2",
+    "documentHandled": true,
+    "targetMs": 1600,
+    "liftPx": 48,
+    "readyAt": 301.6000000014901,
+    "startedAt": 375.6000000014901,
+    "endedAt": 450.70000000298023,
+    "reason": "key-skip"
+  },
+  "tap": {
+    "version": "logo-lift-v2",
+    "documentHandled": true,
+    "targetMs": 1600,
+    "liftPx": 48,
+    "readyAt": 401.8999999985099,
+    "startedAt": 408,
+    "endedAt": 688,
+    "reason": "tap-skip"
+  },
+  "logo-missing": {
+    "version": "logo-lift-v2",
+    "documentHandled": true,
+    "targetMs": 1600,
+    "liftPx": 48,
+    "readyAt": null,
+    "startedAt": null,
+    "endedAt": 199.89999999850988,
+    "reason": "logo-missing"
+  },
+  "logo-error": {
+    "version": "logo-lift-v2",
+    "documentHandled": true,
+    "targetMs": 1600,
+    "liftPx": 48,
+    "readyAt": 396.4000000022352,
+    "startedAt": 399.4000000022352,
+    "endedAt": 546.6000000014901,
+    "reason": "logo-error"
+  },
+  "no-frame": {
+    "version": "logo-lift-v2",
+    "documentHandled": true,
+    "targetMs": 1600,
+    "liftPx": 48,
+    "readyAt": 255.40000000223517,
+    "startedAt": null,
+    "endedAt": 2424.7000000029802,
+    "reason": "watchdog"
+  },
+  "init-error": {
+    "version": "logo-lift-v2",
+    "documentHandled": true,
+    "targetMs": 1600,
+    "liftPx": 48,
+    "readyAt": 355.9000000022352,
+    "startedAt": null,
+    "endedAt": 357.19999999925494,
+    "reason": "script-error"
+  },
+  "init-rejection": {
+    "version": "logo-lift-v2",
+    "documentHandled": true,
+    "targetMs": 1600,
+    "liftPx": 48,
+    "readyAt": 350.5,
+    "startedAt": 233.89999999850988,
+    "endedAt": 447.5999999977648,
+    "reason": "init-rejection"
+  },
+  "app-fail": {
+    "version": "logo-lift-v2",
+    "documentHandled": true,
+    "targetMs": 1600,
+    "liftPx": 48,
+    "readyAt": 400.9000000022352,
+    "startedAt": 446.6000000014901,
+    "endedAt": 582,
+    "reason": "init-error"
+  },
+  "offline-images": {
+    "version": "logo-lift-v2",
+    "documentHandled": true,
+    "targetMs": 1600,
+    "liftPx": 48,
+    "readyAt": 310,
+    "startedAt": 439.4000000022352,
+    "endedAt": 2040.5,
+    "reason": "complete"
+  },
+  "network-pending": {
+    "version": "logo-lift-v2",
+    "documentHandled": true,
+    "targetMs": 1600,
+    "liftPx": 48,
+    "readyAt": 365.69999999925494,
+    "startedAt": 367.3999999985099,
+    "endedAt": 1968.3999999985099,
+    "reason": "complete"
+  },
+  "background": {
+    "version": "logo-lift-v2",
+    "documentHandled": true,
+    "targetMs": 1600,
+    "liftPx": 48,
+    "readyAt": 301.5,
+    "startedAt": 348.1000000014901,
+    "endedAt": 434.9000000022352,
+    "reason": "background"
+  },
+  "freeze": {
+    "version": "logo-lift-v2",
+    "documentHandled": true,
+    "targetMs": 1600,
+    "liftPx": 48,
+    "readyAt": 361.20000000298023,
+    "startedAt": 362.70000000298023,
+    "endedAt": 504.6000000014901,
+    "reason": "background"
+  },
+  "pageshow": {
+    "version": "logo-lift-v2",
+    "documentHandled": true,
+    "targetMs": 1600,
+    "liftPx": 48,
+    "readyAt": 333.8999999985099,
+    "startedAt": 443.5,
+    "endedAt": 494.29999999701977,
+    "reason": "bfcache"
+  },
+  "reload": {
+    "version": "logo-lift-v2",
+    "documentHandled": true,
+    "targetMs": 1600,
+    "liftPx": 48,
+    "readyAt": null,
+    "startedAt": null,
+    "endedAt": 62.600000001490116,
+    "reason": "document-restore"
+  },
+  "corrupt-preference": {
+    "version": "logo-lift-v2",
+    "documentHandled": true,
+    "targetMs": 1600,
+    "liftPx": 48,
+    "readyAt": null,
+    "startedAt": null,
+    "endedAt": 179.60000000149012,
+    "reason": "opening-error"
+  }
+}

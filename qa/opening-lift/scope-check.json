@@ -1,0 +1,15 @@
+{
+  "unchangedFiles": [
+    "app.html",
+    "philosophy.js",
+    "research-model.js",
+    "models/u-active.json",
+    "assets/u-model-inputs.json",
+    "assets/logos/audit.json",
+    "assets/logos/normalized/US-GOOG.png",
+    "public/latest.json"
+  ],
+  "onlyOpeningCSSChanged": true,
+  "originalLogoFilesRetained": true,
+  "imageReferenceOriginalSaved": false
+}

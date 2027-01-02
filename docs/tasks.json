@@ -3350,7 +3350,8 @@
       "revision": 1,
       "evidence": [
         "2026-12-30T15:32:42 北京 preview/index.html独立A/B/C可切换，qa/s3822/preview.py实测806/954/1102ms、少动效和点击屏蔽通过；正式APP未接入",
-        "qa/s3822-followup/REPORT.md，用户确认A，选择等待已解除"
+        "qa/s3822-followup/REPORT.md，用户确认A，选择等待已解除",
+        "历史三方案预览保留；当前最终选择已更新为方案二轻盈上移，旧开屏A确认被U22/U23取代。"
       ],
       "blocked_by": "",
       "next_action": "A已确认并正式接入本地源代码，等待本轮生产发布授权",
@@ -3435,19 +3436,20 @@
         "S03"
       ],
       "scope": "自动",
-      "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S03-final",
-      "status": "DONE",
+      "acceptance": "历史开屏A要求已被用户确认方案二取代；只留历史，当前实施以U22/U23为准。企业Logo方案A不受影响。",
+      "status": "SUPERSEDED",
       "revision": 2,
       "evidence": [
         "用户已确认A并要求四只重新实查，旧完成/待选择状态重新打开",
         "2026-12-30T15:55:49 北京 qa/s3822-followup/startup.json A已接入；提前就绪、reduce、失败/超时、暗色及不重播通过，选择等待解除，正式站未发布",
         "qa/s3822-followup/REPORT.md，用户确认A，选择等待已解除",
-        "S10 3.8.2.2真实站证据：qa/release3822/online.json；非本人账本实测"
+        "S10 3.8.2.2真实站证据：qa/release3822/online.json；非本人账本实测",
+        "用户确认方案二Logo轻盈上移，取代旧开屏A；仅开屏，企业Logo方案A全幅覆盖规范继续有效。"
       ],
       "blocked_by": "",
-      "next_action": "已发布，按真实反馈观察",
+      "next_action": "旧A方案只保留历史，不再按1400ms旧规范复开发。",
       "updated_at": "2026-12-30T15:55:49 北京",
-      "delivery": "online-verified",
+      "delivery": "superseded",
       "inputs": [
         "preview/splash-template.html",
         "qa/s3822/REPORT.md"
@@ -3457,7 +3459,12 @@
       "paths": "M PROGRESS.md\n M app.html\n M assets/logos/NOTICE.txt\n M assets/logos/audit.json\n M assets/logos/normalized/US-ABBV.png\n M assets/logos/normalized/US-CRDO.png\n M build.cjs\n M components.css\n M docs/tasks.json\n M manifest.webmanifest\n M preview/build.cjs\n M qa/revision382/logos.json\n M qa/s3822/build.json\n M sw.js\n?? assets/logos/original/US-ABBV-full.svg\n?? assets/logos/original/US-CRDO-full.svg\n?? preview/selected-A-template.html\n?? qa/s3822-followup/\n?? startup.html",
       "last_test": "qa/s3822-followup/startup.json A已接入；提前就绪、reduce、失败/超时、暗色及不重播通过，选择等待解除，正式站未发布",
       "production_commit": "77c71711c6cd450e1dd2daa0fb07b0933ab6dd68",
-      "online_evidence": "qa/release3822/online.json"
+      "online_evidence": "qa/release3822/online.json",
+      "superseded_by": [
+        "U22",
+        "U23"
+      ],
+      "supersededAcceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S03-final"
     },
     {
       "id": "S10",
@@ -3905,12 +3912,100 @@
       ],
       "blocked_by": "",
       "next_action": "观察本地恢复结果；仅获得对应授权后再发布，不扩大范围"
+    },
+    {
+      "id": "U21",
+      "version": "3.8.2",
+      "title": "方案二开屏分层与品牌审计",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [],
+      "acceptance": "系统PWA/网页控制边界、当前原图/留白/maskable核对；旧开屏A明确取代但企业LogoA不变；qa/opening-lift/REPORT.md",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "local-verified",
+      "updated_at": "2027-01-02T14:44:44 北京",
+      "evidence": [
+        "2027-01-02T14:44:44 北京 startup/manifest/图标/初始化已核对；用户内嵌四联分镜实际读取并记录docs/design-references/opening-lift-v2/REFERENCE.md；原始深绿A逐字节复用，maskable不误标。原分镜文件归档单列U21A阻塞",
+        "系统图标额外只做原图等比缩放与同色安全画布，不重画；scripts/startup-icons.py实测前景完整位于maskable安全圆内。网页仍逐字节内嵌原图。"
+      ],
+      "blocked_by": "",
+      "next_action": "U22方案二实现及生命周期验证",
+      "design_reference": {
+        "decision": "confirmed-scheme-2",
+        "reviewed": "actual-inline-image-visual-review",
+        "relativeRecord": "docs/design-references/opening-lift-v2/REFERENCE.md",
+        "imageFile": null,
+        "originalImageStorage": "blocked-U21A-no-readable-source-file"
+      }
+    },
+    {
+      "id": "U21A",
+      "version": "3.8.2",
+      "title": "方案二用户原始分镜文件归档",
+      "priority": "P1",
+      "scope": "自动",
+      "depends_on": [],
+      "acceptance": "保存用户原始分镜文件及哈希至docs/design-references/opening-lift-v2；目前仅内嵌图可视觉读取，缺可下载源文件，不能伪造",
+      "strictDependencies": true,
+      "status": "BLOCKED",
+      "revision": 1,
+      "delivery": "blocked",
+      "updated_at": "2027-01-02T14:43:21 北京",
+      "evidence": [
+        "已实际看过消息内四联分镜，判读和控制范围记录于docs/design-references/opening-lift-v2/REFERENCE.md；附件目录未提供图像文件/ID，尚不能保存原件。"
+      ],
+      "blocked_by": "需可读取的原始PNG/JPG文件路径或附件file ID；不阻塞网页动画独立工作。",
+      "next_action": "原文件可用后保存原件及哈希，禁止以AI生成图或验收截图替代。"
+    },
+    {
+      "id": "U22",
+      "version": "3.8.2",
+      "title": "Logo轻盈上移动画与生命周期",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [
+        "U21"
+      ],
+      "acceptance": "约1600ms分段，48px上移，点击键盘跳过/减少动效/独立失败兜底，无其他页面变更；qa/opening-lift/REPORT.md",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "local-verified",
+      "updated_at": "2027-01-02T14:55:27 北京",
+      "evidence": [
+        "2027-01-02T14:55:27 北京 方案二实际实现：原图80px、48px上移、名称450ms/口号700ms、1350ms淡出，双rAF对齐可绘制帧，独立2300ms兜底；runtime.json正常1612ms和16故障/生命周期场景通过，未改主页/模型/企业Logo"
+      ],
+      "blocked_by": "",
+      "next_action": "U23录屏、缓存/焦点及交付证据整理"
+    },
+    {
+      "id": "U23",
+      "version": "3.8.2",
+      "title": "开屏真实录屏、故障及缓存验收",
+      "priority": "P0",
+      "scope": "自动",
+      "depends_on": [
+        "U22"
+      ],
+      "acceptance": "浏览器多视口真实时间录屏/关键帧、离线故障、生命周期不重播、本地数据保留、待发布状态；qa/opening-lift/REPORT.md",
+      "strictDependencies": true,
+      "status": "DONE",
+      "revision": 1,
+      "delivery": "build-verified",
+      "updated_at": "2027-01-02T14:59:58 北京",
+      "evidence": [
+        "2027-01-02T14:59:58 北京 qa/opening-lift/REPORT.md、opening-live.mp4、runtime.json/KEYFRAMES：实际1612ms/48px，5布局与16故障/生命周期场景；真实SW升级/完全离线新文档、焦点与book/data canary保持通过。原图归档U21A单列受阻，未发布"
+      ],
+      "blocked_by": "",
+      "next_action": "本地待发布；原分镜文件可用后仅补归档U21A，不重做已验动画"
     }
   ],
   "release": "生产5b0ed37 · Actions52984476968成功 · 正式站3.8.2.5",
   "updated": "2026-12-30T21:58:04 北京",
   "branch": "work",
-  "validation": "qa/philosophy/REPORT.md、summary.json、coverage.json、browser.json、browser-targeted.json、regression.json；正式站仍qa/release3825/REPORT.md",
-  "need": "无须重复提供持仓或真机验证；DCF缺每股FCFE与明确假设而未启用，其他有效判断已本地恢复。当前无后续已批准开发任务，本轮未授权发布。",
-  "phase": "U18–U20投资理念分析局部恢复：本地及构建验收完成，未上线本次改动"
+  "validation": "qa/opening-lift/REPORT.md、opening-live.mp4、runtime.json、cache-focus.json、icons.json及scope-check.json；正式站仍3.8.2.5/5b0ed37",
+  "need": "已真实看过方案二消息内分镜；源图片未作为文件/ID挂载，U21A仅待可读取原件归档。动画已完成可执行工作，无需再选方案或真机验收，本轮待发布。",
+  "phase": "U21–U23开屏方案二本地/构建验收完成，未发布；U21A原分镜文件归档单列受阻"
 }

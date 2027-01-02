@@ -1,31 +1,53 @@
-<div id="brandOpening" hidden aria-hidden="true"><div class="brandOpeningInner"><svg viewBox="0 0 32 32"><path d="M2 27L15 4l14 23M9 27l7-12 7 12M4 21h22"/></svg><strong>AlphaValue</strong><span>成为投资大师</span></div></div>
+<div id="brandOpening" hidden aria-hidden="true"><div class="brandOpeningInner"><img class="brandOpeningLogo" src="/*BRAND_LOGO*/" width="80" height="80" alt=""><strong class="brandOpeningName">AlphaValue</strong><span class="brandOpeningSlogan">成为投资大师</span></div></div>
 <script>
 (()=>{
- const cover=document.getElementById('brandOpening'),parts=[document.querySelector('main'),document.querySelector('nav')]
- const metrics=window.__avOpeningMetrics={targetMs:1400,readyAt:null,startedAt:null,endedAt:null,reason:null}
- let watchdog,exitTimer,fadeTimer,frame,finished=false
- const remove=reason=>{if(finished)return;finished=true;metrics.endedAt=performance.now();metrics.reason=reason;clearTimeout(watchdog);clearTimeout(exitTimer);clearTimeout(fadeTimer);cancelAnimationFrame(frame);document.removeEventListener('keydown',key,true);cover?.remove();for(const el of parts)if(el)el.inert=false;window.__avOpening=null}
- const key=e=>{if(['Escape','Enter',' ','Tab'].includes(e.key)){if(e.key!=='Tab'){e.preventDefault();e.stopPropagation()}remove('key-skip')}}
- window.__avOpening={ready(){metrics.readyAt=performance.now()},fail(){remove('init-error')}}
+ if(window.__avOpeningMetrics?.documentHandled){window.__avOpening?.dismiss?.('duplicate-init');document.querySelectorAll('#brandOpening').forEach(e=>e.remove());return}
+ const cover=document.getElementById('brandOpening'),logo=cover?.querySelector('.brandOpeningLogo')
+ const parts=[document.querySelector('main'),document.querySelector('nav')].filter(Boolean).map(el=>({el,inert:el.inert})),previousFocus=document.activeElement
+ const metrics=window.__avOpeningMetrics={version:'logo-lift-v2',documentHandled:true,targetMs:1600,liftPx:48,readyAt:null,startedAt:null,endedAt:null,reason:null}
+ let watchdog,exitTimer,fadeTimer,frame,finished=false,motion
+ const remove=(reason,focus=true)=>{
+  if(finished)return
+  finished=true;metrics.endedAt=performance.now();metrics.reason=reason
+  clearTimeout(watchdog);clearTimeout(exitTimer);clearTimeout(fadeTimer);cancelAnimationFrame(frame)
+  document.removeEventListener('keydown',key,true);document.removeEventListener('visibilitychange',visibility)
+  window.removeEventListener('pageshow',pageshow);window.removeEventListener('pagehide',leave);document.removeEventListener('freeze',leave);window.removeEventListener('error',error);window.removeEventListener('unhandledrejection',rejection)
+  motion?.removeEventListener('change',reduced)
+  try{cover?.remove()}finally{for(const {el,inert} of parts)el.inert=inert;window.__avOpening=null}
+  if(focus&&previousFocus&&previousFocus!==document.body&&previousFocus.isConnected)previousFocus.focus({preventScroll:true})
+  else if(focus&&reason==='key-skip')document.querySelector('main button:not(:disabled),main a[href],nav button')?.focus({preventScroll:true})
+ }
+ const key=e=>{if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey||['Shift','Control','Meta','Alt'].includes(e.key))return;if(e.key!=='Tab')e.preventDefault();e.stopPropagation();remove('key-skip',e.key!=='Tab')}
+ const visibility=()=>{if(document.hidden)remove('background',false)}
+ const leave=()=>remove('background',false)
+ const pageshow=e=>{if(e.persisted)remove('bfcache',false)}
+ const error=()=>remove('script-error')
+ const rejection=()=>remove('init-rejection')
+ const reduced=()=>{if(motion.matches)remove('reduced-motion')}
+ window.__avOpening={ready(){metrics.readyAt=performance.now()},fail(){remove('init-error')},dismiss:remove}
+ // This watchdog does not depend on animation frames, app readiness or network completion.
+ watchdog=setTimeout(()=>remove('watchdog'),2300)
+ window.addEventListener('error',error);window.addEventListener('unhandledrejection',rejection)
  try{
   const dark=JSON.parse(localStorage.getItem('av:dark')||'false');document.documentElement.toggleAttribute('data-dark',!!dark)
-  document.querySelector('meta[name=theme-color]').content=dark?'#0b111b':'#f2f5fa'
-  if(!cover?.querySelector('svg path')?.getAttribute('d')){remove('logo-missing');return}
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',dark?'#0b111b':'#f2f5fa')
+  if(!cover||!logo||!logo.getAttribute('src')?.startsWith('data:image/png;base64,')){remove('logo-missing');return}
+  logo.addEventListener('error',()=>remove('logo-error'),{once:true})
+  if(logo.complete&&!logo.naturalWidth){remove('logo-error');return}
+  logo.decode?.().catch(()=>remove('logo-error'))
+  motion=matchMedia('(prefers-reduced-motion:reduce)');if(motion.matches){remove('reduced-motion');return}
   const navigation=performance.getEntriesByType('navigation')[0]
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){remove('reduced-motion');return}
-  if(['back_forward','prerender'].includes(navigation?.type)){remove('history-restore');return}
-  cover.hidden=false;for(const el of parts)if(el)el.inert=true
+  if(['reload','back_forward','prerender'].includes(navigation?.type)||document.wasDiscarded){remove('document-restore');return}
+  if(document.hidden||document.prerendering){remove('background-start',false);return}
+  motion.addEventListener('change',reduced)
   cover.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();remove('tap-skip')},{once:true})
-  document.addEventListener('keydown',key,true)
-  watchdog=setTimeout(()=>remove('watchdog'),2000)
-  frame=requestAnimationFrame(()=>{
+  document.addEventListener('keydown',key,true);document.addEventListener('visibilitychange',visibility);window.addEventListener('pageshow',pageshow);window.addEventListener('pagehide',leave);document.addEventListener('freeze',leave)
+  cover.hidden=false;for(const {el} of parts)el.inert=true
+  frame=requestAnimationFrame(()=>{if(finished)return;frame=requestAnimationFrame(()=>{
    if(finished)return
    metrics.startedAt=performance.now();cover.classList.add('running')
-   exitTimer=setTimeout(()=>{cover.classList.add('exit');fadeTimer=setTimeout(()=>remove('complete'),250)},1150)
-  })
-  window.addEventListener('error',()=>remove('script-error'),{once:true})
-  window.addEventListener('pageshow',e=>{if(e.persisted)remove('bfcache')})
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)remove('background')},{once:true})
+   exitTimer=setTimeout(()=>{if(finished)return;cover.classList.add('exit');fadeTimer=setTimeout(()=>remove('complete'),250)},1350)
+  })})
  }catch{remove('opening-error')}
 })()
 </script>

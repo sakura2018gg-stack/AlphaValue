@@ -2,13 +2,13 @@
 
 2026-12-30T21:58:04 北京 · work · 仅当前工作区可恢复
 
-最近验收　U20 理念板块真实页面与回归验收 2026-12-31T23:25:34 北京 qa/philosophy/REPORT.md：全池30×390/1366通过，4类详情板块外DOM与正式版相同；独立判断、局部证据、DCF严格校验、正式模型/归档/持仓等7组回归通过，提供真实前后截图。未发布
+最近验收　U23 开屏真实录屏、故障及缓存验收 2027-01-02T14:59:58 北京 qa/opening-lift/REPORT.md、opening-live.mp4、runtime.json/KEYFRAMES：实际1612ms/48px，5布局与16故障/生命周期场景；真实SW升级/完全离线新文档、焦点与book/data canary保持通过。原图归档U21A单列受阻，未发布
 
-当前工作　U18–U20投资理念分析局部恢复：本地及构建验收完成，未上线本次改动
+当前工作　U21–U23开屏方案二本地/构建验收完成，未发布；U21A原分镜文件归档单列受阻
 
-下一项　补验 S05 缺本人浏览器当前book、IBIT股数及有效成本/汇率批次；先完成独立UI、S02 无需再索取图片，用户已确认复用现有SVG；仅公开分发条件独立待核
+下一项　补验 S05 缺本人浏览器当前book、IBIT股数及有效成本/汇率批次；先完成独立UI、S02 无需再索取图片，用户已确认复用现有SVG；仅公开分发条件独立待核、U21A 原文件可用后保存原件及哈希，禁止以AI生成图或验收截图替代。
 
-需要你处理　无须重复提供持仓或真机验证；DCF缺每股FCFE与明确假设而未启用，其他有效判断已本地恢复。当前无后续已批准开发任务，本轮未授权发布。
+需要你处理　已真实看过方案二消息内分镜；源图片未作为文件/ID挂载，U21A仅待可读取原件归档。动画已完成可执行工作，无需再选方案或真机验收，本轮待发布。
 
 |版本|验收 / 自动|阻塞|待验收|候选 / 暂缓|取代|
 |---|---|---|---|---|---|
@@ -24,7 +24,7 @@
 |3.7|0 / 10|J01 J03 J04 J06 J07 J08|J02-R3 J12 J13 J14|—|J02 J02-R1 J02-R2 J05 J09 J10 J11|
 |3.8|11 / 18|—|K07 K09 K11 K12 K17 K18|K06|—|
 |3.8.1|10 / 14|P02 P03 P05 P13|—|—|—|
-|3.8.2|38 / 41|S05 S02|—|Q06|—|
+|3.8.2|40 / 44|S05 S02 U21A|—|Q06|S03-final|
 |流程L1|5 / 5|—|—|—|—|
 |3.8.2修订|1 / 3|REV382-03|—|REV382-02|—|
 |3.8.2发布补丁|3 / 3|—|—|—|—|
@@ -55,8 +55,10 @@ S05 缺本人浏览器当前book、IBIT股数及有效成本/汇率批次；先�
 
 S02 自用ALAB已完成四页及最终离线构建30/30；公开渠道仍未核实新增使用条件，公开包29/30
 
+U21A 需可读取的原始PNG/JPG文件路径或附件file ID；不阻塞网页动画独立工作。
+
 生产5b0ed37 · Actions52984476968成功 · 正式站3.8.2.5
 
-qa/philosophy/REPORT.md、summary.json、coverage.json、browser.json、browser-targeted.json、regression.json；正式站仍qa/release3825/REPORT.md
+qa/opening-lift/REPORT.md、opening-live.mp4、runtime.json、cache-focus.json、icons.json及scope-check.json；正式站仍3.8.2.5/5b0ed37
 
 恢复　node progress.cjs check → node progress.cjs focus → [任务及证据](docs/tasks.json) · [变更](docs/decisions.md) · [手册](docs/AlphaValue_Codex.md)

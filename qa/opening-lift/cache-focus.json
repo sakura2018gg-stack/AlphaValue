@@ -1,0 +1,45 @@
+{
+  "tap": {
+    "reason": "tap-skip",
+    "noClickThrough": true,
+    "focusRestored": true,
+    "navigationWorks": true
+  },
+  "Enter": {
+    "reason": "key-skip",
+    "noClickThrough": true,
+    "focusRestored": true,
+    "navigationWorks": true
+  },
+  "Tab": {
+    "reason": "key-skip",
+    "noClickThrough": true,
+    "focusRestored": true,
+    "navigationWorks": true
+  },
+  "corrupt-logo": {
+    "reason": "logo-error",
+    "noClickThrough": true,
+    "focusRestored": true,
+    "navigationWorks": true
+  },
+  "reduce-mid-flight": {
+    "reason": "reduced-motion",
+    "noClickThrough": true,
+    "focusRestored": true,
+    "navigationWorks": true
+  },
+  "real-back": {
+    "reason": "document-restore",
+    "noClickThrough": true,
+    "focusRestored": true,
+    "navigationWorks": true
+  },
+  "cache-offline": {
+    "oldStaticRemoved": true,
+    "bookBytesPreserved": true,
+    "dataCachePreserved": true,
+    "offlineNewDocumentOpening": "logo-lift-v2",
+    "offlineReason": "complete"
+  }
+}

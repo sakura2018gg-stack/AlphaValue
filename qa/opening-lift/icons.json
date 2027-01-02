@@ -1,0 +1,24 @@
+{
+  "192": {
+    "source": "assets/brand/original/icon-512-before-T01.png",
+    "sourceSHA256": "dff784eb8942b7b1916f803adad42757a0972c6d0747525acd1998590d955a9c",
+    "outputSHA256": "2d38f8a2e5d2a226564a8a4c5c733113d18d81e84498013fafeec92ea40cb8bb",
+    "uniformScale": 0.29296875,
+    "innerCanvas": 150,
+    "foregroundRadius": 66.61080993352356,
+    "safeRadius": 76.80000000000001,
+    "safeCirclePassed": true,
+    "purpose": "any"
+  },
+  "512": {
+    "source": "assets/brand/original/icon-512-before-T01.png",
+    "sourceSHA256": "dff784eb8942b7b1916f803adad42757a0972c6d0747525acd1998590d955a9c",
+    "outputSHA256": "1be63b05bd0f2cc154d78d378b922e4e56e7d11737d7cac6e6521fed0516066a",
+    "uniformScale": 0.78125,
+    "innerCanvas": 400,
+    "foregroundRadius": 178.21616088334974,
+    "safeRadius": 204.8,
+    "safeCirclePassed": true,
+    "purpose": "maskable"
+  }
+}

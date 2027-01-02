@@ -209,7 +209,8 @@
       "S03"
     ],
     "scope": "自动",
-    "acceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S03-final"
+    "acceptance": "历史开屏A要求已被用户确认方案二取代；只留历史，当前实施以U22/U23为准。企业Logo方案A不受影响。",
+    "supersededAcceptance": "docs/AlphaValue_V3.8.2.2_Patch.md #S03-final"
   },
   "S10": {
     "id": "S10",
@@ -458,5 +459,49 @@
     ],
     "strictDependencies": true,
     "acceptance": "全池数据/缺项/移动桌面交互截图，其他UI不变，不自动发布；qa/philosophy/REPORT.md"
+  },
+  "U21": {
+    "id": "U21",
+    "version": "3.8.2",
+    "title": "方案二开屏分层与品牌审计",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [],
+    "strictDependencies": true,
+    "acceptance": "系统PWA/网页控制边界、当前原图/留白/maskable核对；旧开屏A明确取代但企业LogoA不变；qa/opening-lift/REPORT.md"
+  },
+  "U21A": {
+    "id": "U21A",
+    "version": "3.8.2",
+    "title": "方案二用户原始分镜文件归档",
+    "priority": "P1",
+    "scope": "自动",
+    "depends_on": [],
+    "strictDependencies": true,
+    "acceptance": "保存用户原始分镜文件及哈希至docs/design-references/opening-lift-v2；目前仅内嵌图可视觉读取，缺可下载源文件，不能伪造"
+  },
+  "U22": {
+    "id": "U22",
+    "version": "3.8.2",
+    "title": "Logo轻盈上移动画与生命周期",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [
+      "U21"
+    ],
+    "strictDependencies": true,
+    "acceptance": "约1600ms分段，48px上移，点击键盘跳过/减少动效/独立失败兜底，无其他页面变更；qa/opening-lift/REPORT.md"
+  },
+  "U23": {
+    "id": "U23",
+    "version": "3.8.2",
+    "title": "开屏真实录屏、故障及缓存验收",
+    "priority": "P0",
+    "scope": "自动",
+    "depends_on": [
+      "U22"
+    ],
+    "strictDependencies": true,
+    "acceptance": "浏览器多视口真实时间录屏/关键帧、离线故障、生命周期不重播、本地数据保留、待发布状态；qa/opening-lift/REPORT.md"
   }
 }
